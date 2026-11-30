@@ -34,7 +34,18 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_mysql.ps1
 6. 在忽略的 `.env` 与 `.env.test` 中保存各自随机密码；
 7. 删除临时凭据文件。
 
-如果同名数据库已存在，必须先确认属于 CoFrame，才可使用 `-Force` 重跑。脚本不会删除其他 schema。
+脚本使用 PowerShell 5.1 兼容的密码学随机数 API，不打印生成的密码。重跑安全规则：
+
+- 如果两个 `.env` 完整且两个专用账号均可连接，只验证，不修改数据库、账号或密码；
+- 如果发现同名数据库/账号但当前 `.env` 无法验证，脚本拒绝继续，不删除数据库，也不通过 `ALTER USER` 重置密码；
+- 不再提供 `-Force` 覆盖选项；
+- 不删除或清空任何已有数据库。
+
+只检查本地配置、不修改且不提示管理密码：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_mysql.ps1 -ValidateOnly
+```
 
 ## 手工验收
 

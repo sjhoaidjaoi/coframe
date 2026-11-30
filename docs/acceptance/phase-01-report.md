@@ -16,6 +16,39 @@
 - 案例输出：`must=1, forbidden=1 -> true`；`must=1, forbidden=0 -> false`。
 - MySQL 表述统一为 MySQL 8.x；现有服务优先，8.4 LTS 仅为候选。
 
+### 2.1 Windows PowerShell 5.1 MySQL 初始化修复
+
+验收执行时 `scripts/setup_mysql.ps1` 报错：
+
+```text
+[System.Security.Cryptography.RandomNumberGenerator] does not contain a method named 'Fill'.
+```
+
+原因：Windows PowerShell 5.1 使用 .NET Framework，公开 API 不包含 `RandomNumberGenerator.Fill(byte[])`。
+
+实际修复：
+
+- 新增 `scripts/lib/CoFrame.PasswordTools.psm1`；
+- 使用 `RandomNumberGenerator.Create()` + `GetBytes($bytes)`，在 `finally` 中 Dispose；
+- 保留 32 个安全随机字节，即 256-bit 熵；Base64URL 去 padding 后长度为 43；
+- `setup_mysql.ps1` 改为调用该模块；
+- 移除重跑时的 `ALTER USER`，不随意重置已有账号；
+- 不包含 `DROP DATABASE` 或 `DROP USER`；
+- 已有有效 `.env`/`.env.test` 时仅验证连接，不修改账号或密码；
+- 发现同名数据库/账号但无法由当前 `.env` 验证时安全拒绝，不做任何修改；
+- 增加 `-ValidateOnly`，只检查配置，不提示管理密码、不写文件、不改数据库。
+
+Windows PowerShell 5.1 实测：
+
+- 版本：`5.1.26100.9818`；
+- 密码模块生成 2000 个样本，2000 个唯一值，长度均为 43，全部匹配 Base64URL 格式；没有输出任何密码；
+- `scripts/**/*.ps1` 与 `.psm1` 共 10 个文件解析，0 语法错误；
+- 未发现 `RandomNumberGenerator.Fill`、`-AsHashtable`、`-Parallel`、null-coalescing、`?.` 或 `$PSStyle` 等 PowerShell 7 专用用法；
+- `check_environment.ps1`、`run_backend_tests.ps1`、`setup_backend.ps1` 已在 Windows PowerShell 5.1 实际运行，退出码均为 0；
+- 当前 `.env` 因 `DB_PASSWORD` 为空仍是不完整配置，`.env.test` 不存在；`-ValidateOnly` 按设计退出 1，并验证 `.env` 文件哈希前后不变。
+
+因此，MySQL 凭据初始化阻塞的脚本兼容问题已修复；真实数据库创建仍需负责人在本机安全输入管理密码。
+
 ## 3. 实际文件变更
 
 ### 新增
@@ -25,6 +58,7 @@
 - Android：AGP/Gradle Wrapper、Compose 页面、真实 health/ready/info HTTP 客户端、状态 ViewModel、SharedPreferences 服务地址、CameraX/Media3 依赖、图标与 Debug 明文网络隔离。
 - 测试：配置/API/UUIDv7/Worker/MySQL 集成/算法依赖边界；Android JSON、ViewModel、Compose instrumentation。
 - 脚本：环境、Python、MySQL、后端、Worker、测试、Android、Phase 01 复检。
+- PowerShell 5.1 修复：新增密码模块，重写 MySQL 配置重复执行逻辑。
 - 文档：`docs/development/*`、ADR-005 和本报告。
 
 ### 修改

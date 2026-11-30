@@ -29,10 +29,11 @@
 实际修复：
 
 - 新增 `scripts/lib/CoFrame.PasswordTools.psm1`；
+- 新增 `scripts/lib/CoFrame.MySqlTools.psm1` 与 `scripts/tests/test_powershell51.ps1`；
 - 使用 `RandomNumberGenerator.Create()` + `GetBytes($bytes)`，在 `finally` 中 Dispose；
 - 保留 32 个安全随机字节，即 256-bit 熵；Base64URL 去 padding 后长度为 43；
 - `setup_mysql.ps1` 改为调用该模块；
-- 移除重跑时的 `ALTER USER`，不随意重置已有账号；
+- 普通重跑不再执行 `ALTER USER`；只有显式修复选项和归属确认才重置专用账号；
 - 不包含 `DROP DATABASE` 或 `DROP USER`；
 - 已有有效 `.env`/`.env.test` 时仅验证连接，不修改账号或密码；
 - 发现同名数据库/账号但无法由当前 `.env` 验证时安全拒绝，不做任何修改；
@@ -42,12 +43,42 @@ Windows PowerShell 5.1 实测：
 
 - 版本：`5.1.26100.9818`；
 - 密码模块生成 2000 个样本，2000 个唯一值，长度均为 43，全部匹配 Base64URL 格式；没有输出任何密码；
-- `scripts/**/*.ps1` 与 `.psm1` 共 10 个文件解析，0 语法错误；
+- `scripts/**/*.ps1` 与 `.psm1` 共 12 个文件解析，0 语法错误；
 - 未发现 `RandomNumberGenerator.Fill`、`-AsHashtable`、`-Parallel`、null-coalescing、`?.` 或 `$PSStyle` 等 PowerShell 7 专用用法；
 - `check_environment.ps1`、`run_backend_tests.ps1`、`setup_backend.ps1` 已在 Windows PowerShell 5.1 实际运行，退出码均为 0；
 - 当前 `.env` 因 `DB_PASSWORD` 为空仍是不完整配置，`.env.test` 不存在；`-ValidateOnly` 按设计退出 1，并验证 `.env` 文件哈希前后不变。
 
 因此，MySQL 凭据初始化阻塞的脚本兼容问题已修复；真实数据库创建仍需负责人在本机安全输入管理密码。
+
+### 2.2 MySQL 专用账号验证故障修复
+
+后续执行显示：
+
+```text
+Dedicated development account validation failed.
+```
+
+根因不是已确认的账号密码错误。旧验证逻辑未向 MySQL 客户端传入 `--database=coframe_dev`，但使用 `SELECT DATABASE()` 与数据库名比较。客户端未选择默认数据库时该值为空，因此正确账号也会被判失败。
+
+修复：
+
+- 专用连接显式传入目标数据库，并同时查询 `DATABASE()`、`CURRENT_USER()`、`VERSION()`；
+- 保留脱敏 MySQL 错误码：1045/1044/1049/2002/2003/2059/1130/3118 等；
+- 管理员阶段输出服务端版本、端口、bind address、`skip_name_resolve`；
+- 输出 CoFrame 账号的 Host、认证插件、锁定状态与库级权限；
+- 根据 `skip_name_resolve` 选择 `localhost` 或 `127.0.0.1` 作为专用账号 Host；
+- 新增显式 `-RepairCredentials`。在重置任何已有 CoFrame 账号前，要求输入 `REPAIR COFRAME`，不清空数据库，不修改其他账号；
+- 临时 `.env` 与 `.env.test` 使用同卷临时文件，并在双账号验证成功后发布；发布失败恢复原配置。
+
+本轮真实验证：
+
+- PowerShell 5.1 下 12 个脚本解析，0 错误；
+- 安全随机密码 2000 样本全部唯一，长度为 43；
+- 脱敏诊断函数对 1045/1044/1049/2003/2059/1130/3118 分别输出对应分类，合成密码和本地绝对路径被替换；
+- 含特殊字符的合成 MySQL client option 文件可被客户端解析，输出密码被客户端掩码，未打印合成密码；
+- `.env` + SQLAlchemy `URL.create()` 对含特殊字符的合成密码保持值往返，并使用隐藏密码的字符串表示；
+- 当前 `.env` 的 `DB_PASSWORD` 为空、`.env.test` 不存在；`-ValidateOnly` 返回 1，`.env` 哈希不变且无临时文件残留；
+- 真实 root 登录、现有账号诊断、修复和数据库迁移仍需负责人在本机交互式输入管理密码。
 
 ## 3. 实际文件变更
 
@@ -228,7 +259,7 @@ APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→
 
 ## 16. Pytest
 
-- 当前无数据库：16 passed，4 skipped，0 failed。
+- 当前无数据库：17 passed，4 skipped，0 failed。
 - 4 个 skipped 均为真实 MySQL 集成测试，原因是没有 `.env.test` 专用凭据。
 - UUIDv7 测试覆盖 version/variant、16 字节往返、线程并发唯一性与时间戳前缀顺序；不声称严格全局单调或绝对无碰撞。
 - 存在一个上游 Starlette TestClient/httpx 迁移 warning；不影响测试通过，记录为依赖治理事项。
@@ -262,7 +293,7 @@ APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→
 | `uv sync --locked --link-mode copy` | 安装成功 | 0 |
 | `ruff check .` | 通过 | 0 |
 | `mypy` | 23 files，通过 | 0 |
-| `pytest -q` | 16 passed，4 skipped | 0 |
+| `pytest -q` | 17 passed，4 skipped | 0 |
 | `alembic heads` | `0001_phase01 (head)` | 0 |
 | FastAPI HTTP smoke | health/info/docs/openapi 200；ready 503 | 0 |
 | `worker --once` | 明确配置错误 | 1（预期，数据库未配置） |

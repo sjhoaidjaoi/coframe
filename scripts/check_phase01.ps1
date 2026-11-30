@@ -4,9 +4,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$failures = [System.Collections.Generic.List[string]]::new()
-$blockers = [System.Collections.Generic.List[string]]::new()
-$notes = [System.Collections.Generic.List[string]]::new()
+$failures = New-Object 'System.Collections.Generic.List[string]'
+$blockers = New-Object 'System.Collections.Generic.List[string]'
+$notes = New-Object 'System.Collections.Generic.List[string]'
 
 function Invoke-Checked {
     param(

@@ -11,8 +11,8 @@ function Get-RelativePathCompat {
     if (-not $baseFull.EndsWith([System.IO.Path]::DirectorySeparatorChar)) {
         $baseFull += [System.IO.Path]::DirectorySeparatorChar
     }
-    $baseUri = [System.Uri]::new($baseFull)
-    $targetUri = [System.Uri]::new([System.IO.Path]::GetFullPath($TargetPath))
+    $baseUri = New-Object -TypeName System.Uri -ArgumentList $baseFull
+    $targetUri = New-Object -TypeName System.Uri -ArgumentList ([System.IO.Path]::GetFullPath($TargetPath))
     return [System.Uri]::UnescapeDataString($baseUri.MakeRelativeUri($targetUri).ToString()).Replace("/", "\")
 }
 $requiredFiles = @(
@@ -49,8 +49,8 @@ $requiredFiles = @(
     "docs/acceptance/phase-00-revision-01-report.md"
 )
 
-$failures = [System.Collections.Generic.List[string]]::new()
-$warnings = [System.Collections.Generic.List[string]]::new()
+$failures = New-Object 'System.Collections.Generic.List[string]'
+$warnings = New-Object 'System.Collections.Generic.List[string]'
 
 foreach ($relativePath in $requiredFiles) {
     $absolutePath = Join-Path $repoRoot $relativePath

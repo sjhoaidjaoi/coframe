@@ -37,9 +37,44 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_mysql.ps1
 脚本使用 PowerShell 5.1 兼容的密码学随机数 API，不打印生成的密码。重跑安全规则：
 
 - 如果两个 `.env` 完整且两个专用账号均可连接，只验证，不修改数据库、账号或密码；
-- 如果发现同名数据库/账号但当前 `.env` 无法验证，脚本拒绝继续，不删除数据库，也不通过 `ALTER USER` 重置密码；
+- 如果发现同名数据库/账号但当前 `.env` 无法验证，脚本默认拒绝继续，不删除数据库，也不通过 `ALTER USER` 重置密码；
+- 只有显式 `-RepairCredentials` 且输入 `REPAIR COFRAME` 后，才允许重置/解锁两个 CoFrame 专用账号；
 - 不再提供 `-Force` 覆盖选项；
 - 不删除或清空任何已有数据库。
+
+### 已有部分初始化状态的安全修复
+
+如果上一次执行已经在 MySQL 中创建了数据库或专用账号，但 `.env` 尚未生成完整，正常重跑会只输出状态并安全停止。确认这些 `coframe_dev`、`coframe_test`、`coframe_app`、`coframe_test_app` 资源属于 CoFrame 后，使用：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_mysql.ps1 -RepairCredentials
+```
+
+流程会：
+
+1. 隐藏输入管理密码；
+2. 输出 MySQL 版本、端口、监听地址、`skip_name_resolve`；
+3. 输出现有 CoFrame 数据库、账号 Host、认证插件、锁定状态和库级权限；
+4. 要求手工输入 `REPAIR COFRAME` 作为归属确认；
+5. 只重置或解锁 `coframe_app`、`coframe_test_app`，补充对应数据库授权；
+6. 不使用 `DROP DATABASE`/`DROP USER`；
+7. 在专用账号真实连接验证成功后，才替换 `.env`/`.env.test`。
+
+### 脱敏错误诊断
+
+专用账号验证会显式传入 `--database`，并保留可解析的 MySQL 错误码。常见分类：
+
+| MySQL 错误 | 分类 | 含义 |
+| --- | --- | --- |
+| 1045 | `AUTHENTICATION_FAILED` | 账号 Host、密码或认证插件不匹配 |
+| 1044 | `DATABASE_PERMISSION_DENIED` | 账号存在但没有目标数据库权限 |
+| 1049 | `DATABASE_NOT_FOUND` | 目标数据库不存在 |
+| 2002/2003 | `SERVER_UNREACHABLE` | 服务、监听地址或端口不可达 |
+| 2059 | `AUTH_PLUGIN_INCOMPATIBLE` | 客户端与账号认证插件不兼容 |
+| 1130 | `ACCOUNT_HOST_NOT_ALLOWED` | 账号 Host 不匹配 |
+| 3118 | `ACCOUNT_LOCKED` | 账号被锁定 |
+
+输出不包含密码、完整连接字符串或客户端配置文件路径。此前“dedicated development account validation failed”已定位为验证命令未指定 `--database`，却比较 `SELECT DATABASE()` 结果，属于脚本验证缺陷，而非已确认的账号密码故障。
 
 只检查本地配置、不修改且不提示管理密码：
 

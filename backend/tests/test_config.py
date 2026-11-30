@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import pytest
 from pydantic import SecretStr
@@ -47,3 +48,30 @@ def test_missing_database_password_is_explicit() -> None:
 def test_environment_name_is_validated() -> None:
     with pytest.raises(ValueError, match="APP_ENV"):
         Settings(_env_file=None, app_env="unexpected")
+
+
+def test_dotenv_and_sqlalchemy_url_preserve_special_characters() -> None:
+    password = "Synthetic!A#b$c%d^e&f*g(h)i-j_k=l+m@:/?&=%+"
+    with TemporaryDirectory() as directory:
+        env_file = Path(directory) / ".env"
+        env_file.write_text(
+            "\n".join(
+                [
+                    "APP_ENV=test",
+                    "DB_HOST=127.0.0.1",
+                    "DB_PORT=3306",
+                    "DB_NAME=coframe_test",
+                    "DB_USER=coframe_test_app",
+                    f"DB_PASSWORD={password}",
+                    "",
+                ]
+            ),
+            encoding="utf-8",
+        )
+        settings = Settings(_env_file=env_file)
+
+    assert settings.db_password is not None
+    assert settings.db_password.get_secret_value() == password
+    assert settings.database_url.password == password
+    assert password not in str(settings.database_url)
+    assert password not in repr(settings)

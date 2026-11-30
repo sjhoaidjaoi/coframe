@@ -1,0 +1,68 @@
+name: backend-ci
+
+"on":
+  push:
+    paths:
+      - "backend/**"
+      - "algorithms/**"
+      - "contracts/**"
+      - "evaluation/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "backend/**"
+      - "algorithms/**"
+      - "contracts/**"
+      - "evaluation/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/backend-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: ci-root-password
+          MYSQL_DATABASE: coframe_test
+          MYSQL_USER: coframe_test_app
+          MYSQL_PASSWORD: ci-test-password
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pci-root-password"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: test
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_NAME: coframe_test
+      DB_USER: coframe_test_app
+      DB_PASSWORD: ci-test-password
+      COFRAME_RUN_MYSQL_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.13.10"
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install locked dependencies
+        run: uv sync --locked --link-mode copy
+      - name: Ruff
+        run: uv run --no-sync ruff check .
+      - name: Mypy
+        run: uv run --no-sync mypy
+      - name: Alembic migration
+        run: uv run --no-sync alembic -c backend/alembic.ini upgrade head
+      - name: Pytest with real MySQL
+        run: uv run --no-sync pytest -q

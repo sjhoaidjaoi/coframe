@@ -1,0 +1,12 @@
+.git
+.github
+.tools
+.venv
+**/__pycache__
+**/build
+**/.gradle
+android
+docs.zip
+media_data
+test-media
+*.log

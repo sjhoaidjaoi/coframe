@@ -1,0 +1,1 @@
+"""Independent CoFrame worker process."""

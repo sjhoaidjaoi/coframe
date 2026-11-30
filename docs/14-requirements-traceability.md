@@ -1,0 +1,143 @@
+# 需求追踪矩阵 V1.1
+
+## 1. 来源与状态
+
+| 代码 | 来源 |
+| --- | --- |
+| S1 | [第二十届 `AI+影像` 官方题面](01-competition-research.md) |
+| S2 | [项目章程与产品范围](00-project-charter.md) |
+| S3 | Phase 00 强制执行的技术架构约束 |
+| S4 | 隐私、授权、安全与开源要求 |
+| S5 | 风险登记与真实场景可行性 |
+| S6 | 工程、测试、部署与可复现要求 |
+
+当前实现状态：除 `REQ-SCOPE-001`—`006` 明确为 `WON'T` 外，其余均为 `PLANNED / NOT_IMPLEMENTED`。优先级和详细验收条件以[产品需求](03-requirements.md)为准。测试编号对应[测试策略](12-testing-strategy.md)中的测试域，不代表测试已执行。
+
+## 1.1 赛事合规
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-COMP-001 | Must / 00—14 | S1 | [赛事研究](01-competition-research.md)、[官方资料](references/official/README.md) | TEST-COMP-001 | Android 真机可运行，OPPO 不启用也完整；PLANNED |
+| REQ-COMP-002 | Must / 00—14 | S1,S4 | [赛事研究](01-competition-research.md)、[工程选型](08-technology-selection.md) | TEST-COMP-002 | AI记录/人工核验/开源边界/原创声明可审计；PLANNED |
+| REQ-COMP-003 | Must / 14 | S1,S6 | [赛事研究](01-competition-research.md) | TEST-COMP-003 | 阶段材料完整、匿名、现场运行；PLANNED |
+
+## 2. 用户与项目
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-003 | Must / 08 | S2,S4 | [系统架构](04-system-architecture.md)、[数据库](05-database-design.md) | TEST-AUTH-001 | 登录/会话/撤销通过；PLANNED |
+| REQ-AUTH-004 | Should / 08 | S2,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-AUTH-002 | 导出/删除有状态与审计；PLANNED |
+| REQ-PROJECT-001, REQ-PROJECT-002, REQ-PROJECT-003 | Must / 08 | S2 | [系统架构](04-system-architecture.md)、[数据库](05-database-design.md) | TEST-PROJECT-001 | CRUD/版本/删除影响通过；PLANNED |
+| REQ-PROJECT-004, REQ-PROJECT-005, REQ-PROJECT-006 | Must / 08 | S2,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-PROJECT-002 | 邀请/角色/越权/移除通过；PLANNED |
+| REQ-PROJECT-007, REQ-PROJECT-008 | Should / 08,10 | S2 | [数据契约](06-data-contracts.md) | TEST-PROJECT-003 | 项目隔离/草稿同步通过；PLANNED |
+
+## 3. 素材与媒体特征
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-ASSET-001, REQ-ASSET-002, REQ-ASSET-003 | Must / 02,08 | S1,S2,S3 | [媒体流程](07-media-pipeline.md) | TEST-ASSET-001 | 真机采集/批量/恢复通过；PLANNED |
+| REQ-ASSET-004, REQ-ASSET-005, REQ-ASSET-006 | Must / 08 | S1,S4 | [数据库](05-database-design.md) | TEST-ASSET-002 | 哈希/重复/授权通过；PLANNED |
+| REQ-ASSET-007, REQ-ASSET-008, REQ-ASSET-009 | Must / 08,02 | S1,S3,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-ASSET-003 | 撤回/独立存储/来源通过；PLANNED |
+| REQ-ASSET-010, REQ-ASSET-011, REQ-ASSET-012 | Must/Should / 02,08 | S1,S2 | [系统架构](04-system-architecture.md) | TEST-ASSET-004 | 缩略图/进度/筛选通过；PLANNED |
+| REQ-MEDIA-001, REQ-MEDIA-002 | Must / 02 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-MEDIA-001 | FFprobe/代理/缩略图真实样例；PLANNED |
+| REQ-MEDIA-003, REQ-MEDIA-004, REQ-MEDIA-005, REQ-MEDIA-006 | Must / 03 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-MEDIA-002 | 镜头/关键帧/质量/音频通过；PLANNED |
+| REQ-MEDIA-007, REQ-MEDIA-008, REQ-MEDIA-009 | Should / 03 | S1,S3 | [技术选型](08-technology-selection.md) | TEST-MEDIA-003 | 指纹/转写/视觉特征可替换；PLANNED |
+| REQ-MEDIA-010, REQ-MEDIA-011, REQ-MEDIA-012 | Should/Must / 03 | S1,S3,S4 | [数据契约](06-data-contracts.md) | TEST-MEDIA-004 | 地理授权/无片段/缓存版本通过；PLANNED |
+| REQ-PERF-001 | Should / 12 | S5 | [媒体流程](07-media-pipeline.md) | TEST-PERF-001 | 长视频内存受控；PLANNED |
+
+## 4. CoAlign
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-ALIGN-001, REQ-ALIGN-002, REQ-ALIGN-003 | Must / 04 | S1,S3,S5 | [CoAlign](algorithms/01-coalign-design.md) | TEST-ALIGN-001 | 时间语义/候选/音频锚点通过；PLANNED |
+| REQ-ALIGN-004, REQ-ALIGN-005, REQ-ALIGN-006 | Must/Should / 04 | S1,S3 | [CoAlign](algorithms/01-coalign-design.md) | TEST-ALIGN-002 | 融合/三态/语义不当同步通过；PLANNED |
+| REQ-ALIGN-007, REQ-ALIGN-008 | Must / 04 | S3,S5 | [CoAlign](algorithms/01-coalign-design.md) | TEST-ALIGN-003 | 分量/仿射/冲突拒绝通过；PLANNED |
+| REQ-ALIGN-009, REQ-ALIGN-010, REQ-ALIGN-011 | Must/Should / 04 | S1,S5 | [CoAlign](algorithms/01-coalign-design.md) | TEST-ALIGN-004 | 证据/修正/基线通过；PLANNED |
+
+## 5. EventGraph
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-EVENT-001, REQ-EVENT-002, REQ-EVENT-003 | Must / 05 | S1,S3 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-001 | 候选/约束聚类/多视角通过；PLANNED |
+| REQ-EVENT-004, REQ-EVENT-005, REQ-EVENT-006 | Must / 05 | S1,S3 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-002 | 顺序/证据/关键片段通过；PLANNED |
+| REQ-EVENT-007, REQ-EVENT-008, REQ-EVENT-009 | Should / 05 | S1,S2 | [系统架构](04-system-architecture.md) | TEST-EVENT-003 | 检索/可视/修正通过；PLANNED |
+| REQ-EVENT-010, REQ-EVENT-011 | Must / 05 | S3,S5 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-004 | 增量版本/基线通过；PLANNED |
+
+## 6. 创作意图与叙事
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-INTENT-001, REQ-INTENT-002 | Must / 06 | S1,S2 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-INTENT-001 | 结构化意图/版本通过；PLANNED |
+| REQ-INTENT-003, REQ-INTENT-004, REQ-INTENT-005 | Must/Should / 06 | S1,S4 | [风险](10-risk-register.md) | TEST-INTENT-002 | 澄清/冲突/适配器通过；PLANNED |
+| REQ-STORY-001, REQ-STORY-002, REQ-STORY-003 | Must / 06 | S1,S3 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-STORY-001 | 候选/目标/硬约束通过；PLANNED |
+| REQ-STORY-004, REQ-STORY-005, REQ-STORY-006, REQ-STORY-007 | Must / 06 | S1,S3,S5 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-STORY-002 | 求解/降级/时间线/验证通过；PLANNED |
+| REQ-STORY-008, REQ-STORY-009, REQ-STORY-010 | Should/Must / 06 | S1,S2 | [评测](13-dataset-and-benchmark.md) | TEST-STORY-003 | 意图差异/解释/对照通过；PLANNED |
+
+## 7. DeltaEdit 与渲染
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-EDIT-001, REQ-EDIT-002, REQ-EDIT-003, REQ-EDIT-004 | Must / 10 | S1,S3 | [DeltaEdit](algorithms/04-deltaedit-design.md) | TEST-EDIT-001 | 预览/多轨/基础编辑通过；PLANNED |
+| REQ-EDIT-005, REQ-EDIT-006, REQ-EDIT-007 | Must / 10 | S1,S2 | [DeltaEdit](algorithms/04-deltaedit-design.md) | TEST-EDIT-002 | 细粒度锁定/版本/NL编辑通过；PLANNED |
+| REQ-EDIT-008, REQ-EDIT-009, REQ-EDIT-010, REQ-EDIT-011 | Must/Should / 10 | S1,S5 | [DeltaEdit](algorithms/04-deltaedit-design.md) | TEST-EDIT-003 | 多字段锁定/传播/指标/冲突通过；PLANNED |
+| REQ-RENDER-001, REQ-RENDER-002, REQ-RENDER-003 | Must / 02,11 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-RENDER-001 | 真实 MP4/画幅/档位通过；PLANNED |
+| REQ-RENDER-004, REQ-RENDER-005, REQ-RENDER-006 | Must / 11 | S3,S5 | [系统架构](04-system-architecture.md) | TEST-RENDER-002 | 进度/取消/恢复/校验通过；PLANNED |
+| REQ-RENDER-007, REQ-RENDER-008 | Must/Should / 11 | S1,S2 | [媒体流程](07-media-pipeline.md) | TEST-RENDER-003 | 保存分享/预览一致性通过；PLANNED |
+
+## 8. 工程、安全与性能
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-ENG-001, REQ-ENG-002, REQ-ENG-003 | Must / 01—14 | S3,S6 | [研发路线](11-development-roadmap.md) | TEST-ENG-001 | 骨架/MySQL/评测可复现；PLANNED |
+| REQ-ENG-004, REQ-ENG-005 | Should/Must / 12 | S5,S6 | [系统架构](04-system-architecture.md) | TEST-ENG-002 | 监测/备份/恢复通过；PLANNED |
+| REQ-ENG-006, REQ-ENG-007 | Must / 14 | S1,S6 | [隐私许可](09-privacy-and-licensing.md) | TEST-ENG-003 | 部署/许可/Release 审查通过；PLANNED |
+| REQ-PRIVACY-001, REQ-PRIVACY-002, REQ-PRIVACY-003 | Must / 08,12 | S1,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-SEC-001 | 隔离/同意/撤回通过；PLANNED |
+| REQ-PRIVACY-004, REQ-PRIVACY-005 | Must / 01,12 | S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-SEC-002 | 注入/文件/秘密测试通过；PLANNED |
+| REQ-PRIVACY-006 | Won't / 长期 | S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-SEC-003 | 功能不依赖人脸身份；WON'T |
+| REQ-PERF-002, REQ-PERF-003, REQ-PERF-004 | Must/Should / 12 | S5,S6 | [数据库](05-database-design.md) | TEST-PERF-002 | 租约/索引/真实资源报告；PLANNED |
+
+## 9. 范围排除
+
+| 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
+| --- | --- | --- | --- | --- | --- |
+| REQ-SCOPE-001, REQ-SCOPE-002 | Won't / 不开发 | S2 | [项目章程](00-project-charter.md) | TEST-SCOPE-001 | 产品不出现生成视频/专业特效；WON'T |
+| REQ-SCOPE-003, REQ-SCOPE-004 | Won't / 不开发 | S2 | [项目章程](00-project-charter.md) | TEST-SCOPE-002 | 不出现直播/社交信息流；WON'T |
+| REQ-SCOPE-005, REQ-SCOPE-006 | Won't / 不开发 | S2,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-SCOPE-003 | 无支付订阅/人脸身份库；WON'T |
+
+## 10. 官方要求追踪
+
+| 官方要求 | 产品需求 | 阶段 | 证据 |
+| --- | --- | --- | --- |
+| 真实场景完整流程 | REQ-PROJECT-001, REQ-ASSET-001, REQ-STORY-001, REQ-RENDER-001 | 07—11 | E2E 真实素材视频与记录 |
+| AI 多模态理解 | REQ-MEDIA-003—009 | 03 | 特征/模型/运行记录 |
+| 用户调整与个性化 | REQ-INTENT-001, REQ-STORY-008, REQ-EDIT-007 | 06—10 | 意图差异与局部修改测试 |
+| 授权/隐私 | REQ-ASSET-006—007, REQ-PRIVACY-001—005 | 08—12 | 越权/撤回安全测试 |
+| 可运行原型 | REQ-ENG-001, REQ-RENDER-001, REQ-RENDER-007 | 07—14 | APK、部署、可播放 MP4 |
+| 工程质量 | REQ-ENG-001—007 | 01—14 | CI、迁移、文档、许可证 |
+
+## 11. 校验规则
+
+## 11.1 Phase 01 实现状态更新
+
+| 需求 ID | 当前状态 | 证据/限制 |
+| --- | --- | --- |
+| REQ-ENG-001 | PARTIAL | Monorepo、Python 3.12、lockfile、API/Worker/Android 已建立；真实 MySQL 迁移等待凭据 |
+| REQ-ENG-002 | PARTIAL | Git、迁移脚本、CI 配置、测试已建立；无提交历史和远程 CI 运行 |
+| REQ-ENG-003 | PLANNED | 评测工具不在 Phase 01 范围 |
+| REQ-ENG-004 | PLANNED | 生产监测不在 Phase 01 范围 |
+| REQ-ENG-005 | PARTIAL | 真实连接池/事务/Worker 探活代码已完成；故障恢复集成测试等待 MySQL |
+| REQ-ENG-006 | PARTIAL | 本地/CI/Compose 配置存在；Docker 和远程 CI 未运行 |
+| REQ-ENG-007 | PLANNED | 完整许可证/SBOM/Release 审查属于后续 |
+| REQ-COMP-001 | PARTIAL | Android APK 构建成功；未安装到真机/模拟器 |
+| REQ-COMP-002 | PARTIAL | 工程规则和 AI 记录要求已写入；尚无后续阶段开发交互证据 |
+| REQ-COMP-003 | PLANNED | 赛事提交材料属于 Phase 14 |
+
+这些状态不改变 118 个永久需求编号。
+
+后续文档检查至少确认：
+
+1. `docs/03-requirements.md` 的每个 ID 在本文件出现。
+2. 本文件不存在未在需求表定义的 ID。
+3. 每个 ID 有阶段、设计指向、测试编号和状态。
+4. 设计指向的相对链接可解析。
+5. `Won't` 不进入当前阶段实现范围。

@@ -1,0 +1,71 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+.tools/
+docs.zip
+dist/
+build/
+*.egg-info/
+
+# Android / Gradle
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
+captures/
+.idea/
+*.iml
+
+# Media and derived artifacts
+media_data/
+uploads/
+exports/
+proxies/
+thumbnails/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.wav
+*.m4a
+*.aac
+
+# Evaluation data and model weights
+datasets/
+model_cache/
+models/*
+!models/.gitkeep
+evaluation/results/private/
+evaluation/results/large/
+*.orig
+*.rej
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Runtime and logs
+logs/
+*.log
+*.pid
+tmp/

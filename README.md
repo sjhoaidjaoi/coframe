@@ -1,0 +1,105 @@
+# 同幕 CoFrame V1.1
+
+**Turn shared experiences into shared stories.**
+
+同幕 CoFrame 是面向多人共同经历的跨设备影像理解、事件重建、个性化叙事与非破坏式协同创作系统。它把不同成员用手机拍摄的碎片化照片和视频，组织为具有时间、事件、视角和来源关系的统一结构，再将用户创作意图转化为可编辑、可验证并由 FFmpeg 渲染为 MP4 的影片时间线。
+
+## 项目定位
+
+CoFrame 重点服务朋友结伴旅行、大学校园活动、短途出游和朋友聚会。核心理念是“让共同经历成为共同创作”。
+
+系统不以生成不存在的生活为目标，也不以替换专业剪辑软件为目标。它解决的是共同经历素材分散、设备时间不一致、重复片段多、事件关系不清和个性化叙事困难等问题。大语言模型只负责可替换的意图解析与语义辅助；镜头选择、顺序规划、约束求解、局部重规划和结果验证由仓库内的自主算法完成。
+
+## 主要功能规划
+
+- 用户、项目、成员、邀请、权限、草稿与版本。
+- 多人拍摄、相册导入、分片上传、断点续传、授权与撤回。
+- FFmpeg/FFprobe 元数据、缩略图、代理视频、镜头、关键帧、质量与音频特征。
+- 跨设备音视频及语义证据对齐，并强制区分 `EXACT_SYNC`、`EVENT_ONLY` 与 `UNKNOWN`。
+- 多视角语义事件图、重复镜头归并、事件关系与增量更新。
+- 自然语言创作意图到硬性约束、柔性偏好和待澄清问题。
+- 事件图驱动的镜头选择、叙事排序、时长控制与可解释验证。
+- 多轨非破坏式编辑、锁定、撤销、版本记录和最小影响范围重规划。
+- H.264/AAC MP4 渲染、横竖屏输出、进度、取消、恢复和完整性校验。
+- Android 原生客户端、多人协作、评测工具、部署与开源工程规范。
+
+## 四项核心算法
+
+| 代号 | 暂定目标 | 正式设计 |
+| --- | --- | --- |
+| CoAlign | 跨设备时间锚点、精确偏移/漂移、事件级关联和拒绝机制 | [设计](docs/algorithms/01-coalign-design.md) |
+| EventGraph | 以时间、视角、主体、来源和证据约束构建事件图 | [设计](docs/algorithms/02-eventgraph-design.md) |
+| StoryOpt | 将结构化意图与事件图转化为满足硬约束的镜头选择和时间线 | [设计](docs/algorithms/03-storyopt-design.md) |
+| DeltaEdit | 非破坏式局部修改、锁定验证和最小影响范围重规划 | [设计](docs/algorithms/04-deltaedit-design.md) |
+
+这些名称是研发代号。当前只有设计、数学论证、伪代码和实验方案，没有已实现算法或真实性能结果。
+
+## 技术架构
+
+- Android：Kotlin、Jetpack Compose、CameraX、Media3、Photo Picker、Retrofit/OkHttp、Room、Coroutines、WorkManager。
+- 业务服务：Python 3.12、FastAPI、SQLAlchemy、Alembic、Pydantic，采用模块化单体。
+- 后台处理：独立 Worker；任务状态、租约和结果索引持久化到 MySQL。
+- 算法：`coalign`、`eventgraph`、`storyopt`、`deltaedit` 四个可脱离 Web 与数据库测试的 Python 包。
+- 数据：MySQL 8.x 为唯一正式主数据库；Phase 01 先验证现有 MySQL 8.x 服务，MySQL 8.4 LTS 为升级/部署候选。媒体文件通过存储适配器保存到本地文件系统，未来可替换为 S3 兼容存储。
+- 媒体：FFmpeg/FFprobe 执行探测、代理、裁剪、合成和真实 MP4 导出。
+
+详细边界见[系统架构](docs/04-system-architecture.md)、[数据库设计](docs/05-database-design.md)和[技术选型](docs/08-technology-selection.md)。
+
+## 研发路线
+
+Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基线；之后依次推进工程基础、媒体引擎、特征分析、CoAlign、EventGraph、StoryOpt、闭环原型、多人协同、Android 产品化、DeltaEdit、渲染分享、可靠性、实验验证和开源竞赛打磨。任何阶段未经负责人验收，不得进入下一阶段。
+
+完整说明见[研发路线](docs/11-development-roadmap.md)。
+
+## 当前阶段
+
+当前为 **Phase 01：工程基础与 MySQL**。Phase 00/V1.1 设计验收已由项目负责人正式授权通过。
+
+截至本阶段：
+
+- Monorepo、Git、Python 3.12.16 独立环境、`uv.lock`、FastAPI 基础 API、SQLAlchemy 连接层、Alembic 首个迁移、独立 Worker 和四个算法包边界已建立。
+- Android Kotlin/Compose 工程已真实构建 Debug APK，并通过 lint 与 JVM 单元测试。
+- `/health`、`/ready`、`/api/v1/system/info` 和 Swagger 已真实启动验证；数据库不可用时 `/ready` 返回 503。
+- 真机/模拟器安装运行仍为 `NOT_RUN`。
+- 真实 MySQL 专用账号初始化、Alembic 实际迁移与 MySQL 集成测试需要负责人先运行安全配置脚本，当前为 `BLOCKED`。
+- 核心算法、媒体处理和正式业务功能仍未实现。
+
+自检状态见[Phase 01 验收报告](docs/acceptance/phase-01-report.md)。
+
+## 快速启动
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_mysql.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_backend.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start_backend.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_android.ps1
+```
+
+MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.env.test` 中保存专用账号随机密码。不要在聊天或命令参数中公开密码。
+
+## 文档导航
+
+- [项目章程](docs/00-project-charter.md)
+- [赛事研究](docs/01-competition-research.md)
+- [官方资料索引](docs/references/official/README.md)
+- [竞品与开源研究](docs/02-competitor-research.md)
+- [产品需求](docs/03-requirements.md)
+- [需求追踪矩阵](docs/14-requirements-traceability.md)
+- [数据契约](docs/06-data-contracts.md)
+- [媒体流程](docs/07-media-pipeline.md)
+- [隐私与许可](docs/09-privacy-and-licensing.md)
+- [风险登记](docs/10-risk-register.md)
+- [测试策略](docs/12-testing-strategy.md)
+- [数据与评测](docs/13-dataset-and-benchmark.md)
+- [本地环境](docs/development/local-setup.md)
+- [MySQL 配置](docs/development/mysql-setup.md)
+- [后端指南](docs/development/backend-guide.md)
+- [Android 配置](docs/development/android-setup.md)
+- [测试指南](docs/development/testing-guide.md)
+- [依赖锁](docs/development/dependency-lock.md)
+- [研究文献](docs/references/bibliography.md)
+- [长期 Codex 指令](AGENTS.md)
+
+## 尚未实现
+
+本项目当前不是可运行产品。登录、项目、上传、视频理解、算法、剪辑、预览、协作和导出均未实现。`PLANNED` 表示已规划，`NOT_IMPLEMENTED` 表示当前不存在。赛事允许披露开源/非开源组成，但没有替项目完成第三方许可审查；最终许可证和公开仓库策略仍由负责人决定。

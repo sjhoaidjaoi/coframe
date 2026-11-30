@@ -1,0 +1,63 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?set MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: coframe_dev
+      MYSQL_USER: ${DB_USER:-coframe_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - coframe_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p$${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    environment:
+      APP_ENV: development
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: coframe_dev
+      DB_USER: ${DB_USER:-coframe_app}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MEDIA_ROOT: /data/media
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - coframe_media:/data/media
+
+  worker:
+    build:
+      context: ..
+      dockerfile: infra/backend.Dockerfile
+    command: ["python", "-m", "coframe_backend.worker.main"]
+    environment:
+      APP_ENV: development
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: coframe_dev
+      DB_USER: ${DB_USER:-coframe_app}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      MEDIA_ROOT: /data/media
+      WORKER_POLL_INTERVAL: "5"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - coframe_media:/data/media
+
+volumes:
+  coframe_mysql:
+  coframe_media:

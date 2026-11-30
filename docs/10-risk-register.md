@@ -47,7 +47,7 @@
 | RISK-030 | 日志泄露私人媒体/Token | 安全 | M/Critical | 当前无代码，但媒体/转写敏感 | 结构化白名单日志、脱敏、secrets 扫描 | Phase 01/12 脱敏测试+扫描 | OPEN |
 | RISK-031 | 匿名评审信息泄露 | 赛事 | M/H/High | 提交格式未完全核实 | 匿名清单、元数据清理、包扫描、人工复核 | Phase 14 匿名扫描通过 | OPEN |
 | RISK-032 | 服务端单卷限制扩展性 | 部署 | M/M/Medium | 本地存储单机/共享卷 | 存储适配器；规模超阈值迁 S3 | Phase 12 并发/多 Worker 压测 | MONITORED |
-| RISK-033 | 缺少MySQL管理凭据导致真实数据库初始化阻塞 | MySQL/工程 | H/H/High | MySQL80运行且3306连通；root无密码被拒绝 | 负责人本地运行安全初始化脚本；不读取其他项目凭据 | Phase 01 `.env.test`、迁移、集成测试 | BLOCKED |
+| RISK-033 | 缺少MySQL管理凭据导致真实数据库初始化阻塞 | MySQL/工程 | H/H/High | 已由负责人安全完成；dev/test账号真实连接 | 保留脱敏初始化/修复脚本；不记录密码 | Phase 01 迁移、21项测试、API/Worker通过 | CLOSED |
 | RISK-034 | 无真机/模拟器导致安装运行未验证 | Android | H/M/High | `adb devices`无设备，未安装系统镜像 | 负责人连接授权设备或提供模拟器镜像 | Phase 01 手动真机验收；Phase 09矩阵 | BLOCKED |
 
 ## 3. 阻断分类
@@ -62,7 +62,7 @@
 
 Phase 01 当前执行阻塞：
 
-- MySQL 管理凭据缺失：阻塞真实数据库初始化、迁移、集成测试、`/ready` 200 与 Worker 心跳；
+- MySQL 阻塞已解除：专用账号、迁移、21 项集成测试、`/ready` 200 与 Worker 心跳均已验证；
 - Android 设备/模拟器缺失：阻塞 APK 安装、真机运行与 Android→FastAPI 端到端通信验收。
 
 ## 4. 必须立项验证的风险

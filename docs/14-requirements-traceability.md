@@ -121,11 +121,11 @@
 
 | 需求 ID | 当前状态 | 证据/限制 |
 | --- | --- | --- |
-| REQ-ENG-001 | PARTIAL | Monorepo、Python 3.12、lockfile、API/Worker/Android 已建立；真实 MySQL 迁移等待凭据 |
-| REQ-ENG-002 | PARTIAL | Git、迁移脚本、CI 配置、测试已建立；无提交历史和远程 CI 运行 |
+| REQ-ENG-001 | IMPLEMENTED | Monorepo、Python 3.12、lockfile、真实 MySQL 双库/账号迁移、API、Worker、Android 构建均通过 |
+| REQ-ENG-002 | PARTIAL | Git 本地提交、迁移脚本、CI 配置、测试已建立；远程 CI 未运行 |
 | REQ-ENG-003 | PLANNED | 评测工具不在 Phase 01 范围 |
 | REQ-ENG-004 | PLANNED | 生产监测不在 Phase 01 范围 |
-| REQ-ENG-005 | PARTIAL | 真实连接池/事务/Worker 探活代码已完成；故障恢复集成测试等待 MySQL |
+| REQ-ENG-005 | PARTIAL | 真实连接池、事务、约束、回滚与 Worker 心跳测试通过；完整备份和故障恢复仍属后续 |
 | REQ-ENG-006 | PARTIAL | 本地/CI/Compose 配置存在；Docker 和远程 CI 未运行 |
 | REQ-ENG-007 | PLANNED | 完整许可证/SBOM/Release 审查属于后续 |
 | REQ-COMP-001 | PARTIAL | Android APK 构建成功；未安装到真机/模拟器 |

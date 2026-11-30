@@ -43,7 +43,7 @@ def probe_database(engine: Engine) -> DatabaseInfo:
         SELECT
             VERSION() AS version,
             DATABASE() AS database_name,
-            CURRENT_USER() AS current_user,
+            CURRENT_USER() AS current_db_user,
             @@character_set_server AS character_set_server,
             @@collation_server AS collation_server,
             @@session.time_zone AS session_time_zone
@@ -54,7 +54,7 @@ def probe_database(engine: Engine) -> DatabaseInfo:
     return DatabaseInfo(
         version=str(row["version"]),
         database=row["database_name"],
-        user=str(row["current_user"]),
+        user=str(row["current_db_user"]),
         character_set=str(row["character_set_server"]),
         collation=str(row["collation_server"]),
         session_time_zone=str(row["session_time_zone"]),

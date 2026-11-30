@@ -6,7 +6,7 @@
 
 未实现用户注册登录、项目管理、素材上传、媒体处理、拍摄/剪辑、核心算法和 Phase 02 功能。
 
-当前建议状态：**BLOCKED**。代码与 Android 工程可运行，但本机没有 MySQL 管理凭据，且没有 Android 设备/模拟器，尚未完成“真实 MySQL 迁移/集成测试”和“APK 安装运行/Android→FastAPI”验收。
+当前建议状态：**BLOCKED**。MySQL 8.0.46 真实连接、迁移、21 项测试、API `/ready` 200 和 Worker 心跳均已通过；剩余阻塞仅为没有 Android 设备/模拟器，尚不能完成“APK 安装运行/Android→FastAPI”验收。
 
 ## 2. Phase 00 收尾修正
 
@@ -48,7 +48,7 @@ Windows PowerShell 5.1 实测：
 - `check_environment.ps1`、`run_backend_tests.ps1`、`setup_backend.ps1` 已在 Windows PowerShell 5.1 实际运行，退出码均为 0；
 - 当前 `.env` 因 `DB_PASSWORD` 为空仍是不完整配置，`.env.test` 不存在；`-ValidateOnly` 按设计退出 1，并验证 `.env` 文件哈希前后不变。
 
-因此，MySQL 凭据初始化阻塞的脚本兼容问题已修复；真实数据库创建仍需负责人在本机安全输入管理密码。
+因此，MySQL 凭据初始化阻塞的脚本兼容问题已修复；该阻塞随后已由负责人在本机安全输入管理密码后解除。
 
 ### 2.2 MySQL 专用账号验证故障修复
 
@@ -78,7 +78,28 @@ Dedicated development account validation failed.
 - 含特殊字符的合成 MySQL client option 文件可被客户端解析，输出密码被客户端掩码，未打印合成密码；
 - `.env` + SQLAlchemy `URL.create()` 对含特殊字符的合成密码保持值往返，并使用隐藏密码的字符串表示；
 - 当前 `.env` 的 `DB_PASSWORD` 为空、`.env.test` 不存在；`-ValidateOnly` 返回 1，`.env` 哈希不变且无临时文件残留；
-- 真实 root 登录、现有账号诊断、修复和数据库迁移仍需负责人在本机交互式输入管理密码。
+- 上述流程随后已由负责人成功执行；`coframe_dev` 与 `coframe_test` 专用账号均通过真实连接验证。
+
+### 2.3 MySQL 保留字与最终后端验收修复
+
+真实集成测试出现 2 个失败，根因是 `probe_database()` 将 `CURRENT_USER()` 映射为未转义别名 `current_user`。该别名与 MySQL 关键字冲突，触发 ERROR 1064。
+
+修复：
+
+- SQL 别名改为 `current_db_user`，同步修改 ORM 无关的结果映射；
+- 增加真实连接用户断言；
+- 扫描后端 SQL，未发现其他同类保留字别名；
+- 保留真实数据库探测，`/ready` 仅在上游 SQL 成功后返回 200；
+- 未改变异常回退：真实 SQL/连接异常仍由 `SQLAlchemyError` 转为 503；
+- 使用现有 `.env`/`.env.test`，没有重建数据库或重置账号密码。
+
+真实结果：
+
+- MySQL 集成测试：21 passed、0 failed、0 skipped；
+- `coframe_test`：MySQL 8.0.46，`utf8mb4_0900_ai_ci`，UTC；
+- `coframe_dev`：已执行 `alembic upgrade head`，当前为 `0001_phase01`，表为 `alembic_version,users,worker_heartbeats`；
+- FastAPI `/health`、`/ready`、`/api/v1/system/info`、`/docs`、`/openapi.json` 均返回 HTTP 200；
+- Worker `--once` 真实写入 `worker_heartbeats` 后正常退出。
 
 ## 3. 实际文件变更
 
@@ -96,6 +117,8 @@ Dedicated development account validation failed.
 
 - `README.md`、`AGENTS.md`、`docs/08-technology-selection.md`、`docs/10-risk-register.md`、`docs/11-development-roadmap.md`、`docs/14-requirements-traceability.md`。
 - Phase 00/00.1 验收报告追加正式验收和更正记录。
+- `backend/src/coframe_backend/db/engine.py`、`backend/tests/test_mysql_integration.py`：修复 MySQL 保留字别名并增加真实连接用户断言。
+- `backend/migrations/env.py`：Alembic 直接使用 SQLAlchemy URL 对象连接，避免手工渲染含密码 URL。
 
 ### 删除
 
@@ -177,9 +200,9 @@ coframe/
 - `MySQL80` 服务真实运行。
 - `127.0.0.1:3306` 真实 TCP 可连接。
 - 客户端 8.0.46。
-- 尝试 `root` 无密码登录收到 `ERROR 1045`，未获得管理权限。
-- `SELECT VERSION()`、`SELECT DATABASE()` 等服务端查询尚未执行；服务端版本为 `NOT_VERIFIED`，不把客户端版本冒充服务端版本。
-- `coframe_dev`/`coframe_test`、专用账号尚未创建。
+- 专用测试账号真实执行 `SELECT VERSION()` 返回 MySQL `8.0.46`。
+- `coframe_test_app@localhost` 连接 `coframe_test`，字符集 `utf8mb4`，排序规则 `utf8mb4_0900_ai_ci`，session time zone `+00:00`。
+- `coframe_dev` 与 `coframe_test` 及各自专用账号均已存在并通过真实连接验证。
 
 ## 8. 数据库连接测试
 
@@ -187,11 +210,11 @@ coframe/
 | --- | --- |
 | SQLAlchemy/PyMySQL engine 实现 | 代码存在 |
 | pool pre_ping/timeouts/UTC/utf8mb4 | 代码存在 |
-| 真实连接 | BLOCKED（无凭据） |
-| 真实 MySQL 单测 | 4 个集成 tests 被跳过 |
+| 真实连接 | PASS |
+| 真实 MySQL 单测 | PASS（4/4） |
 | SQLite/JSON fallback | 未发现，依赖边界测试覆盖 |
 
-负责人需先在本机运行 `scripts/setup_mysql.ps1`。脚本不接收聊天密码，不修改其他 schema。
+`.env`/`.env.test` 保持现有内容；未重新初始化数据库，也未重置账号密码。
 
 ## 9. 数据库表及迁移
 
@@ -201,7 +224,13 @@ coframe/
 - `worker_heartbeats`：工程探针、Worker ID、状态、版本、开始/最后心跳；
 - 状态 CHECK、主键、唯一约束和心跳索引。
 
-`alembic heads` 实际返回 `0001_phase01 (head)`。真实 `upgrade/current` 和 MySQL 表检查因凭据缺失为 `BLOCKED`。没有创建全部后续业务表，也没有使用 `create_all`。
+`coframe_dev` 已真实执行 `alembic upgrade head`：
+
+```text
+Running upgrade -> 0001_phase01, Create Phase 01 user and worker heartbeat tables.
+```
+
+`alembic current` 返回 `0001_phase01 (head)`；`coframe_dev` 实际表为 `alembic_version,users,worker_heartbeats`。没有创建全部后续业务表，也没有使用 `create_all`。
 
 ## 10. FastAPI 启动与真实响应
 
@@ -210,7 +239,7 @@ coframe/
 | API | 实际结果 |
 | --- | --- |
 | `/health` | HTTP 200，`status=alive` |
-| `/ready` | HTTP 503，`database=unavailable`（符合当前缺少数据库配置） |
+| `/ready` | HTTP 200，真实查询 `coframe_dev`；MySQL 8.0.46、`+00:00` |
 | `/api/v1/system/info` | HTTP 200，Phase 01、API v1、contract v1 |
 | `/docs` | HTTP 200 |
 | `/openapi.json` | HTTP 200 |
@@ -221,8 +250,9 @@ coframe/
 
 - 独立入口：`python -m coframe_backend.worker.main`。
 - 支持 `--once`、配置加载、日志、空闲轮询、信号停止、有限退避和数据库初始化检查。
-- 当前 `.env` 无密码，真实单次启动实际输出 `worker_database_initialization_failed`，错误类型 `ConfigurationError`，退出码 1。
-- 正常连接 MySQL、写真实 heartbeat、空闲运行和优雅退出：`BLOCKED`，等待 MySQL 凭据。
+- `worker --once` 使用现有 `.env` 真实连接 `coframe_dev`，退出码 0。
+- 实际日志包含 `worker_heartbeat` 和 `worker_stopped`。
+- `coframe_dev.worker_heartbeats` 最新记录为 `status=IDLE`、`app_version=0.1.0`。
 - 没有伪造媒体任务 SUCCESS。
 
 ## 12. Android 构建
@@ -259,14 +289,20 @@ APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→
 
 ## 16. Pytest
 
-- 当前无数据库：17 passed，4 skipped，0 failed。
-- 4 个 skipped 均为真实 MySQL 集成测试，原因是没有 `.env.test` 专用凭据。
+- 真实 MySQL 集成模式：21 passed，0 failed，0 skipped。
 - UUIDv7 测试覆盖 version/variant、16 字节往返、线程并发唯一性与时间戳前缀顺序；不声称严格全局单调或绝对无碰撞。
-- 存在一个上游 Starlette TestClient/httpx 迁移 warning；不影响测试通过，记录为依赖治理事项。
+- 存在一个上游 Starlette TestClient/httpx 迁移 warning；不影响测试通过。
+
+Warning 来源与后续方案：
+
+- 当前版本为 FastAPI 0.165.0、Starlette 1.10.0、HTTPX 0.29.0；
+- Starlette `testclient.py` 优先加载 `httpx2`，缺失时回退到 `httpx` 并发出 `StarletteDeprecationWarning`；
+- 该 warning 只作用于测试客户端导入，不影响正式 FastAPI 运行时 HTTP 服务；
+- 本阶段不盲目增加或替换依赖；后续在独立变更中审查 `httpx2` 的维护状态、许可证和 API 差异，通过完整回归后再更新 lockfile。
 
 ## 17. MySQL 集成
 
-已编写但未执行：
+已使用现有 `.env.test` 在真实 MySQL 8.0.46 上执行并通过：
 
 - 真实 MySQL 8.x 与 utf8mb4 查询；
 - 测试库迁移 downgrade/upgrade；
@@ -276,7 +312,7 @@ APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→
 - Worker 真实 heartbeat；
 - `/ready` 200。
 
-所有 MySQL integration 测试强制检查数据库名以 `_test` 结尾。当前状态 `BLOCKED`。
+所有 MySQL integration 测试强制检查数据库名以 `_test` 结尾。当前状态 `PASS`。
 
 ## 18. CI
 
@@ -293,23 +329,22 @@ APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→
 | `uv sync --locked --link-mode copy` | 安装成功 | 0 |
 | `ruff check .` | 通过 | 0 |
 | `mypy` | 23 files，通过 | 0 |
-| `pytest -q` | 17 passed，4 skipped | 0 |
+| `pytest -q`（Integration） | 21 passed，0 failed，0 skipped | 0 |
 | `alembic heads` | `0001_phase01 (head)` | 0 |
-| FastAPI HTTP smoke | health/info/docs/openapi 200；ready 503 | 0 |
-| `worker --once` | 明确配置错误 | 1（预期，数据库未配置） |
+| `alembic upgrade/current` | dev库到 `0001_phase01 (head)` | 0 |
+| FastAPI HTTP smoke | health/ready/info/docs/openapi 全部200 | 0 |
+| `worker --once` | 真实心跳后退出 | 0 |
 | `gradlew assembleDebug` | APK 生成 | 0 |
 | `gradlew lintDebug` | 0 errors，1 accepted warning | 0 |
 | `gradlew testDebugUnitTest` | 5 passed | 0 |
 | `adb devices -l` | 无设备 | 0 |
-| root 无密码 MySQL | Access denied | 1 |
 
-Phase 01 汇总复检 `scripts/check_phase01.ps1` 实际输出（`2026-11-30T12:38:21.0856832Z`）：
+Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出（`2026-11-30T13:12:46.2500426Z`）：
 
 ```json
 {
   "failures": [],
   "blockers": [
-    "MYSQL_INTEGRATION_NOT_RUN: .env.test is absent",
     "ANDROID_DEVICE_NOT_RUN: adb has no connected device"
   ],
   "notes": ["REMOTE_CI_NOT_RUN: repository has no remote"],
@@ -334,42 +369,28 @@ Phase 01 汇总复检 `scripts/check_phase01.ps1` 实际输出（`2026-11-30T12:
 
 | 项 | 状态 | 原因 |
 | --- | --- | --- |
-| 本机现有 MySQL 服务连接 | BLOCKED | 缺乏管理凭据 |
-| coframe_dev/test 及账号 | BLOCKED | 同上 |
-| Alembic 真实 upgrade/current | BLOCKED | 同上 |
-| MySQL集成 tests | BLOCKED（4 skipped） | 同上 |
-| Worker 正常心跳/空闲/优雅退出 | BLOCKED | 同上 |
+| 本机现有 MySQL 服务连接 | PASS | MySQL 8.0.46 真实查询 |
+| coframe_dev/test 及账号 | PASS | 两库与专用账号真实连接 |
+| Alembic 真实 upgrade/current | PASS | 两端均为 `0001_phase01` |
+| MySQL 集成 tests | PASS | 21 passed，0 skipped |
+| Worker 正常心跳/空闲/优雅退出 | PASS | 单次心跳写入后正常退出 |
 | Android 安装与运行 | NOT_RUN | 无设备/模拟器 |
 | Android/FastAPI 真机通信 | NOT_RUN | 无设备 |
 | Remote GitHub CI | NOT_RUN | 无远程仓库和 push |
 | 算法/媒体业务 | 按阶段未实现 | 不属于 Phase 01 |
+| Starlette TestClient warning | 可接受 | 仅测试客户端回退提示；后续单独评估 `httpx2` |
 
 ## 22. 项目负责人需要手动完成的验收步骤
 
-1. 在本机交互式 PowerShell 运行：
-
-   ```powershell
-   Set-Location C:\Users\wangiii\Desktop\coframe
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup_mysql.ps1
-   ```
-
-   按提示隐藏输入 MySQL 管理密码；不要把密码发到聊天。
-
-2. 运行：
-
-   ```powershell
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_backend_tests.ps1 -Integration
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_worker.ps1 -Once
-   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\start_backend.ps1
-   ```
-
-3. 用另一终端确认 `/ready` 200、`coframe_dev`/`coframe_test` 和迁移版本。
-4. 连接已授权 Android 设备或启动模拟器，安装 APK，设置后端地址，核对后端与 MySQL 两个状态。
-5. 把实际输出交给项目负责人复核。不得由开发者代替负责人输入密码。
+1. MySQL 数据库、账号、迁移、集成测试、API 和 Worker 已由开发者使用现有本地配置实际验收，无需重新初始化。
+2. 连接已授权 Android 设备或启动模拟器。
+3. 安装 `android/app/build/outputs/apk/debug/app-debug.apk`。
+4. 设置可访问的后端地址，核对后端和 MySQL 两个独立状态。
+5. 验证网络失败与重试行为，并把设备型号/Android版本及实际结果交给负责人复核。
 
 ## 23. 下一阶段前置条件
 
-- Phase 01 正式 PASS：MySQL 真实迁移/集成/Worker 和 Android 设备运行验收完成。
+- Phase 01 正式 PASS：Android 设备运行验收完成后，结合已通过的 MySQL/API/Worker 证据提交负责人审核。
 - 所有 Must 阶段检查有真实日志。
 - 项目负责人明确批准后才能启动 Phase 02。
-- 本报告当前建议状态为 **BLOCKED**，不是 PASS_CANDIDATE。
+- 本报告当前建议状态为 **BLOCKED**，唯一关键阻塞是 Android 设备运行验收；不能把后端通过扩大为整个 Phase 01 通过。

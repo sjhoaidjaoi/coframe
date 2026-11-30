@@ -45,7 +45,7 @@
 
 ### Phase 01：工程基础与 MySQL
 
-当前执行状态：`BLOCKED`。工程、API、Worker 骨架、算法包边界和 Android 构建已完成；真实 MySQL 专用账号/迁移和 Android 安装运行等待负责人提供安全凭据或设备后验收。
+当前执行状态：`BLOCKED`。工程、真实 MySQL 账号/迁移、21 项集成测试、API `/ready` 200、Worker 心跳、Android 构建/lint/单测均已完成；仅等待 Android 真机或模拟器安装运行验收。
 
 | 项 | 内容 |
 | --- | --- |

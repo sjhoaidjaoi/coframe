@@ -62,6 +62,7 @@ def test_real_mysql_server_and_metadata(mysql_settings: object) -> None:
 
     assert info.version.startswith("8.")
     assert info.database and info.database.endswith("_test")
+    assert "coframe_test_app" in info.user
     assert info.character_set == "utf8mb4"
 
 

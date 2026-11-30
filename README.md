@@ -60,8 +60,8 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 - Monorepo、Git、Python 3.12.16 独立环境、`uv.lock`、FastAPI 基础 API、SQLAlchemy 连接层、Alembic 首个迁移、独立 Worker 和四个算法包边界已建立。
 - Android Kotlin/Compose 工程已真实构建 Debug APK，并通过 lint 与 JVM 单元测试。
 - `/health`、`/ready`、`/api/v1/system/info` 和 Swagger 已真实启动验证；数据库不可用时 `/ready` 返回 503。
-- 真机/模拟器安装运行仍为 `NOT_RUN`。
-- 真实 MySQL 专用账号初始化、Alembic 实际迁移与 MySQL 集成测试需要负责人先运行安全配置脚本，当前为 `BLOCKED`。
+- 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 专用账号、Alembic `0001_phase01`、21 项集成测试、`/ready` 200 和 Worker 心跳均已验证。
+- 仅剩真机/模拟器安装运行与 Android→FastAPI 端到端验收，当前为 `NOT_RUN`。
 - 核心算法、媒体处理和正式业务功能仍未实现。
 
 自检状态见[Phase 01 验收报告](docs/acceptance/phase-01-report.md)。

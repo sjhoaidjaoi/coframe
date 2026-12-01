@@ -10,6 +10,7 @@
 - 分阶段研发。上一阶段没有通过正式验收，禁止进入下一阶段。
 - 当前阶段为 Phase 01。仅允许工程基础、真实 MySQL、健康检查、Worker 空闲骨架、算法包边界和 Android 最小验证客户端；未经负责人验收不得进入 Phase 02。
 - Phase 00/V1.1 已正式通过；这不代表核心算法、真实实验或产品功能已经完成。
+- Phase 01 后端、MySQL 与 Android 工程复检完成，Android 手动验收由负责人确认 PASS；当前等待负责人最终正式确认。`docs/development/phase-02-readiness.md` 仅为前置调查，不构成 Phase 02 开发授权。
 
 ## 2. 强制技术架构
 

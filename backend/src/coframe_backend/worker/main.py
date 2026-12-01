@@ -112,6 +112,8 @@ def run(argv: list[str] | None = None) -> int:
 
     signal.signal(signal.SIGINT, stop_handler)
     signal.signal(signal.SIGTERM, stop_handler)
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, stop_handler)
     try:
         return worker.run(cycles=1 if args.once else None)
     finally:

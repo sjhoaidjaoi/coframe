@@ -6,7 +6,7 @@
 
 未实现用户注册登录、项目管理、素材上传、媒体处理、拍摄/剪辑、核心算法和 Phase 02 功能。
 
-当前建议状态：**BLOCKED**。MySQL 8.0.46 真实连接、迁移、21 项测试、API `/ready` 200 和 Worker 心跳均已通过；剩余阻塞仅为没有 Android 设备/模拟器，尚不能完成“APK 安装运行/Android→FastAPI”验收。
+当前建议状态：**PASS_CANDIDATE**。MySQL 8.0.46 真实连接、迁移、21 项测试、API `/ready` 200 和 Worker 心跳均已通过；项目负责人另已提供 Pixel 7/Android 15/API 35 的 Android 安装、正常通信、错误地址与恢复 PASS 证据。本轮自动复检时模拟器未运行，因此当前自动 ADB 复测为 `NOT_RUN`，与负责人手动验收分开记录。
 
 ## 2. Phase 00 收尾修正
 
@@ -101,6 +101,18 @@ Dedicated development account validation failed.
 - FastAPI `/health`、`/ready`、`/api/v1/system/info`、`/docs`、`/openapi.json` 均返回 HTTP 200；
 - Worker `--once` 真实写入 `worker_heartbeats` 后正常退出。
 
+### 2.4 历史故障归档
+
+| 故障 | 原因 | 修复 | 真实验证 |
+| --- | --- | --- | --- |
+| PowerShell 5.1 不支持 `RandomNumberGenerator.Fill()` | .NET Framework API 差异 | 使用 `Create()` + `GetBytes()` + `Dispose()` | 2000 个样本唯一、长度 43、Base64URL 格式 |
+| 专用账号验证失败 | 客户端未传 `--database`，`SELECT DATABASE()` 为空 | 显式传目标库并检查三项连接信息 | dev/test 账号真实连接通过 |
+| MySQL 初始化部分成功、本地 env 未生成 | 先建库/账号、后发布 env，验证失败会中断 | `-RepairCredentials` + `REPAIR COFRAME` 确认；不删库、不触碰其他账号；成功后原子发布配置 | 项目负责人完成修复，21 项集成测试通过 |
+| `CURRENT_USER` 作为未转义别名导致 1064 | `current_user` 与 MySQL 保留字冲突 | 改为 `current_db_user` | 真实探测和 `/ready` 200 |
+| 数据库探测故障导致 `/ready` 503 | MySQL 客户端 SQL 语法错误被 `SQLAlchemyError` 捕获 | 修复真实 SQL；保留真实异常转 503 | 故障注入仍测 503，正常连接测 200 |
+| Android SDK 路径识别 | PATH/默认路径不包含项目本地 SDK | 显式使用 `.tools/android-sdk`，Android Studio 同步成功 | Pixel 7 模拟器运行并完成手动通信 |
+| PowerShell 读取 UTF-8 中文文档乱码 | PS 5.1 默认按 ANSI 读取无 BOM 文件 | 文档读取显式 `-Encoding UTF8`；脚本使用 UTF-8/ASCII 明确编码 | 文档检查、Phase 00/01 脚本通过 |
+
 ## 3. 实际文件变更
 
 ### 新增
@@ -111,7 +123,7 @@ Dedicated development account validation failed.
 - 测试：配置/API/UUIDv7/Worker/MySQL 集成/算法依赖边界；Android JSON、ViewModel、Compose instrumentation。
 - 脚本：环境、Python、MySQL、后端、Worker、测试、Android、Phase 01 复检。
 - PowerShell 5.1 修复：新增密码模块，重写 MySQL 配置重复执行逻辑。
-- 文档：`docs/development/*`、ADR-005 和本报告。
+- 文档：`docs/development/*`、`docs/development/phase-02-readiness.md`、ADR-005 和本报告。
 
 ### 修改
 
@@ -253,6 +265,9 @@ Running upgrade -> 0001_phase01, Create Phase 01 user and worker heartbeat table
 - `worker --once` 使用现有 `.env` 真实连接 `coframe_dev`，退出码 0。
 - 实际日志包含 `worker_heartbeat` 和 `worker_stopped`。
 - `coframe_dev.worker_heartbeats` 最新记录为 `status=IDLE`、`app_version=0.1.0`。
+- 持续空闲测试使用 1 秒轮询，心跳持续更新；`acceptance-idle-worker` 的 `row_version` 达到 14。
+- Windows `CTRL_BREAK` 子进程测试返回退出码 0，日志包含 5 次 `worker_heartbeat` 和 `worker_stopped`。
+- 外层交互终端按 Ctrl+C 时 PowerShell 退出码为 1，但 Worker 自身已记录 `worker_stopped`；后续零退出码控制事件测试确认应用优雅退出逻辑有效。
 - 没有伪造媒体任务 SUCCESS。
 
 ## 12. Android 构建
@@ -278,9 +293,25 @@ Lint：0 errors、1 accepted warning（Gradle 9.9.3 已发布，但本项目依�
 
 ## 14. 真机/模拟器安装
 
-`adb devices -l` 返回空列表。没有安装系统镜像，也没有启动模拟器。
+### 负责人手动验收记录
 
-APK 安装、首页显示、真实设备 HTTP、网络断开重试和 Android→FastAPI 端到端验证均标记 `NOT_RUN`，未生成虚假截图。
+以下为项目负责人实际执行并提供的验收结果，不是 Codex 自动化结果：
+
+- Android Studio 工程同步成功。
+- Pixel 7 模拟器成功运行，Android 15/API 35，x86_64，使用项目 `.tools/android-sdk`。
+- APK 成功安装并启动。
+- `http://10.0.2.2:8000` 显示后端可用、MySQL 可用、API v1、契约 v1、MySQL 8.0.46。
+- `http://10.0.2.2:8009` 显示后端不可用、MySQL 未知、版本清空，提示连接失败且 APP 未闪退。
+- 恢复 `http://10.0.2.2:8000` 后，后端和 MySQL 恢复可用。
+- FastAPI 终端证据显示 `/health`、`/ready`、`/api/v1/system/info` 均为 HTTP 200。
+
+负责人手动验收结果：PASS。
+
+### 本轮自动复检
+
+当前 `adb devices -l` 返回空列表，Pixel_7 AVD 目录存在但模拟器未运行，因此本轮无法重新读取安装包或复现页面操作。本轮自动安装/端到端状态为 `NOT_RUN`，不覆盖或冒充上节负责人手动验收。
+
+没有生成虚假设备截图。
 
 ## 15. Ruff 与类型检查
 
@@ -339,7 +370,7 @@ Warning 来源与后续方案：
 | `gradlew testDebugUnitTest` | 5 passed | 0 |
 | `adb devices -l` | 无设备 | 0 |
 
-Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出（`2026-11-30T13:12:46.2500426Z`）：
+Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出（`2026-12-01T04:56:19.7453559Z`）：
 
 ```json
 {
@@ -353,7 +384,21 @@ Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出�
 }
 ```
 
-`check_status=PASS` 只表示已执行的代码检查通过；`stage_status=BLOCKED` 是阶段验收结论。
+`check_status=PASS` 表示本轮可自动执行的检查通过；`stage_status=BLOCKED` 只来自“当前模拟器未运行”这一自动设备检查。结合负责人已提交的 Pixel 7 手动 PASS 证据，本报告建议状态为 `PASS_CANDIDATE`。
+
+## 19.1 Git 与跟踪文件状态
+
+- 分支：`main`。
+- 本轮复检开始时已提交基线：`80607ba fix: probe MySQL readiness with safe aliases`。
+- 无远程仓库。
+- `git ls-files -- .env .env.test android/local.properties`：0。
+- `git ls-files -ci --exclude-standard`：0。
+- 已跟踪签名密钥/证书：0。
+- 负责人手动 Android Studio 验收产生的工作区改动被保留：
+  - `android/gradle.properties` 新增 `org.gradle.tooling.parallel=true`；
+  - 未跟踪 `android/gradle/gradle-daemon-jvm.properties` 指定 Java 25 toolchain。
+- 这两个文件未由 Codex 删除、覆盖或擅自提交；是否需要纳入正式版本库由负责人决定。
+- 本轮归档文档与 Worker `SIGBREAK` 处理器会形成新的本地提交，不推送远程。
 
 ## 20. 安全及隐私检查
 
@@ -363,6 +408,7 @@ Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出�
 - FastAPI `/ready` 不回传敏感连接信息；请求日志不记录 headers/password。
 - Worker 日志只记录错误类型，不打印连接凭证。
 - Debug cleartext 仅由 debug manifest 开启；main/release manifest 不默认允许明文。
+- `media_data/`、`test-media/`、`uploads/`、`exports/`、`proxies/`、`thumbnails/` 均经 `git check-ignore --no-index` 验证。
 - 没有远程仓库、没有 push、没有公开附件 Release。
 
 ## 21. 未解决与阻塞
@@ -374,23 +420,20 @@ Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出�
 | Alembic 真实 upgrade/current | PASS | 两端均为 `0001_phase01` |
 | MySQL 集成 tests | PASS | 21 passed，0 skipped |
 | Worker 正常心跳/空闲/优雅退出 | PASS | 单次心跳写入后正常退出 |
-| Android 安装与运行 | NOT_RUN | 无设备/模拟器 |
-| Android/FastAPI 真机通信 | NOT_RUN | 无设备 |
+| Android 安装与运行 | 负责人手动 PASS / 本轮自动 NOT_RUN | Pixel_7 AVD 存在但本轮未运行 |
+| Android/FastAPI 真机通信 | 负责人手动 PASS / 本轮自动 NOT_RUN | 负责人提供正常、错误地址、恢复及 FastAPI 200 记录 |
 | Remote GitHub CI | NOT_RUN | 无远程仓库和 push |
 | 算法/媒体业务 | 按阶段未实现 | 不属于 Phase 01 |
 | Starlette TestClient warning | 可接受 | 仅测试客户端回退提示；后续单独评估 `httpx2` |
+| Phase 02 媒体工具 | BLOCKED | 缺少项目级同版本 FFmpeg/FFprobe，且现有全局 FFmpeg 为 GPLv3 |
 
 ## 22. 项目负责人需要手动完成的验收步骤
 
-1. MySQL 数据库、账号、迁移、集成测试、API 和 Worker 已由开发者使用现有本地配置实际验收，无需重新初始化。
-2. 连接已授权 Android 设备或启动模拟器。
-3. 安装 `android/app/build/outputs/apk/debug/app-debug.apk`。
-4. 设置可访问的后端地址，核对后端和 MySQL 两个独立状态。
-5. 验证网络失败与重试行为，并把设备型号/Android版本及实际结果交给负责人复核。
+当前没有必须由负责人补做的 Phase 01 关键步骤。若需要重放自动设备复测，可启动 Pixel_7 AVD 后安装 APK，并再次核对后端与 MySQL 两个独立状态。不得重新初始化数据库或修改凭据。
 
 ## 23. 下一阶段前置条件
 
-- Phase 01 正式 PASS：Android 设备运行验收完成后，结合已通过的 MySQL/API/Worker 证据提交负责人审核。
+- Phase 01：后端/MySQL/API/Worker 自动验收和 Android 手动验收均已形成证据，等待负责人最终确认。
 - 所有 Must 阶段检查有真实日志。
 - 项目负责人明确批准后才能启动 Phase 02。
-- 本报告当前建议状态为 **BLOCKED**，唯一关键阻塞是 Android 设备运行验收；不能把后端通过扩大为整个 Phase 01 通过。
+- 本报告当前建议状态为 **PASS_CANDIDATE**，不是负责人正式批准；当前没有已知 Phase 01 关键功能阻塞。

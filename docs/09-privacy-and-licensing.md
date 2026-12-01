@@ -143,6 +143,8 @@ PROJECT_MEMBERSHIP
 9. 依赖 SBOM 与传递依赖。
 10. 匿名评审要求与许可证归属披露不冲突。
 
+当前只读调查发现全局 Python 的 `imageio_ffmpeg` 附带 GPLv3 静态 FFmpeg 7.1，且没有独立 FFprobe。该二进制不进入产品依赖；Phase 02 的正式构建、编解码器与分发结论见[前置调查](development/phase-02-readiness.md)。
+
 ### 依赖记录字段
 
 `name`、`version`、`source URL`、`license SPDX/原文`、`copyright`、`linkage`、`modified`、`distribution scope`、`NOTICE obligation`、`model/data terms`、`reviewer/date`、`decision`。

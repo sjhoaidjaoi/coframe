@@ -119,6 +119,13 @@ AGP 9.x 属于较新主版本，Phase 01 必须做最小工程/Compose/CameraX/M
 
 ## 5. 媒体和存储候选
 
+Phase 02 前置只读检查发现：
+
+- `ffmpeg`/`ffprobe` 均不在 PATH；
+- 全局 `imageio_ffmpeg` 附带 FFmpeg 7.1 Gyan GPLv3 静态二进制，但没有独立 `ffprobe`；
+- 该二进制具备 libx264、native AAC、MP4/MOV muxer、H.264/HEVC decoder，仅用于能力探测，不作为项目依赖；
+- 项目级 FFmpeg/FFprobe 尚未安装，Phase 02 媒体实现尚未启动。
+
 | 组件 | 候选 | 许可证/状态 | 说明 |
 | --- | --- | --- | --- |
 | FFmpeg/FFprobe | 8.x 稳定版候选；具体 tag 待 Phase 01 | LGPL-2.1+ 或 GPL 取决于构建 | 不能把 `NOASSERTION` GitHub metadata 当许可证结论；以 configure 和官方 legal 页为准 |

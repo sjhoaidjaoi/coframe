@@ -131,6 +131,7 @@
 | REQ-COMP-001 | PARTIAL | Android APK 构建成功；未安装到真机/模拟器 |
 | REQ-COMP-002 | PARTIAL | 工程规则和 AI 记录要求已写入；尚无后续阶段开发交互证据 |
 | REQ-COMP-003 | PLANNED | 赛事提交材料属于 Phase 14 |
+| REQ-MEDIA-001, REQ-MEDIA-002 | NOT_IMPLEMENTED | Phase 02 未启动；项目级 FFmpeg/FFprobe 与授权测试素材仍待准备 |
 
 这些状态不改变 118 个永久需求编号。
 

@@ -48,7 +48,10 @@
 | RISK-031 | 匿名评审信息泄露 | 赛事 | M/H/High | 提交格式未完全核实 | 匿名清单、元数据清理、包扫描、人工复核 | Phase 14 匿名扫描通过 | OPEN |
 | RISK-032 | 服务端单卷限制扩展性 | 部署 | M/M/Medium | 本地存储单机/共享卷 | 存储适配器；规模超阈值迁 S3 | Phase 12 并发/多 Worker 压测 | MONITORED |
 | RISK-033 | 缺少MySQL管理凭据导致真实数据库初始化阻塞 | MySQL/工程 | H/H/High | 已由负责人安全完成；dev/test账号真实连接 | 保留脱敏初始化/修复脚本；不记录密码 | Phase 01 迁移、21项测试、API/Worker通过 | CLOSED |
-| RISK-034 | 无真机/模拟器导致安装运行未验证 | Android | H/M/High | `adb devices`无设备，未安装系统镜像 | 负责人连接授权设备或提供模拟器镜像 | Phase 01 手动真机验收；Phase 09矩阵 | BLOCKED |
+| RISK-034 | 无当前运行设备导致本轮自动安装复测不可执行 | Android | H/M/High | Pixel_7 AVD存在但本轮未运行；负责人已提供API 35手动PASS | 保留负责人验收记录；需要时重开模拟器复测 | Phase 01人工证据/Phase 09矩阵 | MITIGATED |
+| RISK-035 | Phase 02 缺少项目级 FFprobe 与同版本 FFmpeg | 媒体/部署 | H/H/High | PATH无ffprobe；全局imageio仅含孤立GPL FFmpeg | 固定项目级构建、同版本ffprobe、哈希和完整能力矩阵 | Phase 02 前置门禁 | BLOCKED |
+| RISK-036 | 现有全局FFmpeg为GPLv3静态构建且缺少ffprobe | 许可/媒体 | H/H/High | configuration含`--enable-gpl --enable-version3 --enable-static` | 不纳入产品依赖；审查LGPL/GPL、编解码器与分发义务 | Phase 02/14 许可审查 | OPEN |
+| RISK-037 | Android Studio生成未提交Gradle toolchain配置 | Android/工程 | M/M/Medium | `gradle-daemon-jvm.properties`指定Java25，`gradle.properties`有未提交tooling配置 | 负责人确认是否纳入版本管理；保持构建回归并记录JDK选择 | Phase 01验收/Git治理 | OPEN |
 
 ## 3. 阻断分类
 
@@ -63,7 +66,8 @@
 Phase 01 当前执行阻塞：
 
 - MySQL 阻塞已解除：专用账号、迁移、21 项集成测试、`/ready` 200 与 Worker 心跳均已验证；
-- Android 设备/模拟器缺失：阻塞 APK 安装、真机运行与 Android→FastAPI 端到端通信验收。
+- Android 当前自动复测因模拟器未运行而 `NOT_RUN`；负责人已提供 Pixel 7/API 35 的安装、正常通信、错误地址与恢复 PASS 记录，因此不再作为 Phase 01 阻塞。
+- Phase 02 媒体工具：缺少项目级同版本 FFmpeg/FFprobe，且现有全局 FFmpeg 的 GPLv3 静态构建不能直接作为产品依赖。
 
 ## 4. 必须立项验证的风险
 

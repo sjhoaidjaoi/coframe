@@ -4,6 +4,8 @@
 
 服务端媒体引擎必须把真实手机文件安全、可恢复地转换为可分析代理、可编辑时间线和可播放 MP4。Phase 00 只设计流程；Phase 02 才实现和验证真实素材处理。
 
+当前 Phase 02 前置状态：`NOT_STARTED/BLOCKED`。项目级 FFmpeg/FFprobe 与授权真实媒体集尚未就绪，详见[Phase 02 前置调查](development/phase-02-readiness.md)。
+
 非目标：
 
 - 不承诺所有容器/编码天然兼容。

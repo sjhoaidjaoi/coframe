@@ -36,6 +36,7 @@ captures/
 
 # Media and derived artifacts
 media_data/
+test-media/
 uploads/
 exports/
 proxies/

@@ -55,14 +55,17 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 当前为 **Phase 01：工程基础与 MySQL**。Phase 00/V1.1 设计验收已由项目负责人正式授权通过。
 
+当前建议状态：**PASS_CANDIDATE**，等待项目负责人正式确认。项目负责人已在 Pixel 7/Android 15/API 35 模拟器上完成 Android 安装、正常连接、错误地址和恢复通信验收；本轮自动复检时模拟器未运行，因此该部分本轮为 `NOT_RUN`，不重新冒充执行。
+
 截至本阶段：
 
 - Monorepo、Git、Python 3.12.16 独立环境、`uv.lock`、FastAPI 基础 API、SQLAlchemy 连接层、Alembic 首个迁移、独立 Worker 和四个算法包边界已建立。
 - Android Kotlin/Compose 工程已真实构建 Debug APK，并通过 lint 与 JVM 单元测试。
 - `/health`、`/ready`、`/api/v1/system/info` 和 Swagger 已真实启动验证；数据库不可用时 `/ready` 返回 503。
 - 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 专用账号、Alembic `0001_phase01`、21 项集成测试、`/ready` 200 和 Worker 心跳均已验证。
-- 仅剩真机/模拟器安装运行与 Android→FastAPI 端到端验收，当前为 `NOT_RUN`。
+- 本轮自动复检时 Pixel_7 模拟器未运行，ADB 安装/运行复测为 `NOT_RUN`；负责人已提供该部分手动 PASS 记录。
 - 核心算法、媒体处理和正式业务功能仍未实现。
+- Phase 02 仅完成前置调查；当前缺少项目级同版本 FFmpeg/FFprobe，尚未获得开发授权。
 
 自检状态见[Phase 01 验收报告](docs/acceptance/phase-01-report.md)。
 
@@ -97,6 +100,7 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [Android 配置](docs/development/android-setup.md)
 - [测试指南](docs/development/testing-guide.md)
 - [依赖锁](docs/development/dependency-lock.md)
+- [Phase 02 前置调查](docs/development/phase-02-readiness.md)
 - [研究文献](docs/references/bibliography.md)
 - [长期 Codex 指令](AGENTS.md)
 

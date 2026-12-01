@@ -4,6 +4,8 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $jdk = Join-Path $repoRoot ".tools/jdk17/jdk-17.0.21.1+2"
 $androidSdk = Join-Path $repoRoot ".tools/android-sdk"
 $python = Join-Path $repoRoot ".venv/Scripts/python.exe"
+$projectFfmpeg = Join-Path $repoRoot ".tools/ffmpeg/9.1/bin/ffmpeg.exe"
+$projectFfprobe = Join-Path $repoRoot ".tools/ffmpeg/9.1/bin/ffprobe.exe"
 
 $result = [ordered]@{
     checked_at_utc = (Get-Date).ToUniversalTime().ToString("o")
@@ -28,6 +30,8 @@ $result = [ordered]@{
     gradle_wrapper = Test-Path (Join-Path $repoRoot "android/gradlew.bat")
     ffmpeg = if (Get-Command ffmpeg -ErrorAction SilentlyContinue) { (Get-Command ffmpeg).Source } else { $null }
     ffprobe = if (Get-Command ffprobe -ErrorAction SilentlyContinue) { (Get-Command ffprobe).Source } else { $null }
+    project_ffmpeg = if (Test-Path -LiteralPath $projectFfmpeg) { $projectFfmpeg } else { $null }
+    project_ffprobe = if (Test-Path -LiteralPath $projectFfprobe) { $projectFfprobe } else { $null }
     docker = if (Get-Command docker -ErrorAction SilentlyContinue) { (& docker --version) } else { $null }
     mysql_client = if (Get-Command mysql -ErrorAction SilentlyContinue) { (& mysql --version) } else { $null }
     mysql_service = Get-Service | Where-Object { $_.Name -match "mysql" } | ForEach-Object {

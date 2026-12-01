@@ -1,4 +1,4 @@
-# Phase 01 测试指南
+# Phase 01/02.0 测试指南
 
 ## 单元测试与静态检查
 
@@ -32,6 +32,38 @@ Set-Location android
 ```
 
 没有设备时必须标记 `NOT_RUN`。
+
+## Windows PowerShell 5.1
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tests\test_powershell51.ps1
+```
+
+该检查用 Windows PowerShell 5.1 解析全部脚本，并回归安全随机密码、错误脱敏和 MySQL 安全初始化静态约束。
+
+## FFmpeg/FFprobe
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup_ffmpeg.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\check_ffmpeg.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\test_ffmpeg_smoke.ps1
+```
+
+`setup_ffmpeg.ps1` 已存在正确哈希时只复用；`check_ffmpeg.ps1` 验证锁、版本和能力；`test_ffmpeg_smoke.ps1` 在 Git 忽略目录生成合成媒体、FFprobe JSON、缩略图、代理、裁剪、拼接和损坏输入测试。
+
+合成媒体测试通过不等于真实手机素材兼容通过。真实素材未提供或未获内部授权时 `AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=BLOCKED`；完整兼容矩阵仍需独立记录。
+
+## 授权真实媒体审计
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File scripts\media_audit\audit_media.ps1 `
+  -MediaRoot "<authorized-media-root>" `
+  -Manifest "<authorized-manifest.json>" `
+  -Output ".tools\media-audit\audit.json"
+```
+
+工具只处理 manifest 中明确授权的文件，验证锁定工具哈希，读取 PTS/DTS/帧间隔并执行视频/音频完整解码。输出不得位于真实媒体根内，已存在的输出文件不会被覆盖。
 
 ## 汇总检查
 

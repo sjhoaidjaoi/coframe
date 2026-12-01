@@ -45,7 +45,7 @@
 
 ### Phase 01：工程基础与 MySQL
 
-当前执行状态：`BLOCKED`。工程、真实 MySQL 账号/迁移、21 项集成测试、API `/ready` 200、Worker 心跳、Android 构建/lint/单测均已完成；仅等待 Android 真机或模拟器安装运行验收。
+当前执行状态：`PASS`。项目负责人已正式确认工程、真实 MySQL、API、Worker、Android 自动检查和 Pixel 7 手动通信验收全部通过。
 
 | 项 | 内容 |
 | --- | --- |
@@ -60,18 +60,29 @@
 
 ### Phase 02：媒体基础处理引擎
 
-当前状态：`NOT_STARTED/BLOCKED`。仅完成前置只读调查；缺少项目级同版本 FFmpeg/FFprobe 和获授权真实媒体测试集，尚未获得 Phase 02 开发授权。
+当前状态：Phase 02.0 工具链 `PASS`、授权真实媒体基础 `PASS`、完整矩阵 `PARTIAL`；Phase 02.1 为 `READY_FOR_OWNER_APPROVAL`。
+
+Phase 02.0 已完成 Windows 项目级 FFmpeg/FFprobe 9.1、合成 smoke、媒体目录和工程回归。真实素材已有 7 个唯一文件完成 H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、长视频和完整解码验证。MOV、确认 HDR、无音轨、1080p/不同编码分辨率按 [ADR-007](adr/007-phase-02-acceptance-gates.md)后移至 Phase 02.2/02.4。
 
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 真实视频导入、探测、缩略图、代理、基础裁剪/拼接、MP4 导出 |
-| 前置 | Phase 01 PASS |
+| 前置 | Phase 01 PASS；Phase 02.0 工具链验收 PASS |
 | 范围 | FFmpeg runner、媒体对象、任务租约、格式矩阵、基本时间线 manifest、导出校验 |
 | 禁止 | 宣称自动叙事或核心算法已完成；扩展全套产品 UI |
 | 交付 | 媒体 API/Worker、样片、错误码、命令白名单、真实导出样片 |
 | 自动化测试 | 单元、FFmpeg 参数、真实样例集成、取消/重试、ffprobe 校验、路径/协议安全 |
 | 手动验收 | 用不少于 MP4/H.264/AAC、MOV/HEVC、VFR、无音轨、旋转等样例生成可播放视频 |
-| 通过 | 原始不被覆盖；输出通过硬校验；失败可诊断；兼容限制公开 |
+| 通过 | 原始不被覆盖；输出通过硬校验；失败可诊断；真实手机兼容限制公开 |
+
+Phase 02.0 出口检查：
+
+- [x] 项目负责人独立审核工具链 PASS；
+- [x] 授权真实媒体基础和完整解码 PASS；
+- [x] 三设备映射、A/B 原始状态、参与同意和内研授权确认；
+- [x] 完整矩阵缺项已明确后移阶段；
+- [ ] 项目负责人正式验收 Phase 02.0 并授权 Phase 02.1；
+- [ ] Linux/Docker 工具方案与公开发行许可边界获批；
 
 ### Phase 03：素材特征分析
 

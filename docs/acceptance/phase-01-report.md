@@ -1,5 +1,7 @@
 # CoFrame Phase 01 验收报告
 
+> 归档更新：项目负责人已通过 Phase 02.0 指令正式确认 Phase 01 PASS。下文保留 Phase 01 收尾当时的历史建议状态 `PASS_CANDIDATE`、当时的 ADB `NOT_RUN` 和原始 APK 信息，不改写历史记录；正式结论与 APK 身份说明见第 24—26 节。
+
 ## 1. Phase 01 实际完成范围
 
 本阶段已建立可构建的 Monorepo、隔离 Python 3.12 环境、FastAPI 基础服务、SQLAlchemy/PyMySQL 连接层、Alembic 首个迁移、独立 Worker 空闲框架、四个算法包边界、Kotlin/Compose Android 工程、JVM 测试、CI 配置和开发文档。
@@ -437,3 +439,53 @@ Phase 01 汇总复检 `scripts/check_phase01.ps1 -RequireDatabase` 实际输出�
 - 所有 Must 阶段检查有真实日志。
 - 项目负责人明确批准后才能启动 Phase 02。
 - 本报告当前建议状态为 **PASS_CANDIDATE**，不是负责人正式批准；当前没有已知 Phase 01 关键功能阻塞。
+
+## 24. 项目负责人正式阶段验收
+
+项目负责人在 `CoFrame Phase 02.0 正式研发指令` 中明确写明：
+
+- Phase 00：PASS；
+- Phase 01：PASS；
+- Android 正常运行、错误地址检测、连接恢复和真实 HTTP 通信均已通过负责人手动验收；
+- Python/MySQL 21 项测试、Android JVM 5 项测试、Worker 持续运行及优雅退出通过；
+- 发送该指令即确认 Phase 01 验收，并授权进入 Phase 02.0。
+
+证据分类：
+
+| 类型 | 结论 |
+| --- | --- |
+| 历史自动测试 | Phase 01 收尾时记录 21 passed、Ruff/Mypy、Android 构建/lint/JVM、API/Worker/MySQL 通过 |
+| 历史自动设备检查 | 收尾复检时模拟器未运行，`NOT_RUN`；该历史记录继续保留 |
+| 项目负责人手动验收 | Pixel 7/API 35 安装、正常连接、错误地址和恢复 PASS |
+| 项目负责人正式阶段结论 | **Phase 01 PASS** |
+| 远程 GitHub Actions | 无远程仓库，仍为 `NOT_RUN` |
+
+Phase 02.0 另在相同 AVD 上使用最新 APK 完成了一次新的自动安装、正常连接、错误地址、恢复及 UI 状态验证；该结果记录在 [Phase 02.0 验收报告](phase-02-0-report.md)，不反向修改本报告历史 ADB 记录。
+
+## 25. APK 身份与哈希修正
+
+本项目至少存在不同时间生成的 APK 文件，不能只凭文件名或大小声称内容相同。
+
+| 产物 | 大小 | SHA-256 | 证据边界 |
+| --- | ---: | --- | --- |
+| 原 Phase 01 报告记录的构建 | 47,984,115 bytes | `1EE154765791191FA55423A39520A84657CEE88D63C47C12D7C4DF02099F50C5` | 历史构建产物；不是 Phase 02.0 最新 APK |
+| 负责人早期手动验收 APK | 未记录 | 未记录 | 负责人当时真实安装运行，但没有提供可证明与哪个哈希完全一致的包 |
+| Phase 02.0 最终构建/安装 APK | 47,207,191 bytes | `52D19227E8B6DD450F12693F6506383DF876CE556CF851A8FD9F37168D0775FF` | Codex 本轮重新构建、安装到 Pixel 7 AVD，并完成正常/错误/恢复通信回归 |
+
+负责人早期手动验收与 Phase 02.0 最终 APK 共享 Phase 01 工程功能链路，但 Phase 02.0 又更新了阶段标识与测试 fixture，且没有历史 APK 哈希，因此不宣称二者字节或源码完全一致。Phase 02.0 最终 APK 现在有自己的独立真实运行证据。
+
+## 26. Android Gradle 基线整理
+
+Android Studio 曾生成两个与 JDK 17 基线冲突的工作区改动：
+
+- `android/gradle.properties` 新增 `org.gradle.tooling.parallel=true`；
+- `android/gradle/gradle-daemon-jvm.properties` 指定 Java 25。
+
+处理结果：
+
+- 两个文件先备份到 Git 忽略的 `.tools/backups/phase-02-0-android-toolchain/`；
+- 移除额外 tooling 配置和 Java 25 daemon 文件；
+- 不卸载系统 JDK，不修改 Gradle/AGP/Kotlin 版本；
+- `gradlew --version` 显示 Gradle 9.6.0、Launcher JVM 17.0.21.1、Daemon JVM 17.0.21.1，未指定独立 daemon JVM；
+- `assembleDebug`、`lintDebug`、`testDebugUnitTest` 全部退出码 0；
+- Android 工作区两个自动生成改动不再出现在 Git 状态中。

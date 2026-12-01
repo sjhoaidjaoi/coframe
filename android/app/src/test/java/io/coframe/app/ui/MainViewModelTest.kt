@@ -82,7 +82,7 @@ class MainViewModelTest {
                     systemInfo = SystemInfoPayload(
                         projectName = "同幕 CoFrame",
                         applicationVersion = "0.1.0",
-                        phase = "Phase 01",
+                        phase = "Phase 02.0",
                         apiVersion = "v1",
                         contractVersion = "coframe.contracts/v1",
                     ),

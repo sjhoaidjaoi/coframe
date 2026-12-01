@@ -1,4 +1,4 @@
-"""Phase 01 idle worker with real MySQL heartbeat and graceful shutdown."""
+"""Environment-preparation worker with real MySQL heartbeat and graceful shutdown."""
 
 from __future__ import annotations
 
@@ -88,7 +88,7 @@ class WorkerLoop:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="CoFrame Phase 01 worker")
+    parser = argparse.ArgumentParser(description="CoFrame Phase 02.0 worker")
     parser.add_argument("--once", action="store_true", help="Run one heartbeat cycle and exit")
     return parser
 

@@ -1,12 +1,14 @@
 # 技术选型与依赖兼容性 V1.1
 
-## Phase 01 实际落地结果
+## Phase 01 与 Phase 02.0 实际落地结果
 
 - Python：隔离 CPython 3.12.16 + `.venv`，41 包由 `uv.lock` 锁定。
 - Java：Temurin JDK 17.0.21.1。
 - Android：AGP 9.5.3、Gradle Wrapper 9.6.0、Kotlin/Compose compiler 2.2.10、API 37.1、Build Tools 37.0.0。
 - 已真实通过 `assembleDebug`、`lintDebug`、`testDebugUnitTest`。
-- MySQL80 正在监听 3306；root 无密码登录失败，专用账号配置和真实迁移仍为 `BLOCKED`。
+- MySQL80 服务端 8.0.46；`coframe_dev`/`coframe_test` 专用账号、Alembic `0001_phase01`、真实集成测试、API 和 Worker 均已通过。
+- Windows 项目级 FFmpeg/FFprobe 9.1 已固定来源和哈希，工具能力检查及合成媒体 smoke test 通过。
+- 授权真实媒体基础已验证 2 个 A/B 原始文件和 7 个唯一授权文件；H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声、长视频及完整解码通过。完整矩阵仍缺 MOV、确认 HDR、无音轨和 1080p/不同编码分辨率，`REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL`。
 - Docker未用于真实运行。
 
 ## 1. 选型原则
@@ -28,9 +30,9 @@
 | CPU | AMD Ryzen 9 8945HX with Radeon Graphics；`NUMBER_OF_PROCESSORS=32` |
 | Git | 2.56.0.windows.2，可用 |
 | Python | 3.14.2，路径 `D:\develop\Python\python.exe`；与目标 3.12 不一致 |
-| Java | 21.0.12.1 LTS；与候选 JDK 17 不一致，但可作为后续兼容验证对象 |
-| MySQL | 客户端 8.0.46，路径 `D:\MySQL\MySQL Server 8.0\bin\mysql.exe`；服务 `MySQL80` 状态 Running。客户端版本不等于服务端版本，Phase 01 需登录查询 `SELECT VERSION()` |
-| FFmpeg/FFprobe | 未在 PATH 检测到；不表示已确认机器完全未安装 |
+| Java | 系统 21.0.12.1 LTS 保留；项目构建使用隔离 Temurin 17.0.21.1 |
+| MySQL | 客户端 8.0.46、服务端 8.0.46；`MySQL80` Running，真实专用账号连接已通过 |
+| FFmpeg/FFprobe | PATH 中无全局命令；项目级固定版本 9.1 已安装并通过哈希与能力验证 |
 | Gradle/adb | 未在 PATH 检测到；不表示已确认机器完全未安装；Android 应使用 Gradle Wrapper |
 | Docker | 未在 PATH 检测到；不表示已确认机器完全未安装 |
 | Android SDK 环境变量 | `ANDROID_HOME` 未设置 |
@@ -41,7 +43,7 @@
 | Gradle Wrapper | 9.6.0，已实际构建 |
 | MySQL 服务 | `MySQL80` Running；3306 TCP 可连接；root 无密码被拒绝 |
 
-当前 Python 全局环境已有 NumPy 2.5.4、OpenCV 5.0.0.93、Pydantic 2.14.4、onnxruntime 1.31.0 等包，但 Phase 00 禁止把全局环境当项目依赖基线。Phase 01 必须创建独立 `venv`，不修改全局安装。
+当前 Python 全局环境已有 NumPy 2.5.4、OpenCV 5.0.0.93、Pydantic 2.14.4、onnxruntime 1.31.0 等包，但不得把全局环境当项目依赖基线。项目使用独立 `.venv`，不修改全局安装。
 
 ## 3. Python 与后端候选版本
 
@@ -84,7 +86,7 @@ Google Maven 稳定元数据查询到：
 | Gradle | 9.6.0 | AGP 9.5 官方兼容表 | Apache-2.0 |
 | JDK | 17 | AGP 9.5 官方兼容表 | 由所选发行版决定 |
 | compileSdk | 37.1 | Compose AAR metadata 要求；已安装并构建 | Android SDK terms |
-| targetSdk | 37 | Phase 01 实际构建；运行时需真机验证 | Android SDK terms |
+| targetSdk | 37 | Phase 01/02.0 实际构建；API 35 模拟器运行通过，target 37 真机行为仍需 Phase 09 矩阵 | Android SDK terms |
 | minSdk | 29 | 项目产品约束候选 | — |
 | Kotlin | 2.2.10（AGP built-in） | Compose compiler plugin 与 AGP 默认 KGP 对齐 | Apache-2.0 |
 | Compose BOM | 2026.11.01 | Google Maven stable | Apache-2.0 |
@@ -119,16 +121,17 @@ AGP 9.x 属于较新主版本，Phase 01 必须做最小工程/Compose/CameraX/M
 
 ## 5. 媒体和存储候选
 
-Phase 02 前置只读检查发现：
+Phase 02.0 已选定并验证：
 
-- `ffmpeg`/`ffprobe` 均不在 PATH；
-- 全局 `imageio_ffmpeg` 附带 FFmpeg 7.1 Gyan GPLv3 静态二进制，但没有独立 `ffprobe`；
-- 该二进制具备 libx264、native AAC、MP4/MOV muxer、H.264/HEVC decoder，仅用于能力探测，不作为项目依赖；
-- 项目级 FFmpeg/FFprobe 尚未安装，Phase 02 媒体实现尚未启动。
+- 项目级 Gyan.dev FFmpeg 9.1 Essentials，FFmpeg/FFprobe 来自同一发行包；
+- 归档 SHA-256、两个二进制 SHA-256、完整 configure 参数和 GPLv3 边界记录在 `infra/toolchains/ffmpeg.lock.json`；
+- `libx264`、native AAC、MP4/MOV、H.264/HEVC 解码和基础过滤器真实可用；
+- 全局 `imageio_ffmpeg` 的孤立 FFmpeg 7.1 不作为正式依赖；
+- 合成 smoke test 通过；真实素材 7 个唯一文件完成元数据/解码检查，但完整覆盖不完整；Linux/Docker 仍为 `NOT_RUN`。
 
 | 组件 | 候选 | 许可证/状态 | 说明 |
 | --- | --- | --- | --- |
-| FFmpeg/FFprobe | 8.x 稳定版候选；具体 tag 待 Phase 01 | LGPL-2.1+ 或 GPL 取决于构建 | 不能把 `NOASSERTION` GitHub metadata 当许可证结论；以 configure 和官方 legal 页为准 |
+| FFmpeg/FFprobe | 9.1 Essentials，Windows AMD64 | GPLv3（当前内部使用） | 固定哈希；不公开分发；须完成 source offer/专利审查 |
 | 本地文件系统 | 自研 `StorageAdapter` | 项目许可待定 | 开发期默认 |
 | S3 兼容对象存储 | 后续候选 | SDK 需审查 | 不进入 Phase 01 必选 |
 | Media3 Transformer | 1.11.1 | Apache-2.0 | Android 近似预览/轻量编辑 |
@@ -137,7 +140,7 @@ Phase 02 前置只读检查发现：
 | sherpa-onnx | 最新稳定候选 | Apache-2.0 代码；模型独立 | CPU 语音候选 |
 | WhisperX | 最新稳定候选 | BSD-2-Clause 代码；模型独立 | 依赖重，作为对照/后续 |
 
-FFmpeg 参考：<https://ffmpeg.org/legal.html>。
+FFmpeg 参考：<https://ffmpeg.org/legal.html>。项目安装细节见[FFmpeg 安装与验证](development/ffmpeg-setup.md)，阶段决策见[ADR-006](adr/006-media-toolchain.md)。
 
 ## 6. 数据库与运行环境
 
@@ -190,13 +193,13 @@ sherpa-onnx 或 WhisperX 作为候选，先在 Phase 03 小样本比较 CPU 时�
 5. 模型权重升级必须新建 `model_id/version`，旧实验仍可复现。
 6. 禁止运行时从任意 URL 加载代码/权重；固定哈希和来源白名单。
 
-## 10. Phase 01 前置环境准备清单
+## 10. Phase 01/02.0 环境准备清单
 
 1. 保留系统 Python 3.14、JDK 21、MySQL 8.0.46，不卸载/修改全局环境。
 2. 为 CoFrame 建立独立 Python 3.12 环境；记录解释器路径、pip/uv 版本和 lockfile。
 3. 连接现有 MySQL80，记录真实服务端版本、字符集、时区、账号权限；不创建正式业务表。
 4. 为 Android 选择 JDK 17 toolchain 和 Gradle Wrapper；在空工程构建后再锁定 AGP/Kotlin/Compose/CameraX/Media3 组合。
-5. 查找/配置 FFmpeg/FFprobe，记录二进制版本、构建参数、许可证和来源。
+5. 已完成项目级 FFmpeg/FFprobe 安装、哈希、构建参数、工具能力和许可证边界记录。
 6. 查找/配置 Android SDK 与 adb，记录 build-tools/compileSdk/targetSdk；不在此阶段创建业务界面。
 7. 评估 Docker 是否可用；不可用时保留本地运行方案和 Linux CI 部署备选。
 8. 生成机器能力清单：CPU/内存/磁盘/可选 GPU；本阶段已有 CPU/RAM 查询限制时标 `NOT_VERIFIED`，不得夸大。

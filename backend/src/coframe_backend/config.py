@@ -10,6 +10,8 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
+_REPO_ROOT = Path(__file__).resolve().parents[3]
+
 
 class ConfigurationError(RuntimeError):
     """Raised when required runtime configuration is absent or invalid."""
@@ -42,6 +44,11 @@ class Settings(BaseSettings):
 
     cors_origins: str = ""
     media_root: Path = Path("./media_data")
+    media_test_root: Path = Path("./media_data_test")
+    media_quota_gib: int = Field(default=20, ge=1)
+    media_min_free_gib: int = Field(default=10, ge=1)
+    ffmpeg_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffmpeg.exe")
+    ffprobe_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffprobe.exe")
     worker_id: str = ""
     worker_poll_interval: float = Field(default=5.0, ge=0.1, le=300)
 
@@ -63,6 +70,13 @@ class Settings(BaseSettings):
             raise ValueError(f"LOG_LEVEL must be one of {sorted(allowed)}")
         return normalized
 
+    @field_validator("media_root", "media_test_root", "ffmpeg_path", "ffprobe_path")
+    @classmethod
+    def resolve_project_path(cls, value: Path) -> Path:
+        """Resolve relative operational paths against the repository root."""
+
+        return value.resolve() if value.is_absolute() else (_REPO_ROOT / value).resolve()
+
     @property
     def database_url(self) -> URL:
         """Build a SQLAlchemy URL without exposing the password in its string form."""
@@ -82,6 +96,12 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def environment_media_root(self) -> Path:
+        """Use a physically separate media root for the test database environment."""
+
+        return self.media_test_root if self.app_env == "test" else self.media_root
 
 
 @lru_cache(maxsize=1)

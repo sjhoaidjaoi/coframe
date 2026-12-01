@@ -143,7 +143,30 @@ PROJECT_MEMBERSHIP
 9. 依赖 SBOM 与传递依赖。
 10. 匿名评审要求与许可证归属披露不冲突。
 
-当前只读调查发现全局 Python 的 `imageio_ffmpeg` 附带 GPLv3 静态 FFmpeg 7.1，且没有独立 FFprobe。该二进制不进入产品依赖；Phase 02 的正式构建、编解码器与分发结论见[前置调查](development/phase-02-readiness.md)。
+### Phase 02.0 内部工具决定
+
+Windows 开发环境采用 Gyan.dev FFmpeg 9.1 Essentials，并将 FFmpeg/FFprobe 放在项目 `.tools`。该构建声明 GPL v3，配置包含 `--enable-gpl`、`--enable-version3`、`--enable-static`、`--enable-libx264` 和 `--enable-libx265`。
+
+当前只批准内部研发、测试和算法验证：
+
+- 不将二进制提交 Git；
+- 不将 FFmpeg 打包进入 Android APK；
+- 不修改系统 PATH；
+- 当前不对外分发 FFmpeg 或 CoFrame Release；
+- 后续公开分发前必须记录对应源码、许可证、source offer 和构建配置；
+- H.264/AAC 的专利与许可仍需单独审查。
+
+独立进程调用不等于自动免除所有许可证义务。需要区分“CoFrame 自有源码的许可证”和“分发 FFmpeg 二进制时必须履行的义务”，也不能笼统宣称使用 GPL FFmpeg 就必然要求整个 CoFrame 使用 GPL。详细决定见[ADR-006](adr/006-media-toolchain.md)，工具锁见[ffmpeg.lock.json](../infra/toolchains/ffmpeg.lock.json)。
+
+真实媒体补充：
+
+- Phase 02.0 对负责人提供的真实媒体副本只执行本地只读哈希、FFprobe 和解码；
+- 没有上传外部模型或服务；
+- 内部研发/测试授权、参与者同意和三台独立设备映射已由负责人确认；
+- 拍摄者授权和保留期限仍为 `UNKNOWN`；
+- 公开展示与公开数据集分发未获本轮授权；
+- 这些素材不得用于公开演示、外部模型、分享或公开分发；
+- 本地审计结果不得把匿名目录标签冒充设备序列号或所有权证明。
 
 ### 依赖记录字段
 

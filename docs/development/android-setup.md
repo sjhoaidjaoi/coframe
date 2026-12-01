@@ -2,7 +2,7 @@
 
 ## 工具链
 
-Phase 01 实际构建组合：
+Phase 01 验证并在 Phase 02.0 复检的构建组合：
 
 - AGP 9.5.3；
 - Gradle Wrapper 9.6.0；
@@ -53,8 +53,13 @@ Debug 默认地址为 `http://10.0.2.2:8000`，只用于 Android 模拟器访问
 .\.tools\android-sdk\platform-tools\adb.exe shell am start -n io.coframe.app/.MainActivity
 ```
 
-当前未安装模拟器系统镜像，也没有连接真机。若 `adb devices` 为空，安装运行验收为 `NOT_RUN`。
+Phase 02.0 已启动现有 Pixel 7/API 35 AVD，安装并验证最新 APK。任务结束后模拟器被关闭；若后续 `adb devices` 为空，该次安装复测就是 `NOT_RUN`，不得沿用其他时间的结果冒充本轮执行。
+
+Phase 02.0 最终 APK：
+
+- 大小：47,207,191 bytes；
+- SHA-256：`52D19227E8B6DD450F12693F6506383DF876CE556CF851A8FD9F37168D0775FF`。
 
 ## 页面范围
 
-只包含工程验证页：项目名、理念、Phase 01、后端/MySQL 独立状态、API/契约版本、服务器地址、重试。没有登录、拍摄、相册、上传、项目、剪辑或分享功能。
+只包含工程验证页：项目名、理念、Phase 02.0 媒体工具准备、后端/MySQL 独立状态、API/契约版本、服务器地址、重试。没有登录、拍摄、相册、上传、项目、剪辑或分享功能。

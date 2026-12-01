@@ -4,7 +4,7 @@
 
 服务端媒体引擎必须把真实手机文件安全、可恢复地转换为可分析代理、可编辑时间线和可播放 MP4。Phase 00 只设计流程；Phase 02 才实现和验证真实素材处理。
 
-当前 Phase 02 前置状态：`NOT_STARTED/BLOCKED`。项目级 FFmpeg/FFprobe 与授权真实媒体集尚未就绪，详见[Phase 02 前置调查](development/phase-02-readiness.md)。
+当前 Phase 02.0 工具状态：Windows 项目级 FFmpeg/FFprobe 9.1 与合成 smoke test 已通过；正式媒体业务尚未实现。负责人已提供三台确认设备的 7 个唯一真实视频并完成完整解码，授权真实媒体基础为 PASS，完整矩阵仍为 `PARTIAL`，详见[真实素材验收](acceptance/phase-02-0-real-media-report.md)和[Phase 02 前置调查](development/phase-02-readiness.md)。
 
 非目标：
 
@@ -201,7 +201,7 @@ FFmpeg 官方说明其基础许可为 LGPL 2.1+，启用 `--enable-gpl` 等组�
 - H.264/AAC 相关专利/分发义务；
 - 在 Android/桌面/服务器上的分发组合。
 
-未审查前不能将 FFmpeg 二进制或安装包用于公开 Release。
+Windows 开发环境当前使用 Gyan.dev FFmpeg 9.1 GPLv3 静态构建，只允许内部研发、测试和算法验证。未完成 source offer、对应源码、许可声明和编解码器专利审查前，不能将 FFmpeg 二进制或安装包用于公开 Release。详见 [ADR-006](adr/006-media-toolchain.md)。
 
 ## 15. 验证矩阵
 

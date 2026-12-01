@@ -2,13 +2,16 @@
 
 ## 1. 当前状态
 
-Phase 01 已建立后端单元/API、UUIDv7、配置、Worker 失败路径、真实 MySQL 集成占位测试、算法依赖边界和 Android JVM/Compose 测试。媒体、四项算法和正式业务仍未实现。
+Phase 01 已正式通过，建立后端单元/API、UUIDv7、配置、Worker、真实 MySQL、算法依赖边界和 Android JVM/Compose 测试。Phase 02.0 已增加 FFmpeg/FFprobe 锁验证和合成媒体 smoke；正式媒体业务、四项算法和产品功能仍未实现。
 
-Phase 01 当前：
+最新验证状态：
 
 - Ruff、Mypy、Python 单元/API tests、Android build/lint/JVM tests 已实际执行；
-- 真实 MySQL 集成测试因缺少专用账号为 `BLOCKED`；
-- Android 真机/模拟器为 `NOT_RUN`；
+- 真实 MySQL 集成测试通过；Phase 02.0 最终回归为 32 passed（原 21 项 + 配置目录隔离 1 项 + 媒体审计工具 10 项）；
+- Android 负责人手动验收 PASS；本轮若模拟器未运行，自动设备复测仍单独记 `NOT_RUN`；
+- FFmpeg/FFprobe 9.1 能力检查与合成 smoke 全部通过；
+- 7 个唯一真实媒体完成元数据和完整解码，H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声和 61.463 秒长视频通过；授权基础为 PASS，完整矩阵仍为 `PARTIAL`；
+- MOV、确认 HDR、无音轨、1080p/不同分辨率按 ADR-007 后移至 Phase 02.2/02.4；
 - 远程 CI 为 `NOT_RUN`。
 
 禁止把“已设计测试”或“因凭据跳过”描述为“测试通过”。
@@ -101,6 +104,15 @@ Phase 01 当前：
 - 输出通过 FFprobe、流检查、时长容差和关键点解码。
 - 取消后无仍在运行的子进程，临时对象可按策略清理。
 - 路径/协议/滤镜注入均被拒绝。
+
+### 真实样本阶段分配
+
+- Phase 02.1：真实导入/探测、完整解码、音频/视频流识别和基础存储隔离；
+- Phase 02.2：HDR 策略、无音轨派生测试、色彩标准化；
+- Phase 02.4：真实 MOV、1080p/多分辨率、代理、裁剪、拼接、输出校验、长视频资源和取消恢复；
+- Phase 04：稳定物理设备映射、原始来源、可靠时间参考和多设备同活动数据。
+
+授权真实媒体基础 PASS 不代表上述后续媒体引擎测试完成。
 
 ## 7. 算法测试
 

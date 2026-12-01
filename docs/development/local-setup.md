@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-Phase 01。只包含工程基础、健康检查、最小数据库迁移、Worker 空闲框架、算法包边界和 Android 工程验证页。禁止按本文准备 Phase 02 媒体处理依赖。
+Phase 02.0。包含 Phase 01 工程基线、项目级媒体工具锁/验证和 Android 环境验证页。Phase 02.1 正式媒体处理尚未授权。
 
 ## 已安装的隔离工具
 
@@ -16,6 +16,7 @@ Phase 01。只包含工程基础、健康检查、最小数据库迁移、Worker
 | Android Platform | API 37.1 |
 | Build Tools | 37.0.0 |
 | Platform Tools | 37.0.3 |
+| FFmpeg/FFprobe | 9.1 Gyan.dev Essentials，`.tools/ffmpeg/9.1` |
 | uv | 0.13.10，`.tools/bin/uv.exe` |
 
 系统 Python 3.14.2、JDK 21、MySQL 8.0 服务及其他软件没有被卸载或替换。`.tools`、`.venv`、`.env`、`.env.test` 和 `docs.zip` 均被 Git 忽略。
@@ -46,7 +47,8 @@ uv sync --locked
 
 1. 阅读 [MySQL 配置](mysql-setup.md)，在本地终端运行安全初始化脚本。
 2. 阅读 [后端指南](backend-guide.md)，启动 API 和 Worker。
-3. 阅读 [Android 配置](android-setup.md)，构建并安装 APK。
-4. 按 [测试指南](testing-guide.md) 执行复检。
+3. 阅读 [FFmpeg 安装与验证](ffmpeg-setup.md)，安装/校验项目级媒体工具。
+4. 阅读 [Android 配置](android-setup.md)，构建并安装 APK。
+5. 按 [测试指南](testing-guide.md) 执行复检。
 
 不要把数据库密码、Token、真实素材或 Android 签名密钥写入 Git。

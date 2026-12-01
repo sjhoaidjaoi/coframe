@@ -1,180 +1,138 @@
 # Phase 02 前置环境调查与就绪评估
 
-## 1. 状态与边界
+## 1. 当前状态
 
-调查日期：2026-12-01。仅执行只读检查，不安装 FFmpeg，不修改系统 PATH，不实现媒体处理、裁剪、拼接、转码或导出代码。
+更新时间：2026-12-01。
 
-结论：Phase 01 验收候选已完成；Phase 02 工程启动仍为 **BLOCKED**，缺少可独立部署、同时提供 `ffmpeg` 与 `ffprobe` 的项目级媒体工具。
+| 门禁 | 状态 |
+| --- | --- |
+| Phase 01 正式验收 | PASS；项目负责人已书面确认 |
+| Phase 02.0 媒体工具链 | PASS，独立审核已确认 |
+| 授权真实媒体基础 | PASS，7 个唯一文件完整解码 |
+| 完整真实媒体兼容矩阵 | PARTIAL |
+| Phase 02.1 正式媒体业务开发 | READY_FOR_OWNER_APPROVAL，未获启动授权 |
+| Windows FFmpeg/FFprobe | PASS |
+| Linux/Docker 媒体工具 | NOT_RUN |
 
-## 2. 当前已满足条件
+Phase 02.0 只完成工具链、媒体目录、许可证边界、合成 smoke test 和真实素材只读验收，没有实现正式媒体 runner、API、ORM、Worker 任务或剪辑引擎。
 
-- Windows 11 AMD64，Ryzen 9 8945HX，32 logical processors。
-- Python 3.12.16 独立环境及 41 包 lockfile。
-- FastAPI、SQLAlchemy、Alembic、MySQL 8.0.46 已运行。
-- `coframe_dev`、`coframe_test` 均为 `0001_phase01`。
-- API `/health`、`/ready`、`/system/info` 已通过真实通信。
-- Android Pixel 7/API 35/x86_64 手动通信验收已由负责人完成。
-- 磁盘剩余：
-  - C: 89.03 GiB
-  - D: 66.20 GiB
-  - E: 16.19 GiB
-- 媒体目录规划为 `MEDIA_ROOT=./media_data`；当前尚未创建。
-- `.gitignore` 忽略 `media_data/`、`test-media/`、`uploads/`、`exports/`、`proxies/`、`thumbnails/` 和常见视频/音频扩展名。
+## 2. 已满足条件
 
-这些条件足以开始 Phase 02 设计验证，但不足以开始正式媒体实现验收。
+- Windows 11 AMD64、Ryzen 9 8945HX、32 logical processors。
+- Python 3.12.16 独立环境、41 包锁文件。
+- Phase 01 真实 MySQL、API、Worker、Android 构建与手动通信验收已正式通过。
+- 项目级 FFmpeg 9.1/FFprobe 9.1 位于 `.tools/ffmpeg/9.1`。
+- 归档 SHA-256、FFmpeg SHA-256、FFprobe SHA-256 均已记录。
+- `libx264`、AAC、H.264/HEVC 解码、MP4/MOV 和基础过滤器实际可用。
+- 合成 H.264/AAC MP4、FFprobe JSON、缩略图、代理、裁剪、拼接、中文加空格路径和完整解码测试通过。
+- 9 个真实物理 MP4 去重为 7 个唯一文件；A/B/C 三台物理手机由负责人确认。
+- 5 个唯一 H.264、2 个唯一 HEVC 样本的横竖屏、旋转、PTS、CFR/VFR、色彩和真实解码已检查。
+- 7 个视频流和 7 个现有 AAC 音轨均完整解码，退出码 0；分析前后哈希不变。
+- 新增长视频为 61.463 秒、1843 帧、严格 CFR，但实际编码尺寸为 1280×720，不是 1080p。
+- 开发媒体目录 `media_data/` 与测试媒体目录 `media_data_test/` 已分开，二者均被 Git 忽略。
+- 磁盘剩余：C: 88.52 GiB、D: 66.20 GiB、E: 16.19 GiB。
 
-## 3. FFmpeg/FFprobe 实测
+## 3. 缺失依赖和素材
 
-### PATH
+- 真实素材没有 MOV、确认 HDR、无音轨或明显不同编码分辨率。
+- 1080p 说明与实际 1280×720 文件不一致，1080p 仍为 `NOT_COVERED`。
+- 拍摄者授权和保留期限仍为 `UNKNOWN`；内部研发/测试授权、参与同意和三设备映射已确认。
+- Linux、Docker、远程 CI 的真实媒体测试为 `NOT_RUN`。
+- GPLv3 FFmpeg 的公开分发、source offer、H.264/AAC 专利和最终发行方案未解决。
+- 媒体配额、备份和数据引用一致性只有设计，尚无业务实现。
 
-- `ffmpeg`：未在 PATH。
-- `ffprobe`：未在 PATH。
-- `docker`：未在 PATH。
+## 4. 工具来源和安装
 
-### 已发现的孤立 FFmpeg
+固定工具来自：
 
-全局 Python 包 `imageio_ffmpeg` 包含：
+- FFmpeg 官方 Windows 下载入口：<https://ffmpeg.org/download.html>
+- Gyan.dev 构建页：<https://www.gyan.dev/ffmpeg/builds/>
+- 固定归档：`ffmpeg-9.1-essentials_build.zip`
+- 发布者 SHA-256：`b9bbbb3acece000cbeec994f856649354e52c773807841e78908374b24d658fd`
 
-```text
-D:\develop\Python\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe
-```
+完整信息见[FFmpeg 安装与验证](ffmpeg-setup.md)和[工具锁](../../infra/toolchains/ffmpeg.lock.json)。
 
-实测：
+## 5. 真实素材当前覆盖和缺口
 
-- 版本：FFmpeg 7.1 essentials，Gyan.dev 构建。
-- SHA-256：`2CE797A0F88D7F067180338FB227F7B1928EA727BD9A4D7A1D022F7C52AF71A3`
-- 配置包含 `--enable-gpl --enable-version3 --enable-static`。
-- H.264 编码：`libx264`、硬件 AMF/NVENC/QSV/VAAPI 编码器存在。
-- AAC 编码：native `aac` 与 `aac_mf` 存在。
-- 容器：`mp4`、`mov` 支持。
-- 解码：H.264、HEVC 软件解码器存在。
-- 同一目录没有独立 `ffprobe.exe`。
+已覆盖：
 
-系统常见目录另发现：
+- 3 个匿名设备目录；
+- H.264、HEVC；
+- MP4；
+- 3 个横屏、3 个竖屏；
+- -90° Display Matrix 旋转；
+- 严格 CFR、VFR 和“仅开头时间戳异常”的名义 CFR；
+- 3 个明确 BT.709/8-bit SDR；
+- AAC 48kHz/44.1kHz、单/双声道；
+- 7 个唯一文件完整视频及音频解码；
+- 1 个 61.463 秒真实长视频。
 
-```text
-C:\Program Files (x86)\Kingsoft\xiezuo\resources\ffmpeg\ffmpeg.exe
-```
+仍缺少：
 
-该文件属于第三方应用的私有运行时，构建和许可状态不明，不用于 CoFrame。
-
-### 可用性判断
-
-当前发现的 FFmpeg：
-
-- 仅能作为能力探测参考；
-- 没有配套 FFprobe，不满足项目探测、时间基、流信息和输出校验要求；
-- 是 GPLv3 静态构建，是否适合最终分发取决于许可证策略；
-- 位于全局 Python 环境，不属于项目锁定依赖；
-- 不能写入 Phase 02 正式实现。
-
-## 4. 推荐安装方案
-
-### Windows 开发环境
-
-Phase 02 获得授权后，优先下载项目级、固定版本和校验哈希的官方推荐 Windows 构建，解压到：
-
-```text
-.tools/ffmpeg/<version>/bin/ffmpeg.exe
-.tools/ffmpeg/<version>/bin/ffprobe.exe
-```
-
-通过环境变量或配置注入 `FFMPEG_PATH`、`FFPROBE_PATH`，不修改系统 PATH。
-
-官方入口：
-
-- <https://ffmpeg.org/download.html#build-windows>
-- <https://ffmpeg.org/legal.html>
-
-选择时必须记录：
-
-- 构建提供者及下载 URL；
-- 版本/tag；
-- SHA-256；
-- `ffmpeg -version` 完整 configuration；
-- LGPL/GPL 状态；
-- H.264/AAC/MP4/HEVC 实际能力；
-- `ffprobe` 是否同版本。
-
-### 许可候选
-
-1. LGPL 构建：更容易控制分发约束，但可用编码器可能受限。
-2. GPL 构建：H.264 等能力更全，但会扩大源码分发义务；最终项目许可未定，不能默认采用。
-
-H.264/AAC 还涉及编解码器专利/分发条件，不能只依据 FFmpeg 源码许可证判断。
-
-### Linux 部署
-
-Linux 不得直接假设发行版包与 Windows 版本行为一致。候选：
-
-- 锁定版本的自建/可信静态构建；
-- 与 Windows 同主版本的 Docker 镜像内 FFmpeg；
-- CI 和部署镜像固定 SHA/版本并执行同一媒体 smoke test。
-
-## 5. 需要负责人准备的真实测试素材
-
-Phase 02 开始前准备书面授权、可删除副本，并保留原始文件只读：
-
-- 至少 3 台手机的 MP4/H.264/AAC 视频；
-- MOV/HEVC 视频；
-- 竖屏与旋转元数据；
-- 可变帧率；
+- MOV 容器；
+- 确认 HDR（PQ/HLG）或设备不支持 HDR 的书面结论；
 - 无音轨；
-- 单/双声道；
-- HDR；
-- 损坏或截断文件；
-- 不同分辨率、宽高比；
-- 一个 1—3 分钟真实活动素材组，用于后续代理和渲染性能初测。
+- 实际 1920×1080 素材；
+- 明显不同的编码分辨率；
+- 拍摄者授权、保留期限以及 C/extra 的原始状态。
 
-真实素材不得提交 Git；测试记录只保存授权编号、哈希和非敏感元数据。
+真实素材不得提交 Git。完整证据见[真实媒体验收](../acceptance/phase-02-0-real-media-report.md)和[真实媒体测试素材](media-test-materials.md)。
 
 ## 6. Phase 02 预期边界
 
-获得正式授权后，Phase 02 只实现：
+Phase 02.1 获批后只允许实现：
 
-- 安全 FFmpeg/FFprobe runner；
-- 真实视频导入与真实格式探测；
-- metadata、缩略图；
-- 代理视频；
-- 基础单片段裁剪、多片段拼接；
-- H.264/AAC MP4 导出；
-- 导出进度、取消、失败恢复；
-- FFprobe 输出完整性校验。
+- 安全参数数组式 FFmpeg/FFprobe runner；
+- 真实格式探测、超时、输出大小和协议限制；
+- 媒体对象、缩略图、代理和基础裁剪/拼接；
+- H.264/AAC MP4 输出及 FFprobe/解码完整性检查；
+- Worker 媒体任务租约、幂等、取消和失败恢复；
+- 项目级本地存储适配和一致性检查。
 
-不在 Phase 02 实现 CoAlign、EventGraph、StoryOpt、DeltaEdit、正式拍摄 UI、多人上传业务或完整剪辑器。
+不在 Phase 02 实现 CoAlign、EventGraph、StoryOpt、DeltaEdit、正式拍摄 UI、多人上传/授权业务或完整剪辑器。
 
-## 7. 主要风险
+## 7. 主要技术风险
 
-| 风险 | 缓解 |
+| 风险 | 当前应对 |
 | --- | --- |
-| 缺少同版本 FFprobe | Phase 02 启动前安装并验证 |
-| 当前 FFmpeg 为 GPLv3 静态构建 | 不纳入产品；先完成许可决策 |
-| H.264/AAC 专利与分发 | 单独审查构建和发布方式 |
-| Windows/Linux 版本差异 | 固定版本并执行相同样例矩阵 |
-| VFR/HDR/旋转不一致 | Phase 02 首轮兼容矩阵实测 |
-| CPU 转码耗时/温度 | 使用代理、限并发、进度检查点 |
-| 原素材被覆盖 | 原文件只读、派生对象独立存储、哈希校验 |
-| FFmpeg 参数注入 | 参数数组、白名单滤镜、禁网络协议 |
-| 测试素材版权/隐私 | 书面授权、哈希登记、禁止提交 Git |
+| 真实手机兼容性未知 | 获取授权素材后做设备/编码矩阵 |
+| GPLv3 公开分发 | 保持内部使用；发行前完成源码和许可方案 |
+| H.264/AAC 专利 | 单独审查，不宣称已解决 |
+| Linux/Docker 差异 | 固定版本/哈希并重跑同一 smoke |
+| VFR/HDR/旋转 | 使用 PTS、显示矩阵和真实样例验证 |
+| CPU 转码耗时 | 代理、并发限制、进度和检查点 |
+| 截断文件被 FFprobe 误认 | 增加全量或抽样解码完整性检查 |
+| 原素材/派生对象混用 | 原始只读、哈希、暂存和独立目录 |
+| 参数/协议注入 | 参数数组、白名单、禁网络协议 |
 
 ## 8. 建议开发顺序
 
-1. 接受产品级 FFmpeg/FFprobe 版本与许可方案。
-2. 建立 runner、路径配置和真实版本测试。
-3. 实现流式 FFprobe 和输入兼容矩阵。
-4. 实现缩略图与代理视频。
-5. 实现单段裁剪基线。
-6. 实现多段归一化、拼接和输出校验。
-7. 增加取消、重试、临时文件清理和完整性测试。
-8. 完成真实素材性能记录后再进入 Phase 03。
+1. 负责人验收 Phase 02.0 和工具锁。
+2. 补齐后续阶段真实素材，并确认保留期限。
+3. 完成剩余真实媒体兼容矩阵和资源基线。
+4. 实现严格 FFmpeg/FFprobe 进程适配器。
+5. 实现媒体存储暂存/校验/原子提交。
+6. 实现探测、缩略图、代理。
+7. 实现单片段裁剪和统一规格拼接。
+8. 实现输出校验、取消、重试和崩溃恢复。
+9. 通过真实样本和 API/Worker 集成后再申请 Phase 02.1 验收。
 
-## 9. Phase 02 启动门禁
+## 9. Phase 02.1 启动门禁
 
-- Phase 01 由项目负责人正式确认 `PASS`。
-- 提供项目级 `ffmpeg` + `ffprobe` 同版本工具。
-- 固定版本、哈希、完整编译配置和许可证结论。
-- 准备获授权的真实测试素材。
-- 确认媒体存储根目录、配额和备份策略。
-- 明确批准进入 Phase 02。
+- Phase 02.0 由项目负责人正式验收。
+- 项目负责人明确授权 Phase 02.1。
+- 授权基础已满足；MOV/HDR/无音轨/1080p 等完整矩阵项按 ADR-007 后移。
+- 明确媒体配额、保留、备份和测试数据清理政策。
+- 发行方式确认当前 GPLv3 工具仅内部使用，或完成公开发行合规方案。
 
-当前未满足工具与素材门禁，不开始 Phase 02。
+当前结论：
+
+```text
+PHASE_01_STATUS=PASS
+TOOLCHAIN_STATUS=PASS
+AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
+REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
+PHASE_02_0_STATUS=PASS_CANDIDATE
+PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+REMOTE_CI_STATUS=NOT_RUN
+```

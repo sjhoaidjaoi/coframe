@@ -11,7 +11,7 @@
 | S5 | 风险登记与真实场景可行性 |
 | S6 | 工程、测试、部署与可复现要求 |
 
-当前实现状态：除 `REQ-SCOPE-001`—`006` 明确为 `WON'T` 外，其余均为 `PLANNED / NOT_IMPLEMENTED`。优先级和详细验收条件以[产品需求](03-requirements.md)为准。测试编号对应[测试策略](12-testing-strategy.md)中的测试域，不代表测试已执行。
+当前实现状态：Phase 01 已形成真实工程基础；Phase 02.0 仅完成媒体工具链与配置前置。除 `REQ-SCOPE-001`—`006` 为 `WON'T` 外，产品业务需求仍不得按工具级 smoke 误标为完成。阶段增量见第 11.1、11.2 节；优先级和详细验收条件以[产品需求](03-requirements.md)为准。
 
 ## 1.1 赛事合规
 
@@ -128,12 +128,29 @@
 | REQ-ENG-005 | PARTIAL | 真实连接池、事务、约束、回滚与 Worker 心跳测试通过；完整备份和故障恢复仍属后续 |
 | REQ-ENG-006 | PARTIAL | 本地/CI/Compose 配置存在；Docker 和远程 CI 未运行 |
 | REQ-ENG-007 | PLANNED | 完整许可证/SBOM/Release 审查属于后续 |
-| REQ-COMP-001 | PARTIAL | Android APK 构建成功；未安装到真机/模拟器 |
+| REQ-COMP-001 | PARTIAL | Android APK 构建成功；Pixel 7/API 35 安装、通信与错误恢复由负责人手动验收 PASS，Phase 02.0 还使用最新 APK 完成 Codex 自动 UI 回归 |
 | REQ-COMP-002 | PARTIAL | 工程规则和 AI 记录要求已写入；尚无后续阶段开发交互证据 |
 | REQ-COMP-003 | PLANNED | 赛事提交材料属于 Phase 14 |
-| REQ-MEDIA-001, REQ-MEDIA-002 | NOT_IMPLEMENTED | Phase 02 未启动；项目级 FFmpeg/FFprobe 与授权测试素材仍待准备 |
+| REQ-MEDIA-001, REQ-MEDIA-002 | PARTIAL | FFmpeg/FFprobe 9.1 工具链和合成 smoke 通过；7 个唯一真实文件完成 H.264/HEVC、CFR/VFR、旋转、SDR、长视频及完整解码，MOV/HDR/无音轨/1080p 仍缺 |
 
 这些状态不改变 118 个永久需求编号。
+
+## 11.2 Phase 02.0 就绪更新
+
+| 需求 ID | 当前状态 | Phase 02.0 证据/限制 |
+| --- | --- | --- |
+| REQ-ENG-001 | IMPLEMENTED | Phase 01 基线保留；新增项目级媒体工具锁、Windows PowerShell 5.1 安装/检查/smoke 脚本 |
+| REQ-ENG-002 | PARTIAL | FFmpeg 来源、哈希、构建配置和测试可复现；远程 CI 与 Linux/Docker 未运行 |
+| REQ-ENG-006 | PARTIAL | 工程配置已记录；公开发行许可证/SBOM/source offer 尚未完成 |
+| REQ-ENG-007 | PARTIAL | ADR-006 明确当前仅内部使用；最终许可与 Release 审查未完成 |
+| REQ-ASSET-007, REQ-ASSET-008 | PARTIAL | 开发/测试媒体目录分离且 Git 忽略；正式存储适配、引用和撤回未实现 |
+| REQ-MEDIA-001, REQ-MEDIA-002 | PARTIAL | 合成 smoke 与 7 个唯一真实文件 FFprobe/完整解码通过；授权基础 PASS，完整矩阵缺 MOV、确认 HDR、无音轨、1080p，不代表 API/Worker 功能完成 |
+| REQ-PERF-001 | PLANNED | 尚无真实长视频资源与并发/取消/临时空间测试 |
+| REQ-PRIVACY-005 | PARTIAL | 工具命令不打印密码，日志仅在本机忽略目录；正式业务日志/路径脱敏仍待实现 |
+
+Phase 02.0 没有新增需求编号；新增实现是原 `REQ-ENG`、`REQ-ASSET`、`REQ-MEDIA`、`REQ-PERF` 和 `REQ-PRIVACY` 的阶段前置工程证据。业务实现状态仍按未来阶段验收更新。
+
+ADR-007 只调整阶段门禁的责任划分，不改变、删除或新增 118 个永久需求 ID。MOV/HDR/无音轨/1080p/多分辨率和跨设备数据条件仍保留在对应后续阶段的测试与验收要求中。
 
 后续文档检查至少确认：
 

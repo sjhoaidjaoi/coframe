@@ -9,6 +9,7 @@ import stat
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
+from uuid import UUID
 
 from coframe_backend.config import Settings
 from coframe_backend.media.errors import MediaError
@@ -53,13 +54,14 @@ class MediaStorage:
         self.settings = settings
         self.root = settings.environment_media_root
         self.originals_root = self.root / "originals"
+        self.exports_root = self.root / "exports"
         self.temp_root = self.root / "temp"
         for directory in (
             self.originals_root,
             self.temp_root,
             self.root / "proxies",
             self.root / "thumbnails",
-            self.root / "exports",
+            self.exports_root,
         ):
             directory.mkdir(parents=True, exist_ok=True)
 
@@ -213,13 +215,47 @@ class MediaStorage:
             and sha256_file(path) == expected_sha256
         )
 
+    def resolve_export_path(self, render_id: UUID, sha256: str) -> Path:
+        if len(sha256) != 64 or any(character not in "0123456789abcdef" for character in sha256):
+            raise MediaError(code="UNSAFE_STORAGE_PATH", message="Invalid export digest")
+        path = (self.exports_root / render_id.hex / f"{sha256}.mp4").resolve()
+        if not self._is_within(path, self.exports_root):
+            raise MediaError(code="UNSAFE_STORAGE_PATH", message="Export path escapes media root")
+        return path
+
+    def publish_export(self, staged: Path, render_id: UUID, sha256: str, size_bytes: int) -> Path:
+        if not self._is_within(staged, self.temp_root):
+            raise MediaError(code="UNSAFE_STORAGE_PATH", message="Unsafe render staging path")
+        if not self.verify(staged, sha256, size_bytes):
+            raise MediaError(
+                code="RENDER_INTEGRITY_FAILED",
+                message="Staged render no longer matches its verified digest",
+            )
+        final = self.resolve_export_path(render_id, sha256)
+        final.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(staged, final)
+        except FileExistsError:
+            if not self.verify(final, sha256, size_bytes):
+                raise MediaError(
+                    code="EXPORT_ORPHAN_CONFLICT",
+                    message="Existing export object conflicts with the staged render",
+                ) from None
+        except OSError as exc:
+            raise MediaError(
+                code="RENDER_STORAGE_FAILED",
+                message="Unable to publish the verified export atomically",
+            ) from exc
+        staged.unlink(missing_ok=True)
+        return final
+
     def cleanup_temp(self, path: Path) -> None:
         if self._is_within(path, self.temp_root):
             path.unlink(missing_ok=True)
 
     def used_bytes(self) -> int:
         total = 0
-        for folder in ("originals", "thumbnails", "proxies", "temp"):
+        for folder in ("originals", "thumbnails", "proxies", "exports", "temp"):
             for path in (self.root / folder).rglob("*"):
                 if path.is_file() and not path.is_symlink():
                     total += path.stat().st_size

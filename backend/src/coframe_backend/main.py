@@ -20,6 +20,7 @@ from coframe_backend.config import Settings, get_settings
 from coframe_backend.errors import AppError, error_payload
 from coframe_backend.logging_config import configure_logging
 from coframe_backend.media.api import router as media_router
+from coframe_backend.media.render_api import router as render_router
 from coframe_backend.middleware import RequestContextMiddleware, request_id_context
 
 logger = logging.getLogger("coframe.app")
@@ -45,7 +46,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app = FastAPI(
         title="同幕 CoFrame API",
         version=APP_VERSION,
-        description="Phase 02.2 local media, thumbnail, and proxy preview foundation.",
+        description="Phase 02.3 local media, edit validation, render, and traceability foundation.",
         lifespan=lifespan,
     )
     app.add_middleware(RequestContextMiddleware)
@@ -60,9 +61,12 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
 
     @app.exception_handler(AppError)
     async def handle_app_error(_request: Request, exc: AppError) -> JSONResponse:
+        payload = error_payload(exc.code, exc.message, request_id_context.get())
+        if exc.details is not None:
+            payload["error"]["details"] = exc.details
         return JSONResponse(
             status_code=exc.status_code,
-            content=error_payload(exc.code, exc.message, request_id_context.get()),
+            content=payload,
         )
 
     @app.exception_handler(RequestValidationError)
@@ -93,6 +97,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app.include_router(health_router)
     app.include_router(system_router)
     app.include_router(media_router)
+    app.include_router(render_router)
     return app
 
 

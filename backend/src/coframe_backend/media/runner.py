@@ -311,6 +311,28 @@ class MediaToolRunner:
             output_limit_bytes=self.settings.media_max_tool_output_bytes,
         )
 
+    def audio_frame_samples(self, path: Path) -> ToolExecution:
+        return _run_process(
+            "audio_frame_samples",
+            [
+                str(self.ffprobe),
+                "-v",
+                "error",
+                "-protocol_whitelist",
+                "file",
+                "-select_streams",
+                "a:0",
+                "-show_frames",
+                "-show_entries",
+                "frame=nb_samples",
+                "-of",
+                "json",
+                str(path),
+            ],
+            timeout_seconds=self.settings.media_decode_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )
+
     def encode_derivative(
         self, source: Path, output: Path, options: list[str], threads: int, limit: int
     ) -> ToolExecution:
@@ -340,5 +362,92 @@ class MediaToolRunner:
                 str(output),
             ],
             timeout_seconds=self.settings.media_decode_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )
+
+    def render_edit(
+        self,
+        sources: list[Path],
+        output: Path,
+        filter_complex: str,
+        *,
+        threads: int,
+        quality: int,
+        fps: str,
+        audio: bool,
+        limit: int,
+    ) -> ToolExecution:
+        """Render one validated sequential plan using a fixed, non-interactive command."""
+
+        command = [
+            str(self.ffmpeg),
+            "-hide_banner",
+            "-nostdin",
+            "-n",
+            "-v",
+            "error",
+            "-xerror",
+            "-protocol_whitelist",
+            "file",
+            "-threads",
+            str(threads),
+            "-filter_threads",
+            str(threads),
+        ]
+        for source in sources:
+            command.extend(["-i", str(source)])
+        command.extend(
+            [
+                "-filter_complex",
+                filter_complex,
+                "-map",
+                "[vout]",
+            ]
+        )
+        if audio:
+            command.extend(["-map", "[aout]"])
+        command.extend(
+            [
+                "-map_metadata",
+                "-1",
+                "-map_chapters",
+                "-1",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                str(quality),
+                "-profile:v",
+                "high",
+                "-pix_fmt",
+                "yuv420p",
+                "-fps_mode",
+                "cfr",
+                "-r",
+                fps,
+            ]
+        )
+        if audio:
+            command.extend(["-c:a", "aac", "-ar", "48000", "-ac", "2"])
+        else:
+            command.append("-an")
+        command.extend(
+            [
+                "-movflags",
+                "+faststart",
+                "-f",
+                "mp4",
+                "-threads",
+                str(threads),
+                "-fs",
+                str(limit),
+                str(output),
+            ]
+        )
+        return _run_process(
+            "render_edit",
+            command,
+            timeout_seconds=self.settings.media_render_timeout_seconds,
             output_limit_bytes=self.settings.media_max_tool_output_bytes,
         )

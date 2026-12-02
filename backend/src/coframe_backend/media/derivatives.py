@@ -6,7 +6,6 @@ import hashlib
 import json
 import os
 import shutil
-import stat
 from pathlib import Path
 from typing import Any
 from uuid import UUID, uuid4
@@ -16,18 +15,16 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from coframe_backend.config import Settings
-from coframe_backend.db.base import utc_now_naive
 from coframe_backend.db.models import (
     MediaAsset,
     MediaDerivative,
     MediaMetadata,
     MediaScope,
-    StorageObject,
 )
 from coframe_backend.db.session import create_session_factory
+from coframe_backend.media.access import MediaSourceResolver
 from coframe_backend.media.derivative_engine import ENGINE_VERSION, generate, require
 from coframe_backend.media.errors import MediaError
-from coframe_backend.media.manifest import import_eligibility, load_manifest
 from coframe_backend.media.service import MediaImportService
 from coframe_backend.media.storage import MediaStorage, sha256_file
 from coframe_contracts.derivative import DerivativeProfile
@@ -53,70 +50,13 @@ class DerivativeService:
         self.engine = engine
         self.sessions = create_session_factory(engine)
         self.storage = MediaStorage(settings)
+        self.source_resolver = MediaSourceResolver(settings, self.storage)
 
     def _source(self, s: Session, media_id: UUID, *, lock: bool = False) -> tuple[MediaAsset, Path]:
-        query = (
-            select(MediaAsset)
-            .join(MediaScope)
-            .where(
-                MediaAsset.id == media_id,
-                MediaScope.code == self.settings.resolved_media_scope_code,
-                MediaScope.environment == self.settings.app_env,
-            )
-        )
-        asset = s.scalar(query.with_for_update() if lock else query)
-        if asset is None:
-            raise MediaError(code="MEDIA_NOT_FOUND", message="Media not found", status_code=404)
-        require(
-            asset.status == "READY" and asset.validation_status == "FULLY_VALIDATED",
-            "SOURCE_NOT_READY",
-        )
-        self._authorize(asset)
-        obj = s.get(StorageObject, asset.storage_object_id, with_for_update=lock)
-        require(
-            obj is not None
-            and obj.state == "COMMITTED"
-            and obj.scope_id == asset.scope_id
-            and obj.sha256 == asset.sha256,
-            "SOURCE_NOT_READY",
-        )
-        assert obj is not None
-        self._safe(obj.object_key)
-        path = self.storage.resolve_object_path(obj.object_key)
-        require(
-            self.storage.verify(path, asset.sha256.hex(), asset.size_bytes),
-            "SOURCE_INTEGRITY_FAILED",
-        )
-        return asset, path
+        return self.source_resolver.resolve(s, media_id, lock=lock)
 
     def _authorize(self, asset: MediaAsset) -> None:
-        require(
-            asset.derivative_expires_at is None or asset.derivative_expires_at > utc_now_naive(),
-            "AUTHORIZATION_EXPIRED",
-        )
-        if asset.source_class == "SYNTHETIC":
-            return
-        path = self.settings.media_authorization_manifest
-        require(
-            asset.source_class == "AUTHORIZED_REAL" and path is not None,
-            "DERIVATIVE_AUTHORIZATION_REQUIRED",
-        )
-        assert path is not None
-        manifest, digest = load_manifest(path)
-        require(
-            any(
-                import_eligibility(entry)[0]
-                and entry.sample_class == "AUTHORIZED_REAL"
-                and entry.authorization.retention_policy == asset.retention_policy
-                and asset.authorization_reference
-                in (
-                    MediaImportService._authorization_reference(manifest.dataset_id, digest, entry),
-                    f"{manifest.dataset_id}@{digest[:16]}:{entry.id}",
-                )
-                for entry in manifest.assets
-            ),
-            "DERIVATIVE_AUTHORIZATION_REQUIRED",
-        )
+        self.source_resolver.authorize(asset)
 
     def _safe(self, key: str) -> Path:
         path = self.storage.root / key
@@ -132,10 +72,7 @@ class DerivativeService:
             if component.exists() or component.is_symlink():
                 require(
                     not component.is_symlink()
-                    and not (
-                        getattr(component.lstat(), "st_file_attributes", 0)
-                        & stat.FILE_ATTRIBUTE_REPARSE_POINT
-                    ),
+                    and not (getattr(component.lstat(), "st_file_attributes", 0) & 0x400),
                     "UNSAFE_STORAGE_PATH",
                 )
         return path

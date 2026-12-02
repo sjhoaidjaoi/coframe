@@ -56,7 +56,17 @@ class Settings(BaseSettings):
     media_max_tool_output_bytes: int = Field(default=16 * 1024**2, ge=1024)
     media_max_frame_samples: int = Field(default=20_000, ge=3, le=100_000)
     media_chunk_size_bytes: int = Field(default=1024**2, ge=64 * 1024)
+    media_max_edit_clips: int = Field(default=100, ge=1, le=100)
+    media_max_render_frames: int = Field(default=100_000, ge=1, le=1_000_000)
+    media_max_render_duration_us: int = Field(
+        default=30 * 60 * 1_000_000,
+        ge=1_000_000,
+        le=4 * 60 * 60 * 1_000_000,
+    )
+    media_max_plan_bytes: int = Field(default=2 * 1024**2, ge=1024)
+    media_render_timeout_seconds: int = Field(default=1800, ge=30, le=7200)
     derivative_test_api_enabled: bool = False
+    render_test_api_enabled: bool = False
     media_authorization_manifest: Path | None = None
     media_api_enabled: bool = True
     ffmpeg_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffmpeg.exe")

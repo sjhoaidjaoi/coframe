@@ -67,3 +67,9 @@ microseconds = round_half_away(ticks * time_base_num * 1_000_000 / time_base_den
 ## Phase 02.2
 
 Phase 02.2 以选中视频首个显示帧为相对零点。原始与代理保留有理数时基，整数 tick 用 ticks_to_us 转换。JPEG 选目标时刻已显示的最后一帧，代理按相对时间回到原件。逐帧容差与取样方法见 [ADR-009](../adr/009-derivative-time-and-colour.md)。
+
+## Phase 02.3
+
+剪辑计划的 `start_us/end_us` 相对所选视频流首个显示帧，区间左闭右开。输出使用全局 CFR 帧网格；片段边界按累计计划时间一次性量化，避免逐段独立取整后累加漂移。源帧选择依据真实 PTS，VFR 不使用帧号除以名义帧率。
+
+渲染结果保存请求/实际源边界、源帧号/PTS、时基、计划输出位置、实际输出帧区间和误差。正常样本全局时长目标为一个输出帧以内；请求微秒与实际帧的时间差必须保留，不能声称任意时刻都恰好存在帧。完整规则见[精确渲染文档](exact-render.md)。

@@ -10,12 +10,15 @@ class AppError(Exception):
     status_code: int
     code: str
     message: str
+    details: dict[str, object] | None = None
 
     def __post_init__(self) -> None:
         Exception.__init__(self, self.message)
 
 
-def error_payload(code: str, message: str, request_id: str | None = None) -> dict[str, object]:
+def error_payload(
+    code: str, message: str, request_id: str | None = None
+) -> dict[str, dict[str, object]]:
     return {
         "error": {
             "code": code,

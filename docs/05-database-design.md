@@ -24,6 +24,16 @@
 
 除特别说明外，领域表包含 `created_at DATETIME(6) NOT NULL`、`updated_at DATETIME(6) NOT NULL`。项目资源表还包含不可变 `project_id BINARY(16) NOT NULL`，即使可通过父表推导，也用于索引和项目隔离约束。
 
+## Phase 02.3 剪辑与渲染实体
+
+Alembic `0004_phase023` 新增：
+
+- `edit_plans`：scope、`plan_id + plan_version` 唯一、schema、规范化计划 SHA-256、文档摘要、总时长、输出 Profile 和完整计划 JSON。
+- `render_runs`：计划引用、状态、成功缓存键、输出摘要/大小/对象 Key、色彩假设、验证结果、逐片段映射摘要和实际耗时。
+- `render_clip_mappings`：渲染、顺序、稳定 clip ID、原件/哈希、请求和实际源边界、计划输出位置、实际帧区间、音频模式与完整映射 JSON。
+
+计划是不可变版本。失败渲染使用独立执行记录并释放成功缓存键，允许同一计划重试而不覆盖历史。媒体字节仍只保存在 `exports/` 文件对象中。迁移不修改既有媒体、派生、用户或 Worker 数据；降级在存在 Phase 02.3 历史时拒绝。
+
 ## 3. 物理表与逻辑实体决策
 
 候选实体大多保留为物理表，但进行以下合并/增加：

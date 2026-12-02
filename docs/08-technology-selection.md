@@ -14,6 +14,8 @@
 - 合成 H.264/HEVC、MP4/MOV、720p/1080p、CFR/VFR、无音轨、旋转和中文空格路径端到端导入通过；真实素材在负责人逐文件授权后完成导入、MySQL/API 和完整解码验收。真实 MOV/HDR/无音轨/1080p 仍按 ADR-007 保持 `NOT_COVERED`。
 - Docker未用于真实运行。
 
+Phase 02.3 未新增 Python/Android 运行时依赖，也未升级 FFmpeg 或 Android 工具链。渲染复用锁定 FFmpeg 9.1 的 `libx264`、native AAC、trim/select/fps/scale/pad、resample 与 concat 能力；实际通过真实 H.264/HEVC、CFR/VFR、旋转、720p/1080p 和 44.1/48 kHz 输入验证。
+
 ## 1. 选型原则
 
 - Python 3.12 为项目目标解释器；JDK 17、Android min API 29 为 Android 候选基线。

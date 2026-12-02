@@ -1,3 +1,8 @@
+param(
+    [ValidateSet("Phase00", "Current")]
+    [string]$Mode = "Phase00"
+)
+
 $ErrorActionPreference = "Stop"
 
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
@@ -65,7 +70,28 @@ foreach ($relativePath in $requiredFiles) {
     }
 }
 
-$markdownFiles = Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Filter "*.md"
+$markdownFiles = if ($Mode -eq "Current") {
+    $gitOptions = @("-C", $repoRoot, "-c", "core.quotepath=false")
+    $previousEncoding = [Console]::OutputEncoding
+    try {
+        [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+        $paths = & git @gitOptions ls-files --cached --others --exclude-standard -- "*.md"
+        if ($LASTEXITCODE -ne 0) {
+            throw "Could not enumerate repository Markdown files."
+        }
+    }
+    finally {
+        [Console]::OutputEncoding = $previousEncoding
+    }
+    foreach ($relativePath in ($paths | Sort-Object -Unique)) {
+        $path = Join-Path $repoRoot $relativePath
+        if (Test-Path -LiteralPath $path -PathType Leaf) {
+            Get-Item -LiteralPath $path
+        }
+    }
+} else {
+    Get-ChildItem -LiteralPath $repoRoot -Recurse -File -Filter "*.md"
+}
 $linkPattern = [regex]'\[[^\]]+\]\(([^)]+)\)'
 foreach ($file in $markdownFiles) {
     $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
@@ -112,6 +138,22 @@ if ($missingFromTrace.Count -gt 0) {
 $undefinedInTrace = $traceIds | Where-Object { $_ -notin $requirementsIds }
 if ($undefinedInTrace.Count -gt 0) {
     $failures.Add("UNDEFINED_TRACE_ID: $($undefinedInTrace -join ', ')")
+}
+
+if ($Mode -eq "Current") {
+    $baseline = & git -C $repoRoot show e219811:docs/03-requirements.md
+    if ($LASTEXITCODE -ne 0) {
+        throw "Could not read the archived formal requirements baseline."
+    }
+    $baselineIds = @($idPattern.Matches(($baseline -join "`n")) |
+        ForEach-Object Value | Sort-Object -Unique)
+    if ($baselineIds.Count -ne 118) {
+        $failures.Add("INVALID_BASELINE_COUNT: $($baselineIds.Count), expected 118")
+    }
+    $missingBaseline = @($baselineIds | Where-Object { $_ -notin $requirementsIds })
+    if ($missingBaseline.Count -gt 0) {
+        $failures.Add("FORMAL_REQUIREMENT_REMOVED: $($missingBaseline -join ', ')")
+    }
 }
 
 $officialDirectory = Join-Path $repoRoot "docs/references/official"
@@ -174,13 +216,15 @@ if ($mermaidCount -lt 12) {
     $failures.Add("INSUFFICIENT_MERMAID_DIAGRAMS: found $mermaidCount, expected at least 12")
 }
 
-$forbiddenImplementationDirectories = @("android", "backend", "algorithms", "evaluation", "contracts", "infra")
-foreach ($directory in $forbiddenImplementationDirectories) {
-    $path = Join-Path $repoRoot $directory
-    if (Test-Path -LiteralPath $path) {
-        $files = Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue
-        if ($files.Count -gt 0) {
-            $failures.Add("PHASE_BOUNDARY_VIOLATION: non-empty $directory/ exists in Phase 00")
+if ($Mode -eq "Phase00") {
+    $forbiddenImplementationDirectories = @("android", "backend", "algorithms", "evaluation", "contracts", "infra")
+    foreach ($directory in $forbiddenImplementationDirectories) {
+        $path = Join-Path $repoRoot $directory
+        if (Test-Path -LiteralPath $path) {
+            $files = Get-ChildItem -LiteralPath $path -Recurse -File -ErrorAction SilentlyContinue
+            if ($files.Count -gt 0) {
+                $failures.Add("PHASE_BOUNDARY_VIOLATION: non-empty $directory/ exists in Phase 00")
+            }
         }
     }
 }
@@ -225,7 +269,7 @@ foreach ($algorithmFile in $algorithmFiles) {
 
 $result = [ordered]@{
     checked_at_utc = (Get-Date).ToUniversalTime().ToString("o")
-    repo_root = $repoRoot
+    mode = $Mode
     required_files = $requiredFiles.Count
     markdown_files = $markdownFiles.Count
     requirement_ids = $requirementsIds.Count

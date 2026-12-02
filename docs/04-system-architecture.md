@@ -405,6 +405,14 @@ flowchart TB
 Phase 02.2 在既有模块化单体内增加同步派生应用服务，复用 `MediaToolRunner`、`MediaProbe`、`MediaValidation` 和 `MediaStorage`。缩略图/代理通过素材 ID 和 scope 进入服务，不接收 HTTP 任意路径或命令；输出经暂存、验证、摘要与原子发布后写 MySQL。HTTP 只读查询不能生成媒体，生产默认关闭。
 
 当前同步执行是 Phase 02.4 独立 Worker 的边界前置，不把长任务放入 FastAPI `BackgroundTasks`。时间映射与色彩决策见 [ADR-009](adr/009-derivative-time-and-colour.md)。
+
+## Phase 02.3 剪辑与基础渲染边界
+
+Phase 02.3 在现有模块化单体中增加四层职责：`EditPlan` 契约、独立计划验证器、统一时间线规划器、单次 filtergraph 渲染与验证服务。`RenderService` 只接收已持久化授权素材 ID，不读取客户端路径或 FFmpeg 参数；CLI 和回环 API 共用该服务。
+
+计划先对全部源帧 PTS、素材、流、授权、存储和资源检查，再在全局 CFR 帧网格上生成逐片段映射。FFmpeg 一次完成源区间解码、旋转/SAR/FIT、音频重采样/补静音和顺序拼接，输出经完整解码与采样数检查后原子发布到 `exports/`。MySQL 保存不可变计划、渲染执行和逐片段来源追踪。决策见 [ADR-010](adr/010-phase-023-single-pass-render.md)。
+
+该边界不包含完整异步 Worker、多轨/字幕/复杂转场、Android 编辑器或 StoryOpt/DeltaEdit。
 3. 取消尚未开始的渲染；运行中渲染在安全检查点停止。
 4. 事件图边和草稿引用保留最小 tombstone 以满足审计，但不得展示内容。
 5. 服务端成片按授权范围和保留政策删除/隔离；已下载到其他设备的副本无法远程保证删除。

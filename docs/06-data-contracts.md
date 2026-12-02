@@ -387,3 +387,11 @@ Phase 01 必须为契约定义 Pydantic 和 Kotlin 对应类型，并实现共�
 - `VFR_PASSTHROUGH` 输出时间策略。
 
 完整定义见 `contracts/src/coframe_contracts/derivative.py`，决策和容差见 [ADR-009](adr/009-derivative-time-and-colour.md)，操作指南见[缩略图](development/media-thumbnail-guide.md)和[代理视频](development/media-proxy-guide.md)。
+
+## Phase 02.3
+
+剪辑计划使用 `coframe.edit-plan/v1`，由 `EditPlan`、`ClipSpecification`、`SourceTimeRange` 和 `OutputProfile` 组成。计划级字段包含安全域、不可变 `plan_id/plan_version`、有序片段、输出、音频策略、整数微秒总时长和当前源授权引用。片段引用逻辑素材 ID 与精确流号，不包含服务器路径、扩展名或任意 FFmpeg 参数。
+
+验证结果使用 `coframe.edit-plan-validation/v1`，同时返回错误码、可读原因、警告、计划哈希、源/片段数量、计划时长和容量估算。渲染结果为 `coframe.render/v1`，包含输出 Profile、成功缓存键、H.264/AAC 文件摘要、完整验证、实际耗时和逐片段 `ClipRenderMapping`。映射记录请求/实际源边界、PTS、时基、全局输出帧区间、音频方式、画面变换和限制。
+
+完整定义见 `contracts/src/coframe_contracts/edit.py`，示例见[剪辑计划契约](development/edit-plan-contract.md)，渲染策略见 [ADR-010](adr/010-phase-023-single-pass-render.md)。

@@ -53,18 +53,19 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 ## 当前阶段
 
-负责人已正式验收 Phase 02.2 并授权 Phase 02.3 精确裁剪与多素材拼接研发。真实验收域共有 7 个唯一素材，完整兼容性矩阵仍为 PARTIAL。
+负责人已正式验收 Phase 02.3，并授权在独立归档后启动 Phase 02.4 异步媒体任务系统研发。真实验收域共有 7 个唯一素材，完整兼容性矩阵仍为 `PARTIAL`。
 
 截至本阶段：
 
 - Monorepo、Git、Python 3.12.16 独立环境、`uv.lock`、FastAPI 基础 API、SQLAlchemy 连接层、Alembic 首个迁移、独立 Worker 和四个算法包边界已建立。
 - Android Kotlin/Compose 工程已真实构建 Debug APK，并通过 lint 与 JVM 单元测试。
 - `/health`、`/ready`、`/api/v1/system/info` 和 Swagger 已真实启动验证；数据库不可用时 `/ready` 返回 503。
-- 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 专用账号、Alembic `0003_phase022`、Python/MySQL 回归测试、`/ready` 200 和 Worker 心跳均已验证。
+- 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 专用账号、Alembic `0004_phase023`、Python/MySQL 回归测试、`/ready` 200 和 Worker 心跳均已验证。
 - 项目级 FFmpeg/FFprobe 9.1 已固定来源、哈希、构建配置和许可证边界；合成媒体 smoke test 全部通过。
 - 真实素材包含 H.264/HEVC、MP4、横竖屏、旋转、严格 CFR/VFR、SDR、音频、3 台确认设备和 61.463 秒长视频；全部唯一视频及现有音轨完整解码通过。
 - 开发与测试媒体目录已分离并 Git 忽略。
-- 本地同步缩略图、时间点提帧与 CPU 代理视频已通过 7 个真实素材、35 个派生对象、真实 MySQL 和负责人本机播放验收，状态为 `PASS`；见 [Phase 02.2 验收报告](docs/acceptance/phase-02-2-report.md)。精确裁剪、拼接与基础 MP4 渲染正在 Phase 02.3 实施；异步媒体 Worker、Android 剪辑器和核心算法仍在后续阶段。
+- 本地同步缩略图、时间点提帧与 CPU 代理视频已通过 7 个真实素材、35 个派生对象、真实 MySQL 和负责人本机播放验收，状态为 `PASS`；见 [Phase 02.2 验收报告](docs/acceptance/phase-02-2-report.md)。
+- Phase 02.3 已实现版本化剪辑计划、精确解码裁剪、横竖屏 FIT、音轨标准化、多素材顺序拼接、H.264/AAC MP4、MySQL 来源追踪、CLI 和回环 Range API，负责人正式验收为 `PASS`。见 [Phase 02.3 验收报告](docs/acceptance/phase-02-3-report.md)。
 
 自检状态见 [Phase 02.1 验收报告](docs/acceptance/phase-02-1-report.md)。
 
@@ -79,6 +80,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_ffmpeg.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_ffmpeg.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_ffmpeg_smoke.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/import_media.ps1 list
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_docs.ps1
 ```
 
 MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.env.test` 中保存专用账号随机密码。不要在聊天或命令参数中公开密码。
@@ -116,10 +118,15 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [真实素材验收报告](docs/acceptance/phase-02-0-real-media-report.md)
 - [Phase 02.0 最终收尾报告](docs/acceptance/phase-02-0-final-review.md)
 - [Phase 02.2 验收报告](docs/acceptance/phase-02-2-report.md)
+- [Phase 02.3 验收报告](docs/acceptance/phase-02-3-report.md)
 - [ADR-006 媒体工具链](docs/adr/006-media-toolchain.md)
 - [ADR-007 阶段门禁拆分](docs/adr/007-phase-02-acceptance-gates.md)
 - [ADR-008 本地媒体域与一致性](docs/adr/008-local-media-scope-and-import-consistency.md)
 - [ADR-009 派生媒体时间与色彩](docs/adr/009-derivative-time-and-colour.md)
+- [ADR-010 单次 filtergraph 渲染](docs/adr/010-phase-023-single-pass-render.md)
+- [剪辑计划契约](docs/development/edit-plan-contract.md)
+- [精确裁剪、拼接与音画同步](docs/development/exact-render.md)
+- [本机渲染指南](docs/development/render-guide.md)
 - [研究文献](docs/references/bibliography.md)
 - [长期 Codex 指令](AGENTS.md)
 

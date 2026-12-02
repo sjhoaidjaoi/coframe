@@ -11,7 +11,7 @@
 | S5 | 风险登记与真实场景可行性 |
 | S6 | 工程、测试、部署与可复现要求 |
 
-当前实现状态：Phase 01 工程基础、Phase 02.0 媒体工具链及 Phase 02.1 导入/探测均正式通过；Phase 02.2 派生媒体已由负责人正式验收 `PASS`，见[验收报告](acceptance/phase-02-2-report.md)。Phase 02.3 精确裁剪与顺序拼接已获授权并正在实施。除 `REQ-SCOPE-001`—`006` 为 `WON'T` 外，产品业务需求不得按局部链路误标为完成。
+Phase 01 工程基础、Phase 02.0 媒体工具链及 Phase 02.1 导入/探测均正式通过。Phase 02.2 派生媒体与 Phase 02.3 精确裁剪、顺序拼接和基础 MP4 渲染均为负责人正式 `PASS`。除 `REQ-SCOPE-001`—`006` 为 `WON'T` 外，产品业务需求不得按局部链路误标为完成。见 [Phase 02.2 验收报告](acceptance/phase-02-2-report.md)和 [Phase 02.3 验收报告](acceptance/phase-02-3-report.md)。
 
 ## 1.1 赛事合规
 
@@ -189,3 +189,16 @@ Phase 02.1 未新增永久需求 ID。历史初审时，逐文件拍摄者授权
 正式产品需求、多人权限、Android 产品化保持各自阶段状态。真实 HDR/MOV/无音轨/1080p 和 Android Media3 仍为未覆盖，完整媒体矩阵保持 `PARTIAL`。
 
 负责人已于 2026-12-02 手动验收 Phase 02.2 并正式确认 `PASS`。性能证据现区分对象创建时记录的编码/验证耗时、已有缓存复用和未测量项；不能再用缓存命中耗时冒充首次生成。该阶段未新增或删除 118 个永久需求 ID。
+
+## Phase 02.3
+
+| 需求 ID | 当前状态 | Phase 02.3 证据/限制 |
+| --- | --- | --- |
+| REQ-MEDIA-002 | PARTIAL | 增加版本化剪辑计划、精确裁剪、FIT 标准化、原声标准化和顺序拼接；异步 Worker 与完整 Android Media3 仍属后续 |
+| REQ-ASSET-007, REQ-ASSET-008 | PARTIAL | 原件只读、成片独立存储、暂存/校验/原子发布和数据库一致性已验证；正式 Project 权限与撤回清理未实现 |
+| REQ-RENDER-001 | PARTIAL | 真实 720p/1080p、H.264/AAC MP4、横竖屏和多设备拼接通过；Android 完整导出及后续分享阶段仍待完成 |
+| REQ-RENDER-002 | PARTIAL | 当前同步渲染有完整输出验证、幂等和失败补偿；进度、取消、恢复和异步 Worker 仍属 Phase 02.4/后续 |
+| REQ-RENDER-004, REQ-RENDER-005, REQ-RENDER-006 | PARTIAL | 本机验证、SHA-256、解码、帧数、采样数和计划/文件一致性已实现；生产 Worker 恢复与整片分享未实现 |
+| REQ-PRIVACY-004, REQ-PRIVACY-005 | PARTIAL | 无任意路径/参数、回环 API、授权重验和路径脱敏已验证；正式集中日志/多用户权限未实现 |
+
+Phase 02.3 不新增永久需求编号。产品级 Android 剪辑器、多轨、复杂转场、核心四项算法和正式多人权限仍保持各自阶段状态。

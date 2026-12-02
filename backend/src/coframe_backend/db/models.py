@@ -298,3 +298,112 @@ class MediaDerivative(Base):
         MYSQL_DATETIME_6, default=utc_now_naive, onupdate=utc_now_naive, nullable=False
     )
     row_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+
+
+class EditPlanRecord(Base):
+    __tablename__ = "edit_plans"
+    __table_args__ = (
+        Index(
+            "uq_edit_plans_scope_plan_version", "scope_id", "plan_id", "plan_version", unique=True
+        ),
+        Index("ix_edit_plans_scope_created", "scope_id", "created_at"),
+        CheckConstraint("plan_version >= 1", name="edit_plan_version_positive"),
+        CheckConstraint("total_duration_us > 0", name="edit_plan_duration_positive"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    plan_id: Mapped[UUID] = mapped_column(UUIDBinary(), nullable=False)
+    plan_version: Mapped[int] = mapped_column(Integer, nullable=False)
+    schema_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    plan_hash: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    document_hash: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    total_duration_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    output_profile: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    plan_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    source_authorization_refs: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+
+
+class RenderRun(Base):
+    __tablename__ = "render_runs"
+    __table_args__ = (
+        Index("uq_render_runs_scope_cache", "scope_id", "cache_key", unique=True),
+        Index("ix_render_runs_plan_created", "plan_record_id", "created_at"),
+        CheckConstraint(
+            "status IN ('RUNNING','SUCCEEDED','FAILED')",
+            name="render_run_status_values",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    plan_record_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("edit_plans.id", ondelete="RESTRICT"), nullable=False
+    )
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    output_profile: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    plan_hash: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    cache_key: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    output_sha256: Mapped[bytes | None] = mapped_column(SHA256Binary())
+    output_size_bytes: Mapped[int | None] = mapped_column(BigInteger)
+    output_object_key: Mapped[str | None] = mapped_column(String(500))
+    color_status: Mapped[str] = mapped_column(String(16), nullable=False)
+    color_assumption: Mapped[str] = mapped_column(String(255), nullable=False)
+    validation_json: Mapped[dict[str, object] | None] = mapped_column(JSON)
+    mappings_json: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    timings_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False, default=dict)
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    error_summary: Mapped[str | None] = mapped_column(String(1000))
+    started_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive, onupdate=utc_now_naive
+    )
+    row_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class RenderClipMapping(Base):
+    __tablename__ = "render_clip_mappings"
+    __table_args__ = (
+        Index("uq_render_clip_mapping_order", "render_id", "ordinal", unique=True),
+        Index("ix_render_clip_mapping_asset", "original_asset_id"),
+        CheckConstraint("ordinal >= 0", name="render_mapping_order_nonnegative"),
+        CheckConstraint("output_start_frame >= 0", name="render_mapping_frame_nonnegative"),
+        CheckConstraint("output_end_frame > output_start_frame", name="render_mapping_frame_range"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    render_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("render_runs.id", ondelete="RESTRICT"), nullable=False
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False)
+    clip_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    original_asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    original_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    requested_start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    requested_end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    actual_start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    actual_end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    planned_output_start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    planned_output_end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    output_start_frame: Mapped[int] = mapped_column(Integer, nullable=False)
+    output_end_frame: Mapped[int] = mapped_column(Integer, nullable=False)
+    audio_mode: Mapped[str] = mapped_column(String(32), nullable=False)
+    mapping_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )

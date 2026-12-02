@@ -260,3 +260,21 @@ Phase 02 通过真实样例测试前，所有格式支持状态均为候选。
 主要错误码：`SOURCE_NOT_READY`、`SOURCE_INTEGRITY_FAILED`、`AUTHORIZATION_EXPIRED`、`DERIVATIVE_AUTHORIZATION_REQUIRED`、`UNSUPPORTED_DISPLAY_TRANSFORM`、`DISPLAY_ASPECT_UNREPRESENTABLE`、`THUMBNAIL_TIME_OUTSIDE_VIDEO`、`FRAME_TIMELINE_LIMIT`、`FRAME_PTS_AMBIGUOUS`、`HDR_DERIVATIVE_UNSUPPORTED`、`WIDE_GAMUT_PREVIEW_UNSUPPORTED`、`AUDIO_LAYOUT_UNSUPPORTED`、`DERIVATIVE_TIMEOUT`、`PROXY_FRAME_COUNT_MISMATCH`、`PROXY_PTS_DRIFT`、`PROXY_AUDIO_DRIFT`、`DERIVATIVE_INTEGRITY_FAILED`。
 
 缩略图和代理的精确规则、权限及 Range 查询见[缩略图指南](development/media-thumbnail-guide.md)、[代理指南](development/media-proxy-guide.md)和 [ADR-009](adr/009-derivative-time-and-colour.md)。裁剪、拼接、导出、异步 Worker 和语义关键帧仍不在本阶段。
+
+## Phase 02.3
+
+正式剪辑流程：
+
+```text
+EditPlan JSON
+  -> schema/路径/资源大小校验
+  -> 同 scope 原件、授权、文件哈希、流与真实显示 PTS 检查
+  -> 全局 CFR 帧网格与逐片段映射
+  -> 暂存 filtergraph：解码选帧、旋转/SAR/FIT、音轨标准化/补静音、顺序拼接
+  -> H.264/AAC MP4
+  -> FFprobe + 视频/音频完整解码 + 帧数/画布/采样数/时长检查
+  -> 原子发布 exports/
+  -> MySQL 计划、渲染记录与片段映射
+```
+
+正式成片始终读取原件，不使用 Proxy 360。阶段实现单主视频轨道、基础原声、硬切换和 FIT；同步 CLI 与只读本机 API 共用服务。精确时间策略、音视频边界和性能限制见[精确渲染文档](development/exact-render.md)和[渲染指南](development/render-guide.md)。

@@ -173,6 +173,8 @@ Phase 02.1 导入器在读取文件内容前检查授权 manifest。`AUTHORIZED_
 
 Phase 02.2 的缩略图与代理沿用同一原则：生成、缓存命中和 HTTP 读取都重新检查当前 media scope、原件状态、授权 manifest 引用和可选 UTC 截止时间。到期、撤回或授权引用失配时停止新读取/生成。派生对象不使用可猜测的原始文件名，不向 API 返回物理 Key；本机媒体读取在 production 默认关闭，只接受回环客户端。代理和缩略图同为私人派生媒体，不能提交 Git、发送外部模型或承诺远程删除已下载副本。
 
+Phase 02.3 成片属于私人派生媒体：计划验证、渲染、缓存命中、结果/映射查询和 content Range 读取均重新检查当前源授权。成片只存放在 Git 忽略的 `exports/`，API 不返回绝对路径或对象 Key，生产环境关闭本机媒体 API。真实成片不在证据归档中分发；负责人验收后按规定保留。无外部模型或第三方媒体处理。
+
 ### 依赖记录字段
 
 `name`、`version`、`source URL`、`license SPDX/原文`、`copyright`、`linkage`、`modified`、`distribution scope`、`NOTICE obligation`、`model/data terms`、`reviewer/date`、`decision`。

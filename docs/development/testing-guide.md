@@ -65,6 +65,31 @@ powershell -NoProfile -ExecutionPolicy Bypass `
 
 工具只处理 manifest 中明确授权的文件，验证锁定工具哈希，读取 PTS/DTS/帧间隔并执行视频/音频完整解码。输出不得位于真实媒体根内，已存在的输出文件不会被覆盖。
 
+## Phase 02.1 媒体导入
+
+先确认 `.env.test` 的测试数据库与独立测试媒体根，然后执行：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\run_backend_tests.ps1 -Integration
+```
+
+导入必须通过授权 manifest：
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass `
+  -File scripts\import_media.ps1 import-batch `
+  --media-root "<authorized-media-root>" `
+  --manifest "<manifest.json>" `
+  --output ".tools\media-import-result.json"
+```
+
+只读 API 仅在回环开发环境启用：
+
+- `GET /api/v1/media?limit=50&offset=0`
+- `GET /api/v1/media/{media_id}`
+
+当前自动化基线为 89 passed、0 failed、0 skipped，包含真实 MySQL 迁移、幂等/并发导入、事务回滚、API、CLI 和媒体边界测试。拍摄者授权未知的真实素材必须在读取前排除。
+
 ## 汇总检查
 
 ```powershell

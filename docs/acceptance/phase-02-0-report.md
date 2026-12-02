@@ -7,12 +7,14 @@ PHASE_01_STATUS=PASS
 TOOLCHAIN_STATUS=PASS
 AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
-PHASE_02_0_STATUS=PASS_CANDIDATE
-PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+PHASE_02_0_STATUS=PASS
+PHASE_02_1_GATE=AUTHORIZED
 REMOTE_CI_STATUS=NOT_RUN
 ```
 
-Phase 02.0 的 Windows 媒体工具链已被独立审核确认 PASS。负责人随后确认三台独立手机、A/B 原始文件、参与同意和内部研发授权，并补充长视频。最终审计覆盖 9 个物理文件、7 个唯一文件。授权真实素材基础门禁已满足，完整矩阵仍为 `PARTIAL`。建议状态为 `PASS_CANDIDATE`，Phase 02.1 为 `READY_FOR_OWNER_APPROVAL`，不会自动启动。
+Phase 02.0 的 Windows 媒体工具链已被独立审核确认 PASS。项目负责人已发送 Phase 02.1 正式研发指令，正式批准 Phase 02.0 验收结束并授权进入 Phase 02.1。负责人同时确认内部研发用途和保留期限；拍摄者授权不明确的素材在 Phase 02.1 中必须逐文件排除。
+
+> 本报告中的真实素材基础 PASS 是 Phase 02.0 历史只读审计结论。Phase 02.1 对正式导入采用更严格的逐文件拍摄者授权门禁；当前真实导入状态以 [Phase 02.1 验收报告](phase-02-1-report.md)为准。
 
 本轮未实现正式媒体 runner、素材 API、上传、ORM 媒体任务、Worker 媒体任务、裁剪/拼接业务、完整剪辑器或任何 Phase 02.1 功能。
 
@@ -584,10 +586,10 @@ REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
 - 已获参与同意；
 - 已获内部研发及测试授权；
 - 不允许公开、上传外部服务或提交 Git；
-- 保留期限仍为 `UNKNOWN`；
-- 拍摄者授权、公开显示和公开数据集分发没有单独确认。
+- 保留期限为项目研发及竞赛结束后 30 天，授权撤回时提前停止；
+- 拍摄者授权未逐文件明确，未知素材必须排除；公开显示和公开数据集分发未授权。
 
-“1080p 原始长视频”补充说明与实际文件不符：新增长视频 FFprobe 实际为 1280×720。此差异已如实登记，1080p 仍为 `NOT_COVERED`。
+负责人已确认接受新增长视频 FFprobe 实际为 1280×720，不要求重新采集；1080p 仍为 `NOT_COVERED`。
 
 仍缺少：
 

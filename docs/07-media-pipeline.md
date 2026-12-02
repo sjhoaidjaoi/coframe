@@ -4,7 +4,7 @@
 
 服务端媒体引擎必须把真实手机文件安全、可恢复地转换为可分析代理、可编辑时间线和可播放 MP4。Phase 00 只设计流程；Phase 02 才实现和验证真实素材处理。
 
-当前 Phase 02.0 工具状态：Windows 项目级 FFmpeg/FFprobe 9.1 与合成 smoke test 已通过；正式媒体业务尚未实现。负责人已提供三台确认设备的 7 个唯一真实视频并完成完整解码，授权真实媒体基础为 PASS，完整矩阵仍为 `PARTIAL`，详见[真实素材验收](acceptance/phase-02-0-real-media-report.md)和[Phase 02 前置调查](development/phase-02-readiness.md)。
+当前 Phase 02.1 已实现授权 manifest 导入、安全本地存储、FFprobe 探测、全流解码验证、MySQL 元数据和只读 API/CLI。真实素材导入因逐文件拍摄者授权尚未明确而阻断；合成素材端到端导入与后续边界测试已通过。详见 [Phase 02.1 验收报告](acceptance/phase-02-1-report.md)。
 
 非目标：
 
@@ -218,3 +218,27 @@ Windows 开发环境当前使用 Gyan.dev FFmpeg 9.1 GPLv3 静态构建，只允
 | 多分辨率/比例 | FIT/CROP/PAD、转场、拼接 |
 
 Phase 02 通过真实样例测试前，所有格式支持状态均为候选。
+
+## 16. Phase 02.1 已实现边界
+
+已实现：
+
+- manifest 授权门禁与排除记录；
+- 项目级 scope、内容寻址物理对象、逻辑素材和导入运行记录；
+- 流式复制、SHA-256、临时文件、原子硬链接、大小/配额/最低磁盘检查；
+- 锁定 FFprobe/FFmpeg 的数组式进程调用、超时、输出上限和进程树清理；
+- MP4/MOV 品牌识别、视频/音频流解析、Rotation、CFR/VFR、HDR 状态；
+- 视频及所有现有音轨完整解码；
+- 幂等导入、并发锁、数据库事务失败和只读一致性检查；
+- Windows PowerShell 5.1 CLI 包装和本机只读 API。
+
+尚未实现：
+
+- 缩略图、代理、裁剪、拼接和导出；
+- HTTP 上传；
+- Worker 媒体任务租约；
+- 正式用户/项目权限；
+- HDR 转换；
+- 自动孤儿回收。
+
+上述未实现项不得被解释为本阶段失败后绕过，也不得提前进入 Phase 02.2。

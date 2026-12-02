@@ -19,6 +19,7 @@ from coframe_backend.api.system import router as system_router
 from coframe_backend.config import Settings, get_settings
 from coframe_backend.errors import AppError, error_payload
 from coframe_backend.logging_config import configure_logging
+from coframe_backend.media.api import router as media_router
 from coframe_backend.middleware import RequestContextMiddleware, request_id_context
 
 logger = logging.getLogger("coframe.app")
@@ -44,7 +45,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app = FastAPI(
         title="同幕 CoFrame API",
         version=APP_VERSION,
-        description="Phase 01 engineering foundation. Business modules are not implemented.",
+        description="Phase 02.1 local media import and probe foundation.",
         lifespan=lifespan,
     )
     app.add_middleware(RequestContextMiddleware)
@@ -91,6 +92,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
 
     app.include_router(health_router)
     app.include_router(system_router)
+    app.include_router(media_router)
     return app
 
 

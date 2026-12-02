@@ -53,9 +53,7 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 ## 当前阶段
 
-当前为 **Phase 02.0：媒体工具及环境准备**。Phase 00/V1.1 与 Phase 01 均已通过项目负责人正式验收。
-
-Phase 02.0 工具链已被独立审核确认 PASS。负责人已确认三台独立手机、内部研发/测试授权和参与同意；真实媒体为 9 个物理文件、7 个唯一文件，全部视频和现有音轨完整解码。授权基础门禁 PASS，完整矩阵仍为 PARTIAL，Phase 02.1 状态为 `READY_FOR_OWNER_APPROVAL`，不会自动启动。
+负责人已正式验收 Phase 02.1 并授权 Phase 02.2 缩略图与代理视频研发。真实验收域共有 7 个唯一素材，完整兼容性矩阵仍为 PARTIAL。
 
 截至本阶段：
 
@@ -66,9 +64,9 @@ Phase 02.0 工具链已被独立审核确认 PASS。负责人已确认三台独�
 - 项目级 FFmpeg/FFprobe 9.1 已固定来源、哈希、构建配置和许可证边界；合成媒体 smoke test 全部通过。
 - 真实素材包含 H.264/HEVC、MP4、横竖屏、旋转、严格 CFR/VFR、SDR、音频、3 台确认设备和 61.463 秒长视频；全部唯一视频及现有音轨完整解码通过。
 - 开发与测试媒体目录已分离并 Git 忽略。
-- 核心算法、正式媒体 runner、媒体 API/Worker 任务和正式业务功能仍未实现。
+- 核心算法、缩略图、代理、裁剪、拼接、媒体 Worker 任务和多人权限仍未实现。
 
-自检状态见[Phase 01 验收报告](docs/acceptance/phase-01-report.md)、[Phase 02.0 验收报告](docs/acceptance/phase-02-0-report.md)、[真实素材验收报告](docs/acceptance/phase-02-0-real-media-report.md)和[最终收尾报告](docs/acceptance/phase-02-0-final-review.md)。
+自检状态见 [Phase 02.1 验收报告](docs/acceptance/phase-02-1-report.md)。
 
 ## 快速启动
 
@@ -80,6 +78,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build_android.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup_ffmpeg.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_ffmpeg.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_ffmpeg_smoke.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/import_media.ps1 list
 ```
 
 MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.env.test` 中保存专用账号随机密码。不要在聊天或命令参数中公开密码。
@@ -107,11 +106,15 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [FFmpeg 安装与验证](docs/development/ffmpeg-setup.md)
 - [真实媒体测试素材](docs/development/media-test-materials.md)
 - [媒体审计工具](scripts/media_audit/README.md)
+- [媒体导入手册](docs/development/media-import-guide.md)
+- [媒体探测规则](docs/development/media-probe-guide.md)
+- [媒体时间模型](docs/development/media-time-model.md)
 - [Phase 02 前置调查](docs/development/phase-02-readiness.md)
 - [真实素材验收报告](docs/acceptance/phase-02-0-real-media-report.md)
 - [Phase 02.0 最终收尾报告](docs/acceptance/phase-02-0-final-review.md)
 - [ADR-006 媒体工具链](docs/adr/006-media-toolchain.md)
 - [ADR-007 阶段门禁拆分](docs/adr/007-phase-02-acceptance-gates.md)
+- [ADR-008 本地媒体域与一致性](docs/adr/008-local-media-scope-and-import-consistency.md)
 - [研究文献](docs/references/bibliography.md)
 - [长期 Codex 指令](AGENTS.md)
 

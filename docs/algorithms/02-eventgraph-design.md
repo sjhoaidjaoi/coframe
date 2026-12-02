@@ -240,6 +240,7 @@ class Node:
     target_id: UUID | None
     evidence_version: str
 
+
 @dataclass(frozen=True)
 class Edge:
     source: UUID
@@ -248,6 +249,7 @@ class Edge:
     score_raw: float
     confidence: float | None
     evidence_ids: tuple[UUID, ...]
+
 
 @dataclass(frozen=True)
 class EventGraphSnapshot:

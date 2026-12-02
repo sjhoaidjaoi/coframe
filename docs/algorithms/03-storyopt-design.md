@@ -306,6 +306,7 @@ class Candidate:
     duplicate_group: str | None
     authorization_version: int
 
+
 @dataclass(frozen=True)
 class PlanningSnapshot:
     candidates: tuple[Candidate, ...]

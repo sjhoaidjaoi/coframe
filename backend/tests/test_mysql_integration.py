@@ -121,10 +121,7 @@ def test_worker_writes_real_heartbeat(migrated_engine: object) -> None:
     assert worker.run(cycles=1) == 0
     with engine.connect() as connection:  # type: ignore[attr-defined]
         row = connection.execute(
-            text(
-                "SELECT status, app_version FROM worker_heartbeats "
-                "WHERE worker_id = :worker_id"
-            ),
+            text("SELECT status, app_version FROM worker_heartbeats WHERE worker_id = :worker_id"),
             {"worker_id": worker.worker_id},
         ).one()
     assert row.status == "IDLE"

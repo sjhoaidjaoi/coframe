@@ -231,6 +231,7 @@ class TimelineElement:
     dependency_ids: tuple[UUID, ...]
     lock_mask: int
 
+
 @dataclass(frozen=True)
 class EditRequest:
     base_version_id: UUID
@@ -238,6 +239,7 @@ class EditRequest:
     operation: EditKind
     desired_refs: tuple[UUID, ...]
     idempotency_key: str
+
 
 @dataclass(frozen=True)
 class ImpactResult:

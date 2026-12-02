@@ -11,6 +11,9 @@ class AppError(Exception):
     code: str
     message: str
 
+    def __post_init__(self) -> None:
+        Exception.__init__(self, self.message)
+
 
 def error_payload(code: str, message: str, request_id: str | None = None) -> dict[str, object]:
     return {

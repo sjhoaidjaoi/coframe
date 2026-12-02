@@ -29,3 +29,29 @@ class UUIDBinary(TypeDecorator[UUID]):
         if value is None:
             return None
         return UUID(bytes=bytes(value))
+
+
+class SHA256Binary(TypeDecorator[bytes]):
+    """Store a 32-byte SHA-256 digest."""
+
+    impl = LargeBinary
+    cache_ok = True
+
+    def __init__(self) -> None:
+        super().__init__(length=32)
+
+    def process_bind_param(self, value: Any, dialect: Dialect) -> bytes | None:
+        if value is None:
+            return None
+        digest = value if isinstance(value, bytes) else bytes.fromhex(str(value))
+        if len(digest) != 32:
+            raise ValueError("SHA-256 digest must contain exactly 32 bytes")
+        return digest
+
+    def process_result_value(self, value: Any, dialect: Dialect) -> bytes | None:
+        if value is None:
+            return None
+        digest = bytes(value)
+        if len(digest) != 32:
+            raise ValueError("Stored SHA-256 digest has invalid length")
+        return digest

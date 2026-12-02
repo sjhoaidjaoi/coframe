@@ -10,7 +10,7 @@ from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 
 class ConfigurationError(RuntimeError):
@@ -47,6 +47,16 @@ class Settings(BaseSettings):
     media_test_root: Path = Path("./media_data_test")
     media_quota_gib: int = Field(default=20, ge=1)
     media_min_free_gib: int = Field(default=10, ge=1)
+    media_scope_code: str = ""
+    media_retention_policy: str = "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION"
+    media_max_file_bytes: int = Field(default=2 * 1024**3, ge=1)
+    media_max_duration_us: int = Field(default=4 * 60 * 60 * 1_000_000, ge=1)
+    media_probe_timeout_seconds: int = Field(default=30, ge=1, le=300)
+    media_decode_timeout_seconds: int = Field(default=300, ge=1, le=3600)
+    media_max_tool_output_bytes: int = Field(default=16 * 1024**2, ge=1024)
+    media_max_frame_samples: int = Field(default=20_000, ge=3, le=100_000)
+    media_chunk_size_bytes: int = Field(default=1024**2, ge=64 * 1024)
+    media_api_enabled: bool = True
     ffmpeg_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffmpeg.exe")
     ffprobe_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffprobe.exe")
     worker_id: str = ""
@@ -75,7 +85,7 @@ class Settings(BaseSettings):
     def resolve_project_path(cls, value: Path) -> Path:
         """Resolve relative operational paths against the repository root."""
 
-        return value.resolve() if value.is_absolute() else (_REPO_ROOT / value).resolve()
+        return value.resolve() if value.is_absolute() else (PROJECT_ROOT / value).resolve()
 
     @property
     def database_url(self) -> URL:
@@ -102,6 +112,13 @@ class Settings(BaseSettings):
         """Use a physically separate media root for the test database environment."""
 
         return self.media_test_root if self.app_env == "test" else self.media_root
+
+    @property
+    def resolved_media_scope_code(self) -> str:
+        """Return the restricted local media namespace for the current environment."""
+
+        configured = self.media_scope_code.strip()
+        return configured or f"local-{self.app_env}"
 
 
 @lru_cache(maxsize=1)

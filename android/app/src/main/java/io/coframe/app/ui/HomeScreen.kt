@@ -66,7 +66,7 @@ fun HomeContent(
                 color = Color(0xFF6B5D4F),
             )
             Text(
-                text = "Phase 02.0 · 媒体工具准备",
+                text = "Phase 02.1 · 媒体导入与探测",
                 style = MaterialTheme.typography.labelLarge,
             )
 

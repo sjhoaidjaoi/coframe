@@ -315,6 +315,40 @@ canonical 时间线区间统一为左闭右开 `[start_us,end_us)`。源媒体�
 {"id":"019b...x01","name":"coalign-audio-baseline-e1","algorithm":{"name":"coalign","version":"audio-baseline-v1"},"dataset_version":"pilot-v1","random_seed":20261130,"status":"COMPLETED","metrics":[{"name":"offset_mae_ms","value":183.2,"sample_count":12,"aggregation":"mean"}]}
 ```
 
+### 4.21 `MediaProbeResult`（Phase 02.1 已实现）
+
+Schema：`coframe.media-probe/v1`。
+
+文件级字段：SHA-256、大小、MP4/MOV、品牌、duration/start time 微秒、流数量、探测时间和版本。
+
+视频流字段：stream index、attached picture、codec/profile、编码/显示尺寸、SAR/DAR、rotation/Display Matrix、pixel format/bit depth、平均/名义帧率、time_base、起始 PTS/时间、duration、帧数、首末 packet 原始 PTS/DTS tick 及其微秒值、色彩/HDR 和 cadence 摘要。
+
+音频流字段：stream index、codec、采样率、声道、channel layout、time_base、起始 PTS/时间和时长。
+
+规则：
+
+- 缺失值使用 `null` 或明确 `UNKNOWN`；
+- MP4/MOV 由品牌而不是扩展名决定；
+- 普通视频选择第一个非 attached-pic 流；
+- 无音轨合法；
+- cadence 使用实际 frame PTS；
+- HDR 由 transfer/primaries 及色彩信息判断；
+- 超过 frame sample 上限时 cadence 为 `UNKNOWN`。
+
+### 4.22 `MediaAssetSummary` / `MediaAssetDetail`（Phase 02.1 已实现）
+
+Schema：`coframe.media-api/v1`。
+
+列表只返回素材 ID、VIDEO、来源类别、READY/QUARANTINED、验证状态、SHA-256、大小、容器和创建时间。详情额外返回完整的 `MediaProbeResult` 与 `MediaValidationResult`。不返回存储 Key、服务器绝对路径、私人原始标签或下载地址。
+
+### 4.23 媒体时间转换（Phase 02.1 已实现）
+
+- 原始 tick 与 time_base 均为整数；
+- 转换到微秒时使用 half-away-from-zero 一次舍入；
+- 非法分母、非有限值、int64 溢出明确失败；
+- 负 DTS 合法保留；
+- 不使用 `frame_index / fps` 作为 VFR 时间来源。
+
 ## 5. Schema 兼容与验证
 
 | 变化 | 版本策略 | 要求 |

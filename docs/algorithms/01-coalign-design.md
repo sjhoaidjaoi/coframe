@@ -307,6 +307,7 @@ class AnchorEvidence:
     support_count: int
     producer_version: str
 
+
 @dataclass
 class PairObservation:
     asset_i: AssetId
@@ -315,6 +316,7 @@ class PairObservation:
     uncertainty_us: int | None
     evidence: list[AnchorEvidence]
     status: SyncStatus
+
 
 @dataclass
 class ConstraintGraph:

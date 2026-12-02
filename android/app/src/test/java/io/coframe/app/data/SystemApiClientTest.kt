@@ -16,7 +16,7 @@ class SystemApiClientTest {
             {
               "project_name":"同幕 CoFrame",
               "application_version":"0.1.0",
-              "phase":"Phase 02.0",
+              "phase":"Phase 02.1",
               "api_version":"v1",
               "contract_version":"coframe.contracts/v1"
             }
@@ -27,7 +27,7 @@ class SystemApiClientTest {
         assertEquals("available", ready.database)
         assertEquals("8.0.46", ready.databaseVersion)
         assertEquals("v1", info.apiVersion)
-        assertEquals("Phase 02.0", info.phase)
+        assertEquals("Phase 02.1", info.phase)
     }
 
     @Test

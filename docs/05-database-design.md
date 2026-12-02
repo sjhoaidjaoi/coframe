@@ -3,7 +3,7 @@
 ## 1. 设计状态
 
 - Phase 00 仅完成逻辑设计，不创建数据库、业务表或 Alembic 迁移。
-- 正式服务端唯一主数据库为 MySQL 8.x；Phase 01 使用 MySQL 8.4 LTS 候选。当前开发机已安装 MySQL 8.0.46，仅作为环境事实，不代表 Phase 01 连接通过。
+- 正式服务端唯一主数据库为 MySQL 8.x。Phase 01 已在真实 MySQL 8.0.46 上验证；MySQL 8.4 LTS 仍是升级/部署候选。
 - Android 的 Room/SQLite 只保存本地缓存与离线草稿，不能替代服务端数据库。
 - 媒体大文件保存在存储对象中；MySQL 保存 `storage_objects.object_key`、哈希、大小和生命周期。
 
@@ -392,3 +392,44 @@ PK `(project_id,user_id)`；`role VARCHAR(20)` 为 `OWNER/EDITOR/CONTRIBUTOR/VIE
 4. 大表改列、加非空索引先评估锁与回填，使用 expand/migrate/contract。
 5. 不自动删除审计/授权历史；删除必须人工审查。
 6. 迁移失败停止发布，修复脚本新增迁移，不修改已发布迁移历史。
+
+## 16. Phase 02.1 实际媒体模型
+
+Phase 02.1 迁移 `0002_phase021` 在不修改 `users`、`worker_heartbeats` 和 `0001_phase01` 的前提下新增：
+
+### `media_scopes`
+
+受限本地媒体域。`id BINARY(16) PK`、`code VARCHAR(64) UNIQUE`、`environment(development/test)`、UTC 时间戳。它不是用户/项目模型；Phase 08 必须通过新迁移进入正式项目权限。
+
+### `storage_objects`
+
+物理对象：scope、LOCAL provider、服务端生成 object key、content type、大小、SHA-256、ORIGINAL kind、COMMITTED 状态和时间。唯一索引：
+
+- `(scope_id, object_key)`；
+- `(scope_id, sha256, kind)`。
+
+### `media_assets`
+
+逻辑素材：scope、storage object、VIDEO kind、来源类别 `AUTHORIZED_REAL/SYNTHETIC/DERIVED`、READY/QUARANTINED、完整性状态、SHA-256、大小、容器、脱敏显示名、授权引用、保留策略、元数据版本、错误码、乐观锁版本和时间。唯一 `(scope_id, sha256, kind)` 使同一内容重复导入返回既有素材。
+
+### `media_metadata`
+
+一对一探测摘要：容器时长、流数量、所选视频索引、编码尺寸、显示尺寸、旋转、平均/名义帧率有理数、time_base、PTS、像素/色彩/HDR、cadence、主音频属性、完整 `metadata_json`、`validation_json` 和探测版本。帧级时间戳只保留分析摘要，不逐帧写 MySQL。
+
+### `media_import_runs`
+
+每次授权判断或导入尝试的状态、来源类别、安全显示名、可选大小/SHA-256、授权引用、保留策略、错误码/摘要、耗时 JSON 和时间。状态：
+
+```text
+STARTED/STAGED/PROBED/VALIDATED/COMMITTED/DUPLICATE/FAILED/EXCLUDED
+```
+
+### 一致性与并发
+
+- 同一 scope 使用 MySQL `GET_LOCK` 串行化容量判断和重复导入；
+- 源文件先进入 `temp/` 并流式计算 SHA-256；
+- 完整写入、fsync、FFprobe、全量解码后才提交内容寻址文件；
+- 文件通过硬链接原子创建，已存在时先校验；
+- MySQL 事务写入 object、asset、metadata；
+- 文件系统提交后 MySQL 失败时保留可检测 orphan，不在本轮自动删除；
+- 只读一致性工具检查缺失对象、无效哈希和孤立文件。

@@ -27,6 +27,9 @@ def test_settings_loads_explicit_values() -> None:
     assert settings.media_root.is_absolute()
     assert settings.media_test_root.is_absolute()
     assert settings.environment_media_root == settings.media_test_root
+    assert settings.resolved_media_scope_code == "local-test"
+    assert settings.media_retention_policy == "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION"
+    assert settings.media_api_enabled is True
 
 
 def test_media_and_tool_paths_are_independent_of_working_directory() -> None:

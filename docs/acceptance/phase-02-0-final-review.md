@@ -6,12 +6,14 @@
 TOOLCHAIN_STATUS=PASS
 AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
-PHASE_02_0_STATUS=PASS_CANDIDATE
-PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+PHASE_02_0_STATUS=PASS
+PHASE_02_1_GATE=AUTHORIZED
 REMOTE_CI_STATUS=NOT_RUN
 ```
 
-该状态表示 Phase 02.0 已具备交由项目负责人正式验收的条件，并允许负责人在正式验收后批准 Phase 02.1。它不是 Phase 02.0 正式 PASS，也不是自动进入 Phase 02.1。
+项目负责人发送 Phase 02.1 正式研发指令，已正式批准 Phase 02.0 验收结束并授权进入 Phase 02.1。该归档不把 Phase 02.1 的建议验收结果预设为 PASS。
+
+> 本报告保留 Phase 02.0 历史只读媒体审计状态。Phase 02.1 正式导入使用逐文件授权 manifest；当前真实导入状态以 [Phase 02.1 验收报告](phase-02-1-report.md)为准。
 
 ## 2. 本轮确认的授权与来源
 
@@ -19,12 +21,12 @@ REMOTE_CI_STATUS=NOT_RUN
 | --- | --- | --- |
 | 设备映射 | 三台独立物理手机，对应匿名目录 A/B/C | CONFIRMED |
 | A/B 文件来源 | 负责人确认原始文件 | CONFIRMED |
-| 拍摄者授权 | 未在补充信息中单独声明 | UNKNOWN |
+| 拍摄者授权 | 未逐文件明确，未知素材必须排除 | PARTIAL / PER-ASSET REQUIRED |
 | 参与者同意 | 已获得内部测试同意 | GRANTED |
 | 内部研发使用 | 已获得内部研发及测试授权 | GRANTED |
 | 公开展示 | 未授权；明确要求不擅自公开 | NOT_GRANTED_IN_THIS_RECORD |
 | 公开数据集分发 | 未授权；明确要求不上传外部服务、不提交 Git | NOT_GRANTED_IN_THIS_RECORD |
-| 保留期限 | 待确认 | UNKNOWN |
+| 保留期限 | 项目研发及竞赛结束后 30 天，授权撤回时提前停止 | CONFIRMED |
 
 本阶段只依赖合法的内部研发与测试使用范围。没有把内部授权扩大为公开展示或公开数据集授权。
 
@@ -88,7 +90,7 @@ C:\Users\wangiii\Desktop\coframe-test-media
 
 ### 1080p 差异
 
-负责人说明已准备“1080p 原始长视频”，但本轮新增长视频经 FFprobe 和实际解码确认是 **1280×720**。本报告按实际文件记录，不把 1080p 标记为已覆盖。若该文件本应为 1920×1080，可能是导出设置、转码或提交文件不匹配，需负责人确认。
+负责人已确认接受新增长视频实际为 **1280×720**，不要求重新采集。本报告按实际文件记录，不把 1080p 标记为已覆盖。
 
 该差异不阻断 Phase 02.1 的基础导入验证，但 1080p 场景继续留在 Phase 02.4 完整媒体引擎验收中。
 
@@ -156,7 +158,7 @@ C:\Users\wangiii\Desktop\coframe-test-media
 | FFmpeg 仅内研 | GPLv3 限制及不公开分发已记录 | PASS |
 | 验收/授权记录 | 本报告和 manifest 可审计；正式阶段确认待负责人 | READY |
 
-结论：`PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL`。
+结论：Phase 02.0 已正式 PASS，Phase 02.1 已获准启动。Phase 02.1 内的真实素材授权门禁另行按 manifest 逐文件执行。
 
 ### 后续阶段必做
 
@@ -245,8 +247,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tests\test_powershel
 
 ## 10. 风险与限制
 
-- 拍摄者授权未单独声明，保持 `UNKNOWN`；
-- 保留期限未确认；
+- 拍摄者授权未逐文件明确，Phase 02.1 必须排除；
+- 保留期限已确认为研发及竞赛结束后 30 天或撤回时提前停止；
 - C 与 extra 原始状态为 `UNKNOWN`；只有 A/B 由负责人明确确认原始；
 - 新增长视频实际为 720p，不是 1080p；
 - MOV、HDR、无音轨和不同编码分辨率仍未覆盖；
@@ -269,4 +271,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\tests\test_powershel
 
 Phase 02.0 建议状态为 **`PASS_CANDIDATE`**。
 
-真实媒体基础门禁已经满足，Phase 02.1 建议状态为 **`READY_FOR_OWNER_APPROVAL`**。项目负责人正式确认后才能启动 Phase 02.1；本轮到此停止。
+项目负责人已正式批准 Phase 02.0 PASS 并授权进入 Phase 02.1。Phase 02.1 的逐文件拍摄者授权门禁另行执行。

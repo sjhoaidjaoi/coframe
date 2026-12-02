@@ -8,9 +8,10 @@
 | --- | --- |
 | Phase 01 正式验收 | PASS；项目负责人已书面确认 |
 | Phase 02.0 媒体工具链 | PASS，独立审核已确认 |
-| 授权真实媒体基础 | PASS，7 个唯一文件完整解码 |
+| 授权真实媒体基础 | BLOCKED，拍摄者授权尚未逐文件明确 |
 | 完整真实媒体兼容矩阵 | PARTIAL |
-| Phase 02.1 正式媒体业务开发 | READY_FOR_OWNER_APPROVAL，未获启动授权 |
+| Phase 02.1 媒体导入/探测引擎 | IMPLEMENTED，合成端到端通过 |
+| Phase 02.1 真实素材正式导入 | BLOCKED |
 | Windows FFmpeg/FFprobe | PASS |
 | Linux/Docker 媒体工具 | NOT_RUN |
 
@@ -108,7 +109,7 @@ Phase 02.1 获批后只允许实现：
 ## 8. 建议开发顺序
 
 1. 负责人验收 Phase 02.0 和工具锁。
-2. 补齐后续阶段真实素材，并确认保留期限。
+2. 明确逐文件拍摄者授权；授权不明确文件在读取前排除。
 3. 完成剩余真实媒体兼容矩阵和资源基线。
 4. 实现严格 FFmpeg/FFprobe 进程适配器。
 5. 实现媒体存储暂存/校验/原子提交。
@@ -130,9 +131,10 @@ Phase 02.1 获批后只允许实现：
 ```text
 PHASE_01_STATUS=PASS
 TOOLCHAIN_STATUS=PASS
-AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
+PHASE_02_1_ENGINEERING_STATUS=PASS
+AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=BLOCKED
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
-PHASE_02_0_STATUS=PASS_CANDIDATE
-PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+PHASE_02_0_STATUS=PASS
+PHASE_02_1_STATUS=BLOCKED
 REMOTE_CI_STATUS=NOT_RUN
 ```

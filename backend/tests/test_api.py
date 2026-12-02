@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import pytest
 from fastapi.testclient import TestClient
 from pydantic import SecretStr
 from sqlalchemy.exc import OperationalError
+from starlette.requests import Request
 
 from coframe_backend.config import Settings
 from coframe_backend.main import create_app
+from coframe_backend.media.api import _local_engine
+from coframe_backend.media.errors import MediaError
 
 
 def _settings(*, password: str | None = None) -> Settings:
@@ -62,7 +66,7 @@ def test_system_info_is_safe_and_versioned() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["project_name"] == "同幕 CoFrame"
-    assert body["phase"] == "Phase 02.0"
+    assert body["phase"] == "Phase 02.1"
     assert body["api_version"] == "v1"
     assert body["contract_version"] == "coframe.contracts/v1"
     assert "path" not in response.text.lower()
@@ -75,3 +79,44 @@ def test_cors_uses_explicit_configured_origin() -> None:
         response = client.get("/health", headers={"Origin": "http://localhost:3000"})
 
     assert response.headers["access-control-allow-origin"] == "http://localhost:3000"
+
+
+def test_media_api_is_disabled_in_production() -> None:
+    settings = _settings().model_copy(update={"app_env": "production"})
+    app = create_app(settings)
+    with TestClient(app) as client:
+        response = client.get("/api/v1/media")
+
+    assert response.status_code == 403
+    assert response.json()["error"]["code"] == "MEDIA_API_DISABLED"
+
+
+def test_media_api_reports_missing_database_configuration() -> None:
+    app = create_app(_settings())
+    with TestClient(app) as client:
+        response = client.get("/api/v1/media")
+
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "MEDIA_DATABASE_UNAVAILABLE"
+
+
+def test_media_api_rejects_non_loopback_clients() -> None:
+    app = create_app(_settings())
+    with TestClient(app):
+        request = Request(
+            {
+                "type": "http",
+                "method": "GET",
+                "path": "/api/v1/media",
+                "headers": [],
+                "client": ("203.0.113.7", 12345),
+                "server": ("127.0.0.1", 8000),
+                "scheme": "http",
+                "app": app,
+            }
+        )
+
+        with pytest.raises(MediaError) as caught:
+            _local_engine(request)
+
+    assert caught.value.code == "MEDIA_API_LOCAL_ONLY"

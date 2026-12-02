@@ -1,6 +1,6 @@
 # 技术选型与依赖兼容性 V1.1
 
-## Phase 01 与 Phase 02.0 实际落地结果
+## Phase 01、02.0 与 02.1 实际落地结果
 
 - Python：隔离 CPython 3.12.16 + `.venv`，41 包由 `uv.lock` 锁定。
 - Java：Temurin JDK 17.0.21.1。
@@ -8,7 +8,9 @@
 - 已真实通过 `assembleDebug`、`lintDebug`、`testDebugUnitTest`。
 - MySQL80 服务端 8.0.46；`coframe_dev`/`coframe_test` 专用账号、Alembic `0001_phase01`、真实集成测试、API 和 Worker 均已通过。
 - Windows 项目级 FFmpeg/FFprobe 9.1 已固定来源和哈希，工具能力检查及合成媒体 smoke test 通过。
-- 授权真实媒体基础已验证 2 个 A/B 原始文件和 7 个唯一授权文件；H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声、长视频及完整解码通过。完整矩阵仍缺 MOV、确认 HDR、无音轨和 1080p/不同编码分辨率，`REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL`。
+- 历史 Phase 02.0 只读审计已验证 2 个 A/B 原始文件和 7 个唯一文件；H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声、长视频及完整解码通过。Phase 02.1 新增强制逐文件拍摄者授权，未知项当前排除，`AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=BLOCKED`。
+- Phase 02.1 已使用同一锁定工具链实现 FFprobe 解析、视频/所有现有音轨完整解码、安全存储、SHA-256 去重、MySQL 元数据、CLI 和本机只读 API。
+- 合成 H.264/HEVC、MP4/MOV、720p/1080p、CFR/VFR、无音轨、旋转和中文空格路径端到端导入通过；真实素材因逐文件拍摄者授权未明确保持阻断。
 - Docker未用于真实运行。
 
 ## 1. 选型原则

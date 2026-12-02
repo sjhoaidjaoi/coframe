@@ -379,9 +379,7 @@ def audit_file(
             "-",
         ]
         outcome = run_command(arguments)
-        normalized_arguments = [
-            item.replace(str(media_root), "<media-root>") for item in arguments
-        ]
+        normalized_arguments = [item.replace(str(media_root), "<media-root>") for item in arguments]
         command_result = {
             "name": name,
             "arguments": normalized_arguments,
@@ -554,9 +552,7 @@ def main() -> int:
 
     manifest = validate_manifest(manifest_path, media_root)
     all_physical = sorted(path for path in media_root.rglob("*") if path.is_file())
-    manifest_paths = {
-        (media_root / asset["path"]).resolve() for asset in manifest["assets"]
-    }
+    manifest_paths = {(media_root / asset["path"]).resolve() for asset in manifest["assets"]}
     unlisted_files = [path for path in all_physical if path.resolve() not in manifest_paths]
     hashes: dict[str, list[Path]] = defaultdict(list)
     for asset in manifest["assets"]:
@@ -596,9 +592,7 @@ def main() -> int:
             ffprobe,
         )
         audited_asset["duplicate_aliases"] = [
-            alias.relative_to(media_root).as_posix()
-            for alias in aliases
-            if alias != canonical
+            alias.relative_to(media_root).as_posix() for alias in aliases if alias != canonical
         ]
         audited.append(audited_asset)
 
@@ -620,9 +614,7 @@ def main() -> int:
             "manifest_file_count": len(manifest["assets"]),
             "unique_manifest_hash_count": len(hashes),
             "unlisted_file_count": len(unlisted_files),
-            "unlisted_files": [
-                path.relative_to(media_root).as_posix() for path in unlisted_files
-            ],
+            "unlisted_files": [path.relative_to(media_root).as_posix() for path in unlisted_files],
             "extensions": dict(
                 sorted(Counter(path.suffix.lower() for path in all_physical).items())
             ),

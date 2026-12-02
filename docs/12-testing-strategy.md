@@ -2,16 +2,18 @@
 
 ## 1. 当前状态
 
-Phase 01 已正式通过，建立后端单元/API、UUIDv7、配置、Worker、真实 MySQL、算法依赖边界和 Android JVM/Compose 测试。Phase 02.0 已增加 FFmpeg/FFprobe 锁验证和合成媒体 smoke；正式媒体业务、四项算法和产品功能仍未实现。
+Phase 01 已正式通过，建立后端单元/API、UUIDv7、配置、Worker、真实 MySQL、算法依赖边界和 Android JVM/Compose 测试。Phase 02.0 增加 FFmpeg/FFprobe 锁验证和合成媒体 smoke；Phase 02.1 增加授权媒体导入、探测、存储、API/CLI、迁移和一致性测试。四项算法与后续媒体处理功能仍未实现。
 
 最新验证状态：
 
 - Ruff、Mypy、Python 单元/API tests、Android build/lint/JVM tests 已实际执行；
-- 真实 MySQL 集成测试通过；Phase 02.0 最终回归为 32 passed（原 21 项 + 配置目录隔离 1 项 + 媒体审计工具 10 项）；
+- 真实 MySQL 集成测试通过；Phase 02.1 当前全量回归为 89 passed、0 failed、0 skipped；
 - Android 负责人手动验收 PASS；本轮若模拟器未运行，自动设备复测仍单独记 `NOT_RUN`；
 - FFmpeg/FFprobe 9.1 能力检查与合成 smoke 全部通过；
 - 7 个唯一真实媒体完成元数据和完整解码，H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声和 61.463 秒长视频通过；授权基础为 PASS，完整矩阵仍为 `PARTIAL`；
 - MOV、确认 HDR、无音轨、1080p/不同分辨率按 ADR-007 后移至 Phase 02.2/02.4；
+- Phase 02.1 工程链路已通过合成素材端到端导入、重复去重、并发导入、数据库失败回滚、API、CLI 和一致性检查；
+- 逐文件拍摄者授权未明确，真实素材正式导入保持 `BLOCKED`；
 - 远程 CI 为 `NOT_RUN`。
 
 禁止把“已设计测试”或“因凭据跳过”描述为“测试通过”。
@@ -113,6 +115,20 @@ Phase 01 已正式通过，建立后端单元/API、UUIDv7、配置、Worker、�
 - Phase 04：稳定物理设备映射、原始来源、可靠时间参考和多设备同活动数据。
 
 授权真实媒体基础 PASS 不代表上述后续媒体引擎测试完成。
+
+### Phase 02.1 实际测试覆盖
+
+- FFprobe/FFmpeg 真实中文空格路径；
+- H.264/H.265、MP4/MOV、1080p/720p；
+- 旋转 Display Matrix；
+- 严格 CFR、VFR、首部时间戳异常；
+- 无音轨；
+- attached picture 忽略和普通视频流选择；
+- 空文件、伪造扩展名、截断文件、仅音频、无视频、超时长和过小容量限制；
+- 命令式文件名安全、超时和进程树清理、输出截断；
+- 文件暂存、原子写入、内容哈希、物理去重、路径逃逸和 reparse 分支；
+- 真实 MySQL 新迁移、幂等导入、并发导入、事务回滚、API/CLI 查询和 DB/文件一致性；
+- 授权 manifest 中拍摄者授权未知时，在读取文件前排除。
 
 ## 7. 算法测试
 

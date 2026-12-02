@@ -1,7 +1,7 @@
 [project]
 name = "coframe"
 version = "0.1.0"
-description = "CoFrame Phase 01 engineering foundation"
+description = "CoFrame media import and probing foundation"
 readme = "README.md"
 requires-python = "==3.12.*"
 license = { text = "License pending project and competition review" }
@@ -29,6 +29,7 @@ dev = [
 [project.scripts]
 coframe-api = "coframe_backend.main:run"
 coframe-worker = "coframe_backend.worker.main:run"
+coframe-media = "coframe_backend.media.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -62,7 +63,8 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "S"]
 ignore = ["S101"]
 
 [tool.ruff.lint.per-file-ignores]
-"backend/tests/**/*.py" = ["S105", "S106"]
+"backend/tests/**/*.py" = ["S105", "S106", "S603", "S607"]
+"backend/src/coframe_backend/media/runner.py" = ["S603", "S607"]
 "tests/**/*.py" = ["S105", "S106", "S603"]
 "scripts/media_audit/**/*.py" = ["S603"]
 

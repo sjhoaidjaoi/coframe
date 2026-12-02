@@ -5,8 +5,10 @@
 ```text
 AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
-PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+PHASE_02_1_GATE=AUTHORIZED
 ```
+
+> Phase 02.1 新增逐文件拍摄者授权门禁。本报告保留 Phase 02.0 历史只读审计事实；在新门禁下，拍摄者授权未知的文件不得进入正式导入，因此当前导入基线另见 [Phase 02.1 验收报告](phase-02-1-report.md)。
 
 本轮在首轮 6 个唯一真实文件基础上，重新扫描负责人补充素材，新增 1 个唯一长视频。当前共 9 个物理 MP4、7 个 SHA-256 唯一文件。7 个视频流和 7 个现有音轨全部完整解码成功，所有原文件在分析前后哈希不变。
 
@@ -18,12 +20,12 @@ PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
 | --- | --- | --- |
 | 设备映射 | A/B/C 为三台独立手机 | CONFIRMED |
 | A/B 处理状态 | 原始文件 | CONFIRMED |
-| 拍摄者授权 | 未单独声明 | UNKNOWN |
+| 拍摄者授权 | 未逐文件明确；未知素材必须排除 | PARTIAL / PER-ASSET REQUIRED |
 | 参与者同意 | 已获得内部测试同意 | GRANTED |
 | 内部研发/测试授权 | 已获得 | GRANTED |
 | 公开展示 | 未提供授权，且要求不擅自公开 | NOT_GRANTED_IN_THIS_RECORD |
 | 公开数据集分发 | 未提供授权，且禁止外部上传/提交 Git | NOT_GRANTED_IN_THIS_RECORD |
-| 保留期限 | 待确认 | UNKNOWN |
+| 保留期限 | 项目研发及竞赛结束后 30 天，授权撤回时提前停止 | CONFIRMED |
 
 允许用途仅为内部研发和测试。没有把负责人对内部使用的授权扩大成公开展示或公开数据集分发授权。
 
@@ -94,7 +96,7 @@ C:\Users\wangiii\Desktop\coframe-test-media
 
 编码分辨率和显示方向已分开处理。A-01、B-02 是横向编码像素配合 -90° Display Matrix 显示为竖屏。
 
-负责人说明已准备“1080p 原始长视频”，但新增长视频实际为 **1280×720**。本报告严格记录实际值，`1920×1080` 仍为 `NOT_COVERED`。该差异不阻断基础导入门禁，但必须进入 Phase 02.4 的多分辨率和长视频验收。
+负责人已确认接受新增长视频实际为 **1280×720**，不要求重新采集。本报告严格记录实际值，`1920×1080` 仍为 `NOT_COVERED`，并进入 Phase 02.4 的多分辨率和长视频验收。
 
 ## 6. 时间、PTS、DTS 和 Cadence
 
@@ -253,7 +255,7 @@ Phase 02.1 基础条件已满足：
 因此：
 
 ```text
-PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
+PHASE_02_1_GATE=AUTHORIZED
 ```
 
 后续必补：
@@ -268,11 +270,11 @@ PHASE_02_1_GATE=READY_FOR_OWNER_APPROVAL
 
 ## 14. 风险
 
-- 拍摄者授权与保留期限仍为 `UNKNOWN`；
+- 拍摄者授权尚未逐文件明确，Phase 02.1 不得读取未知授权素材；
 - C 和 extra 原始状态未知；
-- 新增长视频实际为 720p，与“1080p”说明不符；
+- 负责人已接受新增长视频实际为 720p；1080p 仍不属于本轮覆盖；
 - MOV、HDR、无音轨、1080p 和多分辨率未覆盖；
 - 完整解码不代表媒体 API/Worker/代理/裁剪/拼接/导出已实现；
 - 真实基线 PASS 不代表完整兼容矩阵 PASS。
 
-项目负责人正式验收前不得启动 Phase 02.1。真实素材不得公开、上传外部服务或提交 Git。
+项目负责人已通过 Phase 02.1 正式指令完成授权。真实素材仍不得公开、上传外部服务或提交 Git，且拍摄者授权未知项不得进入 Phase 02.1 导入。

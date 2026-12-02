@@ -66,7 +66,7 @@ def test_system_info_is_safe_and_versioned() -> None:
     assert response.status_code == 200
     body = response.json()
     assert body["project_name"] == "同幕 CoFrame"
-    assert body["phase"] == "Phase 02.1"
+    assert body["phase"] == "Phase 02.2"
     assert body["api_version"] == "v1"
     assert body["contract_version"] == "coframe.contracts/v1"
     assert "path" not in response.text.lower()

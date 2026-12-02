@@ -45,7 +45,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app = FastAPI(
         title="同幕 CoFrame API",
         version=APP_VERSION,
-        description="Phase 02.1 local media import and probe foundation.",
+        description="Phase 02.2 local media, thumbnail, and proxy preview foundation.",
         lifespan=lifespan,
     )
     app.add_middleware(RequestContextMiddleware)

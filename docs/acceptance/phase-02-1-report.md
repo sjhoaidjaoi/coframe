@@ -12,12 +12,12 @@ TOOLCHAIN_STATUS=PASS
 PHASE_02_1_ENGINEERING_STATUS=PASS
 AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
-PHASE_02_1_STATUS=PASS_CANDIDATE
-PHASE_02_2_GATE=BLOCKED
+PHASE_02_1_STATUS=PASS
+PHASE_02_2_GATE=AUTHORIZED
 REMOTE_CI_STATUS=NOT_RUN
 ```
 
-Phase 02.1 等待负责人正式验收。以下补充结果使用负责人于 2026-12-02 提交的逐文件书面确认和本轮正式导入数据。第 1—19 节保留补充验收前的授权阻塞状态、合成验证、测试、失败和修复历史。
+负责人已于 2026-12-02 正式验收 Phase 02.1 PASS，并单独授权 Phase 02.2。正式归档提交为 `a69792f`（`Archive Phase 02.1 authorized media import and owner acceptance`）。以下补充结果使用负责人提交的逐文件书面确认和正式导入数据。第 1—19 节继续保留补充验收前的授权阻塞、候选状态、自动化/Codex 集成、失败与修复历史，不能把历史 `BLOCKED` 改写成当时已通过。
 
 ### 授权、导入与原件核验
 
@@ -54,7 +54,7 @@ Phase 02.1 等待负责人正式验收。以下补充结果使用负责人于 20
 ### 本地验收材料与 Git
 
 - 项目报告更新为本文件。逐文件授权清单、复核脚本、本轮脱敏证据及 README 保存在 Git 忽略的 `.tools/` 下，证据目录为 `.tools/phase-02-1-acceptance/`。素材副本保存于配套存储根。证据索引包含来源、生成命令、退出码及手动复核入口。
-- 与 `640ec13` 对比，118 项正式需求 ID 完整保留。工作区含此前 Phase 02.1 工程改动及本报告，当前分支 `main`。本轮无提交、无远程、无推送。Phase 02.2 门禁保持 `BLOCKED`，等待负责人正式验收和后续明确授权。
+- 与 `640ec13` 对比，118 项正式需求 ID 完整保留。Phase 02.1 归档提交为 `a69792f`；本地分支 `main`，无远程、无推送。Phase 02.1 已正式 `PASS`，Phase 02.2 已获单独授权；第 19 节之后保留的是归档前历史快照。
 
 ## 1. 补充验收前的建议状态
 

@@ -56,6 +56,8 @@ class Settings(BaseSettings):
     media_max_tool_output_bytes: int = Field(default=16 * 1024**2, ge=1024)
     media_max_frame_samples: int = Field(default=20_000, ge=3, le=100_000)
     media_chunk_size_bytes: int = Field(default=1024**2, ge=64 * 1024)
+    derivative_test_api_enabled: bool = False
+    media_authorization_manifest: Path | None = None
     media_api_enabled: bool = True
     ffmpeg_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffmpeg.exe")
     ffprobe_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffprobe.exe")
@@ -86,6 +88,16 @@ class Settings(BaseSettings):
         """Resolve relative operational paths against the repository root."""
 
         return value.resolve() if value.is_absolute() else (PROJECT_ROOT / value).resolve()
+
+    @field_validator("media_authorization_manifest", mode="before")
+    @classmethod
+    def resolve_optional_project_path(cls, value: object) -> Path | None:
+        """Resolve the optional authorization manifest against the repository root."""
+
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return None
+        path = Path(str(value))
+        return path.resolve() if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
     @property
     def database_url(self) -> URL:

@@ -52,7 +52,7 @@
 | RISK-035 | Phase 02 缺少项目级 FFprobe 与同版本 FFmpeg | 媒体/部署 | H/H/High | FFmpeg/FFprobe 9.1 同包安装；哈希、能力、smoke 和独立审核 PASS | 锁文件与 PowerShell 5.1 安装/检查脚本 | Phase 02.0 工具链验收 | CLOSED（Windows） |
 | RISK-036 | GPLv3 静态 FFmpeg 的发行与编解码器许可 | 许可/媒体 | H/H/High | 构建含 `--enable-gpl --enable-version3 --enable-static --enable-libx264` | 当前仅内部使用；发行前完成 source offer、许可声明与专利审查 | Phase 14 公开发行门禁 | OPEN |
 | RISK-037 | Android Studio生成未提交Gradle toolchain配置 | Android/工程 | M/M/Medium | 已备份后移除 Java25 daemon 配置和额外 tooling 配置；JDK17 构建回归通过 | 保持 Wrapper/JDK17 基线；新工具链配置须有 ADR/回归证据 | Phase 02.0 Android 复检 | CLOSED |
-| RISK-038 | 真实素材拍摄者授权未逐文件明确 | 隐私/媒体 | H/H/High | 内部研发/测试授权、参与同意和保留期限已确认；拍摄者授权仍未逐文件提供 | manifest 三项授权齐备前不读取文件；合成素材继续验证引擎 | Phase 02.1 真实素材门禁 | BLOCKED |
+| RISK-038 | 真实素材拍摄者授权未逐文件明确 | 隐私/媒体 | H/H/High | 早期拍摄者授权未逐文件提供，正式导入被阻断；负责人随后逐文件确认 9/9，7 个唯一素材完成正式导入与验收 | manifest 三项授权齐备前不读取；历史阻塞证据保留 | Phase 02.1 真实素材门禁 | CLOSED（2026-12-02） |
 
 ## 3. 阻断分类
 
@@ -95,3 +95,7 @@ Phase 01/02.0 当前执行结论：
 5. 若采用降级方案，明确产品对外限制。
 
 “已设计”“预期有效”不构成风险关闭证据。
+
+## Phase 02.2
+
+Phase 02.2 的本地授权以当前有效 manifest、原件状态及已知截止时间为准。负责人已完成手动功能验收并确认 `PASS`。当前矩阵缺真实 HDR、MOV、无音轨及 1080p。Phase 02.4 前由负责人补齐覆盖。暂无正式多人权限，Media3 真机寻址仍待 Android 阶段。小样本中代理可能大于原件；7 个真实代理总体积低于原件约 30.75%，但这不等于每个代理都更小。

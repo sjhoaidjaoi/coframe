@@ -399,6 +399,12 @@ flowchart TB
 
 1. 写入新的资产授权版本并立即阻止 API 下载/预览。
 2. 将相关缩略图、代理、特征、转写缓存标记 `TAINTED/REVOKED`。
+
+## Phase 02.2 派生媒体边界
+
+Phase 02.2 在既有模块化单体内增加同步派生应用服务，复用 `MediaToolRunner`、`MediaProbe`、`MediaValidation` 和 `MediaStorage`。缩略图/代理通过素材 ID 和 scope 进入服务，不接收 HTTP 任意路径或命令；输出经暂存、验证、摘要与原子发布后写 MySQL。HTTP 只读查询不能生成媒体，生产默认关闭。
+
+当前同步执行是 Phase 02.4 独立 Worker 的边界前置，不把长任务放入 FastAPI `BackgroundTasks`。时间映射与色彩决策见 [ADR-009](adr/009-derivative-time-and-colour.md)。
 3. 取消尚未开始的渲染；运行中渲染在安全检查点停止。
 4. 事件图边和草稿引用保留最小 tombstone 以满足审计，但不得展示内容。
 5. 服务端成片按授权范围和保留政策删除/隔离；已下载到其他设备的副本无法远程保证删除。

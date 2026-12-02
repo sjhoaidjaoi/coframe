@@ -1,5 +1,13 @@
 """Shared, framework-independent CoFrame data contract metadata."""
 
+from coframe_contracts.derivative import (
+    DerivativeProfile,
+    DerivativeRecord,
+    ProxyResult,
+    RelativeDisplayMapping,
+    ThumbnailResult,
+    VerifiedDerivative,
+)
 from coframe_contracts.media import (
     AudioStreamProbe,
     CadenceSummary,
@@ -36,6 +44,8 @@ __all__ = [
     "INT64_MIN",
     "AudioStreamProbe",
     "CadenceSummary",
+    "DerivativeProfile",
+    "DerivativeRecord",
     "MediaAssetDetail",
     "MediaAssetSummary",
     "MediaFileProbe",
@@ -45,9 +55,13 @@ __all__ = [
     "MediaTimeBase",
     "MediaValidationResult",
     "PacketTimingSummary",
+    "ProxyResult",
+    "RelativeDisplayMapping",
     "StreamDecodeResult",
+    "ThumbnailResult",
     "TimeBase",
     "TimeConversionError",
+    "VerifiedDerivative",
     "VideoStreamProbe",
     "add_us",
     "round_ratio_half_away",

@@ -38,6 +38,7 @@ def test_media_and_tool_paths_are_independent_of_working_directory() -> None:
         app_env="development",
         media_root=Path("./synthetic-dev-media"),
         media_test_root=Path("./synthetic-test-media"),
+        media_authorization_manifest=Path("./synthetic-authorization.json"),
         ffmpeg_path=Path("./synthetic-tools/ffmpeg.exe"),
         ffprobe_path=Path("./synthetic-tools/ffprobe.exe"),
     )
@@ -46,6 +47,8 @@ def test_media_and_tool_paths_are_independent_of_working_directory() -> None:
     assert settings.media_test_root.is_absolute()
     assert settings.ffmpeg_path.is_absolute()
     assert settings.ffprobe_path.is_absolute()
+    assert settings.media_authorization_manifest is not None
+    assert settings.media_authorization_manifest.is_absolute()
     assert settings.environment_media_root == settings.media_root
     assert settings.media_root != settings.media_test_root
 

@@ -288,3 +288,57 @@ class MediaToolRunner:
             timeout_seconds=self.settings.media_decode_timeout_seconds,
             output_limit_bytes=self.settings.media_max_tool_output_bytes,
         )
+
+    def display_frames(self, path: Path, stream: int) -> ToolExecution:
+        return _run_process(
+            "display_frames",
+            [
+                str(self.ffprobe),
+                "-v",
+                "error",
+                "-protocol_whitelist",
+                "file",
+                "-select_streams",
+                str(stream),
+                "-show_frames",
+                "-show_entries",
+                "frame=best_effort_timestamp",
+                "-of",
+                "json",
+                str(path),
+            ],
+            timeout_seconds=self.settings.media_decode_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )
+
+    def encode_derivative(
+        self, source: Path, output: Path, options: list[str], threads: int, limit: int
+    ) -> ToolExecution:
+        return _run_process(
+            "derive",
+            [
+                str(self.ffmpeg),
+                "-nostdin",
+                "-n",
+                "-v",
+                "error",
+                "-xerror",
+                "-protocol_whitelist",
+                "file",
+                "-threads",
+                str(threads),
+                "-filter_threads",
+                str(threads),
+                "-copyts",
+                "-i",
+                str(source),
+                *options,
+                "-threads",
+                str(threads),
+                "-fs",
+                str(limit),
+                str(output),
+            ],
+            timeout_seconds=self.settings.media_decode_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )

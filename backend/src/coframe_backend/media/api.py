@@ -2,19 +2,22 @@
 
 from __future__ import annotations
 
-from typing import cast
+from typing import Any, cast
 from uuid import UUID
 
 from fastapi import APIRouter, Query, Request
+from fastapi.responses import FileResponse
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 
 from coframe_backend.config import ConfigurationError
 from coframe_backend.db.engine import create_database_engine
 from coframe_backend.db.session import create_session_factory
+from coframe_backend.media.derivatives import DerivativeService
 from coframe_backend.media.errors import MediaError
 from coframe_backend.media.repository import MediaRepository
 from coframe_backend.media.storage import MediaStorage
+from coframe_contracts.derivative import DerivativeRecord
 from coframe_contracts.media import MediaAssetDetail, MediaListResponse
 
 router = APIRouter(prefix="/api/v1/media", tags=["media"])
@@ -85,3 +88,34 @@ def get_media(request: Request, media_id: UUID) -> MediaAssetDetail:
             status_code=404,
         )
     return detail
+
+
+def _derivatives(request: Request) -> DerivativeService:
+    settings = request.app.state.settings
+    engine = _local_engine(request)
+    if settings.app_env != "development" and not settings.derivative_test_api_enabled:
+        raise MediaError(
+            code="DERIVATIVE_API_DISABLED", message="Derivative API is disabled", status_code=403
+        )
+    return DerivativeService(settings, engine)
+
+
+@router.get("/{media_id}/derivatives", response_model=list[DerivativeRecord])
+def list_derivatives(request: Request, media_id: UUID) -> list[dict[str, Any]]:
+    return _derivatives(request).list(media_id)
+
+
+@router.get("/{media_id}/derivatives/{derivative_id}", response_model=DerivativeRecord)
+def derivative_metadata(request: Request, media_id: UUID, derivative_id: UUID) -> dict[str, Any]:
+    result, _ = _derivatives(request).lookup(media_id, derivative_id)
+    return result
+
+
+@router.get("/{media_id}/derivatives/{derivative_id}/content")
+def derivative_content(request: Request, media_id: UUID, derivative_id: UUID) -> FileResponse:
+    result, path = _derivatives(request).lookup(media_id, derivative_id)
+    return FileResponse(
+        path,
+        media_type="video/mp4" if result["kind"] == "proxy" else "image/jpeg",
+        headers={"Cache-Control": "private, no-store"},
+    )

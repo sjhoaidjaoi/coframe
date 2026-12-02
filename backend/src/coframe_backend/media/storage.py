@@ -219,9 +219,10 @@ class MediaStorage:
 
     def used_bytes(self) -> int:
         total = 0
-        for path in self.originals_root.rglob("*"):
-            if path.is_file() and not path.is_symlink():
-                total += path.stat().st_size
+        for folder in ("originals", "thumbnails", "proxies", "temp"):
+            for path in (self.root / folder).rglob("*"):
+                if path.is_file() and not path.is_symlink():
+                    total += path.stat().st_size
         return total
 
     def iter_object_paths(self) -> list[Path]:

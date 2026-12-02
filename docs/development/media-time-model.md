@@ -63,3 +63,7 @@ microseconds = round_half_away(ticks * time_base_num * 1_000_000 / time_base_den
 - VFR 帧间隔。
 
 采样达到上限时，cadence 只报告已采样帧数，不把采样数冒充总帧数；总帧数仅在容器声明或完整帧序列可用时记录。
+
+## Phase 02.2
+
+Phase 02.2 以选中视频首个显示帧为相对零点。原始与代理保留有理数时基，整数 tick 用 ticks_to_us 转换。JPEG 选目标时刻已显示的最后一帧，代理按相对时间回到原件。逐帧容差与取样方法见 [ADR-009](../adr/009-derivative-time-and-colour.md)。

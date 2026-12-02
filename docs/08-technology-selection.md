@@ -8,9 +8,10 @@
 - 已真实通过 `assembleDebug`、`lintDebug`、`testDebugUnitTest`。
 - MySQL80 服务端 8.0.46；`coframe_dev`/`coframe_test` 专用账号、Alembic `0001_phase01`、真实集成测试、API 和 Worker 均已通过。
 - Windows 项目级 FFmpeg/FFprobe 9.1 已固定来源和哈希，工具能力检查及合成媒体 smoke test 通过。
-- 历史 Phase 02.0 只读审计已验证 2 个 A/B 原始文件和 7 个唯一文件；H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声、长视频及完整解码通过。Phase 02.1 新增强制逐文件拍摄者授权，未知项当前排除，`AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=BLOCKED`。
+- 历史 Phase 02.0 只读审计已验证 2 个 A/B 原始文件和 7 个唯一文件；H.264/HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有声、长视频及完整解码通过。Phase 02.1 新增强制逐文件拍摄者授权；早期授权未明确时保持阻塞，负责人补齐后 7 个唯一真实素材正式导入，`AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS`。
 - Phase 02.1 已使用同一锁定工具链实现 FFprobe 解析、视频/所有现有音轨完整解码、安全存储、SHA-256 去重、MySQL 元数据、CLI 和本机只读 API。
-- 合成 H.264/HEVC、MP4/MOV、720p/1080p、CFR/VFR、无音轨、旋转和中文空格路径端到端导入通过；真实素材因逐文件拍摄者授权未明确保持阻断。
+- Phase 02.2 未新增媒体依赖或升级工具链；使用同一锁定 FFmpeg 9.1 完成 JPEG、H.264/AAC、显示 PTS、自动旋转和派生一致性处理。
+- 合成 H.264/HEVC、MP4/MOV、720p/1080p、CFR/VFR、无音轨、旋转和中文空格路径端到端导入通过；真实素材在负责人逐文件授权后完成导入、MySQL/API 和完整解码验收。真实 MOV/HDR/无音轨/1080p 仍按 ADR-007 保持 `NOT_COVERED`。
 - Docker未用于真实运行。
 
 ## 1. 选型原则

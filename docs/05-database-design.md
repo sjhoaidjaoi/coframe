@@ -433,3 +433,25 @@ STARTED/STAGED/PROBED/VALIDATED/COMMITTED/DUPLICATE/FAILED/EXCLUDED
 - MySQL 事务写入 object、asset、metadata；
 - 文件系统提交后 MySQL 失败时保留可检测 orphan，不在本轮自动删除；
 - 只读一致性工具检查缺失对象、无效哈希和孤立文件。
+
+## Phase 02.2
+
+派生媒体迁移为 `0003_phase022`，接在 `0002_phase021` 后，复用既有 `media_scopes`、`storage_objects` 和 `media_assets`，不建立第二套媒体域。
+
+`media_derivatives` 最小字段如下：
+
+| 字段 | 设计 |
+| --- | --- |
+| `id` | UUIDv7 `BINARY(16)` 主键 |
+| `asset_id` | 原始素材 FK，`ON DELETE RESTRICT` |
+| `cache_hash` | Profile、原件摘要、引擎版本和工具版本的处理指纹 `BINARY(32)` |
+| `sha256` / `size_bytes` | 已发布输出摘要和大小 |
+| `kind` | `thumbnail` 或 `proxy` |
+| `object_key` | 服务端生成的受限存储 Key |
+| `profile` / `result` | 版本化参数快照与完整验证结果 JSON |
+| `created_at` / `updated_at` | UTC `DATETIME(6)` |
+| `row_version` | 可变元数据乐观锁版本 |
+
+唯一索引 `(asset_id, cache_hash)` 保证相同处理请求只对应一个永久派生记录。派生安全域从 `asset_id` 继承；所有查询先通过当前 scope 和原件授权，不允许仅凭派生 ID 读取。`media_assets.derivative_expires_at` 是可选 UTC 授权截止时间，不替代撤回状态。
+
+状态机为 `REQUESTED → GENERATING → VALIDATED → PUBLISHED`，失败进入 `REJECTED`/`FAILED_COMPENSATED`。数据库只登记已发布且完整验证的对象；失败临时文件清理，提交不确定造成的孤立文件由一致性检查报告。迁移前备份元数据、核对原件计数与授权截止时间；升级后在开发库和测试库执行 `alembic check`。存在派生数据或截止时间时 downgrade 主动拒绝，必须从受控备份恢复。

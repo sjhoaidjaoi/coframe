@@ -241,4 +241,22 @@ Phase 02 通过真实样例测试前，所有格式支持状态均为候选。
 - HDR 转换；
 - 自动孤儿回收。
 
-上述未实现项不得被解释为本阶段失败后绕过，也不得提前进入 Phase 02.2。
+上述内容是 Phase 02.1 归档时的边界；不得被解释为当时已完成，也不得据此跳过阶段验收。Phase 02.2 的缩略图和代理已另行实现，其他未实现项继续保留。
+
+## Phase 02.2
+
+本机同步派生服务复用 Phase 02.1 的 `MediaToolRunner`、`MediaProbe`、`MediaValidation` 和 `MediaStorage`，没有复制 FFmpeg 进程启动或安全参数逻辑。
+
+```text
+授权原件
+  -> 校验 scope/READY/摘要/截止时间/当前 manifest
+  -> 计算处理指纹并检查 MySQL 派生记录
+  -> GENERATING：temp 暂存、FFmpeg、JPEG/H.264 输出
+  -> VALIDATED：FFprobe、全流解码、方向/尺寸/帧时间/音频检查
+  -> PUBLISHED：硬链接到 thumbnails/proxies，写派生元数据
+  -> CACHE_HIT：相同请求复用并重新校验永久文件
+```
+
+主要错误码：`SOURCE_NOT_READY`、`SOURCE_INTEGRITY_FAILED`、`AUTHORIZATION_EXPIRED`、`DERIVATIVE_AUTHORIZATION_REQUIRED`、`UNSUPPORTED_DISPLAY_TRANSFORM`、`DISPLAY_ASPECT_UNREPRESENTABLE`、`THUMBNAIL_TIME_OUTSIDE_VIDEO`、`FRAME_TIMELINE_LIMIT`、`FRAME_PTS_AMBIGUOUS`、`HDR_DERIVATIVE_UNSUPPORTED`、`WIDE_GAMUT_PREVIEW_UNSUPPORTED`、`AUDIO_LAYOUT_UNSUPPORTED`、`DERIVATIVE_TIMEOUT`、`PROXY_FRAME_COUNT_MISMATCH`、`PROXY_PTS_DRIFT`、`PROXY_AUDIO_DRIFT`、`DERIVATIVE_INTEGRITY_FAILED`。
+
+缩略图和代理的精确规则、权限及 Range 查询见[缩略图指南](development/media-thumbnail-guide.md)、[代理指南](development/media-proxy-guide.md)和 [ADR-009](adr/009-derivative-time-and-colour.md)。裁剪、拼接、导出、异步 Worker 和语义关键帧仍不在本阶段。

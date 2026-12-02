@@ -2,20 +2,21 @@
 
 ## 1. 当前状态
 
-更新时间：2026-12-01。
+更新时间：2026-12-02。下文保留 Phase 02 准备阶段的历史门禁；当前结论以 Phase 02.2 验收报告为准。
 
 | 门禁 | 状态 |
 | --- | --- |
 | Phase 01 正式验收 | PASS；项目负责人已书面确认 |
 | Phase 02.0 媒体工具链 | PASS，独立审核已确认 |
-| 授权真实媒体基础 | BLOCKED，拍摄者授权尚未逐文件明确 |
+| 授权真实媒体基础 | PASS；负责人于 2026-12-02 逐文件确认，7 个唯一素材正式导入 |
 | 完整真实媒体兼容矩阵 | PARTIAL |
-| Phase 02.1 媒体导入/探测引擎 | IMPLEMENTED，合成端到端通过 |
-| Phase 02.1 真实素材正式导入 | BLOCKED |
+| Phase 02.1 媒体导入/探测引擎 | PASS；合成与真实素材端到端通过 |
+| Phase 02.1 真实素材正式导入 | PASS；负责人正式验收 |
+| Phase 02.2 缩略图/代理 | PASS_CANDIDATE；等待负责人实际验收 |
 | Windows FFmpeg/FFprobe | PASS |
 | Linux/Docker 媒体工具 | NOT_RUN |
 
-Phase 02.0 只完成工具链、媒体目录、许可证边界、合成 smoke test 和真实素材只读验收，没有实现正式媒体 runner、API、ORM、Worker 任务或剪辑引擎。
+Phase 02.0 只完成工具链、媒体目录、许可证边界、合成 smoke test 和真实素材只读验收。后续 Phase 02.1 已实现 runner、API、ORM 和导入/探测，Phase 02.2 已实现同步缩略图/代理；正式异步媒体 Worker、裁剪、拼接、导出和剪辑引擎仍未实现。
 
 ## 2. 已满足条件
 

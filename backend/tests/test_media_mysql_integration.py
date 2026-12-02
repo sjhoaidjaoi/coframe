@@ -423,3 +423,127 @@ def test_unauthorized_missing_file_is_excluded_without_reading(
     assert result.results[0].status == "EXCLUDED"
     assert result.results[0].reason == "PHOTOGRAPHER_AUTHORIZATION_NOT_CONFIRMED"
     assert result.results[0].media_id is None
+
+
+def test_derivative_mysql_cache_access_and_compensation(media_integration, monkeypatch):
+    from datetime import timedelta
+    from uuid import UUID
+
+    from sqlalchemy import delete, event
+    from sqlalchemy.exc import OperationalError
+
+    from coframe_backend.db.base import utc_now_naive
+    from coframe_backend.db.models import MediaDerivative
+    from coframe_backend.media.derivatives import DerivativeService
+    from coframe_contracts.derivative import DerivativeProfile
+
+    settings = media_integration["settings"].model_copy(
+        update={
+            "media_test_root": media_integration["temporary_root"] / "derivatives",
+            "media_scope_code": "test-derivatives",
+            "derivative_test_api_enabled": True,
+        }
+    )
+    engine = media_integration["engine"]
+    importer = MediaImportService(settings, engine)
+    batch = importer.import_manifest(
+        media_integration["manifest"], media_integration["source_root"]
+    )
+    mid = next(r.media_id for r in batch.results if r.asset_id == "cfr_1080")
+    assert mid
+    service = DerivativeService(settings, engine)
+    profile = DerivativeProfile(kind="proxy", long_edge=960, quality=23)
+    try:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(lambda _: service.create(mid, profile), range(2)))
+        assert sorted(item["cache_hit"] for item in results) == [False, True]
+        assert results[0]["id"] == results[1]["id"] and results[0]["result"]["width"] == 960
+        ident = UUID(results[0]["id"])
+        with service.sessions() as session:
+            item = session.get(MediaDerivative, ident)
+            fields = {
+                name: getattr(item, name)
+                for name in (
+                    "asset_id",
+                    "cache_hash",
+                    "sha256",
+                    "size_bytes",
+                    "kind",
+                    "object_key",
+                    "profile",
+                    "result",
+                )
+            }
+        with pytest.raises(IntegrityError), service.sessions.begin() as session:
+            session.add(MediaDerivative(**fields))
+        from uuid import uuid4
+
+        with pytest.raises(IntegrityError), service.sessions.begin() as session:
+            session.add(MediaDerivative(**(fields | {"asset_id": uuid4()})))
+        _, path = service.lookup(mid, ident)
+        url = f"/api/v1/media/{mid}/derivatives/{ident}/content"
+        with TestClient(create_app(settings, engine)) as client:
+            listing = client.get(f"/api/v1/media/{mid}/derivatives")
+            assert listing.status_code == 200
+            assert [item["id"] for item in listing.json()] == [str(ident)]
+            response = client.get(url, headers={"Range": "bytes=3-15"})
+            assert response.status_code == 206 and len(response.content) == 13
+            with path.open("rb") as handle:
+                handle.seek(3)
+                assert handle.read(13) == response.content
+            assert (
+                client.get(url, headers={"Range": f"bytes={path.stat().st_size}-"}).status_code
+                == 416
+            )
+        other = settings.model_copy(update={"media_scope_code": "another-scope"})
+        with TestClient(create_app(other, engine)) as client:
+            assert client.get(url).status_code == 404
+        with TestClient(
+            create_app(settings.model_copy(update={"derivative_test_api_enabled": False}), engine)
+        ) as client:
+            assert client.get(url).status_code == 403
+        with service.sessions.begin() as session:
+            src = session.get(MediaAsset, mid)
+            src.derivative_expires_at = utc_now_naive() - timedelta(seconds=1)
+        with pytest.raises(MediaError, match="Authorization expired"):
+            service.create(mid, profile)
+        with service.sessions.begin() as session:
+            src = session.get(MediaAsset, mid)
+            src.derivative_expires_at = None
+            src.status = "QUARANTINED"
+        with TestClient(create_app(settings, engine)) as client:
+            assert client.get(url).status_code >= 400
+        with service.sessions.begin() as session:
+            session.get(MediaAsset, mid).status = "READY"
+
+        def broken_commit(connection):
+            raise OperationalError("synthetic commit failure", None, RuntimeError())
+
+        event.listen(engine, "commit", broken_commit, once=True)
+        with pytest.raises(MediaError, match="transaction failed"):
+            service.create(mid, DerivativeProfile(kind="thumbnail", long_edge=480, quality=3))
+        assert service.consistency()["orphans"] == 1
+        with monkeypatch.context() as scoped:
+            scoped.setattr(MediaStorage, "used_bytes", lambda self: 10**16)
+            with pytest.raises(MediaError, match="quota"):
+                service.create(mid, profile.model_copy(update={"quality": 22}))
+        from coframe_backend.media.runner import MediaToolRunner, ToolExecution
+
+        with monkeypatch.context() as scoped:
+            scoped.setattr(
+                MediaToolRunner,
+                "encode_derivative",
+                lambda *args: ToolExecution("encode", None, 1, "", "", True, False, False),
+            )
+            with pytest.raises(MediaError, match="timeout"):
+                service.create(mid, profile.model_copy(update={"quality": 22}))
+        assert not list(service.storage.temp_root.iterdir())
+        with path.open("ab") as handle:
+            handle.write(b"synthetic damage")
+        assert service.consistency()["invalid"] == [str(ident)]
+        with pytest.raises(MediaError, match="integrity"):
+            service.create(mid, profile)
+    finally:
+        with service.sessions.begin() as session:
+            session.get(MediaAsset, mid).derivative_expires_at = None
+            session.execute(delete(MediaDerivative).where(MediaDerivative.asset_id == mid))

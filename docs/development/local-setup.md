@@ -2,7 +2,7 @@
 
 ## 当前阶段
 
-Phase 02.1。包含 Phase 01 工程基线、项目级媒体工具锁、媒体导入/探测引擎、MySQL 元数据、本机只读 API/CLI 和 Android 环境验证页。Phase 02.2 尚未授权。
+Phase 02.2。包含 Phase 01 工程基线、项目级媒体工具锁、Phase 02.1 媒体导入/探测、MySQL 元数据、本机只读 API/CLI、Android 环境验证页，以及本阶段同步缩略图/代理 CLI 与派生只读 API。裁剪、拼接、导出和异步 Worker 仍未授权。
 
 ## 已安装的隔离工具
 

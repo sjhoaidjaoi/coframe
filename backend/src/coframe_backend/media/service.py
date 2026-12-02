@@ -90,7 +90,7 @@ class MediaImportService:
         self.session_factory = create_session_factory(engine)
 
     @contextmanager
-    def _scope_lock(self) -> Iterator[None]:
+    def storage_lock(self) -> Iterator[None]:
         storage_domain = str(self.storage.root.resolve()).casefold()
         lock_name = f"coframe:media:{hashlib.sha256(storage_domain.encode()).hexdigest()[:40]}"
         lock_engine = create_engine(self.settings.database_url, poolclass=pool.NullPool)
@@ -232,7 +232,7 @@ class MediaImportService:
         staged = None
         stored: StoredMedia | None = None
         try:
-            with self._scope_lock():
+            with self.storage_lock():
                 validated_source = self.storage.validate_source(request.source_path)
                 source_size = validated_source.stat().st_size
                 self._update_run(

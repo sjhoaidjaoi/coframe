@@ -171,6 +171,8 @@ Windows 开发环境采用 Gyan.dev FFmpeg 9.1 Essentials，并将 FFmpeg/FFprob
 
 Phase 02.1 导入器在读取文件内容前检查授权 manifest。`AUTHORIZED_REAL` 文件若拍摄者授权或参与者同意不是 `GRANTED`，只记录排除原因，不计算哈希、不探测、不解码。合成文件与派生文件必须显式标注，不得冒充真实原始视频。
 
+Phase 02.2 的缩略图与代理沿用同一原则：生成、缓存命中和 HTTP 读取都重新检查当前 media scope、原件状态、授权 manifest 引用和可选 UTC 截止时间。到期、撤回或授权引用失配时停止新读取/生成。派生对象不使用可猜测的原始文件名，不向 API 返回物理 Key；本机媒体读取在 production 默认关闭，只接受回环客户端。代理和缩略图同为私人派生媒体，不能提交 Git、发送外部模型或承诺远程删除已下载副本。
+
 ### 依赖记录字段
 
 `name`、`version`、`source URL`、`license SPDX/原文`、`copyright`、`linkage`、`modified`、`distribution scope`、`NOTICE obligation`、`model/data terms`、`reviewer/date`、`decision`。

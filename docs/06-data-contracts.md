@@ -369,3 +369,21 @@ Phase 01 必须为契约定义 Pydantic 和 Kotlin 对应类型，并实现共�
 6. UUIDv7/RFC 3339 解析；
 7. 超大对象与深层 JSON 限制；
 8. 敏感字段日志脱敏。
+
+## Phase 02.2
+
+`DerivativeProfile` 使用 `coframe.derivative-profile/v1`，字段包括 `kind`、长边上限、质量、线程、可选相对微秒时刻和最大像素数。代理不得携带单帧时刻；JPEG 质量限制为 1—31。Profile 是缓存身份的一部分。
+
+`DerivativeRecord` 使用 `coframe.derivative/v1`，包含派生 ID、原始素材 ID、类型、摘要、大小、Profile 和完整验证结果。契约强制 `kind`、Profile 类型和结果类型一致；缩略图指定请求时刻时，Profile 时刻必须等于 Result 请求时刻。
+
+`ThumbnailResult` 保存相对请求/实际时刻、有符号误差、选中 PTS、首帧 PTS、原始有理数时间基、输出宽高、色彩状态、文件完整性及耗时。
+
+`ProxyResult` 保存输出编码、像素格式、标准化后的零旋转、实际音轨、解码耗时，以及 `relative-display/v1` 映射：
+
+- 两端首显示 PTS 和有理数时间基；
+- 输入/输出时长、时长差和帧数；
+- 首帧、中间帧、末帧相对时间误差与最大误差；
+- 有音轨时的相对起止偏差；
+- `VFR_PASSTHROUGH` 输出时间策略。
+
+完整定义见 `contracts/src/coframe_contracts/derivative.py`，决策和容差见 [ADR-009](adr/009-derivative-time-and-colour.md)，操作指南见[缩略图](development/media-thumbnail-guide.md)和[代理视频](development/media-proxy-guide.md)。

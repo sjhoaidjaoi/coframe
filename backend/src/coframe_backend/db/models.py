@@ -166,6 +166,7 @@ class MediaAsset(Base):
     sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
     size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
     container_format: Mapped[str] = mapped_column(String(16), nullable=False)
+    derivative_expires_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
     original_filename: Mapped[str | None] = mapped_column(String(255))
     authorization_reference: Mapped[str] = mapped_column(String(200), nullable=False)
     retention_policy: Mapped[str] = mapped_column(String(96), nullable=False)
@@ -274,3 +275,26 @@ class MediaImportRun(Base):
     updated_at: Mapped[datetime] = mapped_column(
         MYSQL_DATETIME_6, nullable=False, default=utc_now_naive, onupdate=utc_now_naive
     )
+
+
+class MediaDerivative(Base):
+    __tablename__ = "media_derivatives"
+    __table_args__ = (Index("uq_derivative_asset_cache", "asset_id", "cache_hash", unique=True),)
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    cache_hash: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    object_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    profile: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    result: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, default=utc_now_naive, nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, default=utc_now_naive, onupdate=utc_now_naive, nullable=False
+    )
+    row_version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)

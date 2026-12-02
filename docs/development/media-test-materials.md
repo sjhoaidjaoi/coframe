@@ -3,11 +3,11 @@
 ## 1. 状态
 
 ```text
-AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=BLOCKED
+AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
 REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
 ```
 
-Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 个 SHA-256 唯一文件、3 个已确认独立物理设备和 1 个未映射长视频。H.264、HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有音频、长视频和完整解码已形成真实证据；MOV、确认 HDR、无音轨、1080p 和明显不同编码分辨率仍缺失。
+Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 个 SHA-256 唯一文件、3 个已确认独立物理设备和 1 个未映射长视频。负责人后续逐文件确认授权，Phase 02.1 完成 7 个唯一素材正式导入。H.264、HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有音频、长视频和完整解码已形成真实证据；Phase 02.2 另行使用合成素材覆盖 MOV、1080p、无音轨、旋转和时间标记，真实 MOV/HDR/无音轨/1080p 与明显不同编码分辨率仍未覆盖。
 
 合成素材只用于工具级 smoke test，不能冒充真实拍摄素材，也不能据此关闭真实兼容性风险。
 
@@ -23,15 +23,15 @@ Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 �
 | 分辨率 | 至少 2 种明显不同分辨率 | NOT_COVERED：只有 1280×720 编码及旋转显示 |
 | 1080p | 1 段 | NOT_COVERED：补充长视频实际为 1280×720 |
 | 音频 | 至少 1 段含语音或环境声 | PASS：7 个唯一文件均有 AAC |
-| 无音轨 | 1 段 | BLOCKED |
-| MOV | 1 段 | NOT_COVERED：7 个唯一文件均为 MP4 brand |
+| 无音轨 | 1 段 | PARTIAL：合成无音轨导入及代理通过；真实无音轨未覆盖 |
+| MOV | 1 段 | PARTIAL：合成 MOV 导入/派生通过；真实 MOV 未覆盖 |
 | HEVC | 1 段 | PASS：2 个唯一 MP4/HEVC |
 | VFR | 1 段 | PASS：3 个唯一文件存在非开头帧间隔变化 |
 | 严格 CFR | 1 段 | PASS：新增 61.463 秒、1843 帧真实样本 |
 | 名义 CFR | 1 段 | PARTIAL：3 个样本仅在排除开头极小预卷间隔后稳定 |
 | 旋转 | 90°/180°/270° 中至少一类 | PASS：2 个文件为 -90° Display Matrix |
 | SDR | 1 段 | PASS：2 个 HEVC 与新增长视频为明确 BT.709/8-bit |
-| HDR | 条件允许，1 段 | NOT_COVERED：无 PQ/HLG；4 个 H.264 色彩属性 UNKNOWN |
+| HDR | 条件允许，1 段 | PARTIAL：合成 PQ 标签验证明确拒绝；真实手机 HDR 未覆盖 |
 | 真实长视频 | 1—3 分钟 | PASS（基础）：61.463 秒、严格 CFR、完整解码 |
 | 同活动多视角 | 3 设备同活动 | NOT_VERIFIED |
 | 损坏/截断 | 可由授权样本制造独立副本 | PARTIAL：合成截断测试通过，真实素材损坏副本未测 |

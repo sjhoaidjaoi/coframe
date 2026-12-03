@@ -249,37 +249,50 @@ canonical 时间线区间统一为左闭右开 `[start_us,end_us)`。源媒体�
 
 ### 4.14 `EditTimeline`
 
-字段：`id/project_id/timeline_id/version_no`、`parent_version_id?`、`schema_version`、`duration_us`、`tracks[]`、`locks[]`、`creation_intent_id?`、`event_graph_version_id?`、`validation{status,violations[]}`、`document_hash`。
+候选字段包括 `id/project_id/timeline_id/version_no`、`parent_version_id?`、`schema_version`、`duration_us`、`tracks[]`、`transitions[]`、`locks[]`、`creation_intent_id?`、`event_graph_version_id?`、`planning_ref?`、`validation{status,violations[]}` 和 `document_hash`。验证状态候选为 `DRAFT/VALID/INVALID`，只有完成验证的版本可进入执行。该 canonical 契约用于后续阶段，已实现的 [Phase 02 `EditPlan/v1`](development/edit-plan-contract.md) 保持独立。
 
-这是 Android Media3 与服务端渲染共享的 canonical 时间线。所有 `clip.output_*` 在 `[0,duration_us]` 内。主视频逻辑顺序必须形成单一路径；只有显式相邻边声明的合法转场区间允许两个片段重叠，非相邻片段不得重叠。
+输出区间为左闭右开，满足 `0 ≤ start_us < end_us ≤ duration_us`。主视频逻辑顺序形成单一路径。对连续主路径，只有相邻转场才按实际重叠扣减时长。轨间叠层或混音由各自的轨道规则处理，其重叠不进入主路径扣减。输出边界在编译时按目标帧/采样网格统一量化，不能逐片段独立取整后累加误差。
+
+`planning_ref` 可指向经验证的版本化 StoryOpt 决策，记录意图、事件图及特征版本引用、选中源区间、顺序、相邻关系、节奏与效果建议，并区分硬约束和可降级偏好。应用层验证计划，再产出可编辑时间线。人工编辑产生新版本并保留适用的来源引用。
 
 ```json
-{"id":"019b...tv02","timeline_id":"019b...tl01","version_no":2,"duration_us":90000000,"tracks":[],"locks":[],"validation":{"status":"VALID","violations":[]}}
+{"id":"019b...tv02","timeline_id":"019b...tl01","version_no":2,"duration_us":90000000,"tracks":[],"transitions":[],"locks":[],"validation":{"status":"DRAFT","violations":[]}}
 ```
 
 ### 4.15 `TimelineTrack`
 
-字段：`id`、`type(VIDEO/AUDIO/SUBTITLE/METADATA)`、`ordinal`、`name`、`enabled`、`clips[]`。同版本 ordinal 唯一。
+候选字段包括 `id`、`type(VIDEO/AUDIO/SUBTITLE/TEXT/METADATA)`、`role`、`ordinal`、`name`、`enabled` 和 `clips[]`。同版本 ordinal 唯一，轨道的逻辑 ID 跨版本稳定。视频角色区分主画面和叠层，画面绘制顺序由轨道顺序决定。音轨角色区分原声、配乐等用途，启用的音轨按输出时间重叠混音，支持静音与增益。字幕使用时间化 cue，独立文字使用画面叠层区间。元数据轨仅提供证据与编辑标记。
 
 ```json
-{"id":"019b...tr01","type":"VIDEO","ordinal":0,"name":"主画面","enabled":true,"clips":[]}
+{"id":"019b...tr01","type":"VIDEO","role":"PRIMARY","ordinal":0,"name":"主画面","enabled":true,"clips":[]}
 ```
 
 ### 4.16 `TimelineClip`
 
-字段：`id/stable_clip_id`、`asset_id?`、`shot_id?`、`event_id?`、`source_range`、`output_range`、`volume_millis`、`fill_mode`、`transition_in/out?`（必须引用真实相邻 clip）、`source_authorization_version`、`lock_refs[]`、`subtitle?`。
+媒体片段候选字段包括 `id/stable_clip_id`、`asset_id`、所选流、`shot_id?`、`event_id?`、`source_range`、`output_range`、`fill_mode?`、`effects[]`、`source_authorization_version` 和 `lock_refs[]`。源区间绑定原件、所选流、PTS 时基及映射版本。字幕 cue 与文字片段用各自的文本、输出区间和版本化样式引用表达，允许关联源转写证据。配乐等独立音频使用授权素材引用和自身源区间。
 
-即使修改同一逻辑镜头，`stable_clip_id` 尽量保持；凡要求“其他不变”的判断必须比较多字段，不是只看 ID。输出时长按显式相邻转场的 `output_range` 计算，不能从任意先后关系扣减。
+同一逻辑镜头修改后尽量保持 `stable_clip_id`。判断非目标内容是否保持时，要比较源范围、输出位置、可见或可听内容、样式、效果及相关边。
 
 ```json
-{"id":"019b...c02","stable_clip_id":"019b...sc02","asset_id":"019b...a01","source_range":{"start_ticks":900000,"end_ticks":1350000,"time_base":{"num":1,"den":90000}},"output_range":{"start_us":12000000,"end_us":17000000},"volume_millis":1000,"fill_mode":"CROP","source_authorization_version":3}
+{"id":"019b...c02","stable_clip_id":"019b...sc02","asset_id":"019b...a01","stream_index":0,"source_range":{"start_ticks":900000,"end_ticks":1350000,"time_base":{"num":1,"den":90000},"time_map_version":"phase02-relative/v1"},"output_range":{"start_us":12000000,"end_us":17000000},"effects":[],"fill_mode":"FIT","source_authorization_version":3}
 ```
+
+#### 候选转场、效果与样式
+
+| 对象 | 候选字段和验证 |
+| --- | --- |
+| 相邻转场 | `id`、左右 `stable_clip_id`、输出重叠区间、`duration_us`、`kind`、`definition_version` 和类型化 `params`。一条相邻边为权威来源，旧草案中的 `transition_in/out` 可作为读取投影。硬切重叠为 0。非零转场重叠须等于两片段实际交集，且两侧各有足够的授权源帧和可用时长 |
+| 滤镜、调色和基础画面效果 | 用 `kind/definition_version/params` 表达，附着于片段或轨道并保留显式求值顺序。参数通过白名单、范围和色彩配置校验。服务端自行生成执行参数，客户端及模型输入不接受任意滤镜表达式 |
+| 音频处理 | 拟用显式 `gain_millibels`、静音状态和片段内淡入/淡出时长。淡入、淡出之和须落在可听区间内，混音 profile 规定通道布局、增益叠加与削波处理。旧草案的线性 `volume_millis` 若需兼容，应显式转换单位，禁止直接复制到毫贝字段 |
+| 字幕和文字样式 | 使用独立输出区间、文本、语言、版本化样式及字体资源引用。字幕 cue 与画面文字分别表达，源转写仅作为证据。执行前验证字体可用性、授权及渲染 profile 所支持的排布和样式 |
+
+效果字段为 Phase 06/10 的规划与编辑候选，具体支持范围及执行顺序在 Phase 11 按已评审的导出能力冻结。
 
 ### 4.17 `TimelineLock`
 
 字段：`id`、`scope_type(CLIP/TRACK/EVENT/TIMELINE)`、`scope_id`、`properties[]`、`created_by`、`created_at`。
 
-`properties` 允许：`ASSET_SOURCE/SOURCE_RANGE/CONTENT/ORDER/OUTPUT_POSITION/SUBTITLE/AUDIO/TRANSITION`。
+`properties` 允许 `ASSET_SOURCE/SOURCE_RANGE/CONTENT/ORDER/OUTPUT_POSITION/SUBTITLE/AUDIO/TRANSITION`。文字、效果和样式的变化纳入可见内容比较。用户锁定优先级低于素材授权，具体比较规则由 Phase 10 验证。
 
 ```json
 {"id":"019b...lk01","scope_type":"CLIP","scope_id":"019b...c02","properties":["ASSET_SOURCE","SOURCE_RANGE","OUTPUT_POSITION"]}
@@ -289,7 +302,7 @@ canonical 时间线区间统一为左闭右开 `[start_us,end_us)`。源媒体�
 
 字段：`id/project_id/timeline_id/base_version_id`、`operation_type`、`raw_request?`、`structured_request`、`target_clip_ids[]`、`requested_locks[] changes[]`、`idempotency_key`、`status`、`result_version_id?`、`impact{level,model_scope,affected[],unchanged[],propagated[],inserted[],deleted[],replaced[]}`、`conflicts[]`。
 
-`impact.level` 区分候选闭包、实际 diff、启发式范围和模型范围内最优；只有优化证明时才使用 `MODEL_OPTIMAL`。错误：`VERSION_CONFLICT`、`LOCK_VIOLATION`、`AUTH_REVOKED`、`CONSTRAINT_INFEASIBLE`、`EDIT_INTENT_NOT_SATISFIED`、`TARGET_NOT_FOUND`。
+`impact.level` 区分候选闭包、实际 diff、启发式范围和模型范围内最优。只有优化证明时才使用 `MODEL_OPTIMAL`。依赖检查考虑相邻转场、可见叠层、字幕及实际混音区间。撤销和恢复生成新头版本，记录操作与被恢复版本，以当前头版本作并发检查，并重新验证当前授权。错误码包括 `VERSION_CONFLICT`、`LOCK_VIOLATION`、`AUTH_REVOKED`、`CONSTRAINT_INFEASIBLE`、`EDIT_INTENT_NOT_SATISFIED` 和 `TARGET_NOT_FOUND`。
 
 ```json
 {"id":"019b...op01","base_version_id":"019b...tv01","operation_type":"REPLACE","raw_request":"换成朋友拍摄的正面镜头","status":"APPLIED","result_version_id":"019b...tv02","impact":{"affected":["019b...c02"],"unchanged":["019b...c03"]}}
@@ -300,6 +313,8 @@ canonical 时间线区间统一为左闭右开 `[start_us,end_us)`。源媒体�
 字段：`id/project_id/timeline_version_id`、`status`、`profile{width,height,fps,aspect_ratio}`、`encoding{video,audio}`、`manifest_hash`、`progress_basis_points?`、`error?`、`export_file?`、`created_at`。
 
 状态：`QUEUED/LEASED/RUNNING/RETRY_WAIT/SUCCEEDED/FAILED/CANCEL_REQUESTED/CANCELLED`。进度未知为 null。
+
+Phase 11 的导出清单拟固定时间线版本和文档哈希、所用素材与资源摘要、效果定义/参数版本、字体与样式、预览/执行能力版本、输出 profile 及渲染器与工具链版本。相关依赖和非默认参数参与缓存身份。当前授权须在读取、执行、发布与缓存复用时重新验证。复现检查覆盖输入身份、轨道和时间语义以及输出验证，逐字节一致性需在相同运行条件下单独证明。
 
 ```json
 {"id":"019b...r01","timeline_version_id":"019b...tv02","status":"RUNNING","profile":{"width":1080,"height":1920,"fps":{"num":30,"den":1},"aspect_ratio":"9:16"},"encoding":{"video":"h264","audio":"aac"},"progress_basis_points":4200}

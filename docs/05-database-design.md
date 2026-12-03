@@ -306,11 +306,13 @@ Phase 02.4 的物理队列见 [ADR-011](adr/011-phase-024-mysql-task-queue.md)�
 
 ### `timeline_versions`
 
-`id`、`project_id`、`timeline_id`、`version_no BIGINT`、`parent_version_id`、`creation_intent_id`、`graph_version_id`、`document_json JSON`、`schema_version`、`document_hash BINARY(32)`、`validation_summary_json`、`created_by`、`created_reason`、`created_at`。唯一 `(timeline_id,version_no)` 和 `(timeline_id,document_hash)` 候选。版本不可 UPDATE 内容，只可补充不改变语义的审计字段，或另建表。
+`id`、`project_id`、`timeline_id`、`version_no BIGINT`、`parent_version_id`、`creation_intent_id`、`graph_version_id`、`document_json JSON`、`schema_version`、`document_hash BINARY(32)`、`validation_summary_json`、`created_by`、`created_reason`、`created_at`。唯一键为 `(timeline_id,version_no)`。撤销或恢复可创建与旧版本内容相同的新版本，`(timeline_id,document_hash)` 用作非唯一查找索引。版本内容不可更新。
+
+转场、效果、音频处理和字幕样式优先保存在版本化 canonical 快照及其资源引用中。轨道与片段投影按已有查询需要逐步补充。本节是后续阶段草案。 [时间线数据契约](06-data-contracts.md#414-edittimeline)
 
 ### `timeline_tracks`
 
-`id`、`project_id`、`timeline_id`、`timeline_version_id`、`track_type(VIDEO/AUDIO/SUBTITLE/METADATA)`、`ordinal INT`、`name`、`enabled BOOLEAN`、`created_at`。唯一 `(timeline_version_id,ordinal)`。为当前版本投影；历史版本以 `document_json` 为权威。
+`id`、`project_id`、`timeline_id`、`timeline_version_id`、`track_type(VIDEO/AUDIO/SUBTITLE/TEXT/METADATA)`、`ordinal INT`、`name`、`enabled BOOLEAN`、`created_at`。唯一 `(timeline_version_id,ordinal)`。为当前版本投影；历史版本以 `document_json` 为权威。
 
 ### `timeline_clips`
 
@@ -324,9 +326,9 @@ Phase 02.4 的物理队列见 [ADR-011](adr/011-phase-024-mysql-task-queue.md)�
 | `source_start_ticks/end_ticks` | `BIGINT` | 左闭右开 |
 | `time_base_num/den` | `INT` | 源时间基 |
 | `output_start_us/end_us` | `BIGINT` | canonical 时间线微秒 |
-| `volume_millis` | `INT` | 1000=1.0，范围以策略为准 |
+| `gain_millibels` | `INT` | 可选音频增益，0 为单位增益，范围以策略为准 |
 | `fill_mode` | `VARCHAR(20)` | `FIT/CROP/PAD` |
-| `transition_in_json` / `transition_out_json` | `JSON` | 有版本的基础转场参数 |
+| `transition_in_json` / `transition_out_json` | `JSON` | 可选读取投影，权威数据为 canonical 相邻边 |
 | `source_authorization_version` | `BIGINT` | 防止授权变化后继续使用 |
 | `lock_flags` | `BIGINT` | 位掩码或由 `timeline_locks` 权威 |
 | `created_at` | `DATETIME(6)` | |

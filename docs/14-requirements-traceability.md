@@ -234,3 +234,42 @@ Phase 02.3 不新增永久需求编号。产品级 Android 剪辑器、多轨、
 | Windows Job Object 挂接前窗口 | REQ-ENG-005、REQ-RENDER-006 | OPEN，启动与挂接存在时间窗口 | Phase 12，故障注入、子进程退出与暂存恢复 |
 | 项目级撤回、到期删除及跨设备副本 | REQ-ASSET-007、REQ-PRIVACY-003 | OPEN，已有本地授权复核 | Phase 08，撤回/到期拦截、派生清理审计和副本处置 |
 | favicon 404 | REQ-COMP-001 | OPEN，本机播放入口无图标 | Phase 09，验证入口图标或移除无效请求 |
+
+## Phase 03.0 设计关联
+
+2026-12-03，负责人正式验收 Phase 03.0，确认需求追踪 `PASS`。以下为既有需求映射，正式实现状态沿用原条目。118 个原始 ID 保持原样。 [负责人确认](acceptance/phase-03-0-report.md)
+
+| 既有需求 | Phase 03 设计及验收映射 |
+| --- | --- |
+| REQ-MEDIA-003 | 03.1 实际 PTS、镜头/渐变状态、未校准得分及原因；TEST-MEDIA-002 |
+| REQ-MEDIA-004 | 03.2 代表帧、03.3 正式质量接入；TEST-MEDIA-002 |
+| REQ-MEDIA-005 | 03.3 可解释清晰/曝光/抖动/有效时长和异常；TEST-MEDIA-002 |
+| REQ-MEDIA-006 | 03.4 短时能量、过零、频谱、节律及无轨；TEST-MEDIA-002 |
+| REQ-MEDIA-007 | 03.4 指纹版本、窗口、噪声与局部源时钟；TEST-MEDIA-003 |
+| REQ-MEDIA-008 | 03.5 可替换中文本地 ASR，03.7 中文 CER、源时戳、静音拒绝与权限；TEST-MEDIA-003 |
+| REQ-MEDIA-009 | 03.5 传统与可替换视觉语义、授权主体标签与相似度界限；TEST-MEDIA-003 |
+| REQ-MEDIA-010 | 03.6 地理位置独立同意、默认缺省及本地最小精度，03.7 授权/撤回验收；TEST-MEDIA-004 |
+| REQ-MEDIA-011 | 03.3 异常区间与解释，建议状态保留原件；TEST-MEDIA-004 |
+| REQ-MEDIA-012 | 03.6 scope、版本、SHA-256 和依赖驱动的缓存，03.7 复用及撤回验证；TEST-MEDIA-004 |
+| REQ-ENG-003、REQ-PERF-001 | 03.0 设计评测快照，03.1–03.7 冻结数据和环境、CPU 流式边界；TEST-ENG-001 和原性能追踪 |
+| REQ-MEDIA-001、REQ-MEDIA-002 及 REQ-ASSET 系列 | Phase 02 探测、授权、派生、源引用和真实 PTS 为输入。Phase 08 正式项目权限及上传关系仍由原阶段验收 |
+| REQ-ALIGN、REQ-EVENT、REQ-STORY、REQ-EDIT | 分别消费局部音频/视觉证据、镜头及语义、质量及候选、不可变版本及依赖；四项算法在原阶段验证 |
+| REQ-AUTH、REQ-PROJECT、REQ-RENDER、REQ-PRIVACY | 权限、版本、展示与撤回约束，渲染与多人业务保留原阶段边界 |
+| REQ-COMP、REQ-ENG、REQ-PERF 其余项 | 算法证据、许可证、可复现和资源追踪，当前阶段先建立证据链 |
+| REQ-INTENT、REQ-SCOPE | 用户偏好和范围约束；保持原计划及六项冻结范围，身份识别禁止作为必需功能 |
+
+逐 ID 的 118 项关联导出保存在本机 Phase 03.0 验收证据。 [子阶段及原测试要求](algorithms/phase-03/implementation-roadmap.md) · [整体评测设计](algorithms/phase-03/evaluation-plan.md)
+
+### AI 创作与手动编辑的扩展追踪
+
+以下映射用于后续阶段设计与验收，既有需求 ID、优先级和实现状态沿用冻结条目。滤镜、独立文字叠层等补充产品能力在 Phase 11 定义具体支持范围。
+
+| 能力及原需求关联 | 阶段与预计验收证据 |
+| --- | --- |
+| 真实镜头候选的来源、时间、版本和解释。REQ-MEDIA-003、REQ-MEDIA-004、REQ-MEDIA-005、REQ-MEDIA-012、REQ-STORY-001 | Phase 03 发布可复用的源证据。Phase 04 对齐、05 事件图按各自契约消费。Phase 06 验证候选能回到已授权原件和确切区间，模态缺失或未知时间按规则处理 |
+| 意图、选择、顺序、节奏和转场/效果建议。REQ-INTENT-002、REQ-STORY-004、REQ-STORY-006、REQ-STORY-007 | Phase 06 核对结构化方案、真实直接相邻边、参数、总时长和硬约束。Phase 07 验证兼容的硬切方案能从真实输入导出 MP4，能力不符时提供诊断 |
+| 多轨、AI 方案手改、局部修改与版本。REQ-EDIT-002、REQ-EDIT-003、REQ-EDIT-004、REQ-EDIT-006、REQ-EDIT-008、REQ-EDIT-010 | Phase 10 验证轨道管理、源素材不覆盖、撤销/恢复及乐观并发。局部修改比较实际输出影响和锁定约束，验证字幕、音频、叠层和相邻边的联动 |
+| 转场、基础效果、字幕/文字样式和多音轨混合。关联 REQ-EDIT-004、REQ-RENDER-001、REQ-RENDER-008 | Phase 10 验证基础参数编辑与保存。Phase 11 用实际渲染核对转场边缘时长、文字/字幕样式、滤镜/色彩、原声/配乐混音与淡入淡出。预览差异显式记录 |
+| 渲染 profile、效果版本、授权与 MP4 导出。REQ-RENDER-001、REQ-RENDER-003、REQ-RENDER-004、REQ-RENDER-006 | Phase 02 继续使用现有硬切验收基线。Phase 11 复验该基线，并校验版本化导出清单、源和资源摘要、时长、画幅、音频、输出文件及授权 |
+
+Phase 03.0 的验收仍为调研、设计与只读可行性。 [架构差距及兼容规则](04-system-architecture.md#ai-创作与手动编辑的扩展边界)

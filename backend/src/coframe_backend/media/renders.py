@@ -25,6 +25,7 @@ from coframe_backend.db.models import (
 )
 from coframe_backend.db.session import create_session_factory
 from coframe_backend.media.access import MediaSourceResolver
+from coframe_backend.media.control import complete, fence, operation, temporary_path
 from coframe_backend.media.edit_engine import RENDER_ENGINE_VERSION, render_and_validate
 from coframe_backend.media.edit_validator import (
     EditPlanValidator,
@@ -110,7 +111,8 @@ class RenderService:
         importer = MediaImportService(
             self.settings, self.engine, storage=self.storage, runner=self.runner
         )
-        temp = self.storage.temp_root / f"{uuid4().hex}.part"
+        temp = temporary_path(self.storage.temp_root, f"{uuid4().hex}.part")
+        control = operation.get()
         render_id: UUID | None = None
         with importer.storage_lock():
             try:
@@ -133,6 +135,8 @@ class RenderService:
                         result = self._row_result(session, existing)
                         if result.status == "SUCCEEDED":
                             self._verify_export(existing)
+                            fence(session, publishing=False)
+                            complete(session, existing.id)
                             body = result.model_dump(mode="json")
                             body["timings"] = body["timings"] | {
                                 "cache_hit_ms": round(
@@ -143,12 +147,19 @@ class RenderService:
                         if existing.status == "FAILED":
                             existing.cache_key = self._failed_attempt_key(existing)
                             session.flush()
+                        elif existing.status == "RUNNING" and control is not None:
+                            existing.status = "FAILED"
+                            existing.error_code = "WORKER_INTERRUPTED"
+                            existing.error_summary = "Previous execution stopped before publication"
+                            existing.completed_at = utc_now_naive()
+                            existing.cache_key = self._failed_attempt_key(existing)
+                            session.flush()
                     planned = plan_clips(
                         validated.plan,
                         {asset_id: item[3] for asset_id, item in validated.sources.items()},
                     )
                     mappings = build_clip_mappings(planned, validated)
-                    render_id = uuid7()
+                    render_id = uuid7() if control is None else control.artifact_id()
                     row = RenderRun(
                         id=render_id,
                         scope_id=scope_id,
@@ -233,17 +244,8 @@ class RenderService:
                         self.sources.resolve(session, mapping_asset_id)
                 authorization_ms = round((time.perf_counter() - authorization_started) * 1000)
 
-                publish_started = time.perf_counter()
                 digest = validation.sha256
                 size_bytes = temp.stat().st_size
-                final = self.storage.publish_export(
-                    temp,
-                    render_id,
-                    digest,
-                    size_bytes,
-                )
-                key = final.relative_to(self.storage.root).as_posix()
-                publish_ms = round((time.perf_counter() - publish_started) * 1000)
                 timings = timing_summary(
                     planned,
                     plan.output.fps_numerator,
@@ -255,7 +257,7 @@ class RenderService:
                     "ffmpeg_render_ms": render_ms,
                     "render_validation_ms": max(0, render_validation_ms - render_ms),
                     "authorization_recheck_ms": authorization_ms,
-                    "publish_ms": publish_ms,
+                    "publish_ms": 0,
                     "database_ms": 0,
                 }
                 database_started = time.perf_counter()
@@ -268,6 +270,13 @@ class RenderService:
                                 message="Render record disappeared before completion",
                                 status_code=500,
                             )
+                        fence(session)
+                        publish_started = time.perf_counter()
+                        final = self.storage.publish_export(temp, render_id, digest, size_bytes)
+                        key = final.relative_to(self.storage.root).as_posix()
+                        timings["publish_ms"] = round(
+                            (time.perf_counter() - publish_started) * 1000
+                        )
                         render_row.status = "SUCCEEDED"
                         render_row.output_sha256 = bytes.fromhex(digest)
                         render_row.output_size_bytes = size_bytes
@@ -285,6 +294,7 @@ class RenderService:
                         )
                         render_row.timings_json = dict(timings)
                         session.flush()
+                        complete(session, render_id)
                         return self._row_result(session, render_row).model_dump(mode="json") | {
                             "cache_hit": False
                         }

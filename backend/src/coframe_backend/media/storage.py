@@ -12,6 +12,7 @@ from pathlib import Path
 from uuid import UUID
 
 from coframe_backend.config import Settings
+from coframe_backend.media.control import checkpoint, temporary_path, track_file
 from coframe_backend.media.errors import MediaError
 
 
@@ -36,6 +37,7 @@ def sha256_file(path: Path) -> str:
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
+            checkpoint()
     return digest.hexdigest()
 
 
@@ -127,7 +129,7 @@ class MediaStorage:
         resolved = self.validate_source(source_path)
         size_bytes = resolved.stat().st_size
         self.check_capacity(size_bytes)
-        temp_path = self.temp_root / f"{uuid.uuid4().hex}.part"
+        temp_path = temporary_path(self.temp_root, f"{uuid.uuid4().hex}.part")
         digest = hashlib.sha256()
         copied = 0
         try:
@@ -144,6 +146,7 @@ class MediaStorage:
                         )
                     target.write(chunk)
                     digest.update(chunk)
+                    checkpoint()
                 target.flush()
                 os.fsync(target.fileno())
             if copied != size_bytes:
@@ -174,6 +177,8 @@ class MediaStorage:
         )
         final_path = self.root / relative
         final_path.parent.mkdir(parents=True, exist_ok=True)
+        if not final_path.exists():
+            track_file(final_path, staged.sha256, staged.size_bytes)
         try:
             os.link(staged.temp_path, final_path)
         except FileExistsError:
@@ -233,6 +238,8 @@ class MediaStorage:
             )
         final = self.resolve_export_path(render_id, sha256)
         final.parent.mkdir(parents=True, exist_ok=True)
+        if not final.exists():
+            track_file(final, sha256, size_bytes)
         try:
             os.link(staged, final)
         except FileExistsError:

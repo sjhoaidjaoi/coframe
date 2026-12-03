@@ -175,6 +175,8 @@ Phase 02.2 的缩略图与代理沿用同一原则：生成、缓存命中和 HT
 
 Phase 02.3 成片属于私人派生媒体：计划验证、渲染、缓存命中、结果/映射查询和 content Range 读取均重新检查当前源授权。成片只存放在 Git 忽略的 `exports/`，API 不返回绝对路径或对象 Key，生产环境关闭本机媒体 API。真实成片不在证据归档中分发；负责人验收后按规定保留。无外部模型或第三方媒体处理。
 
+Phase 02.4 公开测试素材按文件登记来源、作者、许可证、下载 URL、作品页面、修改/再分发权利和 SHA-256。只接受 CC0、公共领域、CC BY 或其他明确允许内部研发测试的素材。公开测试域使用独立 manifest、scope 和媒体根；无明确许可的文件不得读取，公开素材不得冒充团队自采或原生设备输出。许可允许再分发不等于必须纳入项目发布包，本轮公开原件、衍生视频和证据 ZIP 均不包含媒体本体。真实私人素材和团队自采文件未上传到第三方网站或外部模型。
+
 ### 依赖记录字段
 
 `name`、`version`、`source URL`、`license SPDX/原文`、`copyright`、`linkage`、`modified`、`distribution scope`、`NOTICE obligation`、`model/data terms`、`reviewer/date`、`decision`。

@@ -8,6 +8,7 @@ from uuid import UUID
 from sqlalchemy import (
     JSON,
     BigInteger,
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
@@ -81,6 +82,78 @@ class MediaScope(Base):
     )
     updated_at: Mapped[datetime] = mapped_column(
         MYSQL_DATETIME_6, nullable=False, default=utc_now_naive, onupdate=utc_now_naive
+    )
+
+
+class MediaTask(Base):
+    __tablename__ = "media_tasks"
+    __table_args__ = (
+        Index("uq_media_tasks_scope_identity", "scope_id", "idempotency_key", unique=True),
+        Index("ix_media_tasks_claim", "scope_id", "state", "available_at", "priority"),
+        Index("ix_media_tasks_expiry", "scope_id", "state", "lease_expires_at"),
+        Index("ix_media_tasks_scope_created", "scope_id", "created_at"),
+        CheckConstraint(
+            "state IN ('QUEUED','RUNNING','VALIDATING','RETRY_WAIT',"
+            "'CANCELLING','CANCELLED','SUCCEEDED','FAILED')",
+            name="state_values",
+        ),
+        CheckConstraint("progress BETWEEN 0 AND 100", name="progress_range"),
+        CheckConstraint("attempt >= 0 AND max_retries BETWEEN 0 AND 4", name="attempt_limits"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    schema_version: Mapped[str] = mapped_column(String(40))
+    task_type: Mapped[str] = mapped_column(String(32))
+    input_json: Mapped[dict[str, object]] = mapped_column(JSON)
+    source_identity: Mapped[list[str]] = mapped_column(JSON)
+    idempotency_key: Mapped[bytes] = mapped_column(SHA256Binary())
+    priority: Mapped[int] = mapped_column(SmallInteger)
+    state: Mapped[str] = mapped_column(String(16))
+    stage: Mapped[str] = mapped_column(String(24))
+    progress: Mapped[int | None] = mapped_column(SmallInteger)
+    attempt: Mapped[int] = mapped_column(Integer)
+    event_sequence: Mapped[int] = mapped_column(Integer)
+    max_retries: Mapped[int] = mapped_column(SmallInteger)
+    available_at: Mapped[datetime] = mapped_column(MYSQL_DATETIME_6)
+    worker_id: Mapped[str | None] = mapped_column(String(160))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    cancel_requested: Mapped[bool] = mapped_column(Boolean)
+    result_id: Mapped[UUID | None] = mapped_column(UUIDBinary())
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    error_message: Mapped[str | None] = mapped_column(String(160))
+    created_at: Mapped[datetime] = mapped_column(MYSQL_DATETIME_6)
+    started_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    updated_at: Mapped[datetime] = mapped_column(MYSQL_DATETIME_6)
+    completed_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+
+
+class MediaTaskEvent(Base):
+    __tablename__ = "media_task_events"
+
+    task_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_tasks.id", ondelete="CASCADE"), primary_key=True
+    )
+    sequence: Mapped[int] = mapped_column(Integer, primary_key=True)
+    attempt: Mapped[int] = mapped_column(Integer)
+    worker_id: Mapped[str | None] = mapped_column(String(160))
+    state: Mapped[str] = mapped_column(String(16))
+    stage: Mapped[str] = mapped_column(String(24))
+    progress: Mapped[int | None] = mapped_column(SmallInteger)
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(MYSQL_DATETIME_6)
+
+
+class MediaTaskDependency(Base):
+    __tablename__ = "media_task_dependencies"
+
+    task_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_tasks.id", ondelete="CASCADE"), primary_key=True
+    )
+    prerequisite_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_tasks.id", ondelete="RESTRICT"), primary_key=True
     )
 
 

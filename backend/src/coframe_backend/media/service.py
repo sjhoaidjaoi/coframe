@@ -17,6 +17,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from coframe_backend.config import Settings
 from coframe_backend.db.models import MediaImportRun
 from coframe_backend.db.session import create_session_factory
+from coframe_backend.media.control import checkpoint, complete, fence, operation, stage
 from coframe_backend.media.errors import MediaError
 from coframe_backend.media.manifest import (
     MediaManifestEntry,
@@ -30,6 +31,7 @@ from coframe_backend.media.runner import MediaToolRunner
 from coframe_backend.media.storage import MediaStorage, StoredMedia
 from coframe_backend.media.validation import MediaValidation
 from coframe_contracts.media import MediaAssetSummary
+from coframe_contracts.task import TaskStage
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,6 +46,7 @@ class MediaImportRequest:
     derived_from: str | None
     authorization_reference: str
     retention_policy: str
+    expected_sha256: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,10 +99,15 @@ class MediaImportService:
         lock_engine = create_engine(self.settings.database_url, poolclass=pool.NullPool)
         try:
             with lock_engine.connect() as connection:
-                acquired = connection.execute(
-                    text("SELECT GET_LOCK(:lock_name, 10)"),
-                    {"lock_name": lock_name},
-                ).scalar_one()
+                controlled = operation.get() is not None
+                while True:
+                    checkpoint()
+                    acquired = connection.execute(
+                        text("SELECT GET_LOCK(:lock_name, :wait)"),
+                        {"lock_name": lock_name, "wait": 1 if controlled else 10},
+                    ).scalar_one()
+                    if acquired != 0 or not controlled:
+                        break
                 if acquired != 1:
                     raise MediaError(
                         code="MEDIA_IMPORT_BUSY",
@@ -243,6 +251,10 @@ class MediaImportService:
                 )
                 stage_started = time.perf_counter()
                 staged = self.storage.stage(validated_source)
+                if request.expected_sha256 is not None and staged.sha256 != request.expected_sha256:
+                    raise MediaError(
+                        code="TASK_SOURCE_CHANGED", message="Import source digest changed"
+                    )
                 timings["copy_and_hash_ms"] = round((time.perf_counter() - stage_started) * 1000)
                 self._update_run(
                     run_id,
@@ -281,6 +293,19 @@ class MediaImportService:
                         existing_asset_id = None
 
                 if summary is not None and existing_asset_id is not None:
+                    if operation.get() is not None:
+                        if existing_validation_status != "FULLY_VALIDATED" or (
+                            existing is not None
+                            and existing.authorization_reference != request.authorization_reference
+                        ):
+                            raise MediaError(
+                                code="TASK_DUPLICATE_AUTHORIZATION_INVALID",
+                                message="Duplicate original authorization does not match",
+                                status_code=403,
+                            )
+                        with self.session_factory.begin() as session:
+                            fence(session, publishing=False)
+                            complete(session, existing_asset_id)
                     timings["total_ms"] = round((time.perf_counter() - started) * 1000)
                     self.storage.cleanup_temp(staged.temp_path)
                     self._update_run(
@@ -314,6 +339,7 @@ class MediaImportService:
                 )
 
                 validation_started = time.perf_counter()
+                stage(TaskStage.OUTPUT_VALIDATION)
                 validation = self.validation.validate(staged.temp_path, probe)
                 timings["decode_validation_ms"] = round(
                     (time.perf_counter() - validation_started) * 1000
@@ -332,8 +358,6 @@ class MediaImportService:
                 )
 
                 extension = probe.file.container_format.lower()
-                stored = self.storage.commit(staged, extension)
-                stored.path.chmod(stored.path.stat().st_mode & ~0o222)
                 content_type = (
                     "video/mp4" if probe.file.container_format == "MP4" else "video/quicktime"
                 )
@@ -341,6 +365,9 @@ class MediaImportService:
                 database_started = time.perf_counter()
                 try:
                     with self.session_factory.begin() as session:
+                        fence(session)
+                        stored = self.storage.commit(staged, extension)
+                        stored.path.chmod(stored.path.stat().st_mode & ~0o222)
                         repository = MediaRepository(session, self.storage)
                         storage_object = repository.get_object_by_sha(
                             scope_id, bytes.fromhex(stored.sha256)
@@ -369,6 +396,7 @@ class MediaImportService:
                         )
                         summary = repository.to_summary(asset)
                         asset_id = asset.id
+                        complete(session, asset_id)
                 except SQLAlchemyError as exc:
                     raise MediaError(
                         code="MEDIA_DATABASE_COMMIT_FAILED",

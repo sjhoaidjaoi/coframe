@@ -257,3 +257,13 @@ Phase 02.2 使用实际旋转、非零起点与时间亮度标记夹具，逐帧
 ## Phase 02.3
 
 新增测试覆盖计划契约拒绝、全局帧网格累计误差、VFR 实际源帧、真实 MySQL 渲染、同素材复用、无音轨补静音、AAC 采样数、缓存与并发生成、顺序失效、版本冲突、损坏源/成片、授权到期、隔离 scope、事务失败补偿、超时、真实 1080p/MOV/旋转输入、HTTP Range 和音视频脉冲同步。真实素材验收另行检查首/中/末帧内容、全局时长、原始哈希、MySQL 文件一致性和浏览器播放拖动。
+
+## Phase 02.4
+
+持续文档校验入口为 `scripts/check_docs.ps1`，覆盖仓库 Markdown 本地链接、官方资料和 118 项需求。历史快照使用 `scripts/check_phase00_docs.ps1`。任务层使用隔离 MySQL 测试库验证并发领取、租约、授权和取消，Windows 子进程用例实际运行锁定 FFmpeg。
+
+公开兼容性测试逐文件核验许可证后使用独立 scope。新增 MySQL 集成覆盖真实衍生件异步导入、`DERIVED` 当前 manifest 授权、衍生缩略图和成功任务发布日志即时清理。公开域实际覆盖 1080p 横竖屏、179.477 秒长片、QuickTime MOV、真实 PQ HDR 拒绝、公开及自采无音轨、静音补轨、混剪和 HTTP Range。
+
+2026-12-02 的历史回归包含 123 项 Python/真实隔离 MySQL 和独立的 4 项 Windows Worker 生命周期专项。2026-12-03 最终回归在独立 MySQL 实例的 `coframe_test` 重新执行，123 项通过，其中已包含 4 项 Worker 生命周期测试。Alembic upgrade/current/check、Ruff、Mypy strict、FFmpeg 9.1 锁与 smoke、118 项追踪及 Markdown 链接均通过。离线 Android assembleDebug、lintDebug 与 5 项 JVM 在关闭构建缓存后实跑通过。
+
+本次要求用实际渲染请求及 FFprobe 核对输出宽高、方向、CFR、音频与时间戳，并完整解码、验证 HTTP Range。最终证据包含 1920×1080 与 1080×1920 两部实际异步成片及 Phase 02.3 横屏历史成片。四域按真实 scope、授权 manifest 与独立媒体根运行任务、派生、渲染和源对象一致性命令。Linux、Docker、远程 CI、Android Media3 真机成片仍为 `NOT_RUN`。[最终回归与证据](acceptance/phase-02-4-report.md#10-2026-12-03-最终回归与归档)

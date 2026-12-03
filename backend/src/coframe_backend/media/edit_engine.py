@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 from coframe_backend.db.models import MediaAsset
+from coframe_backend.media.control import stage
 from coframe_backend.media.derivative_engine import checked, frame_times, selected
 from coframe_backend.media.edit_validator import ValidatedEditPlan
 from coframe_backend.media.errors import MediaError
@@ -17,6 +18,7 @@ from coframe_backend.media.timeline import PlannedClip, SourceFrameTimeline
 from coframe_backend.media.validation import MediaValidation
 from coframe_contracts.edit import RenderValidation
 from coframe_contracts.media import MediaProbeResult
+from coframe_contracts.task import TaskStage
 from coframe_contracts.time import TimeBase, ticks_to_us
 
 RENDER_ENGINE_VERSION = "coframe.edit-render/v1"
@@ -180,6 +182,7 @@ def render_and_validate(
 ) -> tuple[RenderValidation, int]:
     paths, graph, audio, _ = build_render_graph(validated, planned, sources)
     profile = validated.plan.output
+    stage(TaskStage.FFMPEG, expected_us=planned[-1].planned_output_end_us)
     execution = runner.render_edit(
         paths,
         output,
@@ -204,6 +207,7 @@ def render_and_validate(
                 "stderr_summary": stderr[-2000:],
             },
         )
+    stage(TaskStage.OUTPUT_VALIDATION)
     if not output.is_file() or output.stat().st_size <= 0 or output.stat().st_size >= limit:
         raise MediaError(code="RENDER_FILE_SIZE_INVALID", message="Rendered MP4 size is invalid")
     digest = sha256_file(output)

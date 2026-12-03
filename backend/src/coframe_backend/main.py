@@ -21,6 +21,7 @@ from coframe_backend.errors import AppError, error_payload
 from coframe_backend.logging_config import configure_logging
 from coframe_backend.media.api import router as media_router
 from coframe_backend.media.render_api import router as render_router
+from coframe_backend.media.task_api import router as task_router
 from coframe_backend.middleware import RequestContextMiddleware, request_id_context
 
 logger = logging.getLogger("coframe.app")
@@ -98,6 +99,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app.include_router(system_router)
     app.include_router(media_router)
     app.include_router(render_router)
+    app.include_router(task_router)
     return app
 
 

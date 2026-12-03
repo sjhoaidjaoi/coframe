@@ -4,10 +4,14 @@
 
 ```text
 AUTHORIZED_REAL_MEDIA_BASELINE_STATUS=PASS
-REAL_MEDIA_FULL_MATRIX_STATUS=PARTIAL
+REAL_MEDIA_FULL_MATRIX_STATUS=PASS_CANDIDATE
+PUBLIC_TEST_MEDIA_COVERAGE=PASS_CANDIDATE
+NATIVE_DEVICE_FORMAT_COVERAGE=PARTIAL
 ```
 
-Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 个 SHA-256 唯一文件、3 个已确认独立物理设备和 1 个未映射长视频。负责人后续逐文件确认授权，Phase 02.1 完成 7 个唯一素材正式导入。H.264、HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有音频、长视频和完整解码已形成真实证据；Phase 02.2 另行使用合成素材覆盖 MOV、1080p、无音轨、旋转和时间标记，真实 MOV/HDR/无音轨/1080p 与明显不同编码分辨率仍未覆盖。
+Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 个 SHA-256 唯一文件、3 个已确认独立物理设备和 1 个未映射长视频。负责人后续逐文件确认授权，Phase 02.1 完成 7 个唯一素材正式导入。H.264、HEVC、横竖屏、旋转、严格 CFR/VFR、SDR、有音频、长视频和完整解码已形成团队自采证据。
+
+负责人停止继续手动补拍并批准公开素材后，Phase 02.4 建立独立公开兼容域。实际 1080p 横竖屏、179.477 秒长片、QuickTime MOV 容器、真实 PQ/BT.2020/10-bit HDR 和无音轨内容均通过真实下载、逐文件许可登记、FFprobe、完整解码及异步媒体链路验证。公开素材及衍生件不得冒充团队自采或原生设备输出。
 
 合成素材只用于工具级 smoke test，不能冒充真实拍摄素材，也不能据此关闭真实兼容性风险。
 
@@ -21,18 +25,18 @@ Phase 02.0 已收到负责人提供的真实媒体副本：9 个物理 MP4、7 �
 | 横屏 | 3 段 | PASS：3 个唯一显示横屏样本 |
 | 竖屏 | 3 段 | PASS：3 个唯一显示竖屏样本 |
 | 分辨率 | 至少 2 种明显不同分辨率 | NOT_COVERED：只有 1280×720 编码及旋转显示 |
-| 1080p | 1 段 | NOT_COVERED：补充长视频实际为 1280×720 |
+| 1080p | 1 段 | PASS_CANDIDATE：公开 1920×1080 横屏、1080×1920 竖屏和 179.477 秒长片；原生手机 1080p 输入仍未覆盖 |
 | 音频 | 至少 1 段含语音或环境声 | PASS：7 个唯一文件均有 AAC |
-| 无音轨 | 1 段 | PARTIAL：合成无音轨导入及代理通过；真实无音轨未覆盖 |
-| MOV | 1 段 | PARTIAL：合成 MOV 导入/派生通过；真实 MOV 未覆盖 |
+| 无音轨 | 1 段 | PASS_CANDIDATE：公开原生无音轨内容和自采 720p stream-copy 去音轨均通过；原生手机无音轨模式仍未覆盖 |
+| MOV | 1 段 | PASS_CANDIDATE：真实 QuickTime `qt  ` 容器、H.264/AAC 处理通过；原生手机 MOV 仍未覆盖 |
 | HEVC | 1 段 | PASS：2 个唯一 MP4/HEVC |
 | VFR | 1 段 | PASS：3 个唯一文件存在非开头帧间隔变化 |
 | 严格 CFR | 1 段 | PASS：新增 61.463 秒、1843 帧真实样本 |
 | 名义 CFR | 1 段 | PARTIAL：3 个样本仅在排除开头极小预卷间隔后稳定 |
 | 旋转 | 90°/180°/270° 中至少一类 | PASS：2 个文件为 -90° Display Matrix |
 | SDR | 1 段 | PASS：2 个 HEVC 与新增长视频为明确 BT.709/8-bit |
-| HDR | 条件允许，1 段 | PARTIAL：合成 PQ 标签验证明确拒绝；真实手机 HDR 未覆盖 |
-| 真实长视频 | 1—3 分钟 | PASS（基础）：61.463 秒、严格 CFR、完整解码 |
+| HDR | 条件允许，1 段 | PASS_CANDIDATE：真实 10-bit BT.2020 PQ 内容及 HDR side data 被稳定拒绝；原生手机 HDR 未覆盖、色彩映射不支持 |
+| 真实长视频 | 1—3 分钟 | PASS_CANDIDATE：自采 61.463 秒及公开 179.477 秒 1080p 输入，完整有效时长成片通过 |
 | 同活动多视角 | 3 设备同活动 | NOT_VERIFIED |
 | 损坏/截断 | 可由授权样本制造独立副本 | PARTIAL：合成截断测试通过，真实素材损坏副本未测 |
 
@@ -87,3 +91,14 @@ Phase 02.1 仍应使用固定 FFprobe 参数输出 JSON，并至少执行：
 11. 真实素材兼容矩阵和 CPU 耗时记录。
 
 当前可以陈述“三台独立手机来源的实现和旧只读审计曾完成完整解码”，但 Phase 02.1 正式导入只允许逐文件拍摄者授权明确的清单；当前没有通过该新门禁的正式真实素材。
+
+## 6. Phase 02.4 公开素材最终补验
+
+- 公开目录：`.tools/phase-02-4-acceptance/public-test-media/`，整体被 Git 忽略；
+- 独立 scope：`phase-02-4-public-compatibility-20261202`；
+- 逐文件许可证、来源页面、URL、作者、修改/再分发条件和 SHA-256：本地 `inventory.json` 与 `LICENSE-NOTICES.md`；
+- 公开原件不进入项目源码、证据 ZIP 或开源发布包；
+- 自采去音轨件在独立辅助 scope，不混入公开素材来源；
+- 实际矩阵、限制和负责人播放清单见 [公开测试素材报告](../acceptance/phase-02-4-public-test-media.md)。
+
+不能用“文件名为 MOV/HDR/1080p”代替探测。当前结论基于容器 brand、实际显示尺寸、编码流、逐帧 PTS、像素格式、传递函数、色域及 HDR side data。

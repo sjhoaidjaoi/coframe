@@ -23,6 +23,7 @@ from coframe_backend.db.models import (
 )
 from coframe_backend.db.session import create_session_factory
 from coframe_backend.media.access import MediaSourceResolver
+from coframe_backend.media.control import complete, fence, temporary_path, track_file
 from coframe_backend.media.derivative_engine import ENGINE_VERSION, generate, require
 from coframe_backend.media.errors import MediaError
 from coframe_backend.media.service import MediaImportService
@@ -91,11 +92,12 @@ class DerivativeService:
     def create(self, media_id: UUID, profile: DerivativeProfile) -> dict[str, Any]:
         importer = MediaImportService(self.settings, self.engine, storage=self.storage)
         runner = importer.runner
-        temp = self._safe(f"temp/{uuid4().hex}.part")
+        temp = temporary_path(self.storage.temp_root, f"{uuid4().hex}.part")
+        self._safe(temp.relative_to(self.storage.root).as_posix())
         with importer.storage_lock():
             try:
                 with self.sessions.begin() as s:
-                    asset, source = self._source(s, media_id, lock=True)
+                    asset, source = self._source(s, media_id)
                     identity = [
                         asset.sha256.hex(),
                         profile.model_dump(),
@@ -111,6 +113,8 @@ class DerivativeService:
                     )
                     if row is not None:
                         self._file(row)
+                        fence(s, publishing=False)
+                        complete(s, row.id)
                         return summary(row) | {"cache_hit": True}
                     data = s.get(MediaMetadata, media_id)
                     require(data is not None, "METADATA_MISSING")
@@ -136,6 +140,8 @@ class DerivativeService:
                     size = temp.stat().st_size
                     with temp.open("rb+") as handle:
                         os.fsync(handle.fileno())
+                    self._source(s, media_id, lock=True)
+                    fence(s)
                     row = MediaDerivative(
                         asset_id=media_id,
                         cache_hash=cache,
@@ -153,7 +159,9 @@ class DerivativeService:
                             self.storage.verify(final, digest, size), "DERIVATIVE_ORPHAN_CONFLICT"
                         )
                     else:
+                        track_file(final, digest, size)
                         os.link(temp, final)
+                    complete(s, row.id)
                     result = summary(row) | {"cache_hit": False}
                 return result
             except SQLAlchemyError as exc:

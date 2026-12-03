@@ -23,6 +23,7 @@ class JsonFormatter(logging.Formatter):
             "status_code",
             "duration_ms",
             "worker_id",
+            "task_id",
             "error_type",
         ):
             value = getattr(record, key, None)

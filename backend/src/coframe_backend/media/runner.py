@@ -15,7 +15,9 @@ from pathlib import Path
 from typing import IO
 
 from coframe_backend.config import PROJECT_ROOT, Settings
+from coframe_backend.media.control import operation as task_operation
 from coframe_backend.media.errors import MediaError
+from coframe_backend.media.windows_job import WindowsJob
 
 
 @dataclass(frozen=True, slots=True)
@@ -97,8 +99,17 @@ def _run_process(
     else:
         start_new_session = True
 
+    control = task_operation.get()
+    report_progress = control is not None and operation in {"derive", "render_edit"}
+    if report_progress:
+        command = [command[0], "-progress", "pipe:1", "-stats_period", "0.5", *command[1:]]
+    if control is not None:
+        control.checkpoint()
     started = time.perf_counter()
+    job: WindowsJob | None = None
     try:
+        if control is not None and os.name == "nt":
+            job = WindowsJob()
         process = subprocess.Popen(
             command,
             stdin=subprocess.DEVNULL,
@@ -108,12 +119,33 @@ def _run_process(
             start_new_session=start_new_session,
         )
     except OSError as exc:
+        if job is not None:
+            job.close()
         raise MediaError(
             code="MEDIA_TOOL_START_FAILED",
             message="Media tool process could not be started",
             status_code=503,
         ) from exc
+    if job is not None:
+        try:
+            job.attach(process.pid)
+        except OSError as exc:
+            job.close()
+            if process.poll() is None:
+                _terminate_process_tree(process)
+                process.wait()
+                if process.stdout is not None:
+                    process.stdout.close()
+                if process.stderr is not None:
+                    process.stderr.close()
+                raise MediaError(
+                    code="MEDIA_TOOL_ISOLATION_FAILED",
+                    message="Media tool could not be assigned to the Worker job",
+                    status_code=503,
+                ) from exc
     if process.stdout is None or process.stderr is None:
+        if job is not None:
+            job.close()
         process.kill()
         raise MediaError(
             code="MEDIA_TOOL_START_FAILED",
@@ -124,8 +156,20 @@ def _run_process(
 
     stdout_parts: list[tuple[bytes, bool]] = []
     stderr_parts: list[tuple[bytes, bool]] = []
+    last_encoded_us: int | None = None
+
+    def read_stdout() -> None:
+        nonlocal last_encoded_us
+        if not report_progress:
+            stdout_parts.append(_read_limited(stdout_pipe, output_limit_bytes))
+            return
+        for line in iter(lambda: stdout_pipe.readline(512), b""):
+            name, _, value = line.strip().partition(b"=")
+            if name == b"out_time_us" and value.isdigit():
+                last_encoded_us = int(value)
+
     stdout_thread = threading.Thread(
-        target=lambda: stdout_parts.append(_read_limited(stdout_pipe, output_limit_bytes)),
+        target=read_stdout,
         daemon=True,
     )
     stderr_thread = threading.Thread(
@@ -136,20 +180,37 @@ def _run_process(
     stderr_thread.start()
     timed_out = False
     try:
-        process.wait(timeout=timeout_seconds)
-    except subprocess.TimeoutExpired:
-        timed_out = True
-        _terminate_process_tree(process)
-        try:
-            process.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait(timeout=5)
+        deadline = started + timeout_seconds
+        while process.poll() is None:
+            remaining = deadline - time.perf_counter()
+            if remaining <= 0:
+                timed_out = True
+                break
+            if control is not None:
+                control.checkpoint(encoded_us=last_encoded_us)
+            with suppress(subprocess.TimeoutExpired):
+                process.wait(timeout=remaining if control is None else min(0.2, remaining))
     finally:
+        if job is not None:
+            job.close()
+        elif process.poll() is None:
+            _terminate_process_tree(process)
+        if process.poll() is None:
+            try:
+                process.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
         stdout_thread.join(timeout=5)
         stderr_thread.join(timeout=5)
         stdout_pipe.close()
         stderr_pipe.close()
+    if control is not None:
+        control.checkpoint(encoded_us=last_encoded_us)
+        if timed_out:
+            raise MediaError(
+                code="MEDIA_TOOL_TIMEOUT", message="Media tool exceeded its time limit"
+            )
 
     stdout_bytes, stdout_truncated = stdout_parts[0] if stdout_parts else (b"", False)
     stderr_bytes, stderr_truncated = stderr_parts[0] if stderr_parts else (b"", False)
@@ -389,13 +450,13 @@ class MediaToolRunner:
             "-xerror",
             "-protocol_whitelist",
             "file",
-            "-threads",
-            str(threads),
             "-filter_threads",
+            str(threads),
+            "-filter_complex_threads",
             str(threads),
         ]
         for source in sources:
-            command.extend(["-i", str(source)])
+            command.extend(["-threads", str(threads), "-i", str(source)])
         command.extend(
             [
                 "-filter_complex",

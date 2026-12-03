@@ -198,6 +198,8 @@ PK `(project_id,user_id)`；`role VARCHAR(20)` 为 `OWNER/EDITOR/CONTRIBUTOR/VIE
 
 ## 7. 媒体任务与特征领域
 
+Phase 02.4 的物理队列见 [ADR-011](adr/011-phase-024-mysql-task-queue.md)。`media_tasks` 绑定本地 media scope，保存版本化输入、幂等键、优先级、状态、时间、尝试代数、租约和结果 ID。`media_task_events` 以任务 ID 和递增事件号为主键，记录尝试、阶段、进度及错误。`media_task_dependencies` 保存不可变的同域前置边。迁移 `0005_phase024` 只新增实体。后续系统设计中的 `media_jobs` 是项目级模型方案。
+
 ### `media_jobs`
 
 | 字段 | 类型 | 约束/说明 |

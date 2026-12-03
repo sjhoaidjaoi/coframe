@@ -351,6 +351,8 @@ Schema：`coframe.media-api/v1`。
 
 ## 5. Schema 兼容与验证
 
+Phase 02.4 的 `coframe.media-task/v1` 按任务类型验证输入。导入仅接收本机授权 manifest 条目及预期 SHA-256，派生和成片使用已有媒体契约，验证接收持久化对象 ID。任务与事件的进度可为空，失败或取消结果为空，成功结果由原有媒体接口查阅。见 [任务运行手册](development/media-task-guide.md)。
+
 | 变化 | 版本策略 | 要求 |
 | --- | --- | --- |
 | 新增可选字段 | 次版本 | 旧消费者忽略或保存，新消费者有默认 |

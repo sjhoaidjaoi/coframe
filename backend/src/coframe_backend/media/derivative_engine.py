@@ -11,6 +11,7 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
+from coframe_backend.media.control import stage
 from coframe_backend.media.errors import MediaError
 from coframe_backend.media.probe import MediaProbe
 from coframe_backend.media.runner import MediaToolRunner, ToolExecution
@@ -18,6 +19,7 @@ from coframe_backend.media.storage import sha256_file
 from coframe_backend.media.validation import MediaValidation
 from coframe_contracts.derivative import DerivativeProfile
 from coframe_contracts.media import MediaProbeResult, VideoStreamProbe
+from coframe_contracts.task import TaskStage
 from coframe_contracts.time import TimeBase, ticks_to_us
 
 ENGINE_VERSION = "coframe.derivative/v1"
@@ -189,7 +191,9 @@ def generate(
         else:
             opts += ["-an"]
         opts += ["-movflags", "+faststart", "-f", "mp4"]
+    stage(TaskStage.FFMPEG, expected_us=duration if p.kind == "proxy" else None)
     run = checked(runner.encode_derivative(source, output, opts, p.threads, limit))
+    stage(TaskStage.OUTPUT_VALIDATION)
     details["encode_ms"] = run.duration_ms
     require(0 < output.stat().st_size < limit, "DERIVATIVE_SIZE_LIMIT")
     start = time.perf_counter()

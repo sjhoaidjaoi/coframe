@@ -73,6 +73,14 @@ class Settings(BaseSettings):
     ffprobe_path: Path = Path("./.tools/ffmpeg/9.1/bin/ffprobe.exe")
     worker_id: str = ""
     worker_poll_interval: float = Field(default=5.0, ge=0.1, le=300)
+    media_task_api_enabled: bool = False
+    media_task_worker_enabled: bool = False
+    media_task_inbox: Path | None = None
+    media_task_capacity: int = Field(default=100, ge=1, le=1000)
+    media_task_lease_seconds: int = Field(default=30, ge=5, le=300)
+    media_task_timeout_seconds: int = Field(default=1800, ge=1, le=7200)
+    media_task_threads: int = Field(default=2, ge=1, le=4)
+    media_task_max_sources: int = Field(default=16, ge=1, le=32)
 
     @field_validator("app_env")
     @classmethod
@@ -99,7 +107,7 @@ class Settings(BaseSettings):
 
         return value.resolve() if value.is_absolute() else (PROJECT_ROOT / value).resolve()
 
-    @field_validator("media_authorization_manifest", mode="before")
+    @field_validator("media_authorization_manifest", "media_task_inbox", mode="before")
     @classmethod
     def resolve_optional_project_path(cls, value: object) -> Path | None:
         """Resolve the optional authorization manifest against the repository root."""

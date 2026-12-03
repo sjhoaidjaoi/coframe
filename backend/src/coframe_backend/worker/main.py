@@ -1,4 +1,4 @@
-"""Environment-preparation worker with real MySQL heartbeat and graceful shutdown."""
+"""Independent media Worker with persistent heartbeat and lease execution."""
 
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ from coframe_backend import APP_VERSION
 from coframe_backend.config import ConfigurationError, Settings, get_settings
 from coframe_backend.db.engine import create_database_engine
 from coframe_backend.logging_config import configure_logging
+from coframe_backend.media.task_service import TaskService
 
 logger = logging.getLogger("coframe.worker")
 
@@ -36,20 +37,26 @@ class WorkerLoop:
         self.sleep = sleep
         self.stop_event = threading.Event()
         self.worker_id = settings.worker_id or f"{socket.gethostname()}-{os.getpid()}"
+        self.tasks = (
+            TaskService(settings, engine)
+            if settings.media_task_worker_enabled and settings.app_env != "production"
+            else None
+        )
+        self.last_heartbeat = 0.0
 
     def request_stop(self) -> None:
         self.stop_event.set()
 
-    def run_once(self) -> None:
+    def heartbeat(self, status: str) -> None:
         now = datetime.now(UTC).replace(tzinfo=None)
         statement = text(
             """
             INSERT INTO worker_heartbeats
                 (worker_id, status, app_version, started_at, last_seen_at, row_version)
             VALUES
-                (:worker_id, 'IDLE', :app_version, :now, :now, 0)
+                (:worker_id, :status, :app_version, :now, :now, 0)
             ON DUPLICATE KEY UPDATE
-                status = 'IDLE',
+                status = VALUES(status),
                 app_version = VALUES(app_version),
                 last_seen_at = VALUES(last_seen_at),
                 row_version = row_version + 1
@@ -58,9 +65,40 @@ class WorkerLoop:
         with self.engine.begin() as connection:
             connection.execute(
                 statement,
-                {"worker_id": self.worker_id, "app_version": APP_VERSION, "now": now},
+                {
+                    "worker_id": self.worker_id,
+                    "app_version": APP_VERSION,
+                    "now": now,
+                    "status": status,
+                },
             )
+        self.last_heartbeat = time.monotonic()
         logger.info("worker_heartbeat", extra={"worker_id": self.worker_id})
+
+    def _active_heartbeat(self) -> None:
+        if time.monotonic() - self.last_heartbeat >= 5:
+            self.heartbeat("RUNNING")
+
+    def run_once(self) -> None:
+        self.heartbeat("IDLE")
+        if self.tasks is not None and not self.stop_event.is_set():
+            claim_started = time.perf_counter()
+            lease = self.tasks.queue.claim(self.worker_id)
+            if lease is not None:
+                logger.info(
+                    "media_task_claimed",
+                    extra={
+                        "worker_id": self.worker_id,
+                        "task_id": str(lease.task_id),
+                        "duration_ms": round((time.perf_counter() - claim_started) * 1000),
+                    },
+                )
+            self.tasks.recover()
+            if lease is not None:
+                self.heartbeat("RUNNING")
+                self.tasks.execute(lease, self.stop_event, self._active_heartbeat)
+                self.heartbeat("IDLE")
+                self.tasks.recover()
 
     def run(self, *, cycles: int | None = None) -> int:
         completed = 0
@@ -88,8 +126,8 @@ class WorkerLoop:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="CoFrame Phase 02.0 worker")
-    parser.add_argument("--once", action="store_true", help="Run one heartbeat cycle and exit")
+    parser = argparse.ArgumentParser(description="CoFrame media Worker")
+    parser.add_argument("--once", action="store_true", help="Process up to one task and exit")
     return parser
 
 

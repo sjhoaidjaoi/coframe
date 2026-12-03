@@ -202,3 +202,35 @@ Phase 02.1 未新增永久需求 ID。历史初审时，逐文件拍摄者授权
 | REQ-PRIVACY-004, REQ-PRIVACY-005 | PARTIAL | 无任意路径/参数、回环 API、授权重验和路径脱敏已验证；正式集中日志/多用户权限未实现 |
 
 Phase 02.3 不新增永久需求编号。产品级 Android 剪辑器、多轨、复杂转场、核心四项算法和正式多人权限仍保持各自阶段状态。
+
+## Phase 02.4
+
+| 需求 ID | 当前状态 | Phase 02.4 证据/限制 |
+| --- | --- | --- |
+| REQ-MEDIA-001, REQ-MEDIA-002 | PARTIAL（Phase 02 门禁 PASS） | FFprobe/完整解码覆盖团队自采 720p、公开 1080p 横竖屏、179.477 秒长片、MOV 容器、PQ HDR 和公开无音轨；异步导入、派生、裁剪与 1080p MP4 实际输出通过。原生手机 MOV/HDR/无音轨/1080p 保留未覆盖 |
+| REQ-ASSET-004, REQ-ASSET-005, REQ-ASSET-006, REQ-ASSET-007, REQ-ASSET-008 | PARTIAL | 域内 SHA-256 去重、源授权、衍生来源、内容寻址存储、一致性检查通过；正式 Project 权限、上传会话与撤回传播仍属 Phase 08 |
+| REQ-PERF-001 | PARTIAL（Phase 02 基线通过） | 179.433 秒输出任务实测 118.544 秒；FFmpeg 69.928 秒、验证 21.867 秒、临时峰值 44,347,313 B。174.790 秒采样窗口的 Worker 进程树峰值工作集 373,157,888 B；更大规模并发压力仍未测 |
+| REQ-RENDER-001, REQ-RENDER-002, REQ-RENDER-004, REQ-RENDER-005, REQ-RENDER-006 | PARTIAL（Phase 02 门禁 PASS） | 版本化任务、真实 Worker、进度、取消、恢复、横竖屏 1080p 输出完整性及 HTTP Range 通过；Android Media3 真机为 NOT_RUN，生产部署与分享归后续阶段 |
+| REQ-PRIVACY-004, REQ-PRIVACY-005 | PARTIAL | 公开素材逐文件许可登记、独立域、回环 API、授权重验和路径脱敏已验证；正式集中日志、多人权限与撤回传播未实现 |
+
+2026-12-03 Phase 02 正式归档。负责人已通过六部成片播放并批准格式验收范围，产品级需求沿用各自的阶段。Phase 03 前置条件通过，开发待负责人单独授权。
+
+### Phase 02 延期事项追踪
+
+保留现有 118 项永久需求 ID 与测试映射。以下索引将已批准延期的事项关联到既有需求，[路线图](11-development-roadmap.md#phase-02-已批准延期的验收事项)记录完整原因和关闭标准。
+
+| 遗留事项 | 关联需求 | 现状与原因 | 阶段及关闭证据 |
+| --- | --- | --- | --- |
+| 原生手机 1080p | REQ-ASSET-001、REQ-MEDIA-001、REQ-MEDIA-002 | NOT_COVERED，自采原片为 720p 级 | Phase 12，授权原生横竖样本的探测、解码、派生和成片 |
+| 原生手机 MOV | REQ-ASSET-001、REQ-MEDIA-001、REQ-MEDIA-002 | NOT_COVERED，验收使用公开重新封装件 | Phase 12，授权原生 MOV 容器和全链路结果 |
+| 原生手机 HDR | REQ-ASSET-001、REQ-MEDIA-001、REQ-MEDIA-002 | NOT_COVERED，采用公开转码件做安全拒绝 | Phase 12，授权原生 HDR 的色彩信号、解码与策略结果 |
+| 原生手机无音轨 | REQ-ASSET-001、REQ-MEDIA-001、REQ-MEDIA-002 | NOT_COVERED，使用公开无音轨和自采去音轨 | Phase 12，授权原生零音轨、静音补轨和混剪 |
+| Android Media3 真机成片 | REQ-COMP-001、REQ-RENDER-001 | NOT_RUN，本轮为本机播放器和回环 API | Phase 09，真机播放、拖动、方向、音画和 EOF |
+| Linux | REQ-ENG-002 | NOT_RUN，当前锁定 Windows | Phase 12，Linux 上工具链、MySQL、API 和 Worker 回归 |
+| Docker | REQ-ENG-002、REQ-ENG-005 | NOT_RUN，当前为本机进程与 MySQL | Phase 12，镜像、媒体卷、迁移与 Worker 恢复 |
+| 远程 CI | REQ-ENG-002、REQ-ENG-006 | NOT_RUN，仓库为本地 Git | Phase 12 远程作业日志，Phase 14 发布门禁 |
+| Worker 心跳频率及日志 | REQ-ENG-004、REQ-RENDER-004 | OPEN，心跳日志较密 | Phase 12，事件频率及续租/恢复/诊断回归 |
+| 历史 Worker 在线判断 | REQ-ENG-004、REQ-ENG-005 | OPEN，过期心跳可能显示 IDLE | Phase 12，过期、停机与重新上线验证 |
+| Windows Job Object 挂接前窗口 | REQ-ENG-005、REQ-RENDER-006 | OPEN，启动与挂接存在时间窗口 | Phase 12，故障注入、子进程退出与暂存恢复 |
+| 项目级撤回、到期删除及跨设备副本 | REQ-ASSET-007、REQ-PRIVACY-003 | OPEN，已有本地授权复核 | Phase 08，撤回/到期拦截、派生清理审计和副本处置 |
+| favicon 404 | REQ-COMP-001 | OPEN，本机播放入口无图标 | Phase 09，验证入口图标或移除无效请求 |

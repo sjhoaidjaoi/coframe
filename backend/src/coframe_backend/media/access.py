@@ -41,7 +41,9 @@ class MediaSourceResolver:
                 MediaScope.environment == self.settings.app_env,
             )
         )
-        asset = session.scalar(query.with_for_update() if lock else query)
+        asset = session.scalar(
+            query.with_for_update().execution_options(populate_existing=True) if lock else query
+        )
         if asset is None:
             raise MediaError(code="MEDIA_NOT_FOUND", message="Media not found", status_code=404)
         if asset.status != "READY" or asset.validation_status != "FULLY_VALIDATED":
@@ -87,7 +89,7 @@ class MediaSourceResolver:
         if asset.source_class == "SYNTHETIC":
             return
         path = self.settings.media_authorization_manifest
-        if asset.source_class != "AUTHORIZED_REAL" or path is None:
+        if asset.source_class not in {"AUTHORIZED_REAL", "DERIVED"} or path is None:
             raise MediaError(
                 code="RENDER_AUTHORIZATION_REQUIRED",
                 message="A current local authorization manifest is required",
@@ -98,7 +100,7 @@ class MediaSourceResolver:
             MediaImportService._authorization_reference(manifest.dataset_id, digest, entry)
             for entry in manifest.assets
             if import_eligibility(entry)[0]
-            and entry.sample_class == "AUTHORIZED_REAL"
+            and entry.sample_class in {"AUTHORIZED_REAL", "DERIVED"}
             and entry.authorization.retention_policy == asset.retention_policy
         }
         if asset.authorization_reference not in expected:

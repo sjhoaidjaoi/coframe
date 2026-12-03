@@ -53,19 +53,20 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 ## 当前阶段
 
-负责人已正式验收 Phase 02.3，并授权在独立归档后启动 Phase 02.4 异步媒体任务系统研发。真实验收域共有 7 个唯一素材，完整兼容性矩阵仍为 `PARTIAL`。
+2026-12-03，Phase 02.4 与 Phase 02 整体正式 `PASS`。负责人通过六部成片播放检查并批准原生设备格式覆盖范围调整。Phase 03 前置条件已满足，等待负责人单独授权启动。[Phase 02 整体验收](docs/acceptance/phase-02-final-report.md) · [负责人正式签收](docs/acceptance/phase-02-4-owner-signoff.md)
 
 截至本阶段：
 
 - Monorepo、Git、Python 3.12.16 独立环境、`uv.lock`、FastAPI 基础 API、SQLAlchemy 连接层、Alembic 首个迁移、独立 Worker 和四个算法包边界已建立。
 - Android Kotlin/Compose 工程已真实构建 Debug APK，并通过 lint 与 JVM 单元测试。
 - `/health`、`/ready`、`/api/v1/system/info` 和 Swagger 已真实启动验证；数据库不可用时 `/ready` 返回 503。
-- 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 专用账号、Alembic `0004_phase023`、Python/MySQL 回归测试、`/ready` 200 和 Worker 心跳均已验证。
+- 真实 MySQL 8.0.46、`coframe_dev`/`coframe_test` 隔离、Alembic `0005_phase024`、Python/MySQL 回归测试、`/ready` 200 和 Worker 心跳均已验证。
 - 项目级 FFmpeg/FFprobe 9.1 已固定来源、哈希、构建配置和许可证边界；合成媒体 smoke test 全部通过。
 - 真实素材包含 H.264/HEVC、MP4、横竖屏、旋转、严格 CFR/VFR、SDR、音频、3 台确认设备和 61.463 秒长视频；全部唯一视频及现有音轨完整解码通过。
 - 开发与测试媒体目录已分离并 Git 忽略。
 - 本地同步缩略图、时间点提帧与 CPU 代理视频已通过 7 个真实素材、35 个派生对象、真实 MySQL 和负责人本机播放验收，状态为 `PASS`；见 [Phase 02.2 验收报告](docs/acceptance/phase-02-2-report.md)。
 - Phase 02.3 已实现版本化剪辑计划、精确解码裁剪、横竖屏 FIT、音轨标准化、多素材顺序拼接、H.264/AAC MP4、MySQL 来源追踪、CLI 和回环 Range API，负责人正式验收为 `PASS`。见 [Phase 02.3 验收报告](docs/acceptance/phase-02-3-report.md)。
+- Phase 02.4 增加可选的 MySQL 持久化媒体任务和独立 Worker。回环 API 和 CLI 共用任务服务，已补验横竖 1080p 实际输出、长片、MOV 容器、HDR 识别及安全拒绝和无音轨混剪。[任务运行手册](docs/development/media-task-guide.md) · [公开测试素材报告](docs/acceptance/phase-02-4-public-test-media.md)
 
 自检状态见 [Phase 02.1 验收报告](docs/acceptance/phase-02-1-report.md)。
 
@@ -124,6 +125,11 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [ADR-008 本地媒体域与一致性](docs/adr/008-local-media-scope-and-import-consistency.md)
 - [ADR-009 派生媒体时间与色彩](docs/adr/009-derivative-time-and-colour.md)
 - [ADR-010 单次 filtergraph 渲染](docs/adr/010-phase-023-single-pass-render.md)
+- [ADR-011 MySQL 媒体任务队列](docs/adr/011-phase-024-mysql-task-queue.md)
+- [Phase 02.4 验收报告](docs/acceptance/phase-02-4-report.md)
+- [Phase 02 整体候选验收报告](docs/acceptance/phase-02-final-report.md)
+- [Phase 02.4 公开测试素材报告](docs/acceptance/phase-02-4-public-test-media.md)
+- [Phase 02.4 最终负责人播放复核](docs/acceptance/phase-02-4-final-owner-review.md)
 - [剪辑计划契约](docs/development/edit-plan-contract.md)
 - [精确裁剪、拼接与音画同步](docs/development/exact-render.md)
 - [本机渲染指南](docs/development/render-guide.md)

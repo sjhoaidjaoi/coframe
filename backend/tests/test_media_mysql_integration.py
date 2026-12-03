@@ -13,7 +13,7 @@ from uuid import UUID
 import pytest
 from alembic import command
 from alembic.config import Config
-from backend.tests.media_test_utils import generate_media_fixtures
+from backend.tests.media_test_utils import generate_media_fixtures, locked_ffmpeg
 from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
@@ -50,6 +50,14 @@ def _manifest_entry(path: str, asset_id: str) -> dict[str, object]:
     }
 
 
+def _derived_manifest_entry(path: str, asset_id: str, derived_from: str) -> dict[str, object]:
+    entry = _manifest_entry(path, asset_id)
+    entry["sample_class"] = "DERIVED"
+    entry["original_status"] = "KNOWN_DERIVED"
+    entry["derived_from"] = derived_from
+    return entry
+
+
 @pytest.fixture(scope="module")
 def media_integration() -> Iterator[dict[str, object]]:
     if os.getenv("COFRAME_RUN_MYSQL_TESTS") != "1":
@@ -66,6 +74,32 @@ def media_integration() -> Iterator[dict[str, object]]:
     with TemporaryDirectory(dir=Path.cwd() / ".tools") as directory:
         root = Path(directory)
         fixtures = generate_media_fixtures(root / "sources")
+        derived_source = root / "sources" / "cfr_720_derived.mp4"
+        completed = subprocess.run(
+            [
+                str(locked_ffmpeg()),
+                "-hide_banner",
+                "-y",
+                "-i",
+                str(fixtures["cfr_720"]),
+                "-vf",
+                "scale=320:180",
+                "-an",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "ultrafast",
+                "-pix_fmt",
+                "yuv420p",
+                str(derived_source),
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+        assert completed.returncode == 0, completed.stderr
+        fixtures["cfr_720_derived"] = derived_source
         media_root = root / "media-test"
         settings = base_settings.model_copy(
             update={
@@ -100,6 +134,26 @@ def media_integration() -> Iterator[dict[str, object]]:
                 "temporary_root": root,
             }
         finally:
+            with engine.begin() as connection:
+                connection.execute(text("DELETE FROM media_task_dependencies"))
+                connection.execute(text("DELETE FROM media_tasks"))
+                task_scope_filter = (
+                    "s.code IN ('test-phase024-pipeline','task-windows-cancel',"
+                    "'task-windows-crash','task-windows-timeout','task-windows-revoked',"
+                    "'test-phase024-publication')"
+                )
+                connection.execute(
+                    text(
+                        "DELETE d FROM media_derivatives d JOIN media_assets a ON d.asset_id=a.id "
+                        "JOIN media_scopes s ON a.scope_id=s.id WHERE " + task_scope_filter
+                    )
+                )
+                connection.execute(
+                    text(
+                        "UPDATE media_assets a JOIN media_scopes s ON a.scope_id=s.id "
+                        "SET a.derivative_expires_at=NULL WHERE " + task_scope_filter
+                    )
+                )
             # Test-only reset of Phase 02.3 immutable-history guard before schema teardown.
             with engine.begin() as connection:
                 connection.execute(text("DELETE FROM render_clip_mappings"))
@@ -110,6 +164,397 @@ def media_integration() -> Iterator[dict[str, object]]:
     command.downgrade(alembic_config, "base")
     command.upgrade(alembic_config, "head")
     get_settings.cache_clear()
+
+
+def test_real_task_import_derivative_dependency_and_api(media_integration):
+    from threading import Event
+
+    from coframe_backend.db.base import utc_now_naive
+    from coframe_backend.media.task_service import TaskService
+    from coframe_backend.worker.main import WorkerLoop
+    from coframe_contracts.derivative import DerivativeProfile
+    from coframe_contracts.task import ImportInput, TaskSubmission, ThumbnailInput, ValidationInput
+
+    source_root = media_integration["source_root"]
+    source = media_integration["fixtures"]["cfr_720"]
+    task_manifest = media_integration["temporary_root"] / "task-import-manifest.json"
+    task_manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "coframe.media-authorization/v1",
+                "dataset_id": "pytest-task-import",
+                "assets": [
+                    _manifest_entry("中文 空格/cfr_720.mp4", "cfr_720"),
+                    _derived_manifest_entry(
+                        "cfr_720_derived.mp4",
+                        "cfr_720_derived",
+                        "cfr_720",
+                    ),
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    settings = media_integration["settings"].model_copy(
+        update={
+            "media_scope_code": "test-phase024-pipeline",
+            "media_test_root": media_integration["temporary_root"] / "task-media",
+            "media_authorization_manifest": task_manifest,
+            "media_task_inbox": source_root,
+            "media_task_api_enabled": True,
+            "media_task_worker_enabled": True,
+        }
+    )
+    engine = media_integration["engine"]
+    worker = WorkerLoop(settings, engine)
+    base = "/api/v1/media-tasks"
+    initial_digest = sha256_file(source)
+    with TestClient(create_app(settings, engine)) as client:
+        import_request = TaskSubmission(
+            media_scope=settings.resolved_media_scope_code,
+            input=ImportInput(
+                task_type="MEDIA_IMPORT", manifest_entry="cfr_720", sha256=initial_digest
+            ),
+        )
+        request = import_request.model_dump(mode="json")
+        assert client.post(base, json=request | {"media_scope": "wrong-scope"}).status_code == 403
+        assert (
+            client.post(
+                base, json=request | {"input": request["input"] | {"source_path": "not-accepted"}}
+            ).status_code
+            == 422
+        )
+        response = client.post(base, json=request)
+        assert response.status_code == 202, response.text
+        task_id = response.json()["task_id"]
+        assert client.post(base, json=request).json()["task_id"] == task_id
+        assert (
+            client.post(
+                base, json=request, headers={"Origin": "https://example.invalid"}
+            ).status_code
+            == 403
+        )
+        assert worker.run(cycles=1) == 0
+        imported = client.get(f"{base}/{task_id}/result")
+        assert imported.status_code == 200, client.get(f"{base}/{task_id}/events").text
+        media_id = UUID(imported.json()["result_id"])
+        thumbnail = TaskSubmission(
+            media_scope=settings.resolved_media_scope_code,
+            input=ThumbnailInput(
+                task_type="THUMBNAIL_GENERATION",
+                asset_id=media_id,
+                profile=DerivativeProfile(
+                    kind="thumbnail", long_edge=320, quality=4, time_us=500_000
+                ),
+            ),
+            dependencies=[UUID(task_id)],
+        )
+        response = client.post(base, json=thumbnail.model_dump(mode="json"))
+        assert response.status_code == 202, response.text
+        thumbnail_id = response.json()["task_id"]
+        task_service = TaskService(settings, engine)
+        lease = task_service.queue.claim("direct-success-test")
+        assert lease is not None
+        task_service.execute(lease, Event(), lambda: None)
+        events = client.get(f"{base}/{thumbnail_id}/events").json()
+        assert [event["stage"] for event in events] == [
+            "WAITING",
+            "SOURCE_VALIDATION",
+            "FFMPEG",
+            "OUTPUT_VALIDATION",
+            "FILE_PUBLICATION",
+            "DATABASE_PERSISTENCE",
+            "COMPLETE",
+        ], events
+        result = client.get(f"{base}/{thumbnail_id}/result")
+        assert result.status_code == 200 and result.json()["progress"] == 100
+        assert sha256_file(source) == initial_digest
+        assert not list((settings.environment_media_root / "temp").glob("task-*"))
+
+        derived_source = source_root / "cfr_720_derived.mp4"
+        derived_digest = sha256_file(derived_source)
+        derived_request = TaskSubmission(
+            media_scope=settings.resolved_media_scope_code,
+            input=ImportInput(
+                task_type="MEDIA_IMPORT",
+                manifest_entry="cfr_720_derived",
+                sha256=derived_digest,
+            ),
+        )
+        response = client.post(base, json=derived_request.model_dump(mode="json"))
+        assert response.status_code == 202, response.text
+        derived_task_id = response.json()["task_id"]
+        assert worker.run(cycles=1) == 0
+        derived_result = client.get(f"{base}/{derived_task_id}/result")
+        assert derived_result.status_code == 200, derived_result.text
+        derived_media_id = UUID(derived_result.json()["result_id"])
+        assert derived_media_id != media_id
+        derived_thumbnail = TaskSubmission(
+            media_scope=settings.resolved_media_scope_code,
+            input=ThumbnailInput(
+                task_type="THUMBNAIL_GENERATION",
+                asset_id=derived_media_id,
+                profile=DerivativeProfile(
+                    kind="thumbnail", long_edge=320, quality=4, time_us=500_000
+                ),
+            ),
+            dependencies=[UUID(derived_task_id)],
+        )
+        response = client.post(base, json=derived_thumbnail.model_dump(mode="json"))
+        assert response.status_code == 202, response.text
+        derived_thumbnail_task = response.json()["task_id"]
+        assert worker.run(cycles=1) == 0
+        assert client.get(f"{base}/{derived_thumbnail_task}/result").status_code == 200, client.get(
+            f"{base}/{derived_thumbnail_task}/events"
+        ).text
+        assert sha256_file(derived_source) == derived_digest
+        assert not list((settings.environment_media_root / "temp").glob("task-*"))
+
+        waiting = TaskSubmission(
+            media_scope=settings.resolved_media_scope_code,
+            input=ValidationInput(task_type="MEDIA_VALIDATION", target="MEDIA", id=media_id),
+        )
+        response = client.post(base, json=waiting.model_dump(mode="json"))
+        assert response.status_code == 202
+        waiting_id = response.json()["task_id"]
+        with create_session_factory(engine).begin() as session:
+            asset = session.get(MediaAsset, media_id)
+            asset.derivative_expires_at = utc_now_naive()
+        assert worker.run(cycles=1) == 0
+        assert client.get(f"{base}/{waiting_id}").json()["error_code"] == "AUTHORIZATION_EXPIRED"
+        assert client.post(base, json=thumbnail.model_dump(mode="json")).status_code == 403
+        assert client.get(f"{base}/{thumbnail_id}/result").status_code == 403
+
+
+@pytest.mark.skipif(os.name != "nt", reason="validates Windows Job Object process lifetime")
+@pytest.mark.parametrize("action", ["cancel", "crash", "timeout", "revoked"])
+def test_task_windows_real_ffmpeg_lifetime(media_integration, action):
+    import ctypes
+    import time
+    from ctypes import wintypes
+
+    from coframe_backend.media.task_service import TaskService
+    from coframe_backend.worker.main import WorkerLoop
+    from coframe_contracts.derivative import DerivativeProfile
+    from coframe_contracts.task import ProxyInput, TaskStage, TaskState, TaskSubmission
+
+    root = media_integration["temporary_root"]
+    scope = f"task-windows-{action}"
+    pid_file = root / f"{scope}.pid"
+    media_root = root / scope
+    settings = media_integration["settings"].model_copy(
+        update={
+            "media_scope_code": scope,
+            "media_test_root": media_root,
+            "media_task_worker_enabled": True,
+            "media_task_lease_seconds": 5,
+        }
+    )
+    engine = media_integration["engine"]
+    imported = MediaImportService(settings, engine).import_manifest(
+        media_integration["manifest"], media_integration["source_root"]
+    )
+    media_id = next(item.media_id for item in imported.results if item.asset_id == "cfr_720")
+    service = TaskService(settings, engine)
+    task_id = service.submit(
+        TaskSubmission(
+            media_scope=scope,
+            max_retries=0 if action == "timeout" else 1,
+            input=ProxyInput(
+                task_type="PROXY_GENERATION",
+                asset_id=media_id,
+                profile=DerivativeProfile(kind="proxy", long_edge=640, quality=23),
+            ),
+        )
+    ).task_id
+    env = os.environ | {
+        "MEDIA_SCOPE_CODE": scope,
+        "MEDIA_TEST_ROOT": str(media_root),
+        "MEDIA_TASK_WORKER_ENABLED": "1",
+        "MEDIA_TASK_LEASE_SECONDS": "5",
+        "MEDIA_TASK_TIMEOUT_SECONDS": "4" if action == "timeout" else "40",
+        "WORKER_ID": f"isolated-{scope}",
+    }
+    # Read-rate pacing keeps the genuine encoding process observable in this isolated test.
+    launch = """
+import subprocess
+import sys
+from pathlib import Path
+from coframe_backend.worker.main import run
+
+original_popen = subprocess.Popen
+def monitored(command, **kwargs):
+    if '-progress' in command:
+        index = command.index('-i')
+        command[index:index] = ['-readrate', '0.1']
+        proc = original_popen(command, **kwargs)
+        Path(sys.argv[1]).write_text(str(proc.pid), encoding='ascii')
+        return proc
+    return original_popen(command, **kwargs)
+subprocess.Popen = monitored
+raise SystemExit(run(['--once']))
+"""
+    worker = subprocess.Popen(
+        [sys.executable, "-c", launch, str(pid_file)],
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        creationflags=subprocess.CREATE_NO_WINDOW,
+    )
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.argtypes = [wintypes.DWORD, wintypes.BOOL, wintypes.DWORD]
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.WaitForSingleObject.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    kernel.WaitForSingleObject.restype = wintypes.DWORD
+    kernel.CloseHandle.argtypes = [wintypes.HANDLE]
+    tool_handle = None
+    try:
+        deadline = time.monotonic() + 12
+        while time.monotonic() < deadline and worker.poll() is None:
+            if pid_file.is_file() and list((media_root / "temp").glob("task-*.part")):
+                tool_handle = kernel.OpenProcess(0x00100000, False, int(pid_file.read_text()))
+                break
+            time.sleep(0.05)
+        assert tool_handle
+        assert kernel.WaitForSingleObject(tool_handle, 0) == 258
+        assert service.queue.get(task_id).stage == TaskStage.FFMPEG
+        changed_at = time.monotonic()
+        if action == "cancel":
+            assert service.queue.cancel(task_id).state == TaskState.CANCELLING
+        elif action == "crash":
+            worker.kill()
+        elif action == "revoked":
+            from coframe_backend.db.base import utc_now_naive
+
+            with create_session_factory(engine).begin() as session:
+                session.get(MediaAsset, media_id).derivative_expires_at = utc_now_naive()
+        _stdout, stderr = worker.communicate(timeout=20)
+        assert worker.returncode == (1 if action == "crash" else 0), stderr.decode(errors="replace")
+        assert kernel.WaitForSingleObject(tool_handle, 2500) == 0
+        if action == "crash":
+            recovery = WorkerLoop(settings, engine)
+            recovery.worker_id = "recovery-worker"
+            recovery_deadline = time.monotonic() + 18
+            while time.monotonic() < recovery_deadline:
+                assert recovery.run(cycles=1) == 0
+                if service.queue.get(task_id).state == TaskState.SUCCEEDED:
+                    break
+                time.sleep(0.2)
+            status = service.result(task_id)
+            assert status.attempt == 2
+            assert any(
+                event.error_code == "WORKER_LEASE_EXPIRED"
+                for event in service.queue.events(task_id, 0, 100)
+            )
+            print(f"Windows crash to recovered success seconds={time.monotonic() - changed_at:.3f}")
+        elif action == "cancel":
+            assert service.queue.get(task_id).state == TaskState.CANCELLED
+            print(f"Windows cancellation seconds={time.monotonic() - changed_at:.3f}")
+        elif action == "timeout":
+            status = service.queue.get(task_id)
+            assert status.state == TaskState.FAILED and status.error_code == "TASK_TIMEOUT"
+        else:
+            status = service.queue.get(task_id)
+            assert status.state == TaskState.FAILED and status.error_code == "AUTHORIZATION_EXPIRED"
+        assert not list((media_root / "temp").glob("task-*"))
+        assert service.queue.consistency()["consistent"]
+    finally:
+        if tool_handle is not None:
+            kernel.CloseHandle(tool_handle)
+        if worker.poll() is None:
+            worker.kill()
+            worker.communicate(timeout=10)
+
+
+def test_task_publication_compensation_retry_and_permanent_error(media_integration):
+    import time
+
+    from sqlalchemy import event
+    from sqlalchemy.exc import OperationalError
+    from sqlalchemy.orm import Session
+
+    from coframe_backend.media.control import operation
+    from coframe_backend.media.task_service import AttemptControl, TaskService
+    from coframe_backend.worker.main import WorkerLoop
+    from coframe_contracts.derivative import DerivativeProfile
+    from coframe_contracts.task import TaskState, TaskSubmission, ThumbnailInput
+
+    scope = "test-phase024-publication"
+    root = media_integration["temporary_root"] / scope
+    settings = media_integration["settings"].model_copy(
+        update={
+            "media_scope_code": scope,
+            "media_test_root": root,
+            "media_task_worker_enabled": True,
+        }
+    )
+    engine = media_integration["engine"]
+    batch = MediaImportService(settings, engine).import_manifest(
+        media_integration["manifest"], media_integration["source_root"]
+    )
+    media_id = next(item.media_id for item in batch.results if item.asset_id == "cfr_720")
+    service = TaskService(settings, engine)
+    worker = WorkerLoop(settings, engine)
+    submission = TaskSubmission(
+        media_scope=scope,
+        input=ThumbnailInput(
+            task_type="THUMBNAIL_GENERATION",
+            asset_id=media_id,
+            profile=DerivativeProfile(kind="thumbnail", long_edge=320, quality=4),
+        ),
+    )
+    task_id = service.submit(submission).task_id
+    injected = False
+
+    def fail_first_publication(_session):
+        nonlocal injected
+        control = operation.get()
+        if (
+            isinstance(control, AttemptControl)
+            and control.publication_row is not None
+            and not injected
+        ):
+            assert list((root / "thumbnails").rglob("*.jpg"))
+            injected = True
+            raise OperationalError("synthetic publication failure", None, RuntimeError())
+
+    event.listen(Session, "before_commit", fail_first_publication)
+    try:
+        assert worker.run(cycles=1) == 0
+    finally:
+        event.remove(Session, "before_commit", fail_first_publication)
+    assert injected
+    status = service.queue.get(task_id)
+    assert (
+        status.state == TaskState.RETRY_WAIT and status.error_code == "DERIVATIVE_DATABASE_FAILED"
+    )
+    assert status.result_id is None and not list((root / "thumbnails").rglob("*.jpg"))
+    assert not list((root / "temp").glob("task-*"))
+    assert (status.available_at - status.updated_at).total_seconds() == 2
+    time.sleep(2.05)
+    assert worker.run(cycles=1) == 0
+    assert service.result(task_id).attempt == 2
+    assert len(list((root / "thumbnails").rglob("*.jpg"))) == 1
+    invalid = submission.model_copy(
+        update={
+            "input": submission.input.model_copy(
+                update={
+                    "profile": DerivativeProfile(
+                        kind="thumbnail",
+                        long_edge=320,
+                        quality=4,
+                        time_us=999_000_000,
+                    )
+                }
+            )
+        }
+    )
+    invalid_id = service.submit(invalid).task_id
+    assert worker.run(cycles=1) == 0
+    status = service.queue.get(invalid_id)
+    assert status.state == TaskState.FAILED and status.attempt == 1
+    assert status.error_code == "THUMBNAIL_TIME_OUTSIDE_VIDEO"
+    assert service.submit(invalid).task_id == invalid_id
 
 
 def test_manifest_import_is_real_end_to_end_and_idempotent(

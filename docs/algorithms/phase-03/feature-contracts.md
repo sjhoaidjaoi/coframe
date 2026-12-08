@@ -51,9 +51,33 @@
 | FeatureArtifact | `object_ref` 不透明 ID，`sha256` hex，`bytes` 非负 int64，`format/dtype/shape` 受控枚举或数组，`encrypted_at_rest` bool，`scope` UUID | 发布前查模型格式、大小、索引和摘要，读时重验授权；对象引用可外出索引，底层路径私有。失败保留 attempt 清理记录 |
 | FeatureVersion | `id` UUID，`schema/algorithm/version` 字符串，`params_sha256/toolchain_sha256` hex，`weight_sha256?` hex，`upstream_version_ids` UUID 数组，`created_at` UTC，`native_time_map_version` 字符串 | 权重版要求模型适配器、权重/许可证与预处理身份；传统版可无权重。不可变，破坏性变更新增契约版本与兼容适配 |
 
+Phase 03.3 工程契约补充：
+
+- `coframe.quality-window/v1` 将窗口 `state` 与分量 `state` 分开；`UNKNOWN` 窗口的综合分为 `null`，不能携带虚假正常分数；
+- `components` 中的清晰度、曝光、运动稳定性、冻结证据、遮挡安全与视觉信息分别保存 `raw`、`normalized`、方法、可靠性、可用性和诊断码；
+- `coframe.invalid-interval/v1` 只允许 `disposition=SUSPECTED`，必须有同来源、同镜头、同一风险指标大于 0 的支撑窗口；
+- `coframe.quality-uncertainty/v1` 表示综合质量不足或视觉证据歧义，不得归入正常质量；
+- Keyframe `coframe.cokey-keyframe/v1` 在 `coframe.cokey/v0.1.1` 中增加可选 `formal_quality` 引用，包含质量窗口 ID、算法/配置摘要、状态、综合分、风险与精确窗口；
+- 旧 `coframe.cokey/v0.1` 及 Phase 03.2 R3 关键帧不变；新质量关键帧是另一次不可变运行。
+
+Phase 03.4 工程契约补充：
+
+- `coframe.audio-feature/v1` 保存版本、算法/配置摘要、asset/source/audio-stream、视频时间原点、首个真实解码样本、PCM clock runs、有效区间、质量、指纹对象、资源与状态；
+- `coframe.audio-fingerprint/v1` 保存真实峰值、带运行段/样本索引/局部时间的确定性哈希、密度和周期重复诊断；大对象只作为授权特征对象，不进入普通媒体元数据路由；
+- `coframe.audio-match/v1` 只发布局部偏移候选、投票、覆盖和歧义；`MATCHED` 不表示同一事件或全局同步；
+- `NO_AUDIO`、`SILENCE`、低信息、不可信时间映射、解码失败和取消分别有状态/原因；
+- 缺口前后的 PCM 不共享 STFT 或指纹配对，不用零填充冒充真实静音。
+
 授权位置另为受限附属记录，字段 `asset_id/location_consent_snapshot_id/precision_class/observed_at?/source_metadata_ref`。确有同意才保存最小精度，精确坐标留在限制对象中。普通 feature、缓存键、日志、语义模型提示和导出 JSON 均无坐标。
 
 ### 提供给叙事及局部编辑的源证据
+
+Phase 03.5 实际工程使用 `coframe.visual-feature/v1`、
+`coframe.semantic-feature/v1` 与 `coframe.cosense-shot-evidence/v1`。
+CoAudio v0.1.1 使用 v2 证据，标注双方源锚点、PCM 运行段可信度、配对采样
+位置和实际支持范围。ASR 相对时间用 PCM 有理数和源视频有理数原点做一次
+精确相减，最后使用共享半远离零规则舍入，保留分段粒度及独立授权引用。
+ [CoSense 算法与契约](cosense-algorithm-design.md) · [CoAudio 入场时间修复](../../acceptance/phase-03-5-coaudio-entry-repair.md)
 
 后续应用服务可从当前授权的 `AnalysisRun` 和独立特征记录组装纯数据候选。最小引用由 `scope/asset_id/source_sha256`、所选源流、`run_id/feature_version_id/feature_id` 和有用的源区间组成。区间带原始 PTS、时基、帧身份或右开端点依据，以及规范化微秒与映射来源。授权以消费时的最新状态为准，来源哈希可由运行记录解析。质量、无效区间、代表帧、语义和音频线索按需关联，记录覆盖、可用性和分数种类。可用分量可以单独消费，缺失模态保留原因。
 

@@ -1,0 +1,176 @@
+{
+  "COQUALITY_ENGINEERING_GATES": "PASS_WITH_RECORDED_LIMITATIONS",
+  "PHASE_03_2_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_3_AUTHORIZATION": "APPROVED",
+  "PHASE_03_3_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_4_AUTHORIZATION": "APPROVED",
+  "PHASE_03_4_STATUS": "OWNER_REVIEW_REQUIRED",
+  "archives": {
+    "local_review": ".tools/phase-03-3-coquality/phase-03-3-coquality-r4-local-review.zip",
+    "local_review_excludes_raw_video": true,
+    "local_review_sha256": "97d137b766dbaa18cccb9af7319e53197b2cfdb81f17c6be763d7a36c8f9f2ae",
+    "public": ".tools/phase-03-3-coquality/phase-03-3-coquality-r4.zip",
+    "public_excludes_raw_media_and_images": true,
+    "public_sha256": "7e7861f511d55181ffe201f364b6dc56cbb7e742aac39979d6b87c0846da718e"
+  },
+  "cokey_patch": {
+    "algorithm_version": "coframe.cokey/v0.1.1",
+    "config_sha256": "3bc24c69c41d9f75eb021a19ebe0369b93c9107e41e7f5e51cc475ec7a1c4ea4",
+    "frozen_config": "evaluation/configs/cokey/frozen-v0.1.1-quality-link.json",
+    "legacy_config": "evaluation/configs/cokey/frozen-v0.1.1.json",
+    "legacy_r3_archive_sha256": "60d72233722e374c94ce906c894f4a555368784507a7d3df50ce72f2b4cd8240",
+    "legacy_r3_archive_unchanged": true,
+    "source_sha256": "9239ef64d95cee9b1f6d906dbe1b6baf03af0aa7dca0102ab5e1ec6ce9f55035"
+  },
+  "controlled": {
+    "blur_monotonicity": "PASS",
+    "darkness_monotonicity": "PASS",
+    "evidence": ".tools/phase-03-3-coquality/controlled-entryrepair-r1/controlled-results.json",
+    "negative_scenarios": [
+      "normal",
+      "pan",
+      "static",
+      "flash",
+      "night",
+      "low-texture"
+    ],
+    "negative_scenarios_invalid_interval_count": 0,
+    "scenario_count": 13,
+    "scope": "CONTROLLED_DEGRADATION_NOT_NATURAL_GROUND_TRUTH",
+    "target_interval_f1_all": 1.0
+  },
+  "coquality": {
+    "algorithm_version": "coframe.coquality/v0.1.1",
+    "config_sha256": "1651b69389d53dab5de846bc3c667450afd09eb9182e92dc47b92031b6cd0d68",
+    "frozen_config": "evaluation/configs/coquality/frozen-v0.1.1.json",
+    "source_files": {
+      "algorithms/src/coquality/__init__.py": "cd9ef402bfdd8b8a18fec35e97e8a26909b8d43860054e5923ac342d78eb8baf",
+      "algorithms/src/coquality/cokey_adapter.py": "8d280cdb013917564dd7715ccec41ae7cbe479bf99bc177981ba1576ebd0901d",
+      "algorithms/src/coquality/contracts.py": "31caf3cd978fd44295e4fbebdbf35017eb7fbc91ff0af165bec6be414a61e63f",
+      "algorithms/src/coquality/core.py": "96e8a96c949d751f33f6c509bd60ac19f9f21e85d43d4c81a57b53c2c02d7bc9",
+      "algorithms/src/coquality/features.py": "7fdf4d6a36c0baa09f77f3ad291e56c25877640ba6cd44a1f0e17fe70fef46ba"
+    },
+    "source_sha256": "1f694adda89c663ee0058a417fbe30687639a4193c08e04730e4772f6ad45445"
+  },
+  "date": "2026-12-06",
+  "entry_repair": {
+    "report": "docs/acceptance/phase-03-3-entry-repair-report.md",
+    "coverage_evidence": ".tools/phase-03-3-coquality/run-natural-entryrepair-r1/coverage-change.json",
+    "final_interval_risk_keyframes": 67,
+    "single_window_risk_keyframes": 92,
+    "hard_final_risk_keyframes": 0,
+    "uncovered_interval_reasons": {
+      "NO_VALID_CANDIDATE": 4
+    },
+    "ordinary_interval_coverage": {
+      "covered": 447,
+      "total": 451
+    },
+    "transition_interval_coverage": {
+      "covered": 2,
+      "total": 2
+    }
+  },
+  "defect_registry": {
+    "issue_count": 63,
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "severity_summary": {
+      "P0": 0,
+      "P1": 25,
+      "P2": 32,
+      "P3": 6
+    },
+    "status_summary": {
+      "CLOSED": 27,
+      "COVERED_BY_OTHER_EVIDENCE": 2,
+      "DEFERRED_NOT_CLOSED": 30,
+      "NOT_RUN": 1,
+      "OPEN": 2,
+      "RESOLVED_SCOPE_DETAIL": 1
+    }
+  },
+  "git_mutations": {
+    "clean": false,
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "stash": false
+  },
+  "known_limitations": [
+    "COQUALITY-HUMAN-QUALITY-01",
+    "COQUALITY-MOTION-NATURAL-01",
+    "COQUALITY-FREEZE-AMBIGUITY-01",
+    "COAUDIO-MULTIDEVICE-NATURAL-01",
+    "INT-COAUDIO-WORKER-01",
+    "PERF-COAUDIO-PHYSICAL-01",
+    "AUDIO-RIGHTS-TRACK-CREDIT-01",
+    "DEVICE-QUALITY-PHYSICAL-01",
+    "INT-COQUALITY-WORKER-01",
+    "SEC-DEPENDENCY-VULN-01"
+  ],
+  "natural": {
+    "asset_count": 17,
+    "blind_test_accessed": false,
+    "cokey_seconds": 151.01955390014336,
+    "evidence": ".tools/phase-03-3-coquality/run-natural-entryrepair-r1/natural-results.json",
+    "external_model_called": false,
+    "formal_keyframes_with_quality_references": 540,
+    "formal_keyframes_with_final_interval_risk": 67,
+    "formal_keyframes_with_hard_final_risk": 0,
+    "formal_keyframes_with_single_window_risk": 92,
+    "formal_quality_keyframes": 540,
+    "frames_processed": 38059,
+    "human_ground_truth": "DEFERRED_NOT_CLOSED",
+    "invalid_intervals": 127,
+    "natural_accuracy": "NOT_CLAIMED",
+    "process_working_set_end_bytes": 938532864,
+    "process_working_set_start_bytes": 60100608,
+    "provisional_keyframes": 540,
+    "quality_seconds": 180.24121949993436,
+    "quality_windows": 2936,
+    "risk_interval_counts": {
+      "BLACK_SCREEN": 7,
+      "LOW_INFORMATION": 6,
+      "MOTION_UNSTABLE": 99,
+      "OCCLUSION_SUSPECTED": 6,
+      "OVER_EXPOSED": 4,
+      "UNDER_EXPOSED": 5
+    },
+    "scope": "LICENSED_PUBLIC_REAL_MEDIA_ENGINEERING_SAMPLE",
+    "source_group_count": 17,
+    "uncertainty_intervals": 253,
+    "unknown_window_count": 0,
+    "visual_review_status": "AI_ASSISTED_ENGINEERING_CHECK_NOT_GROUND_TRUTH"
+  },
+  "schema_version": "coframe.phase033-status/v1",
+  "tests": {
+    "errors": 0,
+    "failed": 0,
+    "junit": ".tools/phase-03-3-coquality/phase033-entryrepair-r1.junit.xml",
+    "mypy": "PASS",
+    "mypy_scope": "contracts/src/coframe_contracts algorithms/src/cokey algorithms/src/coquality evaluation/src/coframe_evaluation/cokey evaluation/src/coframe_evaluation/coquality",
+    "passed": 52,
+    "public_junit": ".tools/phase-03-3-coquality/phase033-entryrepair-r1-public.junit.xml",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "skipped": 0,
+    "tests": 52
+  },
+  "timezone": "Asia/Shanghai",
+  "verification": {
+    "all_formal_keyframes_match_source_index": true,
+    "all_formal_keyframes_reference_quality": true,
+    "all_invalid_intervals_half_open_and_supported": true,
+    "all_windows_partition_trusted_shots": true,
+    "evidence_hashes": {
+      "controlled": "da96d4dd580fcbe00bfb50f5ed7eef54db5934dad0448caa75ed4b4b3ae3b457",
+      "junit": "07a9426fdb85bb8ef4b6781cb873cf833fecef58a7a92458e5595df22649d24d",
+      "natural": "d08428e809138ace0dfa1fce860b2aca33a28af0392f7a367037110db1807240",
+      "public_junit": "0b24b43f09c14547fc18910a38b0983f2ea0c31258d5ab69cdf9f014060c3005"
+    },
+    "path": ".tools/phase-03-3-coquality/verification-entryrepair-r1.json",
+    "hard_final_risk_keyframes": 0,
+    "sha256": "3b3883abcf3632653773ed82b08fe5fff49734e030289104ad6a8c780ab35155",
+    "status": "PASS"
+  }
+}

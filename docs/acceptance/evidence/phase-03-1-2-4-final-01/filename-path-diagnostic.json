@@ -1,0 +1,74 @@
+{
+  "schema_version": "coframe.phase03124-filename-path-diagnostic/v1",
+  "status": "PASS",
+  "product_manifest_paths": {
+    "accepted": [
+      {
+        "relative": "CAM_01 中文 空格_长片 示例.mp4",
+        "resolved": "<LOCAL_PATH>"
+      },
+      {
+        "relative": "Clip With Spaces.MP4",
+        "resolved": "<LOCAL_PATH>"
+      },
+      {
+        "relative": "clip_with_underscores.mp4",
+        "resolved": "<LOCAL_PATH>"
+      },
+      {
+        "relative": "Clip-With-UPPER.MP4",
+        "resolved": "<LOCAL_PATH>"
+      },
+      {
+        "relative": "中文 空格/Clip With Spaces.MP4",
+        "resolved": "<LOCAL_PATH>"
+      }
+    ],
+    "rejected": [
+      "../escape.mp4",
+      "<LOCAL_PATH>",
+      "bad\u0000name.mp4"
+    ]
+  },
+  "actual_product_probe": [
+    {
+      "filename": "CAM_01 中文 空格_长片 示例.mp4",
+      "probe_status": "PASS",
+      "video_codec": "h264",
+      "duration_us": 1000000,
+      "display_name": "CAM_01 中文 空格_长片 示例.mp4"
+    },
+    {
+      "filename": "Clip With Spaces.MP4",
+      "probe_status": "PASS",
+      "video_codec": "h264",
+      "duration_us": 1000000,
+      "display_name": "Clip With Spaces.MP4"
+    },
+    {
+      "filename": "clip_with_underscores.mp4",
+      "probe_status": "PASS",
+      "video_codec": "h264",
+      "duration_us": 1000000,
+      "display_name": "clip_with_underscores.mp4"
+    },
+    {
+      "filename": "Clip-With-UPPER.MP4",
+      "probe_status": "PASS",
+      "video_codec": "h264",
+      "duration_us": 1000000,
+      "display_name": "Clip-With-UPPER.MP4"
+    }
+  ],
+  "internal_storage_identity": {
+    "source_basename": "CAM_01 中文 空格_长片 示例.mp4",
+    "object_key": "originals/26/c2/26c2a78509aa8ec7b9a02b77b4b279f413a8c07dd5d9f49ebe9cd45556af8225.mp4",
+    "object_key_contains_source_basename": false,
+    "sha256": "26c2a78509aa8ec7b9a02b77b4b279f413a8c07dd5d9f49ebe9cd45556af8225"
+  },
+  "offline_coshot_catalog": {
+    "status": "LIMITED",
+    "constraint": "IndexedAsset.file requires lowercase ASCII letters, digits and hyphens.",
+    "does_not_define_product_upload_filename_rules": true
+  }
+}

@@ -1,0 +1,544 @@
+{
+  "schema_version": "coframe.phase06-real-timeline-evidence/v1",
+  "classification": "REAL_PUBLIC_ENGINEERING_DERIVATIVES",
+  "run_id": "01a250fd-9e66-7e52-bcb2-f98fe154dae2",
+  "status": "FEASIBLE",
+  "timeline": {
+    "clips": [
+      {
+        "clip_id": "db2e1ac68bedbb122238a8a3da4090c5",
+        "ordinal": 0,
+        "shot_id": "01a250fd-17e5-7598-8343-73ac9baa03fd:4893116bb4d96cb5aa3946d49bd890180029a82c8bc07d86fe03ac728a576832",
+        "asset_id": "01a250fd-17e5-7598-8343-73ac9baa03fd",
+        "event_id": "51109b64dc0abf6a779fd4a4ff7c9f09fc55910e3e23ee71bf61be44ad043f85",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "269512e9cc4f118e8a0a006426b5435198288734f6f14852e077573cff793aa0",
+        "keyframe_ids": [
+          "b997debdc4434e3f72428e2d6fe7a9aa93b5e765f2d7e7195b7012812798eb70",
+          "fd97c2f66acaa7f7bebd8dabfe9d788ea02d6824a532a8d43765f0cfd54918a9"
+        ],
+        "output_end_us": 8000000,
+        "source_end_us": 8000000,
+        "source_sha256": "4ebe6ed9c7b9104571eb2856e18cf76be6cbb4e322342728c1216e2a998980a4",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 0,
+        "source_start_us": 0,
+        "selection_reasons": [
+          "ALIGNMENT_OUTSIDE_VALID_SOURCE_SUPPORT",
+          "CROP_VARIANT:2",
+          "EVENT_IMPORTANCE:0.941",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-3f00-7612-8a08-ab9251145f7e:AUDIO_FEATURE:1",
+          "01a250fd-3f01-7c1f-9d4f-b841e51ccd22:ORIGINAL_READ:1",
+          "01a250fd-3f03-77ef-8faf-35237dddf5bb:SEMANTIC_EMBEDDING:1",
+          "01a250fd-3f04-7450-9438-38695d92b2dc:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-b;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      },
+      {
+        "clip_id": "8d18617bafaa4225a9b62a6dbe6fbdb9",
+        "ordinal": 1,
+        "shot_id": "01a250fd-12eb-7570-bdd4-b1f5b4156fb7:1294f88c94c8d0e6ba01f9013bdfda256661a3378404c992c118b52bf23b053a",
+        "asset_id": "01a250fd-12eb-7570-bdd4-b1f5b4156fb7",
+        "event_id": "a851a69fef2b96a5635980ce720e205c26f40d8a2583dbe11fcb8aca3d2fcc2a",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "8f7a08dec56a1641d0d4f70b0dbb56ec0f6e6b94aed6fb49f43998ed2c6af6c3",
+        "keyframe_ids": [
+          "0b374cf5b8a503e0bc73eda5e58af1b781feaad13b0795b00e311dd6afd8258c",
+          "3f4af84562205b063e3cfda49c09b3bf5206a9d6c343d8dc4bdd9d297e36f3cf"
+        ],
+        "output_end_us": 10050000,
+        "source_end_us": 10000000,
+        "source_sha256": "d77d2ae63df001c240e43b1dcee2672c69d20e9847626392ad8da92c2bc341c2",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 7650000,
+        "source_start_us": 7600000,
+        "selection_reasons": [
+          "ALIGNMENT_OUTSIDE_VALID_SOURCE_SUPPORT",
+          "CROP_VARIANT:4",
+          "EVENT_IMPORTANCE:0.892",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-1f65-7f06-b380-a6d3ba685a8b:AUDIO_FEATURE:1",
+          "01a250fd-1f67-76ad-99b2-e7a43ccfa9f8:ORIGINAL_READ:1",
+          "01a250fd-1f69-76a3-89a4-af05d0704347:SEMANTIC_EMBEDDING:1",
+          "01a250fd-1f6a-7b47-a483-4a4e05f7c4e4:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-a;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      },
+      {
+        "clip_id": "c68b816d8d3538674d8a4fed8342687a",
+        "ordinal": 2,
+        "shot_id": "01a250fd-1f4b-7a75-b0c6-256effea5620:44316b77d1cd17ab713e7b61f3626f8f6e6c0d80987cfc7ff3c5e313a7981f02",
+        "asset_id": "01a250fd-1f4b-7a75-b0c6-256effea5620",
+        "event_id": "5577d7dd2ea37e8dc18f65aacd46b10452ed36484d4cac6f2bd959766f3564df",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "1ba08f43a16725e6a1112dce861babdaf253640b3ce0d10ddd5d23e369b5349a",
+        "keyframe_ids": [
+          "105ed655dd59bc7efa63e2181bc4b470209b54e9cf82b3a4244ca8e59c76ed60",
+          "aef7b088751124d659720dfc301645b57a5460f6341def7676cf6b67082f54a2"
+        ],
+        "output_end_us": 11166667,
+        "source_end_us": 10000000,
+        "source_sha256": "a30c6b16c1f5208391e6e8289d24ba618e43852408bbe33a1de095dcd8abb65e",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 9700000,
+        "source_start_us": 8533333,
+        "selection_reasons": [
+          "CROP_VARIANT:0",
+          "EVENT_IMPORTANCE:0.847",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-5c09-7f4e-8bca-4270c96fd39e:AUDIO_FEATURE:1",
+          "01a250fd-5c0a-7d1b-94f3-582005ec05ab:ORIGINAL_READ:1",
+          "01a250fd-5c0b-7900-a17e-e17eb25e611f:SEMANTIC_EMBEDDING:1",
+          "01a250fd-5c0c-7610-94cc-1aca6a2bb2fc:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-c;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      },
+      {
+        "clip_id": "20d1f726314071415f5b3a7f6c036dba",
+        "ordinal": 3,
+        "shot_id": "01a250fd-1f4b-7a75-b0c6-256effea5620:869b093595b5bd1383f76e8530a8a79e2d51d476f70ade433e827ccc28b131c1",
+        "asset_id": "01a250fd-1f4b-7a75-b0c6-256effea5620",
+        "event_id": "c2bfca254bfc2e39a596d9a13dee0689774fae80d06f327ca3e2287470e31165",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "c733a24b84bfab3aa089c3a832b5d8e1a78ff6add29de07593c55c07289fd09e",
+        "keyframe_ids": [
+          "2f0674683bf4be9da117d005a50e03b8cac6408291d8038777078e7d53f1c1fd",
+          "d11d7f6964e24c2465d6744f49e0e098c7f5f1e151cd852f0a149d00601f6df0"
+        ],
+        "output_end_us": 17250001,
+        "source_end_us": 7966667,
+        "source_sha256": "a30c6b16c1f5208391e6e8289d24ba618e43852408bbe33a1de095dcd8abb65e",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 10816667,
+        "source_start_us": 1533333,
+        "selection_reasons": [
+          "CROP_VARIANT:2",
+          "EVENT_IMPORTANCE:0.826",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-5c09-7f4e-8bca-4270c96fd39e:AUDIO_FEATURE:1",
+          "01a250fd-5c0a-7d1b-94f3-582005ec05ab:ORIGINAL_READ:1",
+          "01a250fd-5c0b-7900-a17e-e17eb25e611f:SEMANTIC_EMBEDDING:1",
+          "01a250fd-5c0c-7610-94cc-1aca6a2bb2fc:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-c;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      },
+      {
+        "clip_id": "571dee348d9becf28edcaa1aefac81d3",
+        "ordinal": 4,
+        "shot_id": "01a250fd-1f4b-7a75-b0c6-256effea5620:16e066aa3eb9080b4f72bc56fa1a10f598a7cb2a7541d25569b5cf18d0d33b1b",
+        "asset_id": "01a250fd-1f4b-7a75-b0c6-256effea5620",
+        "event_id": "bf2299994c85a1160d2ae836b1cc770aabb361f7fa1a3db7235e2fc49efa25c1",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "b7e2eaf4abdc5286f9257e932d5d7bc0482101eeb26fd9035ec8a13477bc8a53",
+        "keyframe_ids": [
+          "d11c4743a8118da51488e338b11b0af98a4b35808f097cfd137ac50c8e40bbea",
+          "e8adb59ad5145458132bafceb452a8d4dd5225f502b995c5a36e04353bc28463"
+        ],
+        "output_end_us": 18433334,
+        "source_end_us": 1533333,
+        "source_sha256": "a30c6b16c1f5208391e6e8289d24ba618e43852408bbe33a1de095dcd8abb65e",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 16900001,
+        "source_start_us": 0,
+        "selection_reasons": [
+          "CROP_VARIANT:0",
+          "EVENT_IMPORTANCE:0.824",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-5c09-7f4e-8bca-4270c96fd39e:AUDIO_FEATURE:1",
+          "01a250fd-5c0a-7d1b-94f3-582005ec05ab:ORIGINAL_READ:1",
+          "01a250fd-5c0b-7900-a17e-e17eb25e611f:SEMANTIC_EMBEDDING:1",
+          "01a250fd-5c0c-7610-94cc-1aca6a2bb2fc:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-c;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      },
+      {
+        "clip_id": "91ab1b9539e9a1c684cc78e9049732d9",
+        "ordinal": 5,
+        "shot_id": "01a250fd-1f4b-7a75-b0c6-256effea5620:04c49eb445085e4a0229db682938a844ee9ca1c0ec0e9fc89d0fd2da96579550",
+        "asset_id": "01a250fd-1f4b-7a75-b0c6-256effea5620",
+        "event_id": "9883271017b89f45142b81407981322ef52a5781089828533e300373ecb51171",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "filter_plan": {
+          "preset": "NATURAL",
+          "parameters": {
+            "contrast": 0.0,
+            "saturation": 0.0,
+            "temperature": 0.0
+          },
+          "render_status": "PLANNED_PHASE_07",
+          "schema_version": "coframe.story-filter/v1"
+        },
+        "candidate_id": "f7b352c309f31ad5a6f96b74c13d2a781bd776a05832feaf67fac3c031d121d1",
+        "keyframe_ids": [
+          "00cc5504ce6edd225ee4282e8d568f209291739847993f3c5ddb835657a436e1",
+          "6325cc794c8f901f4576c97996b8cbe22412555b7139080435912900881e3ff2"
+        ],
+        "output_end_us": 18650000,
+        "source_end_us": 8533333,
+        "source_sha256": "a30c6b16c1f5208391e6e8289d24ba618e43852408bbe33a1de095dcd8abb65e",
+        "schema_version": "coframe.story-timeline-clip/v1",
+        "constraint_refs": [
+          "7bb34bd914a5e837",
+          "46667a6de961aaa5"
+        ],
+        "output_start_us": 18083334,
+        "source_start_us": 7966667,
+        "selection_reasons": [
+          "CROP_VARIANT:0",
+          "EVENT_IMPORTANCE:0.762",
+          "RELEVANCE:0.450",
+          "TIME_ALIGNMENT_UNKNOWN"
+        ],
+        "audio_stream_index": 1,
+        "authorization_refs": [
+          "01a250fd-5c09-7f4e-8bca-4270c96fd39e:AUDIO_FEATURE:1",
+          "01a250fd-5c0a-7d1b-94f3-582005ec05ab:ORIGINAL_READ:1",
+          "01a250fd-5c0b-7900-a17e-e17eb25e611f:SEMANTIC_EMBEDDING:1",
+          "01a250fd-5c0c-7610-94cc-1aca6a2bb2fc:VISUAL_ANALYSIS:1",
+          "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-c;evidence=Owner-approved public engineering inventory"
+        ],
+        "original_audio_enabled": true,
+        "source_volume_millibels": 0
+      }
+    ],
+    "style": "LIGHT",
+    "event_order": [
+      "51109b64dc0abf6a779fd4a4ff7c9f09fc55910e3e23ee71bf61be44ad043f85",
+      "a851a69fef2b96a5635980ce720e205c26f40d8a2583dbe11fcb8aca3d2fcc2a",
+      "5577d7dd2ea37e8dc18f65aacd46b10452ed36484d4cac6f2bd959766f3564df",
+      "c2bfca254bfc2e39a596d9a13dee0689774fae80d06f327ca3e2287470e31165",
+      "bf2299994c85a1160d2ae836b1cc770aabb361f7fa1a3db7235e2fc49efa25c1",
+      "9883271017b89f45142b81407981322ef52a5781089828533e300373ecb51171"
+    ],
+    "explanation": [
+      "NARRATIVE_MODE:HIGHLIGHT_REEL",
+      "SELECTED_EVENTS:6",
+      "SELECTED_VIEWPOINTS:3",
+      "TARGET_DURATION_US:20000000",
+      "ACTUAL_DURATION_US:18650000",
+      "MUSIC:NONE",
+      "UNKNOWN_TIME_ORDER_PRESERVED_FOR_EXPLANATION_ONLY"
+    ],
+    "graph_token": "b977cb946ba64009e4d72507550af8cb7c3856319eeaf83cff8ea970614ce387",
+    "timeline_id": "079609eca7a1414f6f974e8ff1c8d114dd45e5d79c5a97437f3c84fda69c9499",
+    "transitions": [
+      {
+        "kind": "DISSOLVE",
+        "reason": "ADJACENT_EVENT_SOFT_TRANSITION",
+        "overlap_us": 350000,
+        "to_clip_id": "8d18617bafaa4225a9b62a6dbe6fbdb9",
+        "from_clip_id": "db2e1ac68bedbb122238a8a3da4090c5",
+        "render_status": "PLANNED_PHASE_07",
+        "transition_id": "transition-1",
+        "schema_version": "coframe.story-transition/v1"
+      },
+      {
+        "kind": "DISSOLVE",
+        "reason": "ADJACENT_EVENT_SOFT_TRANSITION",
+        "overlap_us": 350000,
+        "to_clip_id": "c68b816d8d3538674d8a4fed8342687a",
+        "from_clip_id": "8d18617bafaa4225a9b62a6dbe6fbdb9",
+        "render_status": "PLANNED_PHASE_07",
+        "transition_id": "transition-2",
+        "schema_version": "coframe.story-transition/v1"
+      },
+      {
+        "kind": "DISSOLVE",
+        "reason": "ADJACENT_EVENT_SOFT_TRANSITION",
+        "overlap_us": 350000,
+        "to_clip_id": "20d1f726314071415f5b3a7f6c036dba",
+        "from_clip_id": "c68b816d8d3538674d8a4fed8342687a",
+        "render_status": "PLANNED_PHASE_07",
+        "transition_id": "transition-3",
+        "schema_version": "coframe.story-transition/v1"
+      },
+      {
+        "kind": "DISSOLVE",
+        "reason": "ADJACENT_EVENT_SOFT_TRANSITION",
+        "overlap_us": 350000,
+        "to_clip_id": "571dee348d9becf28edcaa1aefac81d3",
+        "from_clip_id": "20d1f726314071415f5b3a7f6c036dba",
+        "render_status": "PLANNED_PHASE_07",
+        "transition_id": "transition-4",
+        "schema_version": "coframe.story-transition/v1"
+      },
+      {
+        "kind": "DISSOLVE",
+        "reason": "ADJACENT_EVENT_SOFT_TRANSITION",
+        "overlap_us": 350000,
+        "to_clip_id": "91ab1b9539e9a1c684cc78e9049732d9",
+        "from_clip_id": "571dee348d9becf28edcaa1aefac81d3",
+        "render_status": "PLANNED_PHASE_07",
+        "transition_id": "transition-5",
+        "schema_version": "coframe.story-transition/v1"
+      }
+    ],
+    "aspect_ratio": "LANDSCAPE",
+    "audio_tracks": [
+      {
+        "kind": "ORIGINAL",
+        "reason": "PRESERVE_AUTHORIZED_SOURCE_AUDIO",
+        "asset_id": null,
+        "track_id": "source-audio",
+        "fade_in_us": 0,
+        "fade_out_us": 0,
+        "output_end_us": 18650000,
+        "render_status": "SOURCE_AUDIO_SUPPORTED",
+        "source_end_us": null,
+        "schema_version": "coframe.story-audio-plan/v1",
+        "output_start_us": 0,
+        "source_start_us": 0,
+        "volume_millibels": 0,
+        "duck_under_speech": false
+      }
+    ],
+    "graph_run_id": "01a250fd-95bb-78e9-89a9-f70f827dc7e7",
+    "config_sha256": "ffb76418bff1ed80766e8314bb5d9bf942c87f28a23c5bb7c959d6dde012e6a0",
+    "intent_digest": "40b9e89e0a185cecbb2d1343d38b1882b80fa2b7eeb320511f84633ae49b34a2",
+    "narrative_mode": "HIGHLIGHT_REEL",
+    "schema_version": "coframe.story-timeline/v1",
+    "constraint_refs": [
+      "7bb34bd914a5e837",
+      "46667a6de961aaa5"
+    ],
+    "algorithm_version": "coframe.storyopt/v0.1",
+    "subtitle_segments": [],
+    "total_duration_us": 18650000,
+    "authorization_refs": [
+      "01a250fd-1f65-7f06-b380-a6d3ba685a8b:AUDIO_FEATURE:1",
+      "01a250fd-1f67-76ad-99b2-e7a43ccfa9f8:ORIGINAL_READ:1",
+      "01a250fd-1f69-76a3-89a4-af05d0704347:SEMANTIC_EMBEDDING:1",
+      "01a250fd-1f6a-7b47-a483-4a4e05f7c4e4:VISUAL_ANALYSIS:1",
+      "01a250fd-3f00-7612-8a08-ab9251145f7e:AUDIO_FEATURE:1",
+      "01a250fd-3f01-7c1f-9d4f-b841e51ccd22:ORIGINAL_READ:1",
+      "01a250fd-3f03-77ef-8faf-35237dddf5bb:SEMANTIC_EMBEDDING:1",
+      "01a250fd-3f04-7450-9438-38695d92b2dc:VISUAL_ANALYSIS:1",
+      "01a250fd-5c09-7f4e-8bca-4270c96fd39e:AUDIO_FEATURE:1",
+      "01a250fd-5c0a-7d1b-94f3-582005ec05ab:ORIGINAL_READ:1",
+      "01a250fd-5c0b-7900-a17e-e17eb25e611f:SEMANTIC_EMBEDDING:1",
+      "01a250fd-5c0c-7610-94cc-1aca6a2bb2fc:VISUAL_ANALYSIS:1",
+      "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-a;evidence=Owner-approved public engineering inventory",
+      "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-b;evidence=Owner-approved public engineering inventory",
+      "dataset=phase06-storyopt;manifest=f63fd66e70d79f10;asset=event-c;evidence=Owner-approved public engineering inventory"
+    ],
+    "graph_schema_version": "coframe.eventgraph-result/v2",
+    "unknown_order_event_ids": [
+      "51109b64dc0abf6a779fd4a4ff7c9f09fc55910e3e23ee71bf61be44ad043f85",
+      "a851a69fef2b96a5635980ce720e205c26f40d8a2583dbe11fcb8aca3d2fcc2a",
+      "5577d7dd2ea37e8dc18f65aacd46b10452ed36484d4cac6f2bd959766f3564df",
+      "c2bfca254bfc2e39a596d9a13dee0689774fae80d06f327ca3e2287470e31165",
+      "bf2299994c85a1160d2ae836b1cc770aabb361f7fa1a3db7235e2fc49efa25c1",
+      "9883271017b89f45142b81407981322ef52a5781089828533e300373ecb51171"
+    ],
+    "render_preview_capability": "HARD_CUT_SOURCE_AUDIO_ONLY"
+  },
+  "objective": {
+    "total": 0.6175200256060606,
+    "rhythm": 0.07083324999999996,
+    "quality": 0.829578004040404,
+    "diversity": 1.0,
+    "relevance": 0.45,
+    "event_coverage": 1.0,
+    "schema_version": "coframe.story-objective/v1",
+    "objective_scope": "HEURISTIC_APPROXIMATION",
+    "duplicate_penalty": 0.0,
+    "viewpoint_complement": 0.0,
+    "target_duration_error_us": 1350000
+  },
+  "constraints": [
+    {
+      "detail": "SATISFIED",
+      "satisfied": true,
+      "constraint_id": "7bb34bd914a5e837",
+      "schema_version": "coframe.story-constraint-evaluation/v1"
+    },
+    {
+      "detail": "SATISFIED",
+      "satisfied": true,
+      "constraint_id": "46667a6de961aaa5",
+      "schema_version": "coframe.story-constraint-evaluation/v1"
+    }
+  ],
+  "unselected_candidates": [
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "e210b88cd676118d82631266250674dcc5dae1b24432c7f64040af07f77fcc33"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "db4fffc28a4cf60899c6d36b91551cfb7ccb67d2b1e27b04d3c57a8d82f10a27"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "6e412aec69884fd7525dcdb5c0a76b4c49c8ddab8ed82e875fbe31da10ed33fd"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "43af9ee80d8002dd30bbfed735a6657a8de03a3f8f75a2f899d25cd5d9d1fafe"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "88813b508b5d0a9a833072cb5a68db89486eecb72c6e73fa5867b4d539983adb"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "49a3a3886e9dd1363c07be38585988d04121814e65e11107412a5c934d85eb82"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "ebe286d8dec172d9f85e264fb7350bf2f6a6bbf68b4340c0957f24fba3b1a6c1"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "5c853922c82bcc19ff64e2a514b112ba5523e2ac67f5bee32cd5dcfb8ee3240a"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "b0123c6b29dc46f20d9c47398e76de6eb08a4a55ad70c7a59c3fa55b426e5390"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "ca041acaed18e4795a8971f50709a49f1567db80bab155e53f26b3abe2a74d1f"
+    },
+    {
+      "reason": "LOWER_MARGINAL_OBJECTIVE_VALUE",
+      "candidate_id": "c1d3e5cd99fa74af552abcec15092a7f0460c6b00f820f743fabb44983dd99fa"
+    },
+    {
+      "reason": "LOWER_MARGINAL_OBJECTIVE_VALUE",
+      "candidate_id": "56828e93b0bdfcd2fc6b8937e2dfedca17b06c558192be7b74d7895ed166e7b3"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "69ebff656edac973af07ebf6f8161824dba3383da04def96407c674e184d0582"
+    },
+    {
+      "reason": "LOWER_MARGINAL_OBJECTIVE_VALUE",
+      "candidate_id": "208a93773d76de65ddde297110cb499a170ee0b62e74afa00287dc5d3ccba78e"
+    },
+    {
+      "reason": "DUPLICATE_OR_OVERLAPPING_CROP",
+      "candidate_id": "473573764910ca6585429828fed273daec66dbcc8542cd2fd8e570e9ba9f61b4"
+    }
+  ],
+  "warnings": [
+    "EXACT_GLOBAL_OPTIMUM_NOT_PROVEN",
+    "MODEL_UNAVAILABLE_RULE_INTENT_FALLBACK",
+    "TIME_ORDER_UNKNOWN_FOR_REFERENCE_ONLY",
+    "RULE_PARSER_USED",
+    "EXTERNAL_TEXT_MODEL_NOT_USED"
+  ],
+  "validation_status": "VALID",
+  "limitations": [
+    "Public re-encoded derivatives do not represent independent phone captures.",
+    "The timeline proves legal structural integration and authorization behavior.",
+    "Music, filters, subtitles and non-zero transitions remain Phase 07/11 rendering work."
+  ]
+}

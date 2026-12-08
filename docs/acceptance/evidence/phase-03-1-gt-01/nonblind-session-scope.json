@@ -1,0 +1,145 @@
+{
+  "algorithm_predictions_exposed": false,
+  "annotators": [
+    "ANNOTATOR_A",
+    "ANNOTATOR_B"
+  ],
+  "asset_count": 16,
+  "assets": [
+    {
+      "asset_id": "phone-b-01",
+      "duration_us": 15704900,
+      "frame_index_sha256": "305f0c202a365458bd8a29923f062354a3eb413e298d6e803ae567c70530a331",
+      "sample_class": "AUTHORIZED_REAL",
+      "source_sha256": "e793238a9809a48836f94c5bbf32d3bddcc7a4931cce09c57c13be2f7a61147d",
+      "split": "train"
+    },
+    {
+      "asset_id": "phone-b-02",
+      "duration_us": 16234000,
+      "frame_index_sha256": "283a65cd824485802aa8dcd6d6ec4292689161e60d9a5ef88fdd96d98d954c61",
+      "sample_class": "AUTHORIZED_REAL",
+      "source_sha256": "86d4ea8ef549d35a4031451178044aefbe89bb7ad2ed956a54a32a28469cd886",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-commons-alabama-campus",
+      "duration_us": 91101000,
+      "frame_index_sha256": "bf1deac376f15bb33b39077392318d3b66f29b685ccb2cd0baeb322def99ae2d",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "2aa58e3072d7fe398e4850473fe2f9827a25abaa1d6740f45b47c7c2bb556798",
+      "split": "validation"
+    },
+    {
+      "asset_id": "pub-commons-hdr-pq",
+      "duration_us": 7100000,
+      "frame_index_sha256": "e222880bd016fdce6e36aab6f05dc11ee6775c9466b017d13c670e1f342bf0fa",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-commons-tehran-walk",
+      "duration_us": 397641000,
+      "frame_index_sha256": "db04fed1e157b28c4875eab4432ffbb39d02d40e4c6b0f4df864f520e8a73771",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "0724d4b970a26b1950e24325c7aa9e170cadcebbd2515151e2b490710a93a690",
+      "split": "validation"
+    },
+    {
+      "asset_id": "pub-nasa-artemis-ii-rollout",
+      "duration_us": 12233333,
+      "frame_index_sha256": "71b15806c76b246b4aecc8d2818cba19f155983fecad67ac72aa3c049838367f",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-artemis-iii-timelapse",
+      "duration_us": 173333333,
+      "frame_index_sha256": "7328ade4d4af04107dfe3eafc2e36739515692092294c4407d34ee87c96247c1",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "eb250adabf592f8d6456f11f806129dfb51cb17562a64932f95f3d6316a39bb3",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-incentive-flight",
+      "duration_us": 464166667,
+      "frame_index_sha256": "2b0b79b592023c841070369ae8600976a7b3cd01afd1747d1baf2b6eb9720e1a",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "ae1f6858e5023b0ddd52f1d1dc1857d9ac19eda3cdec7bcc817df1573d73fd53",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-long",
+      "duration_us": 179485000,
+      "frame_index_sha256": "46ff5298888841f0f3cef211fa43addb2211921b1105fdf800e427e58fd4e1e5",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "05bd7ed9e29f4a5a6b4ff7ddef56d3b80d6d8db6a136ebd9b6505078a8d2bb99",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-mars-rover-test",
+      "duration_us": 148650023,
+      "frame_index_sha256": "2e4e30c597587b0a3e7b790068e47970a582f45dc4d05506ebcdd4834a142ede",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "f8a80078d693a91b26fd5f88e6f351172e8dd63fea04e64e5d294232bbb99f75",
+      "split": "validation"
+    },
+    {
+      "asset_id": "pub-nasa-shock-sensing",
+      "duration_us": 243400000,
+      "frame_index_sha256": "34291172969187ddfbc70a38bac36f111d4bac7a5a4a72f2c02e8160911f2431",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "108d3be58d743db210fd37469383b558bd705cccc4d32c1ff0b71e7975fdfbb1",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-spacewalk-101",
+      "duration_us": 222366667,
+      "frame_index_sha256": "5dbeaaab178595318e3af9c45bed530690789aa2307dca25ff6aacf41c97cb41",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "fbd29da1b2440a5b3e6e6123abedf7f66453f260df36cb04bbf84ae4e17ed5b8",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-suiting-spacewalk",
+      "duration_us": 60033333,
+      "frame_index_sha256": "5017d71f5bc580f11b23256c07a2e2ae561e7b560468ed495a8b111d51b7f974",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "ac0631e3d465db25a026fba408c6bba271196cb5a7b613e68f0f6429cf1a84e0",
+      "split": "validation"
+    },
+    {
+      "asset_id": "pub-nasa-ttbw-test",
+      "duration_us": 34921995,
+      "frame_index_sha256": "6e114660d11de4ea02268aec33b758598f581c6f9828d3dd27ad117fa248089f",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "1b4d1f03a00b1237592d883c49bf163ebfd863e74c0413df88e400c916b6eef8",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-twin-rover",
+      "duration_us": 140244989,
+      "frame_index_sha256": "20e21133f365b6c2bce2d189dd442c67751ec40b888b1c1cc66e16cccf4a3d1b",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "977025065a6e19d1a64106859c05e5782695114c7ab6c36247aa1244033e6d01",
+      "split": "train"
+    },
+    {
+      "asset_id": "pub-nasa-twin-rover-home",
+      "duration_us": 33044989,
+      "frame_index_sha256": "cb8d7bde7b1ff98e9b82a96a96acf3a8808200a5fca863e898b79387e0e0dc8e",
+      "sample_class": "PUBLIC_REAL",
+      "source_sha256": "88347c1180128b5ade758d3dba16dfe811b8cf79f28331356d7ca0f8a6a432e3",
+      "split": "train"
+    }
+  ],
+  "blind_test_read": false,
+  "created_at_utc": "2026-12-06T04:26:38.201909+00:00",
+  "dataset_version": "phase-03-1-0-20261203",
+  "duration_us": 2239661229,
+  "other_annotator_observations_exposed": false,
+  "protocol": "DUAL_ANNOTATOR_INDEPENDENT_ARBITRATION",
+  "schema_version": "coframe.phase031-gt-session/v1"
+}

@@ -1,0 +1,18 @@
+{
+  "algorithm_predictions_exposed": false,
+  "annotation_sha256": "b0d2421fed05267e800e1f380fa36a86cffda742bb358867bece74805584d19f",
+  "asset_count": 16,
+  "asset_id": "pub-nasa-artemis-ii-rollout",
+  "blind_test_read": false,
+  "conflict_rejected": true,
+  "distinct_adjacent_pts": true,
+  "frame0_pts": 0,
+  "frame1_pts": 1000,
+  "frame_index_sha256": "71b15806c76b246b4aecc8d2818cba19f155983fecad67ac72aa3c049838367f",
+  "pilot_client_injected": true,
+  "png_preview": true,
+  "schema_version": "coframe.phase031-gt-tool-smoke/v1",
+  "source_and_index_digests_returned": true,
+  "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+  "status": "PASS"
+}

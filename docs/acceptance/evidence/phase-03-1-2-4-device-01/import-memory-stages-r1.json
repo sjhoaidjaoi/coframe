@@ -1,0 +1,133 @@
+{
+  "schema_version": "coframe.phase03124-import-memory-diagnostic/v1",
+  "status": "PASS",
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "pid": 25484,
+  "stages": [
+    {
+      "stage": "interpreter_start",
+      "working_set_bytes": 18640896,
+      "peak_working_set_bytes": 18640896,
+      "private_commit_bytes": 10530816,
+      "peak_private_commit_bytes": 10530816,
+      "private_usage_bytes": 10530816,
+      "elapsed_seconds": 0.0
+    },
+    {
+      "stage": "after_import:cv2",
+      "description": "OpenCV and its import-time runtime initialization",
+      "working_set_bytes": 37523456,
+      "peak_working_set_bytes": 37523456,
+      "private_commit_bytes": 798793728,
+      "peak_private_commit_bytes": 798793728,
+      "private_usage_bytes": 798793728,
+      "elapsed_seconds": 0.22373030000017025
+    },
+    {
+      "stage": "after_import:numpy",
+      "description": "NumPy",
+      "working_set_bytes": 37527552,
+      "peak_working_set_bytes": 37527552,
+      "private_commit_bytes": 798793728,
+      "peak_private_commit_bytes": 798793728,
+      "private_usage_bytes": 798793728,
+      "elapsed_seconds": 0.22376349999103695
+    },
+    {
+      "stage": "after_import:pydantic",
+      "description": "Pydantic model runtime",
+      "working_set_bytes": 40615936,
+      "peak_working_set_bytes": 40615936,
+      "private_commit_bytes": 801013760,
+      "peak_private_commit_bytes": 801013760,
+      "private_usage_bytes": 801013760,
+      "elapsed_seconds": 0.2987913000106346
+    },
+    {
+      "stage": "after_import:coframe_contracts.time",
+      "description": "CoShot timing contracts",
+      "working_set_bytes": 50188288,
+      "peak_working_set_bytes": 50188288,
+      "private_commit_bytes": 807755776,
+      "peak_private_commit_bytes": 807755776,
+      "private_usage_bytes": 807755776,
+      "elapsed_seconds": 0.5501105000148527
+    },
+    {
+      "stage": "after_import:coframe_evaluation.coshot_phase03123.performance",
+      "description": "Low-compute performance entry",
+      "working_set_bytes": 58404864,
+      "peak_working_set_bytes": 58404864,
+      "private_commit_bytes": 816181248,
+      "peak_private_commit_bytes": 816181248,
+      "private_usage_bytes": 816181248,
+      "elapsed_seconds": 0.7162869999883696
+    },
+    {
+      "stage": "after_import:coframe_evaluation.coshot_phase03124.config",
+      "description": "Frozen v0.2.3 config loader",
+      "working_set_bytes": 58404864,
+      "peak_working_set_bytes": 58404864,
+      "private_commit_bytes": 816181248,
+      "peak_private_commit_bytes": 816181248,
+      "private_usage_bytes": 816181248,
+      "elapsed_seconds": 0.7163136000162922
+    },
+    {
+      "stage": "after_import:coshot_explain_v023.fusion",
+      "description": "CoShot v0.2.3 fusion implementation",
+      "working_set_bytes": 58404864,
+      "peak_working_set_bytes": 58404864,
+      "private_commit_bytes": 816181248,
+      "peak_private_commit_bytes": 816181248,
+      "private_usage_bytes": 816181248,
+      "elapsed_seconds": 0.7163327000162099
+    }
+  ],
+  "stage_deltas": [
+    {
+      "from": "interpreter_start",
+      "to": "after_import:cv2",
+      "working_set_delta_bytes": 18882560,
+      "private_commit_delta_bytes": 788262912
+    },
+    {
+      "from": "after_import:cv2",
+      "to": "after_import:numpy",
+      "working_set_delta_bytes": 4096,
+      "private_commit_delta_bytes": 0
+    },
+    {
+      "from": "after_import:numpy",
+      "to": "after_import:pydantic",
+      "working_set_delta_bytes": 3088384,
+      "private_commit_delta_bytes": 2220032
+    },
+    {
+      "from": "after_import:pydantic",
+      "to": "after_import:coframe_contracts.time",
+      "working_set_delta_bytes": 9572352,
+      "private_commit_delta_bytes": 6742016
+    },
+    {
+      "from": "after_import:coframe_contracts.time",
+      "to": "after_import:coframe_evaluation.coshot_phase03123.performance",
+      "working_set_delta_bytes": 8216576,
+      "private_commit_delta_bytes": 8425472
+    },
+    {
+      "from": "after_import:coframe_evaluation.coshot_phase03123.performance",
+      "to": "after_import:coframe_evaluation.coshot_phase03124.config",
+      "working_set_delta_bytes": 0,
+      "private_commit_delta_bytes": 0
+    },
+    {
+      "from": "after_import:coframe_evaluation.coshot_phase03124.config",
+      "to": "after_import:coshot_explain_v023.fusion",
+      "working_set_delta_bytes": 0,
+      "private_commit_delta_bytes": 0
+    }
+  ],
+  "measurement_boundary": "Single normal-memory process after each import stage. Under the 768 MiB Job Object limit, the existing production measurement entry failed while importing cv2 before any frame was processed."
+}

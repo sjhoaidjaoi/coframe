@@ -1,0 +1,124 @@
+{
+  "annotator_a": {
+    "assets": [
+      "pub-nasa-artemis-ii-rollout"
+    ],
+    "frame_index_sha256": {
+      "pub-nasa-artemis-ii-rollout": "71b15806c76b246b4aecc8d2818cba19f155983fecad67ac72aa3c049838367f"
+    },
+    "path": "<LOCAL_PATH>",
+    "records": 1,
+    "sha256": "aa6d0b023d8a4c5c79e346cfff0b22fb959225f8c0634bf46a9d0894f23518b0",
+    "source_and_index_verified": true,
+    "source_sha256": {
+      "pub-nasa-artemis-ii-rollout": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866"
+    }
+  },
+  "annotator_b": {
+    "assets": [
+      "pub-nasa-artemis-ii-rollout"
+    ],
+    "frame_index_sha256": {
+      "pub-nasa-artemis-ii-rollout": "71b15806c76b246b4aecc8d2818cba19f155983fecad67ac72aa3c049838367f"
+    },
+    "path": "<LOCAL_PATH>",
+    "records": 1,
+    "sha256": "74aac60ab7a2c59fb883636dc672a35ccfb172639845705e3ff6f25e14efa4c0",
+    "source_and_index_verified": true,
+    "source_sha256": {
+      "pub-nasa-artemis-ii-rollout": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866"
+    }
+  },
+  "arbitration_template": [
+    {
+      "asset_id": "pub-nasa-artemis-ii-rollout",
+      "decision": "PENDING",
+      "item_id": "69ebba6761b399b4dcb3bacde78575dac1dc2b892cb117c240ba250549b22791",
+      "reason": ""
+    }
+  ],
+  "blind_test_read": false,
+  "metrics_note": "This is inter-annotator comparison, not algorithm accuracy.",
+  "protocol": "DUAL_ANNOTATOR_INDEPENDENT_ARBITRATION",
+  "reference_state": "NEEDS_HUMAN_ARBITRATION",
+  "review_item_count": 1,
+  "review_items": [
+    {
+      "annotator_a": {
+        "annotation_id": "ANNOTATOR_A-gt-fixture",
+        "annotation_role": "PRIMARY",
+        "annotation_status": "COMPLETE",
+        "annotation_version": "shot-annotation/v1.1",
+        "annotator_certainty": "CERTAIN",
+        "annotator_id": "ANNOTATOR_A",
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "boundary_pts": 1000,
+        "boundary_type": "HARD_CUT",
+        "confidence": null,
+        "created_at_utc": "2026-12-06T04:55:26.474915Z",
+        "end_boundary_mode": null,
+        "end_frame_index": null,
+        "end_pts": null,
+        "end_time": null,
+        "end_time_us": null,
+        "evidence_notes": "Independent A fixture review.",
+        "frame_identity_version": "coframe.frame-index/v1",
+        "frame_index": 1,
+        "presentation_time": "00:00:00.033333",
+        "presentation_time_us": 33333,
+        "pts": 1000,
+        "schema_version": "coframe.shot-annotation/v1",
+        "source_work_id": "nasa-artemis-ii-rollout",
+        "start_frame_index": null,
+        "start_pts": null,
+        "start_time": null,
+        "start_time_us": null,
+        "time_base_den": 30000,
+        "time_base_num": 1,
+        "updated_at_utc": "2026-12-06T04:55:26.474915Z"
+      },
+      "annotator_b": {
+        "annotation_id": "ANNOTATOR_B-gt-fixture",
+        "annotation_role": "SECONDARY",
+        "annotation_status": "COMPLETE",
+        "annotation_version": "shot-annotation/v1.1",
+        "annotator_certainty": "CERTAIN",
+        "annotator_id": "ANNOTATOR_B",
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "boundary_pts": 1000,
+        "boundary_type": "HARD_CUT",
+        "confidence": null,
+        "created_at_utc": "2026-12-06T04:55:26.474915Z",
+        "end_boundary_mode": null,
+        "end_frame_index": null,
+        "end_pts": null,
+        "end_time": null,
+        "end_time_us": null,
+        "evidence_notes": "Independent B fixture review.",
+        "frame_identity_version": "coframe.frame-index/v1",
+        "frame_index": 1,
+        "presentation_time": "00:00:00.033333",
+        "presentation_time_us": 33333,
+        "pts": 1000,
+        "schema_version": "coframe.shot-annotation/v1",
+        "source_work_id": "nasa-artemis-ii-rollout",
+        "start_frame_index": null,
+        "start_pts": null,
+        "start_time": null,
+        "start_time_us": null,
+        "time_base_den": 30000,
+        "time_base_num": 1,
+        "updated_at_utc": "2026-12-06T04:55:26.474915Z"
+      },
+      "asset_id": "pub-nasa-artemis-ii-rollout",
+      "category_agreement": true,
+      "family": "hard_cut",
+      "iou": null,
+      "item_id": "69ebba6761b399b4dcb3bacde78575dac1dc2b892cb117c240ba250549b22791",
+      "pass2_minus_pass1_us": 0,
+      "relation": "MATCH"
+    }
+  ],
+  "schema_version": "coframe.phase031-gt-comparison/v1",
+  "status": "INDEPENDENT_INPUTS_VALIDATED"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "coframe.cosense-freeze/v1",
+  "algorithm_version": "coframe.cosense/v0.1",
+  "opencv": "5.1.0",
+  "visual": {
+    "schema_version": "coframe.cosense-visual-config/v1",
+    "maximum_edge": 480,
+    "maximum_orb": 500,
+    "ratio": 0.77,
+    "geometry_tolerance": 0.012,
+    "inlier_minimum": 12,
+    "inlier_ratio_minimum": 0.52,
+    "spread_minimum": 0.06,
+    "overlap_minimum": 0.22,
+    "near_hamming": 11,
+    "near_color": 0.66,
+    "similar_hamming": 18,
+    "similar_color": 0.8
+  },
+  "evaluation": {
+    "seed": 3501,
+    "decode_long_edge": 480,
+    "gallery_limit": 10,
+    "batch_size": 4,
+    "model_threads": 2,
+    "near_duplicate_hamming_baseline": 11,
+    "similar_color_baseline": 0.8,
+    "reciprocal_orb_baseline": 12
+  },
+  "models": {
+    "mobilenet_sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+    "imagenet_labels_sha256": "1f386e0d1cb6e28b9c2dac651c3dea6801e98ad1b41a14ce6bb1a093d72069f5",
+    "whisper_weights_sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+    "whisper_windows_source_tag": "v1.9.5",
+    "whisper_windows_source_sha256": "7a7a73071939f16bc028ad2f713f16f26e37afb6cc155d0f19e3d65705d2b1d9",
+    "whisper_windows_files": {
+      "whisper-cli.exe": "57642913fd379b1209cf9b7896a15ba8864c6c108dc03c2a826a29e7a795ea2b"
+    }
+  },
+  "speech_reference": {
+    "source": "AISHELL-1 SLR33",
+    "revision": "8515aae",
+    "purpose": "LOCAL_ASR",
+    "license": "Apache-2.0",
+    "split": "train",
+    "speakers": {
+      "S0002.tar.gz": "5700ffa081f42c5a1be701147e680490fa494db959ca3c10ae205c3658af159f",
+      "S0003.tar.gz": "c15938c88bcdd0f5b2ad4b64862d2bdd0a577fdb966777aceb84572aea105517"
+    },
+    "transcripts_sha256": "b5f33b9e0b47548e20a5ea4e504297f80df41d559133924c4e5b7b544c15b5c4",
+    "utterances_per_speaker": 3,
+    "reference_timestamps": false
+  }
+}

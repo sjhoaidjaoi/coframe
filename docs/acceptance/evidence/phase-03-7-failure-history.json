@@ -1,0 +1,73 @@
+{
+  "schema_version": "coframe.phase037-failure-history/v1",
+  "date": "2026-12-07",
+  "policy": "Failed commands and observed error codes are retained; no failed assertion was removed to obtain the final pass.",
+  "failures": [
+    {
+      "stage": "Phase 03.7 first real-source run",
+      "task_error_code": "ANALYSIS_AUDIO_CLOCK_OVERLAP",
+      "observed": "A short transcoded source produced valid CoAudio clock runs whose rounded microsecond boundaries overlapped.",
+      "disposition": "Replaced the incorrect overlap assumption with ordering and unique-run validation; real ASR interval containment remains enforced.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 FeatureBundle quality validation",
+      "observed": "The bundle omitted quality-window start/end frame indexes even though the persisted payload contained them.",
+      "disposition": "Exposed exact frame fields in quality read models.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 audio trust test",
+      "observed": "Some correctly analyzed clips publish a fingerprint object with zero entries and an explicit unavailable reason.",
+      "disposition": "Retained the real object/state without fabricating fingerprints; a separate positive clip verifies actual fingerprint entries.",
+      "final_status": "FIXED_TEST_ASSUMPTION"
+    },
+    {
+      "stage": "Phase 03.7 cancellation race",
+      "task_error_code": "TASK_SOURCE_CHANGED",
+      "observed": "The first test claimed a task under one pipeline-limit configuration and executed it under another.",
+      "disposition": "Submit, claim and execute each fault-injection task with one consistent settings identity.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 concurrent cache publication",
+      "task_error_code": "ANALYSIS_AUDIO_CLOCK_OVERLAP / duplicate-cache-key observation",
+      "observed": "Concurrent tasks published duplicate CoAudio versions for the same cache key because deterministic PARTIAL was classified as non-reusable.",
+      "disposition": "Added module-aware deterministic-partial cache classification and publication-time winner coalescing.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 concurrent Worker database test",
+      "task_error_code": "DATABASE_UNAVAILABLE",
+      "observed": "Two nested Worker executions exhausted the default two-connection pool; the SQLAlchemy error was QueuePool timeout.",
+      "disposition": "Separated database read timeout from connect timeout and explicitly budgeted eight connections for two concurrent Workers.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 keyframe object validation",
+      "observed": "The first validator looked for keyframe images under the COKEY feature version; the images are logically owned by COSENSE_VISUAL.",
+      "disposition": "Resolved images through the correct visual feature version and verified PNG structure.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 historical MySQL group",
+      "mysql_error": "1553 Cannot drop index needed in a foreign key constraint",
+      "observed": "The initial 0007 downgrade dropped an FK-supporting index separately.",
+      "disposition": "Drop the new child table atomically instead of its individual indexes.",
+      "final_status": "FIXED_AND_RETESTED"
+    },
+    {
+      "stage": "Phase 03.7 migration rollback with concurrent history",
+      "mysql_error": "1062 duplicate cache-key entry",
+      "observed": "Recreating the 0006 unique cache index is not lossless after Phase 03.7 duplicate history.",
+      "disposition": "Check duplicate history before DDL and refuse a lossy downgrade with explicit archive/resolve guidance.",
+      "final_status": "FIXED_AND_RETESTED"
+    }
+  ],
+  "final_clean_rebuild": {
+    "database": "coframe_test",
+    "from_revision": "base",
+    "to_revision": "0007_phase037",
+    "result": "PASS"
+  }
+}

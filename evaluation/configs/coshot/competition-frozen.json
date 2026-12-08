@@ -1,0 +1,28 @@
+{
+  "base_sha256": "653897361f89b83066a036568d0e1e2d8002668bf195f7f63099a47cd00854a2",
+  "config": {
+    "cache_frames": 108,
+    "flash": true,
+    "flash_threshold": 0.105,
+    "fusion": true,
+    "lookahead_ms": 820,
+    "minimum_overlap": 0.68,
+    "motion_model": "homography",
+    "occlusion": true,
+    "schema_version": "coframe.coshot-fusion-config/v1",
+    "transition": true,
+    "transition_threshold": 0.0038
+  },
+  "config_sha256": "f82e87e89509e7d0a479483444540b33d92ab380db3c34b89db0e7fb693d1a2a",
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+  "grid_sha256": "b81b92614e7c40c96fc4ec0fbb2ddbd8daa179da83dc4cb32c3b48ec542cb9b4",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "python": "3.12.16",
+  "schema_version": "coframe.coshot-competition-freeze/v1",
+  "search_sha256": "a644a9904532d6c581a0126a9820ad24fc33cad12a8525c44631b70f3adab019",
+  "source_sha256": "37f0feface4dd3ecce3a1f8dd13902eceb379326cc7623dc4ae7647a915e2e77",
+  "train_manifest_sha256": "d60a768410cac8d731c522e8d83619461a05eaad150c14b9363577a173d22a69",
+  "trial": 1
+}

@@ -1,0 +1,305 @@
+{
+  "schema_version": "coframe.phase03124-device-worker-smoke/v1",
+  "status": "PASS",
+  "scope": "device01-worker-01a2496d-e7d3-7ef8-acc6-ecf8a56e0710",
+  "database": {
+    "name": "coframe_test",
+    "migration_expected": "0005_phase024",
+    "schema_modified": false
+  },
+  "coshot_connected": false,
+  "source_sha256": "04c12955a5e9f10e1825e42ea72675ebc6bb2ce881e04758cac0da84f1422d11",
+  "source_path_contains_chinese_and_spaces": true,
+  "media_id": "01a2496d-ee4d-720c-9b4d-ca4e16acca91",
+  "queued_before": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "QUEUED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": null,
+      "result_id": null
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "QUEUED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": null,
+      "result_id": null
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "QUEUED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": null,
+      "result_id": null
+    }
+  ],
+  "after_one_worker_cycle": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f143-73d1-9d02-b4b5c6fa7002"
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "QUEUED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": null,
+      "result_id": null
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "QUEUED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": null,
+      "result_id": null
+    }
+  ],
+  "worker_exit_codes": [
+    0,
+    0
+  ],
+  "completed": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f143-73d1-9d02-b4b5c6fa7002"
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f3cf-7946-85fe-d2452cab356d"
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f880-7ab1-b0da-d07b2ab045a1"
+    }
+  ],
+  "cancelled": {
+    "task_id": "01a2496d-ee84-7610-a037-373627720cac",
+    "state": "CANCELLED",
+    "stage": "WAITING",
+    "progress": null,
+    "error_code": "TASK_CANCELLED",
+    "result_id": null
+  },
+  "events": [
+    [
+      {
+        "state": "QUEUED",
+        "stage": "WAITING",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "SOURCE_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "FFMPEG",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "OUTPUT_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "FILE_PUBLICATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "DATABASE_PERSISTENCE",
+        "progress": null
+      },
+      {
+        "state": "SUCCEEDED",
+        "stage": "COMPLETE",
+        "progress": 100
+      }
+    ],
+    [
+      {
+        "state": "QUEUED",
+        "stage": "WAITING",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "SOURCE_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "FFMPEG",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "OUTPUT_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "FILE_PUBLICATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "DATABASE_PERSISTENCE",
+        "progress": null
+      },
+      {
+        "state": "SUCCEEDED",
+        "stage": "COMPLETE",
+        "progress": 100
+      }
+    ],
+    [
+      {
+        "state": "QUEUED",
+        "stage": "WAITING",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "SOURCE_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "RUNNING",
+        "stage": "FFMPEG",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "OUTPUT_VALIDATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "FILE_PUBLICATION",
+        "progress": null
+      },
+      {
+        "state": "VALIDATING",
+        "stage": "DATABASE_PERSISTENCE",
+        "progress": null
+      },
+      {
+        "state": "SUCCEEDED",
+        "stage": "COMPLETE",
+        "progress": 100
+      }
+    ]
+  ],
+  "result_delivery_checks": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f143-73d1-9d02-b4b5c6fa7002"
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f3cf-7946-85fe-d2452cab356d"
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f880-7ab1-b0da-d07b2ab045a1"
+    }
+  ],
+  "after_service_restart": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f143-73d1-9d02-b4b5c6fa7002"
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f3cf-7946-85fe-d2452cab356d"
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f880-7ab1-b0da-d07b2ab045a1"
+    },
+    {
+      "task_id": "01a2496d-ee84-7610-a037-373627720cac",
+      "state": "CANCELLED",
+      "stage": "WAITING",
+      "progress": null,
+      "error_code": "TASK_CANCELLED",
+      "result_id": null
+    }
+  ],
+  "result_delivery_after_restart": [
+    {
+      "task_id": "01a2496d-ee61-7fea-bb38-fd62eabe0c83",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f143-73d1-9d02-b4b5c6fa7002"
+    },
+    {
+      "task_id": "01a2496d-ee6e-7cb1-a36c-c6c67fbd0688",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f3cf-7946-85fe-d2452cab356d"
+    },
+    {
+      "task_id": "01a2496d-ee7a-75f5-b7be-8ce0d2a8369f",
+      "state": "SUCCEEDED",
+      "stage": "COMPLETE",
+      "progress": 100,
+      "error_code": null,
+      "result_id": "01a2496d-f880-7ab1-b0da-d07b2ab045a1"
+    }
+  ],
+  "worker_cycles_wall_seconds": 2.5575818000070285,
+  "total_wall_seconds": 4.4512818999937735
+}

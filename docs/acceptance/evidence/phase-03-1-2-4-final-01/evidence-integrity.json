@@ -1,0 +1,204 @@
+{
+  "schema_version": "coframe.phase03124-final01-evidence-integrity/v1",
+  "collected_at": "2026-12-06",
+  "archives": [
+    {
+      "name": "R5 public",
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5.zip",
+      "bytes": 7175160,
+      "sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "expected_sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "sha256_match": true,
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "R5 internal",
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5-internal.zip",
+      "bytes": 7178189,
+      "sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "expected_sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "sha256_match": true,
+      "zip_crc": "PASS",
+      "verification_source": ".tools/phase-03-1-2-4/archive-verification.json"
+    },
+    {
+      "name": "R6 public",
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r6.zip",
+      "bytes": 7189956,
+      "sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "expected_sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "sha256_match": true,
+      "zip_crc": "PASS"
+    }
+  ],
+  "r6_content_audit": {
+    "status": "NOT_A_COMPLETE_POST_PERF_ARCHIVE",
+    "contains_coshot_explain_v023_fusion": true,
+    "archived_fusion_sha256": "3cc1b8b1d3dd1519d1086e60c5a9b36cafd1672ab6109d14c4433990f00e767c",
+    "current_optimized_fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+    "contains_coshot_explain_v023_core": false,
+    "current_core_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+    "contains_measure_phase03124_perf01": false,
+    "current_measure_script_sha256": "bf34f7bd2e693130392361c952408f46626590d5f8767fbfcdab23e2950f149f",
+    "reason": "PERF-01 final optimization and measurement files were created after R6.",
+    "historical_archive_preserved": true
+  },
+  "junit": [
+    {
+      "name": "PERF-01 final full non-MySQL",
+      "path": ".tools/phase-03-1-2-4/perf-01/final/full-non-mysql.junit.xml",
+      "exists": true,
+      "bytes": 51628,
+      "tests": 406,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "skip_identities": [
+        "tests.test_b3_pyscenedetect [collection skipped: scenedetect not installed in main environment]"
+      ]
+    },
+    {
+      "name": "PERF-01 B3 locked environment",
+      "path": ".tools/phase-03-1-2-4/perf-01/final/b3-locked.junit.xml",
+      "exists": true,
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "name": "REL-01 final full backend/tests",
+      "path": ".tools/phase-03-1-2-4/rel-01/full.junit.xml",
+      "exists": true,
+      "bytes": 56223,
+      "tests": 441,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "skip_identities": [
+        "tests.test_b3_pyscenedetect [collection skipped: scenedetect not installed in main environment]"
+      ]
+    },
+    {
+      "name": "DEVICE-01 initial sandbox run",
+      "path": "docs/acceptance/evidence/phase-03-1-2-4-device-01/coshot.junit.xml",
+      "exists": true,
+      "bytes": 83635,
+      "tests": 68,
+      "failures": 31,
+      "errors": 0,
+      "skipped": 1,
+      "failure_cause": "All 31 failures were WinError 5 at fixture hard-link creation before algorithm assertions."
+    },
+    {
+      "name": "DEVICE-01 final ordinary Windows run",
+      "path": "docs/acceptance/evidence/phase-03-1-2-4-device-01/coshot-r1.junit.xml",
+      "exists": true,
+      "bytes": 9517,
+      "tests": 68,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "skip_identities": [
+        "tests.test_coshot_explain_fusion::test_compensation_preserves_persistent_new_state [prior control media access-restricted]"
+      ]
+    },
+    {
+      "name": "R6 archived pre-PERF regression",
+      "path": ".tools/phase-03-1-2-4/regression-junit-r4.xml",
+      "exists": true,
+      "bytes": 49646,
+      "tests": 389,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "skip_identities": [
+        "tests.test_b3_pyscenedetect [collection skipped]",
+        "tests.test_coshot_explain_fusion::test_compensation_preserves_persistent_new_state [prior control media access-restricted]"
+      ]
+    },
+    {
+      "name": "FINAL-01 new-script Mypy",
+      "path": "docs/acceptance/evidence/phase-03-1-2-4-device-01/mypy-imports-skipped-r2.junit.xml",
+      "exists": true,
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "8 new DEVICE/FINAL diagnostic scripts; --follow-imports=skip"
+    }
+  ],
+  "logs_and_machine_records": [
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/full-non-mysql.log",
+      "exists": true,
+      "bytes": 1520
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/coshot.log",
+      "exists": true,
+      "bytes": 867
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/performance.log",
+      "exists": true,
+      "bytes": 464
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/after-1.json",
+      "exists": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/after-2.json",
+      "exists": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/perf-01/final/after-3.json",
+      "exists": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/rel-01/full.log",
+      "exists": true,
+      "bytes": 1507
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/rel-01/faults.log",
+      "exists": true,
+      "bytes": 1787
+    },
+    {
+      "path": "docs/acceptance/phase-03-1-2-4-performance-comparison.json",
+      "exists": true,
+      "bytes": 48783
+    },
+    {
+      "path": "docs/acceptance/phase-03-1-2-4-reliability-comparison.json",
+      "exists": true,
+      "bytes": 14274
+    },
+    {
+      "path": "docs/acceptance/phase-03-1-2-4-device-comparison.json",
+      "exists": true,
+      "bytes": 12836
+    },
+    {
+      "path": "docs/acceptance/evidence/phase-03-1-2-4-device-01/import-memory-stages-r1.json",
+      "exists": true,
+      "bytes": 4809
+    },
+    {
+      "path": "docs/acceptance/evidence/phase-03-1-2-4-final-01/filename-path-diagnostic.json",
+      "exists": true,
+      "bytes": 2220
+    }
+  ],
+  "integrity_conclusion": {
+    "perf01_raw_evidence_present": true,
+    "rel01_raw_evidence_present": true,
+    "device01_raw_evidence_present": true,
+    "r5_internal_sha256_verified": true,
+    "r6_archive_integrity_verified": true,
+    "r6_content_complete_for_post_perf_final_source": false,
+    "missing_or_completed_evidence_fabricated": false
+  }
+}

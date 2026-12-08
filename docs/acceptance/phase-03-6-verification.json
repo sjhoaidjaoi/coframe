@@ -1,0 +1,102 @@
+{
+  "schema_version": "coframe.phase036-verification/v1",
+  "date": "2026-12-07",
+  "status": "OWNER_REVIEW_REQUIRED",
+  "checks": {
+    "ruff": {
+      "command": ".venv\\Scripts\\python.exe -m ruff check backend/src backend/tests contracts/src evaluation/src algorithms/src tests",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    "mypy": {
+      "command": ".venv\\Scripts\\python.exe -m mypy backend/src contracts/src algorithms/src evaluation/src --show-error-codes",
+      "exit_code": 0,
+      "source_files": 187,
+      "result": "PASS"
+    },
+    "docs": {
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_docs.ps1",
+      "exit_code": 0,
+      "markdown_files": 167,
+      "requirement_ids": 118,
+      "result": "PASS"
+    },
+    "collection": {
+      "command": ".venv\\Scripts\\python.exe -m pytest --collect-only -q",
+      "exit_code": 0,
+      "tests": 624
+    },
+    "alembic": {
+      "database": "coframe_test",
+      "server_version": "8.0.46",
+      "current": "0006_phase036 (head)",
+      "check": "PASS"
+    }
+  },
+  "junit": {
+    "full_non_mysql": {
+      "path": ".tools/phase-03-6-integration/full-nonmysql.junit.xml",
+      "sha256": "c1dc95cbcf24dada21da8815ad0e1a31b9f982c2119026d363e559ba354f0bc6",
+      "tests": 588,
+      "passed": 587,
+      "failed": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "phase036_mysql": {
+      "path": ".tools/phase-03-6-integration/phase036-mysql.junit.xml",
+      "sha256": "e585c805313a38a91aad915b8586836705eefbe88f3e9cd0e1897f91d7c067c5",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "rel01_and_queue": {
+      "path": ".tools/phase-03-6-integration/history-mysql.junit.xml",
+      "sha256": "5d3afdc168f2760fdef9a2f31b53a5c78c09a762ba2c1ff743bb91977a99b9d3",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "media_and_api_mysql": {
+      "path": ".tools/phase-03-6-integration/media-mysql.junit.xml",
+      "sha256": "bb549b9c84219da11317474e8a021805b6b7dd4205f7f5144453831a103f3e1b",
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    }
+  },
+  "integration_evidence": {
+    "path": ".tools/phase-03-6-integration/run-d13a091980ef4333bc073c78d3ae47e5/summary.json",
+    "sha256": "46d1a5a8ce9d31cd46dcbf5fe868e699a41b4d00ab68b2c5f5970c3b2e768d70",
+    "database": "coframe_test",
+    "mysql_version": "8.0.46",
+    "published_runs": 4,
+    "asr_state": "PARTIAL",
+    "asr_segments": 1,
+    "no_audio_state": "UNAVAILABLE/NO_AUDIO",
+    "cache_partial_invalidation": true,
+    "authorization_withdrawal": "PASS"
+  },
+  "combined_test_totals": {
+    "collected": 624,
+    "passed": 623,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_reason": "Prior control media is access-restricted in this environment"
+  },
+  "unverified": [
+    "Natural same-event multi-device visual and audio accuracy",
+    "Held-out Mandarin/code-switched ASR and independent speech timestamp ground truth",
+    "Physical low-end device, long-duration and Linux/power-loss certification",
+    "Android quality and analysis product UI",
+    "Full Phase 08 project membership and collaboration authorization",
+    "Phase 03.6 owner acceptance"
+  ],
+  "phase_03_7_authorization": "NOT_GRANTED"
+}

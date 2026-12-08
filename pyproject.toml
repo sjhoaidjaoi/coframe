@@ -10,15 +10,20 @@ dependencies = [
     "alembic==1.20.1",
     "cryptography==50.0.2",
     "fastapi==0.165.0",
+    "numpy==2.5.5",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.3",
     "PyMySQL==1.2.4",
+    "scenedetect==0.7.3",
     "SQLAlchemy==2.1.9",
     "uuid6==2025.0.1",
     "uvicorn==0.55.0",
 ]
 
 [dependency-groups]
+browser = [
+    "playwright==1.58.0",
+]
 dev = [
     "httpx==0.29.0",
     "mypy==2.4.1",
@@ -30,6 +35,8 @@ dev = [
 coframe-api = "coframe_backend.main:run"
 coframe-worker = "coframe_backend.worker.main:run"
 coframe-media = "coframe_backend.media.cli:main"
+coframe-shot-dataset = "coframe_evaluation.shot_dataset.cli:main"
+coframe-shot-input = "coframe_evaluation.shot_baselines.cli:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -43,6 +50,14 @@ packages = [
     "algorithms/src/eventgraph",
     "algorithms/src/storyopt",
     "algorithms/src/deltaedit",
+    "algorithms/src/shot_baselines",
+    "algorithms/src/coshot",
+    "algorithms/src/coshot_explain",
+    "algorithms/src/coshot_explain_v023",
+    "algorithms/src/cokey",
+    "algorithms/src/coquality",
+    "algorithms/src/coaudio",
+    "algorithms/src/cosense",
     "evaluation/src/coframe_evaluation",
 ]
 
@@ -67,6 +82,14 @@ ignore = ["S101"]
 "backend/src/coframe_backend/media/runner.py" = ["S603", "S607"]
 "tests/**/*.py" = ["S105", "S106", "S603"]
 "scripts/media_audit/**/*.py" = ["S603"]
+"evaluation/src/coframe_evaluation/shot_dataset/media.py" = ["RUF001"]
+"evaluation/src/coframe_evaluation/shot_dataset/viewer.py" = ["E501", "RUF001"]
+"evaluation/src/coframe_evaluation/coshot_phase03123/review.py" = ["E501", "RUF001"]
+"scripts/run_phase0310_checks.py" = ["RUF001"]
+"scripts/finalize_phase037.py" = ["E501", "S314"]
+"scripts/run_phase04_experiments.py" = ["E501"]
+"scripts/finalize_phase04.py" = ["E501"]
+"scripts/package_phase04_acceptance.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -74,6 +97,10 @@ files = ["backend/src", "contracts/src", "algorithms/src", "evaluation/src"]
 strict = true
 warn_unused_ignores = true
 show_error_codes = true
+
+[[tool.mypy.overrides]]
+module = ["scenedetect", "scenedetect.*"]
+ignore_missing_imports = true
 
 [tool.uv]
 default-groups = ["dev"]

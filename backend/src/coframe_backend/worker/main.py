@@ -82,6 +82,7 @@ class WorkerLoop:
     def run_once(self) -> None:
         self.heartbeat("IDLE")
         if self.tasks is not None and not self.stop_event.is_set():
+            self.tasks.recover()
             claim_started = time.perf_counter()
             lease = self.tasks.queue.claim(self.worker_id)
             if lease is not None:
@@ -93,7 +94,6 @@ class WorkerLoop:
                         "duration_ms": round((time.perf_counter() - claim_started) * 1000),
                     },
                 )
-            self.tasks.recover()
             if lease is not None:
                 self.heartbeat("RUNNING")
                 self.tasks.execute(lease, self.stop_event, self._active_heartbeat)

@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from contextvars import ContextVar
 from pathlib import Path
-from typing import Protocol
+from typing import Literal, Protocol
 from uuid import UUID
 
 from sqlalchemy.orm import Session
 
 from coframe_contracts.task import TaskStage
+
+ArtifactKind = Literal["render", "import"]
 
 
 class ExecutionControl(Protocol):
@@ -18,11 +21,19 @@ class ExecutionControl(Protocol):
     def fence(self, session: Session, *, publishing: bool) -> None: ...
     def complete(self, session: Session, result_id: UUID) -> None: ...
     def temp_prefix(self) -> str: ...
-    def artifact_id(self) -> UUID: ...
+    def artifact_id(self, kind: ArtifactKind = "render") -> UUID: ...
     def track_file(self, path: Path, digest: str, size: int) -> None: ...
 
 
 operation: ContextVar[ExecutionControl | None] = ContextVar("media_operation", default=None)
+storage_owner_check: ContextVar[Callable[[], None] | None] = ContextVar(
+    "media_storage_owner_check", default=None
+)
+
+
+def verify_storage_owner() -> None:
+    if (check := storage_owner_check.get()) is not None:
+        check()
 
 
 def checkpoint() -> None:

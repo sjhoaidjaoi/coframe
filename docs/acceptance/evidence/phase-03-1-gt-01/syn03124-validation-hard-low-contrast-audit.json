@@ -1,0 +1,95 @@
+{
+  "asset_id": "syn03124-validation-hard-low-contrast",
+  "base_config": {
+    "background_frames": 24,
+    "background_ms": 1250,
+    "cache_frames": 100,
+    "context_ms": 170,
+    "coverage_threshold": 0.5,
+    "feature_edge": 48,
+    "gain_threshold": 0.7,
+    "gap_ms": 150,
+    "guard_ms": 65,
+    "medoid_samples": 6,
+    "peak_threshold": 2.8,
+    "schema_version": "coframe.coshot-config/v1",
+    "state_threshold": 3.0,
+    "texture_floor": 0.005,
+    "use_scales": true,
+    "use_structure": true,
+    "verify_state": true
+  },
+  "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+  "cache_peak_frames": 108,
+  "counts": {
+    "UNCERTAIN": 1
+  },
+  "fusion_config": {
+    "cache_frames": 108,
+    "fade_maximum_previous_step": 0.035,
+    "fade_minimum_block_drop": 0.008,
+    "fade_minimum_negative_fraction": 0.55,
+    "fade_minimum_structure_correlation": 0.82,
+    "fade_motion_onset": true,
+    "flash": true,
+    "flash_threshold": 0.105,
+    "fusion": true,
+    "lookahead_ms": 820,
+    "minimum_overlap": 0.68,
+    "motion_model": "homography",
+    "occlusion": true,
+    "schema_version": "coframe.coshot-fusion-config/v2",
+    "transition": true,
+    "transition_threshold": 0.0038
+  },
+  "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+  "index_sha256": "6f553df4b529f875f51947c6d964ca200ed5179c9e9794fcb59f310747d562cd",
+  "motion_attempts": 1,
+  "processed": 112,
+  "python_cpu_seconds": 0.234375,
+  "schema_version": "coframe.phase03124-asset-audit/v1",
+  "scores": {
+    "by_type": {
+      "HARD_CUT": {
+        "f1": 0.0,
+        "fn": 1,
+        "fp": 0,
+        "precision": null,
+        "recall": 0.0,
+        "tp": 0
+      },
+      "UNCERTAIN": {
+        "f1": 0.0,
+        "fn": 0,
+        "fp": 1,
+        "precision": 0.0,
+        "recall": null,
+        "tp": 0
+      }
+    },
+    "candidate_metrics": {
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "tp": 1
+    },
+    "confusions": {},
+    "duration_seconds": 3.7333333333333334,
+    "endpoint_matches": [],
+    "false_alarms_per_min": 0.0,
+    "metrics": {
+      "f1": 0.0,
+      "fn": 1,
+      "fp": 0,
+      "precision": null,
+      "recall": 0.0,
+      "tp": 0
+    }
+  },
+  "source_sha256": "56c6bef75d9c7cd340e9d435c0a66f9e7ead438c7065d0ff81887c593538e694",
+  "split": "validation",
+  "status": "PASS",
+  "wall_seconds": 0.3106056999822613
+}

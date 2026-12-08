@@ -1,0 +1,59 @@
+{
+  "schema_version": "coframe.coquality-freeze/v1",
+  "algorithm_version": "coframe.coquality/v0.1",
+  "frozen_at_utc": "2026-12-06T12:00:00+00:00",
+  "selection_scope": "PHASE_03_3_FINAL_ENGINEERING_CONFIG",
+  "parameter_tuning_after_final_run": false,
+  "source_sha256": "1a66797e397b6103412edb1057d5afbb1c8bb4e5dd6af32e4603e32f71a6acb8",
+  "source_scope": [
+    "algorithms/src/coquality/__init__.py",
+    "algorithms/src/coquality/cokey_adapter.py",
+    "algorithms/src/coquality/contracts.py",
+    "algorithms/src/coquality/core.py",
+    "algorithms/src/coquality/features.py"
+  ],
+  "source_files": {
+    "algorithms/src/coquality/__init__.py": "2d3b0eaeb069ee28379d9c9475b41a9cd3b4ba18b61df7c5bd6830fb198290cb",
+    "algorithms/src/coquality/cokey_adapter.py": "75d7a6871d9a3abc10b4c0e93fb511c7b78625c3b34603bd5e43b51221a62f84",
+    "algorithms/src/coquality/contracts.py": "8c4ba89ba49dc506dfa0c644b8f2448be8bb96524a01448fbd51460e0257f03e",
+    "algorithms/src/coquality/core.py": "2c4b3b80d419cf45992e4abd23adfbabd690b34ea51b516bbadfc8009fe5a9e2",
+    "algorithms/src/coquality/features.py": "7fdf4d6a36c0baa09f77f3ad291e56c25877640ba6cd44a1f0e17fe70fef46ba"
+  },
+  "config": {
+    "schema_version": "coframe.coquality-config/v1",
+    "window_ms": 500,
+    "hop_ms": 250,
+    "min_window_frames": 2,
+    "analysis_long_edge": 256,
+    "motion_long_edge": 128,
+    "max_motion_corners": 300,
+    "min_motion_inliers": 8,
+    "optical_flow_max_error": 20.0,
+    "fast_motion_fraction": 0.22,
+    "low_texture_threshold": 0.018,
+    "sharpness_scale": 0.0008,
+    "motion_jitter_scale": 15.0,
+    "repeat_delta_threshold": 0.0025,
+    "risk_enter": 0.72,
+    "risk_exit": 0.45,
+    "risk_exit_windows": 2,
+    "min_risk_duration_ms": 500,
+    "freeze_min_duration_ms": 1800,
+    "merge_gap_ms": 300,
+    "black_luma": 0.035,
+    "severe_dark_fraction": 0.985,
+    "severe_bright_fraction": 0.985,
+    "dominant_flat_fraction": 0.94,
+    "minimum_usable_coverage": 0.5,
+    "motion_enabled": true,
+    "missing_component_policy": "EXCLUDE"
+  },
+  "config_sha256": "1651b69389d53dab5de846bc3c667450afd09eb9182e92dc47b92031b6cd0d68",
+  "resource_policy": {
+    "analysis_long_edge_max": 256,
+    "motion_corners_max": 300,
+    "streaming": true,
+    "full_resolution_video_cache": false
+  },
+  "claim_boundary": "ENGINEERING_TECHNICAL_QUALITY_ONLY; NO INDEPENDENT HUMAN QUALITY OR AESTHETIC CLAIM"
+}

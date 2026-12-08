@@ -1,0 +1,11 @@
+{
+  "schema_version": "coframe.b2-search/v1",
+  "algorithm_version": "b2-hsv-histogram/v1",
+  "selection_split": "train",
+  "thresholds": [0.20, 0.35, 0.50],
+  "hsv_bin_profiles": [[12, 6, 6], [18, 8, 8], [24, 12, 12]],
+  "train_only_hs_ablation_bins": [18, 8],
+  "normalization": "L1",
+  "distance": "bhattacharyya",
+  "selection_order": ["max_micro_f1_at_100_ms", "min_difficult_negative_fppm", "min_candidate_id"]
+}

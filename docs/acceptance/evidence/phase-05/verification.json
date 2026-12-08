@@ -1,0 +1,80 @@
+{
+  "schema_version": "coframe.phase05-verification/v1",
+  "full_nonmysql": {
+    "file": "full-nonmysql.junit.xml",
+    "tests": 630,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1
+  },
+  "mysql_module_isolated": {
+    "files": {
+      "media_mysql_integration.junit.xml": {
+        "tests": 19,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "mysql_integration.junit.xml": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phase036_mysql.junit.xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phase037_mysql.junit.xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phase04_mysql.junit.xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phase050_mysql.junit.xml": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "rel01_mysql.junit.xml": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "task_queue_mysql.junit.xml": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "totals": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "isolation_reason": "Legacy module fixtures create persistent analysis history; each module was run from a clean migration schema to avoid cross-module residue."
+  },
+  "controlled_experiment": "controlled-results.json",
+  "static_checks": {
+    "ruff": "PASS: configured source tree, no violations",
+    "mypy_strict": "PASS: configured source tree",
+    "alembic_check": "PASS: 0009_phase050 head, no schema drift"
+  },
+  "limitations": [
+    "No independent human event Ground Truth.",
+    "No natural independent multi-device event accuracy claim.",
+    "Rendered visualization media is local-only and excluded from the public ZIP."
+  ]
+}

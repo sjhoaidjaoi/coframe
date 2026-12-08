@@ -1,0 +1,96 @@
+{
+  "schema_version": "coframe.phase037-verification/v1",
+  "date": "2026-12-07",
+  "status": "OWNER_REVIEW_REQUIRED",
+  "commands": {
+    "ruff": {
+      "command": ".venv\\Scripts\\python.exe -m ruff check backend/src backend/tests contracts/src evaluation/src algorithms/src tests scripts",
+      "exit_code": 0
+    },
+    "mypy": {
+      "command": ".venv\\Scripts\\python.exe -m mypy backend/src contracts/src algorithms/src evaluation/src",
+      "exit_code": 0,
+      "source_files": 188
+    },
+    "alembic": {
+      "command": ".venv\\Scripts\\python.exe -m alembic -c backend/alembic.ini current; ... check",
+      "current": "0007_phase037 (head)",
+      "check": "PASS"
+    }
+  },
+  "junit": {
+    "full_non_mysql": {
+      "path": ".tools/phase-03-7-integration/full-nonmysql.junit.xml",
+      "sha256": "4475c4a6b94951a8175ad50b214fced2b2005e70b53ef9efdf96adb58013c6c5",
+      "tests": 589,
+      "passed": 588,
+      "failed": 0,
+      "skipped": 1,
+      "time_seconds": 188.402,
+      "exit_code": 0
+    },
+    "phase036_mysql_regression": {
+      "path": ".tools/phase-03-7-integration/phase036-regression.junit.xml",
+      "sha256": "a9c0760e87f4e9aae74c3af26effe44e7da5f93dbaea57b51108c3ee6f362aba",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 59.083,
+      "exit_code": 0
+    },
+    "phase037_mysql": {
+      "path": ".tools/phase-03-7-integration/phase037-mysql.junit.xml",
+      "sha256": "b053c8f77a6e440b1886721f5921a5013007dc92cf32f5bb3993b2f5f28e9d6b",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 109.275,
+      "exit_code": 0
+    },
+    "task_queue_and_rel01_mysql": {
+      "path": ".tools/phase-03-7-integration/history-mysql.junit.xml",
+      "sha256": "5fc7bce2321197a852334c6307167f55e619248089d4411d8da17f7822d31df7",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 41.084,
+      "exit_code": 0
+    },
+    "media_and_api_mysql": {
+      "path": ".tools/phase-03-7-integration/media-mysql.junit.xml",
+      "sha256": "794baeb0546c8f94007789bbf39cc32ec2bdb51722daaf8f95dd920a912a8495",
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 90.461,
+      "exit_code": 0
+    },
+    "base_mysql": {
+      "path": ".tools/phase-03-7-integration/base-mysql.junit.xml",
+      "sha256": "f91f310f4d014b12a99a3c10a7ca51c4b1a9143c67dd063f21e878e15cafd8f9",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 3.998,
+      "exit_code": 0
+    }
+  },
+  "integration_summary": {
+    "path": ".tools/phase-03-7-integration/run-6d451929be244a7584744cdcb001f1c0/summary.json",
+    "sha256": "915d28df22184324b35f107275442d885e55e45ccb8f6ee1b4ffbc4d4a1a01d4"
+  },
+  "combined": {
+    "collected": 626,
+    "passed": 625,
+    "failed": 0,
+    "skipped": 1,
+    "skipped_reason": "Prior control media is access-restricted in this environment",
+    "mysql_tests": 37
+  },
+  "phase_04_authorization": "NOT_GRANTED"
+}

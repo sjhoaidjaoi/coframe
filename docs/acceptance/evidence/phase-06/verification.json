@@ -1,0 +1,57 @@
+{
+  "schema_version": "coframe.phase06-verification/v1",
+  "junit": [
+    {
+      "raw": "docs/acceptance/evidence/phase-06/full-nonmysql.junit.xml",
+      "raw_sha256": "1a3da7245717d14b3d64e10682e8da4346feb2a6951095f1d78bd89da17677ca",
+      "redacted": "docs/acceptance/evidence/phase-06/full-nonmysql.junit.redacted.junit.xml",
+      "redacted_sha256": "2894586a19f718cf0f69c4c670e109353c7dc46cfd46fd782458699e6b4c422b",
+      "counts": {
+        "tests": 655,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "raw": "docs/acceptance/evidence/phase-06/phase05-phase06-mysql.junit.xml",
+      "raw_sha256": "9e1a37bae29c77b030b181bad97c19b582eec2c79c38348ed15f46f468e51d79",
+      "redacted": "docs/acceptance/evidence/phase-06/phase05-phase06-mysql.junit.redacted.junit.xml",
+      "redacted_sha256": "7e43b9c0e09dc55c70d8c86b9a5eba67e5a075c5f0b548c4f0ff4e57806ccd1f",
+      "counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "controlled_experiments": {
+    "cases": 15,
+    "sha256": "d314d9b3500c837ad7472f5466f70270e0b4f0c6ec2256ab9049a4140bbbb8bf"
+  },
+  "real_timeline": {
+    "status": "FEASIBLE",
+    "clip_count": 6,
+    "duration_us": 18650000,
+    "sha256": "a99852570818b35ee1e7fa94b54b5652a77155ff6664fd54eca5bb5320f6a013"
+  },
+  "preview_render": {
+    "status": "FULLY_VALIDATED",
+    "output_sha256": "fd188fed6bfb0ce18c9a8ef093379ea15c893e59acd715e6983b46e6384e7a0f",
+    "validation_sha256": "8fd77590f55ab4f4d7ff3c04278d9712fd90abddcfbb3b108a7a71ec2bfe674a",
+    "media_in_public_archive": false
+  },
+  "static_checks": {
+    "ruff": "PASS",
+    "mypy_strict": "PASS_225_SOURCE_FILES",
+    "alembic_head": "0010_phase060",
+    "alembic_check": "PASS_NO_SCHEMA_DRIFT"
+  },
+  "public_media_policy": {
+    "raw_media_included": false,
+    "private_transcripts_included": false,
+    "keys_included": false,
+    "junit_redacted": true
+  }
+}

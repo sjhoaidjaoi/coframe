@@ -1,0 +1,122 @@
+{
+  "schema_version": "coframe.phase036-status/v1",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "PHASE_03_5_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_6_AUTHORIZATION": "APPROVED",
+  "PHASE_03_6_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_03_7_AUTHORIZATION": "NOT_GRANTED",
+  "entry_repair": {
+    "structured_asr": "PASS",
+    "bounded_process_resources": "PASS",
+    "process_tree_release": "PASS",
+    "scrubbed_environment": "PASS",
+    "server_owned_authorization": "PASS",
+    "model_integrity_recheck": "PASS"
+  },
+  "integration": {
+    "worker_algorithms": [
+      "CoShot v0.2.3",
+      "CoQuality v0.1.1",
+      "CoKey v0.1.1",
+      "CoAudio v0.1.1",
+      "CoSense v0.1",
+      "MobileNetV2 local semantics",
+      "Whisper v1.9.5 local ASR"
+    ],
+    "mysql_version": "8.0.46",
+    "migration": "0006_phase036",
+    "published_runs": 4,
+    "successful_tasks": 4,
+    "asr_state": "PARTIAL",
+    "asr_segments": 1,
+    "no_audio": "UNAVAILABLE/NO_AUDIO",
+    "api_statuses": {
+      "detail": 200,
+      "shots": 200,
+      "keyframes": 200,
+      "quality": 200,
+      "audio": 200,
+      "semantics": 200,
+      "transcript": 200
+    },
+    "cache_partial_invalidation": {
+      "COSHOT": true,
+      "COQUALITY": true,
+      "COAUDIO": true,
+      "COKEY": false
+    },
+    "withdrawal": {
+      "asr_versions_invalidated": 1,
+      "audio_features_invalidated": 2,
+      "audio_artifacts_invalidated": 1,
+      "new_revoked_task_rejected": true
+    },
+    "evidence": ".tools/phase-03-6-integration/run-d13a091980ef4333bc073c78d3ae47e5/summary.json"
+  },
+  "checks": {
+    "ruff": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "mypy": {
+      "status": "PASS",
+      "source_files": 187,
+      "exit_code": 0
+    },
+    "alembic_current": "0006_phase036 (head)",
+    "alembic_check": "PASS",
+    "full_non_mysql": {
+      "tests": 588,
+      "passed": 587,
+      "failed": 0,
+      "skipped": 1,
+      "deselected_mysql": 36,
+      "junit": ".tools/phase-03-6-integration/full-nonmysql.junit.xml"
+    },
+    "phase036_mysql": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "junit": ".tools/phase-03-6-integration/phase036-mysql.junit.xml"
+    },
+    "rel01_and_queue_mysql": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "junit": ".tools/phase-03-6-integration/history-mysql.junit.xml"
+    },
+    "media_and_api_mysql": {
+      "tests": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "junit": ".tools/phase-03-6-integration/media-mysql.junit.xml"
+    },
+    "combined": {
+      "collected": 624,
+      "passed": 623,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "defect_register": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issues": 70,
+    "closed": 35,
+    "open_planned": 1
+  },
+  "unverified": [
+    "Natural same-event multi-device visual and audio accuracy",
+    "Held-out Mandarin/code-switched ASR and independent speech timestamp ground truth",
+    "Physical low-end device, long-duration and Linux/power-loss certification",
+    "Android quality and analysis product UI",
+    "Full Phase 08 project membership and collaboration authorization",
+    "Phase 03.6 owner acceptance"
+  ],
+  "next_gate": "docs/acceptance/phase-03-7-next-stage-gate.md",
+  "report": "docs/acceptance/phase-03-6-report.md"
+}
+

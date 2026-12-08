@@ -1,0 +1,31 @@
+{
+  "schema_version": "coframe.phase03124-final01-path-redaction/v1",
+  "status": "PASS",
+  "method": "phase03124_evidence_redaction.redact_bytes with repository and local-home replacements",
+  "files": [
+    {
+      "path": "docs/acceptance/phase-02-0-real-media-report.md",
+      "before_sha256": "75a63643d3e13293b03ebab5b5962a33a95a4a8695604d1b27f5fa935e75857d",
+      "after_sha256": "a513be61a51cb1f1373d685b8a627deaca0f6f3c8d5a2d50e95d89ca4e9e5e2f"
+    },
+    {
+      "path": "docs/acceptance/phase-02-0-final-review.md",
+      "before_sha256": "39b3d92d9fb2ce3ac57c4850c75b6e1a3c9db4711e00e43cc63abdc55f637777",
+      "after_sha256": "48293f04080c97c4e56c183fdc29b03b3d11a8d49c3a84e236824cf73a3aac72"
+    },
+    {
+      "path": "docs/acceptance/phase-00-report.md",
+      "before_sha256": "6493310102e61d0b741014eed8e0c3188411dd85d1bd85f4538a3a30ae29fb6e",
+      "after_sha256": "353f3791f926885e9f12c3abc56ad69dac10c0a57297dcb70040201dd25932ed"
+    },
+    {
+      "path": "docs/acceptance/phase-00-revision-01-report.md",
+      "before_sha256": "604342ae0b8bc7772a699fe5fe6e52aa059e7354ae9562cd9ea6df12928bf9e4",
+      "after_sha256": "fcada7c64b1199a1b3eb5b3e8000f3cf91d24ef512c0be7d91976edfcbb20543"
+    }
+  ],
+  "local_username_scan_after": "PASS: no actual local username occurrence under docs/acceptance",
+  "historical_results_changed": false,
+  "historical_archives_modified": false,
+  "technical_commands_and_metrics_preserved": true
+}

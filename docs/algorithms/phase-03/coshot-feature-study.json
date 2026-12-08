@@ -1,0 +1,3391 @@
+{
+  "schema_version": "coframe.coshot-feature-study/v1",
+  "purpose": "Feature diagnosis. Derived rows retain parent identities only. No detection metrics.",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "opencv": "5.1.0",
+  "ffmpeg": "9.1",
+  "long_edge": 256,
+  "threads": 1,
+  "observations": [
+    {
+      "case": "syn-mixed-transitions",
+      "left": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 239,
+        "pts": "122368",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "7966667",
+        "relative_time_us": "7966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 240,
+        "pts": "122880",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8000000",
+        "relative_time_us": "8000000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.2395364200367647,
+        "gray_mean_left": 91.16289605034723,
+        "gray_mean_right": 42.08930121527778,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 68.10140878182871,
+        "gray_structure_distance": 0.5378790371249705,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.275892,
+          0.177054,
+          0.077911,
+          0.019118,
+          0.636731,
+          0.300975,
+          0.094492,
+          0.172891,
+          0.498916,
+          0.251094,
+          0.175728,
+          0.235158,
+          0.249156,
+          0.220718,
+          0.231175,
+          0.215574
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          35,
+          -47
+        ],
+        "response": 0.031156792512370482,
+        "overlap_fraction": 0.5815158420138888,
+        "before_gray_mae_255": 0.2809176364486178,
+        "after_gray_mae_255": 0.21752623053233047
+      }
+    },
+    {
+      "case": "syn-mixed-transitions",
+      "left": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 253,
+        "pts": "129536",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8433333",
+        "relative_time_us": "8433333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 254,
+        "pts": "130048",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8466667",
+        "relative_time_us": "8466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0012393195125272331,
+        "gray_mean_left": 44.197292751736114,
+        "gray_mean_right": 44.43714735243056,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.008554051933875173,
+        "mean_hsv_pixel_delta": 0.17692057291666666,
+        "gray_structure_distance": 4.699441155081585e-05,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.000756,
+          0.000463,
+          0.001409,
+          0.001234,
+          0.000322,
+          0.00089,
+          0.001208,
+          0.001905,
+          0.000233,
+          0.001161,
+          0.001561,
+          0.002122,
+          0.000456,
+          0.001031,
+          0.002446,
+          0.002631
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.6542993799472848,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0012393195125272331,
+        "after_gray_mae_255": 0.0012393195125272331
+      }
+    },
+    {
+      "case": "syn-mixed-transitions",
+      "left": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 254,
+        "pts": "130048",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8466667",
+        "relative_time_us": "8466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 255,
+        "pts": "130560",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8500000",
+        "relative_time_us": "8500000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0008923100490196078,
+        "gray_mean_left": 44.43714735243056,
+        "gray_mean_right": 44.59404839409722,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.008080201501512273,
+        "mean_hsv_pixel_delta": 0.1414116753472222,
+        "gray_structure_distance": 3.5902828244782636e-05,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.000138,
+          0.00062,
+          0.000718,
+          0.001537,
+          0.000249,
+          0.000613,
+          0.001161,
+          0.001695,
+          0.000157,
+          0.000916,
+          0.001142,
+          0.001775,
+          0.000327,
+          0.000725,
+          0.000888,
+          0.001617
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.7617915978448259,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0008923100490196078,
+        "after_gray_mae_255": 0.0008923100490196078
+      }
+    },
+    {
+      "case": "syn-mixed-transitions",
+      "left": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 250,
+        "pts": "128000",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8333333",
+        "relative_time_us": "8333333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-mixed-transitions",
+        "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+        "source_stream_index": 0,
+        "frame_index": 259,
+        "pts": "132608",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "8633333",
+        "relative_time_us": "8633333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.006464035266884532,
+        "gray_mean_left": 43.62255859375,
+        "gray_mean_right": 45.23692491319444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.025786543005382315,
+        "mean_hsv_pixel_delta": 1.1488805700231481,
+        "gray_structure_distance": 0.00029806846716334823,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.001093,
+          0.002655,
+          0.005627,
+          0.008369,
+          0.001797,
+          0.003324,
+          0.006116,
+          0.008689,
+          0.001886,
+          0.00491,
+          0.008604,
+          0.011564,
+          0.001842,
+          0.007475,
+          0.012405,
+          0.017068
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.029473,
+          0.038998,
+          0.029472,
+          0.0,
+          0.019159,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.5906714151302973,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.006464035266884532,
+        "after_gray_mae_255": 0.006464035266884532
+      }
+    },
+    {
+      "case": "syn-flash-single",
+      "left": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 89,
+        "pts": "45568",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2966667",
+        "relative_time_us": "2966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 90,
+        "pts": "46080",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "3000000",
+        "relative_time_us": "3000000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.4954587716162854,
+        "gray_mean_left": 126.65801323784723,
+        "gray_mean_right": 253.0,
+        "saturated_white_delta": 1.0,
+        "global_hsv_hellinger": 1.000000067179426,
+        "mean_hsv_pixel_delta": 110.63078703703704,
+        "gray_structure_distance": null,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.641975,
+          0.210454,
+          0.75552,
+          0.382045,
+          0.568439,
+          0.28948,
+          0.770268,
+          0.392147,
+          0.593296,
+          0.211135,
+          0.762623,
+          0.38318,
+          0.604068,
+          0.211125,
+          0.766588,
+          0.385
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.966498,
+          0.985158,
+          1.0,
+          1.0,
+          0.978945,
+          0.97415,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          95,
+          -70
+        ],
+        "response": 0.37411080300807953,
+        "overlap_fraction": 0.3231879340277778,
+        "before_gray_mae_255": 0.5003716175071674,
+        "after_gray_mae_255": 0.5003716175071674
+      }
+    },
+    {
+      "case": "syn-flash-single",
+      "left": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 93,
+        "pts": "47616",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "3100000",
+        "relative_time_us": "3100000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 94,
+        "pts": "48128",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "3133333",
+        "relative_time_us": "3133333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.4966113919526144,
+        "gray_mean_left": 253.0,
+        "gray_mean_right": 126.36409505208333,
+        "saturated_white_delta": -1.0,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 110.04350224247685,
+        "gray_structure_distance": null,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.642317,
+          0.271087,
+          0.750434,
+          0.378423,
+          0.558064,
+          0.233178,
+          0.775145,
+          0.392218,
+          0.608306,
+          0.215445,
+          0.762214,
+          0.383007,
+          0.608269,
+          0.215348,
+          0.767031,
+          0.385298
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.930045,
+          0.917245,
+          1.0,
+          1.0,
+          0.930045,
+          0.914308,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -96,
+          64
+        ],
+        "response": 0.2791859434089727,
+        "overlap_fraction": 0.3472222222222222,
+        "before_gray_mae_255": 0.493391544117647,
+        "after_gray_mae_255": 0.5044856004901961
+      }
+    },
+    {
+      "case": "syn-flash-single",
+      "left": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 89,
+        "pts": "45568",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2966667",
+        "relative_time_us": "2966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-single",
+        "source_sha256": "f159c49e2e0d45ef7c2ed8f037f16aa0422c9ab8a6f6bc03cd297722a78b0fad",
+        "source_stream_index": 0,
+        "frame_index": 94,
+        "pts": "48128",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "3133333",
+        "relative_time_us": "3133333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.02520158888208061,
+        "gray_mean_left": 126.65801323784723,
+        "gray_mean_right": 126.36409505208333,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.08598987059832867,
+        "mean_hsv_pixel_delta": 4.888626663773148,
+        "gray_structure_distance": 0.03666786403754757,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.004914,
+          0.06081,
+          0.065901,
+          0.022709,
+          0.080659,
+          0.106182,
+          0.017397,
+          7.1e-05,
+          0.015089,
+          0.004534,
+          0.004984,
+          0.002917,
+          0.004299,
+          0.004298,
+          0.005872,
+          0.002589
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.053,
+          0.227058,
+          0.095088,
+          0.103863,
+          0.091341,
+          0.212203,
+          0.075739,
+          0.0,
+          0.225233,
+          0.164731,
+          0.048794,
+          0.058113,
+          0.155304,
+          0.147023,
+          0.03713,
+          0.043847
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -15,
+          -5
+        ],
+        "response": -0.02216210521550642,
+        "overlap_fraction": 0.9087185329861112,
+        "before_gray_mae_255": 0.024996122213774015,
+        "after_gray_mae_255": 0.13132027938791266
+      }
+    },
+    {
+      "case": "syn-flash-burst",
+      "left": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 59,
+        "pts": "30208",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "1966667",
+        "relative_time_us": "1966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "30720",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.7928202444172113,
+        "gray_mean_left": 50.830837673611114,
+        "gray_mean_right": 253.0,
+        "saturated_white_delta": 1.0,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 155.79826750578704,
+        "gray_structure_distance": null,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.95337,
+          0.865397,
+          0.777431,
+          0.689568,
+          0.928916,
+          0.793777,
+          0.657477,
+          0.523259,
+          0.933131,
+          0.808148,
+          0.681888,
+          0.557516,
+          0.966445,
+          0.908197,
+          0.849598,
+          0.791005
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          44
+        ],
+        "response": 0.19330928640233147,
+        "overlap_fraction": 0.6944444444444444,
+        "before_gray_mae_255": 0.7549799325980392,
+        "after_gray_mae_255": 0.7549799325980392
+      }
+    },
+    {
+      "case": "syn-flash-burst",
+      "left": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 62,
+        "pts": "31744",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2066667",
+        "relative_time_us": "2066667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 63,
+        "pts": "32256",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2100000",
+        "relative_time_us": "2100000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.7914250791462418,
+        "gray_mean_left": 253.0,
+        "gray_mean_right": 51.186604817708336,
+        "saturated_white_delta": -1.0,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 157.09391276041666,
+        "gray_structure_distance": null,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.953105,
+          0.863971,
+          0.776127,
+          0.686908,
+          0.929379,
+          0.793556,
+          0.657298,
+          0.521441,
+          0.933532,
+          0.807719,
+          0.680484,
+          0.554625,
+          0.96572,
+          0.906669,
+          0.845775,
+          0.786492
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0,
+          0.907317,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          121,
+          50
+        ],
+        "response": 0.11481756385829714,
+        "overlap_fraction": 0.34423828125,
+        "before_gray_mae_255": 0.8671756362119316,
+        "after_gray_mae_255": 0.676111497396437
+      }
+    },
+    {
+      "case": "syn-flash-burst",
+      "left": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 59,
+        "pts": "30208",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "1966667",
+        "relative_time_us": "1966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-flash-burst",
+        "source_sha256": "9112534cd92ef7277b32342e4e4bdfd468e434f3c7e1b9340610dbca60e59c10",
+        "source_stream_index": 0,
+        "frame_index": 63,
+        "pts": "32256",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2100000",
+        "relative_time_us": "2100000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.002303857741013072,
+        "gray_mean_left": 50.830837673611114,
+        "gray_mean_right": 51.186604817708336,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.40432795187543885,
+        "mean_hsv_pixel_delta": 1.3582356770833333,
+        "gray_structure_distance": 9.346655384390168e-05,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.001232,
+          0.002563,
+          0.002264,
+          0.002691,
+          0.001876,
+          0.00206,
+          0.001561,
+          0.002383,
+          0.001791,
+          0.001869,
+          0.002095,
+          0.003195,
+          0.001174,
+          0.001774,
+          0.003823,
+          0.004512
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.025421,
+          0.0,
+          0.0,
+          0.0,
+          0.140224,
+          0.119408,
+          0.0,
+          0.0,
+          0.132169,
+          0.322596,
+          0.454543,
+          0.486938,
+          0.247807,
+          0.564943,
+          0.847905,
+          0.97415
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.4019798090060552,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.002303857741013072,
+        "after_gray_mae_255": 0.002303857741013072
+      }
+    },
+    {
+      "case": "syn-occlusion-pass",
+      "left": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 59,
+        "pts": "30208",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "1966667",
+        "relative_time_us": "1966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "30720",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.07387312346813725,
+        "gray_mean_left": 91.19265407986111,
+        "gray_mean_right": 72.35500759548611,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.3957943108700441,
+        "mean_hsv_pixel_delta": 37.47921187789352,
+        "gray_structure_distance": 0.049350804708692186,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.164304,
+          0.13125,
+          0.0,
+          0.0,
+          0.164032,
+          0.13125,
+          0.0,
+          0.0,
+          0.164173,
+          0.13125,
+          0.0,
+          0.0,
+          0.164461,
+          0.13125,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.627008,
+          0.541196,
+          0.0,
+          0.0,
+          0.796512,
+          0.541196,
+          0.0,
+          0.0,
+          0.674134,
+          0.598179,
+          0.0,
+          0.0,
+          0.622597,
+          0.550586,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.9775378333805647,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.07387312346813725,
+        "after_gray_mae_255": 0.07387312346813725
+      }
+    },
+    {
+      "case": "syn-occlusion-pass",
+      "left": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 126,
+        "pts": "64512",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "4200000",
+        "relative_time_us": "4200000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 127,
+        "pts": "65024",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "4233333",
+        "relative_time_us": "4233333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.07384525207652505,
+        "gray_mean_left": 72.35511610243056,
+        "gray_mean_right": 91.18565538194444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.39693286583571735,
+        "mean_hsv_pixel_delta": 37.483127170138886,
+        "gray_structure_distance": 0.04930763250886877,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.16427,
+          0.13125,
+          0.0,
+          0.0,
+          0.163783,
+          0.13125,
+          0.0,
+          0.0,
+          0.16401,
+          0.13125,
+          0.0,
+          0.0,
+          0.164461,
+          0.13125,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.628421,
+          0.541196,
+          0.0,
+          0.0,
+          0.800603,
+          0.541196,
+          0.0,
+          0.0,
+          0.674134,
+          0.598179,
+          0.0,
+          0.0,
+          0.622597,
+          0.550586,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.9762185051545708,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.07384525207652505,
+        "after_gray_mae_255": 0.07384525207652505
+      }
+    },
+    {
+      "case": "syn-occlusion-pass",
+      "left": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 59,
+        "pts": "30208",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "1966667",
+        "relative_time_us": "1966667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-occlusion-pass",
+        "source_sha256": "93f8934422a5775bdeb6e6dec54687bc74297b445803fb3a0f8b734cbe3c6453",
+        "source_stream_index": 0,
+        "frame_index": 127,
+        "pts": "65024",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "4233333",
+        "relative_time_us": "4233333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 2.7445874183006537e-05,
+        "gray_mean_left": 91.19265407986111,
+        "gray_mean_right": 91.18565538194444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.012713396990740741,
+        "gray_structure_distance": 1.3659474006333383e-06,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          3.1e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.000245,
+          0.0,
+          0.0,
+          0.0,
+          0.000163,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.9990599358966897,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 2.7445874183006537e-05,
+        "after_gray_mae_255": 2.7445874183006537e-05
+      }
+    },
+    {
+      "case": "syn-hard-cut-rapid",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 73,
+        "pts": "37376",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2433333",
+        "relative_time_us": "2433333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 74,
+        "pts": "37888",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2466667",
+        "relative_time_us": "2466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0,
+        "gray_mean_left": 92.80430772569444,
+        "gray_mean_right": 92.80430772569444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.0,
+        "gray_structure_distance": 0.0,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.9999999997720855,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0,
+        "after_gray_mae_255": 0.0
+      }
+    },
+    {
+      "case": "syn-hard-cut-rapid",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 74,
+        "pts": "37888",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2466667",
+        "relative_time_us": "2466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 75,
+        "pts": "38400",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2500000",
+        "relative_time_us": "2500000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.23406415951797385,
+        "gray_mean_left": 92.80430772569444,
+        "gray_mean_right": 91.18874782986111,
+        "saturated_white_delta": -0.0439453125,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 77.10114655671296,
+        "gray_structure_distance": 0.35086291319075424,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.419656,
+          0.253745,
+          0.081373,
+          0.1144,
+          0.228054,
+          0.236642,
+          0.081373,
+          0.114508,
+          0.221875,
+          0.201494,
+          0.198688,
+          0.347929,
+          0.253979,
+          0.402734,
+          0.279572,
+          0.309007
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.985158,
+          0.969271,
+          0.971797,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -5,
+          68
+        ],
+        "response": 0.24283618554990324,
+        "overlap_fraction": 0.5174696180555556,
+        "before_gray_mae_255": 0.1874421817374465,
+        "after_gray_mae_255": 0.2416320271031457
+      }
+    },
+    {
+      "case": "syn-hard-cut-rapid",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 75,
+        "pts": "38400",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2500000",
+        "relative_time_us": "2500000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 76,
+        "pts": "38912",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2533333",
+        "relative_time_us": "2533333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0,
+        "gray_mean_left": 91.18874782986111,
+        "gray_mean_right": 91.18874782986111,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.0,
+        "gray_structure_distance": 5.551115123125783e-17,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.000000082565875,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0,
+        "after_gray_mae_255": 0.0
+      }
+    },
+    {
+      "case": "syn-hard-cut-rapid",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 70,
+        "pts": "35840",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2333333",
+        "relative_time_us": "2333333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 80,
+        "pts": "40960",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2666667",
+        "relative_time_us": "2666667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.23406415951797385,
+        "gray_mean_left": 92.80430772569444,
+        "gray_mean_right": 91.18874782986111,
+        "saturated_white_delta": -0.0439453125,
+        "global_hsv_hellinger": 0.9999999828857289,
+        "mean_hsv_pixel_delta": 77.10114655671296,
+        "gray_structure_distance": 0.35086291319075424,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.419656,
+          0.253745,
+          0.081373,
+          0.1144,
+          0.228054,
+          0.236642,
+          0.081373,
+          0.114508,
+          0.221875,
+          0.201494,
+          0.198688,
+          0.347929,
+          0.253979,
+          0.402734,
+          0.279572,
+          0.309007
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.985158,
+          0.969271,
+          0.971797,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -5,
+          68
+        ],
+        "response": 0.24283618554990324,
+        "overlap_fraction": 0.5174696180555556,
+        "before_gray_mae_255": 0.1874421817374465,
+        "after_gray_mae_255": 0.2416320271031457
+      }
+    },
+    {
+      "case": "pub-nasa-artemis-ii-rollout",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "60000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 1.702069716775599e-06,
+        "gray_mean_left": 34.10877821180556,
+        "gray_mean_right": 34.108723958333336,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0005257935008613244,
+        "mean_hsv_pixel_delta": 0.0025318287037037037,
+        "gray_structure_distance": 2.3637143470311983e-07,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          2e-06,
+          2e-06,
+          0.0,
+          0.0,
+          2e-06,
+          0.0,
+          0.0,
+          2e-06,
+          2e-06,
+          3e-06,
+          9e-06,
+          0.0,
+          3e-06,
+          3e-06
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.00323,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.000885,
+          0.0,
+          0.0,
+          0.000808,
+          0.0,
+          0.0,
+          0.000507,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.000007504267867,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 1.702069716775599e-06,
+        "after_gray_mae_255": 1.702069716775599e-06
+      }
+    },
+    {
+      "case": "pub-nasa-artemis-ii-rollout",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 62,
+        "pts": "62000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2066667",
+        "relative_time_us": "2066667",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 1.0637935729847494e-07,
+        "gray_mean_left": 34.108723958333336,
+        "gray_mean_right": 34.10869683159722,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.00023801294649299545,
+        "mean_hsv_pixel_delta": 0.002369068287037037,
+        "gray_structure_distance": 1.3130790399440428e-08,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          2e-06,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.002422,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.0000001063272066,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 1.0637935729847494e-07,
+        "after_gray_mae_255": 1.0637935729847494e-07
+      }
+    },
+    {
+      "case": "pub-nasa-artemis-ii-rollout",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 72,
+        "pts": "72000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2400000",
+        "relative_time_us": "2400000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 73,
+        "pts": "73000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2433333",
+        "relative_time_us": "2433333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0,
+        "gray_mean_left": 34.10853407118056,
+        "gray_mean_right": 34.10853407118056,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.0,
+        "gray_structure_distance": 0.0,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.0,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0,
+        "after_gray_mae_255": 0.0
+      }
+    },
+    {
+      "case": "pub-nasa-artemis-ii-rollout",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 120,
+        "pts": "120000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "4000000",
+        "relative_time_us": "4000000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 121,
+        "pts": "121000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "4033333",
+        "relative_time_us": "4033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 1.4893110021786492e-06,
+        "gray_mean_left": 34.10883246527778,
+        "gray_mean_right": 34.108615451388886,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0005033733530870528,
+        "mean_hsv_pixel_delta": 0.000732421875,
+        "gray_structure_distance": 2.100841523522412e-07,
+        "tile_gray_mae_255_row_major_4x4": [
+          3e-06,
+          0.0,
+          2e-06,
+          2e-06,
+          0.0,
+          0.0,
+          2e-06,
+          0.0,
+          0.0,
+          2e-06,
+          2e-06,
+          3e-06,
+          2e-06,
+          0.0,
+          3e-06,
+          3e-06
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.00323,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.000507,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.0000128801338077,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 1.4893110021786492e-06,
+        "after_gray_mae_255": 1.4893110021786492e-06
+      }
+    },
+    {
+      "case": "syn-fast-motion",
+      "left": {
+        "asset_id": "syn-fast-motion",
+        "source_sha256": "4ab6985faa23f15cab1f8e4276f5d4905ff597ae9fc77758540234505e49dd6e",
+        "source_stream_index": 0,
+        "frame_index": 0,
+        "pts": "0",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "0",
+        "relative_time_us": "0",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-fast-motion",
+        "source_sha256": "4ab6985faa23f15cab1f8e4276f5d4905ff597ae9fc77758540234505e49dd6e",
+        "source_stream_index": 0,
+        "frame_index": 1,
+        "pts": "512",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "33333",
+        "relative_time_us": "33333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.11413866761982572,
+        "gray_mean_left": 128.35129123263889,
+        "gray_mean_right": 129.86360677083334,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.13461483197096083,
+        "mean_hsv_pixel_delta": 9.784568504050926,
+        "gray_structure_distance": 0.1771813185126122,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.06458,
+          0.22644,
+          0.141163,
+          0.075826,
+          0.07451,
+          0.192109,
+          0.068369,
+          0.09986,
+          0.07451,
+          0.192157,
+          0.077868,
+          0.078968,
+          0.078516,
+          0.192157,
+          0.088365,
+          0.100822
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.340072,
+          0.360136,
+          0.372896,
+          0.3807,
+          0.366484,
+          0.366484,
+          0.340713,
+          0.341671,
+          0.366484,
+          0.366484,
+          0.366859,
+          0.372758,
+          0.389928,
+          0.366484,
+          0.369843,
+          0.37015
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -16,
+          0
+        ],
+        "response": 0.42229480751686627,
+        "overlap_fraction": 0.9375,
+        "before_gray_mae_255": 0.12163636982570807,
+        "after_gray_mae_255": 0.011460489288307917
+      },
+      "gray_mae_distribution_frames_1_to_30": {
+        "min": 0.016752408428649238,
+        "median": 0.08161871085239651,
+        "p95": 0.11258600771037582,
+        "max": 0.11413866761982572
+      }
+    },
+    {
+      "case": "train-contrast-compression",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 73,
+        "pts": "37376",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2433333",
+        "relative_time_us": "2433333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 74,
+        "pts": "37888",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2466667",
+        "relative_time_us": "2466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0,
+        "gray_mean_left": 107.91864691840277,
+        "gray_mean_right": 107.91864691840277,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.0,
+        "gray_structure_distance": 5.551115123125783e-17,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 0.9999999700678662,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0,
+        "after_gray_mae_255": 0.0
+      }
+    },
+    {
+      "case": "train-contrast-compression",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 74,
+        "pts": "37888",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2466667",
+        "relative_time_us": "2466667",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 75,
+        "pts": "38400",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2500000",
+        "relative_time_us": "2500000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.02095066976443355,
+        "gray_mean_left": 107.91864691840277,
+        "gray_mean_right": 108.12803819444444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 1.7808069299768519,
+        "gray_structure_distance": 0.3449469322563129,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.037589,
+          0.019839,
+          0.00625,
+          0.0125,
+          0.020159,
+          0.01973,
+          0.00626,
+          0.0125,
+          0.020466,
+          0.017216,
+          0.016929,
+          0.032498,
+          0.022855,
+          0.036761,
+          0.025553,
+          0.028105
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -5,
+          68
+        ],
+        "response": 0.22332008371853995,
+        "overlap_fraction": 0.5174696180555556,
+        "before_gray_mae_255": 0.016509812144610413,
+        "after_gray_mae_255": 0.02126971988208158
+      }
+    },
+    {
+      "case": "train-contrast-compression",
+      "left": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 75,
+        "pts": "38400",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2500000",
+        "relative_time_us": "2500000",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "syn-hard-cut-rapid",
+        "source_sha256": "a0f27c82dfc3a990edb7143f26f6ee6f269c52dbba1ce1647e6bc839bbe7e2b2",
+        "source_stream_index": 0,
+        "frame_index": 76,
+        "pts": "38912",
+        "time_base_num": 1,
+        "time_base_den": 15360,
+        "first_pts": "0",
+        "source_time_us": "2533333",
+        "relative_time_us": "2533333",
+        "duration_pts": "512",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.0,
+        "gray_mean_left": 108.12803819444444,
+        "gray_mean_right": 108.12803819444444,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 0.0,
+        "gray_structure_distance": 0.0,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          0,
+          0
+        ],
+        "response": 1.0000062199582216,
+        "overlap_fraction": 1.0,
+        "before_gray_mae_255": 0.0,
+        "after_gray_mae_255": 0.0
+      }
+    },
+    {
+      "case": "train-public-hard-reframe",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "60000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.03257803989651416,
+        "gray_mean_left": 34.10877821180556,
+        "gray_mean_right": 34.108723958333336,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0005257935008613244,
+        "mean_hsv_pixel_delta": 17.17550998263889,
+        "gray_structure_distance": 0.21684220498197898,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.005624,
+          0.036647,
+          0.036649,
+          0.005622,
+          0.014066,
+          0.061884,
+          0.061882,
+          0.014066,
+          0.014051,
+          0.052228,
+          0.052231,
+          0.014051,
+          0.012563,
+          0.063562,
+          0.063559,
+          0.012565
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.442217,
+          0.27005,
+          0.269989,
+          0.442217,
+          0.204057,
+          0.316744,
+          0.316744,
+          0.204057,
+          0.261628,
+          0.1608,
+          0.1608,
+          0.261756,
+          0.209623,
+          0.344607,
+          0.344556,
+          0.209623
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -2,
+          0
+        ],
+        "response": 0.18897818525632223,
+        "overlap_fraction": 0.9921875,
+        "before_gray_mae_255": 0.032829091829207624,
+        "after_gray_mae_255": 0.03357435712692776
+      }
+    },
+    {
+      "case": "train-public-hard-reframe",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 62,
+        "pts": "62000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2066667",
+        "relative_time_us": "2066667",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.03257878455201525,
+        "gray_mean_left": 34.108723958333336,
+        "gray_mean_right": 34.10869683159722,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.00023801294649299545,
+        "mean_hsv_pixel_delta": 17.17728226273148,
+        "gray_structure_distance": 0.21684075590463492,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.005624,
+          0.036647,
+          0.036647,
+          0.005624,
+          0.014066,
+          0.061882,
+          0.061884,
+          0.014066,
+          0.014051,
+          0.05223,
+          0.05223,
+          0.014051,
+          0.012568,
+          0.063562,
+          0.063562,
+          0.012568
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.442217,
+          0.27005,
+          0.27005,
+          0.442217,
+          0.204057,
+          0.316744,
+          0.316744,
+          0.204057,
+          0.261695,
+          0.1608,
+          0.1608,
+          0.261695,
+          0.209623,
+          0.344607,
+          0.344607,
+          0.210001
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -2,
+          0
+        ],
+        "response": 0.1889392046464814,
+        "overlap_fraction": 0.9921875,
+        "before_gray_mae_255": 0.03282984234813786,
+        "after_gray_mae_255": 0.03357532207983806
+      }
+    },
+    {
+      "case": "same-bins-reordered-pixels",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "60000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 60,
+        "pts": "60000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2000000",
+        "relative_time_us": "2000000",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.03257718886165577,
+        "gray_mean_left": 34.10877821180556,
+        "gray_mean_right": 34.10877821180556,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 17.17523871527778,
+        "gray_structure_distance": 0.21684335327471677,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.005622,
+          0.036649,
+          0.036649,
+          0.005622,
+          0.014066,
+          0.061882,
+          0.061882,
+          0.014066,
+          0.014051,
+          0.05223,
+          0.05223,
+          0.014051,
+          0.01256,
+          0.063559,
+          0.063559,
+          0.01256
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.442217,
+          0.269989,
+          0.269989,
+          0.442217,
+          0.204057,
+          0.316744,
+          0.316744,
+          0.204057,
+          0.261686,
+          0.1608,
+          0.1608,
+          0.261686,
+          0.209623,
+          0.344556,
+          0.344556,
+          0.209623
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -2,
+          0
+        ],
+        "response": 0.1890208108557595,
+        "overlap_fraction": 0.9921875,
+        "before_gray_mae_255": 0.03282823409328736,
+        "after_gray_mae_255": 0.03357328495702743
+      }
+    },
+    {
+      "case": "same-bins-reordered-pixels",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 61,
+        "pts": "61000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2033333",
+        "relative_time_us": "2033333",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.03257889093137255,
+        "gray_mean_left": 34.108723958333336,
+        "gray_mean_right": 34.108723958333336,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 17.17578125,
+        "gray_structure_distance": 0.21684105669028664,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.005624,
+          0.036647,
+          0.036647,
+          0.005624,
+          0.014066,
+          0.061884,
+          0.061884,
+          0.014066,
+          0.014051,
+          0.05223,
+          0.05223,
+          0.014051,
+          0.012568,
+          0.063562,
+          0.063562,
+          0.012568
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.442217,
+          0.27005,
+          0.27005,
+          0.442217,
+          0.204057,
+          0.316744,
+          0.316744,
+          0.204057,
+          0.261695,
+          0.1608,
+          0.1608,
+          0.261695,
+          0.209623,
+          0.344607,
+          0.344607,
+          0.209623
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -2,
+          0
+        ],
+        "response": 0.18893525873621306,
+        "overlap_fraction": 0.9921875,
+        "before_gray_mae_255": 0.03282994956512789,
+        "after_gray_mae_255": 0.033575429296828094
+      }
+    },
+    {
+      "case": "same-bins-reordered-pixels",
+      "left": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 62,
+        "pts": "62000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2066667",
+        "relative_time_us": "2066667",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "right": {
+        "asset_id": "pub-nasa-artemis-ii-rollout",
+        "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+        "source_stream_index": 0,
+        "frame_index": 62,
+        "pts": "62000",
+        "time_base_num": 1,
+        "time_base_den": 30000,
+        "first_pts": "0",
+        "source_time_us": "2066667",
+        "relative_time_us": "2066667",
+        "duration_pts": "1000",
+        "duration_source": "FROZEN_FRAME_INDEX"
+      },
+      "features": {
+        "gray_mae_255": 0.03257867817265796,
+        "gray_mean_left": 34.10869683159722,
+        "gray_mean_right": 34.10869683159722,
+        "saturated_white_delta": 0.0,
+        "global_hsv_hellinger": 0.0,
+        "mean_hsv_pixel_delta": 17.178783275462962,
+        "gray_structure_distance": 0.21684045511949185,
+        "tile_gray_mae_255_row_major_4x4": [
+          0.005624,
+          0.036647,
+          0.036647,
+          0.005624,
+          0.014066,
+          0.061882,
+          0.061882,
+          0.014066,
+          0.014051,
+          0.05223,
+          0.05223,
+          0.014051,
+          0.012568,
+          0.063562,
+          0.063562,
+          0.012568
+        ],
+        "tile_hs_hellinger_row_major_4x4": [
+          0.442217,
+          0.27005,
+          0.27005,
+          0.442217,
+          0.204057,
+          0.316744,
+          0.316744,
+          0.204057,
+          0.261695,
+          0.1608,
+          0.1608,
+          0.261695,
+          0.210001,
+          0.344607,
+          0.344607,
+          0.210001
+        ]
+      },
+      "translation_diagnostic": {
+        "shift_xy": [
+          -2,
+          0
+        ],
+        "response": 0.1889427871339851,
+        "overlap_fraction": 0.9921875,
+        "before_gray_mae_255": 0.03282973513114783,
+        "after_gray_mae_255": 0.03357521486284803
+      }
+    }
+  ],
+  "train_gradual_traces": [
+    {
+      "asset_id": "syn-fade-in-out",
+      "frames": [
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 0,
+            "pts": "0",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "0",
+            "relative_time_us": "0",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 0.0,
+          "gray_std": 0.0,
+          "gray_column_means": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 6,
+            "pts": "3072",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "200000",
+            "relative_time_us": "200000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 8.111653645833334,
+          "gray_std": 7.470330553924632,
+          "gray_column_means": [
+            1.6906467013888888,
+            5.942925347222222,
+            10.216254340277779,
+            14.596788194444445
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 12,
+            "pts": "6144",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "400000",
+            "relative_time_us": "400000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 17.220350477430557,
+          "gray_std": 15.242547748205752,
+          "gray_column_means": [
+            3.819118923611111,
+            12.662760416666666,
+            21.658203125,
+            30.741319444444443
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 18,
+            "pts": "9216",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "600000",
+            "relative_time_us": "600000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 26.729166666666668,
+          "gray_std": 22.974984981406045,
+          "gray_column_means": [
+            6.171115451388889,
+            19.71148003472222,
+            33.597873263888886,
+            47.436197916666664
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 24,
+            "pts": "12288",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "800000",
+            "relative_time_us": "800000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 36.72642686631944,
+          "gray_std": 30.865734671223162,
+          "gray_column_means": [
+            8.5029296875,
+            27.108072916666668,
+            46.27061631944444,
+            65.02408854166667
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 30,
+            "pts": "15360",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "1000000",
+            "relative_time_us": "1000000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 47.078531901041664,
+          "gray_std": 38.73004066015673,
+          "gray_column_means": [
+            10.955403645833334,
+            34.968532986111114,
+            59.19151475694444,
+            83.19867621527777
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 150,
+            "pts": "76800",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5000000",
+            "relative_time_us": "5000000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 50.6376953125,
+          "gray_std": 34.781646612007634,
+          "gray_column_means": [
+            11.99880642361111,
+            37.94476996527778,
+            64.06629774305556,
+            88.54090711805556
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 156,
+            "pts": "79872",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5200000",
+            "relative_time_us": "5200000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 40.45469835069444,
+          "gray_std": 28.438236571965394,
+          "gray_column_means": [
+            9.398111979166666,
+            30.1142578125,
+            50.85850694444444,
+            71.44791666666667
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 162,
+            "pts": "82944",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5400000",
+            "relative_time_us": "5400000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 30.13457573784722,
+          "gray_std": 21.43674541725783,
+          "gray_column_means": [
+            6.857747395833333,
+            22.273763020833332,
+            37.9326171875,
+            53.47417534722222
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 168,
+            "pts": "86016",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5600000",
+            "relative_time_us": "5600000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 19.921956380208332,
+          "gray_std": 14.319964154498367,
+          "gray_column_means": [
+            4.347330729166667,
+            14.56369357638889,
+            25.16286892361111,
+            35.613932291666664
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 174,
+            "pts": "89088",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5800000",
+            "relative_time_us": "5800000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 9.539252387152779,
+          "gray_std": 7.016762083434173,
+          "gray_column_means": [
+            1.9522569444444444,
+            6.781032986111111,
+            12.156575520833334,
+            17.26714409722222
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-fade-in-out",
+            "source_sha256": "6c6c09fc843425f2bf0950e08fc792bb9022eba2a2bd395ebbb1822e54e1439d",
+            "source_stream_index": 0,
+            "frame_index": 179,
+            "pts": "91648",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5966667",
+            "relative_time_us": "5966667",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 1.1398654513888888,
+          "gray_std": 1.0295236725366435,
+          "gray_column_means": [
+            0.061848958333333336,
+            0.8630642361111112,
+            1.6017795138888888,
+            2.0327690972222223
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "syn-dissolve-04s",
+      "frames": [
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 68,
+            "pts": "34816",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2266667",
+            "relative_time_us": "2266667",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 126.39320203993056,
+          "gray_std": 64.5874749882585,
+          "gray_column_means": [
+            99.27408854166667,
+            194.83680555555554,
+            57.70616319444444,
+            153.75575086805554
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 69,
+            "pts": "35328",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2300000",
+            "relative_time_us": "2300000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 126.38376193576389,
+          "gray_std": 64.57200545813978,
+          "gray_column_means": [
+            99.26671006944444,
+            194.75835503472223,
+            57.697591145833336,
+            153.81239149305554
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 72,
+            "pts": "36864",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2400000",
+            "relative_time_us": "2400000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 118.18052842881944,
+          "gray_std": 52.91302265158373,
+          "gray_column_means": [
+            111.0068359375,
+            176.53190104166666,
+            60.12543402777778,
+            125.05794270833333
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 75,
+            "pts": "38400",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2500000",
+            "relative_time_us": "2500000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 109.93961588541667,
+          "gray_std": 50.066499177292364,
+          "gray_column_means": [
+            123.31325954861111,
+            159.15798611111111,
+            62.15874565972222,
+            95.12847222222223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 78,
+            "pts": "39936",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2600000",
+            "relative_time_us": "2600000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 101.43785264756944,
+          "gray_std": 57.338268835363756,
+          "gray_column_means": [
+            135.25802951388889,
+            142.0888671875,
+            63.789713541666664,
+            64.61480034722223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 81,
+            "pts": "41472",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2700000",
+            "relative_time_us": "2700000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 92.83146158854167,
+          "gray_std": 71.1370140547942,
+          "gray_column_means": [
+            147.26323784722223,
+            124.91069878472223,
+            64.81206597222223,
+            34.33984375
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-dissolve-04s",
+            "source_sha256": "69cabf60740019e072f28329c3c39083f274333ac613ee639ab1b5f65885e7f5",
+            "source_stream_index": 0,
+            "frame_index": 82,
+            "pts": "41984",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "2733333",
+            "relative_time_us": "2733333",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 92.83159722222223,
+          "gray_std": 71.13683953561296,
+          "gray_column_means": [
+            147.26323784722223,
+            124.91069878472223,
+            64.81206597222223,
+            34.34038628472222
+          ]
+        }
+      ]
+    },
+    {
+      "asset_id": "syn-mixed-transitions",
+      "frames": [
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 134,
+            "pts": "68608",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "4466667",
+            "relative_time_us": "4466667",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 92.81917317708333,
+          "gray_std": 71.11170457964437,
+          "gray_column_means": [
+            147.28732638888889,
+            124.83940972222223,
+            64.80262586805556,
+            34.347330729166664
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 135,
+            "pts": "69120",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "4500000",
+            "relative_time_us": "4500000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 92.81873914930556,
+          "gray_std": 71.1120265760826,
+          "gray_column_means": [
+            147.28732638888889,
+            124.83940972222223,
+            64.80219184027777,
+            34.346028645833336
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 141,
+            "pts": "72192",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "4700000",
+            "relative_time_us": "4700000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 101.44010416666667,
+          "gray_std": 64.0228153993232,
+          "gray_column_means": [
+            147.27886284722223,
+            124.83875868055556,
+            64.80262586805556,
+            68.84016927083333
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 147,
+            "pts": "75264",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "4900000",
+            "relative_time_us": "4900000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 108.150146484375,
+          "gray_std": 59.97130750655169,
+          "gray_column_means": [
+            147.27821180555554,
+            124.83875868055556,
+            80.18033854166667,
+            80.30327690972223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 153,
+            "pts": "78336",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5100000",
+            "relative_time_us": "5100000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 91.16289605034723,
+          "gray_std": 50.8095051759242,
+          "gray_column_means": [
+            115.91927083333333,
+            91.44010416666667,
+            76.98893229166667,
+            80.30327690972223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 159,
+            "pts": "81408",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5300000",
+            "relative_time_us": "5300000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 91.16289605034723,
+          "gray_std": 50.8095051759242,
+          "gray_column_means": [
+            115.91927083333333,
+            91.44010416666667,
+            76.98893229166667,
+            80.30327690972223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 165,
+            "pts": "84480",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5500000",
+            "relative_time_us": "5500000",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 91.16289605034723,
+          "gray_std": 50.8095051759242,
+          "gray_column_means": [
+            115.91927083333333,
+            91.44010416666667,
+            76.98893229166667,
+            80.30327690972223
+          ]
+        },
+        {
+          "identity": {
+            "asset_id": "syn-mixed-transitions",
+            "source_sha256": "fbf69ce32fc81c6ad24bf3d14c0f8c2f27aa844616c79ae8e33521c6716731f4",
+            "source_stream_index": 0,
+            "frame_index": 166,
+            "pts": "84992",
+            "time_base_num": 1,
+            "time_base_den": 15360,
+            "first_pts": "0",
+            "source_time_us": "5533333",
+            "relative_time_us": "5533333",
+            "duration_pts": "512",
+            "duration_source": "FROZEN_FRAME_INDEX"
+          },
+          "gray_mean": 91.16289605034723,
+          "gray_std": 50.8095051759242,
+          "gray_column_means": [
+            115.91927083333333,
+            91.44010416666667,
+            76.98893229166667,
+            80.30327690972223
+          ]
+        }
+      ]
+    }
+  ],
+  "acquired_public_index": {
+    "role": "TRAIN_TIMING_CONTROL_ONLY_MISSING_COLOUR_TAGS",
+    "status": "INDEXED_WITH_FFPROBE_NOT_DECODED_TO_FRAMESAMPLE",
+    "bytes": 335186,
+    "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+    "frames": [
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 0,
+        "pts": 0,
+        "best_effort_timestamp": 0,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:00.000000",
+        "presentation_time_us": 0,
+        "relative_time": "00:00:00.000000",
+        "relative_time_us": 0,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": true,
+        "picture_type": "I",
+        "timestamp_provenance": "SOURCE_PTS"
+      },
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 1,
+        "pts": 333,
+        "best_effort_timestamp": 333,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:00.333000",
+        "presentation_time_us": 333000,
+        "relative_time": "00:00:00.333000",
+        "relative_time_us": 333000,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": false,
+        "picture_type": "P",
+        "timestamp_provenance": "SOURCE_PTS"
+      },
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 2,
+        "pts": 667,
+        "best_effort_timestamp": 667,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:00.667000",
+        "presentation_time_us": 667000,
+        "relative_time": "00:00:00.667000",
+        "relative_time_us": 667000,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": false,
+        "picture_type": "P",
+        "timestamp_provenance": "SOURCE_PTS"
+      },
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 3,
+        "pts": 1000,
+        "best_effort_timestamp": 1000,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:01.000000",
+        "presentation_time_us": 1000000,
+        "relative_time": "00:00:01.000000",
+        "relative_time_us": 1000000,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": false,
+        "picture_type": "P",
+        "timestamp_provenance": "SOURCE_PTS"
+      },
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 4,
+        "pts": 1333,
+        "best_effort_timestamp": 1333,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:01.333000",
+        "presentation_time_us": 1333000,
+        "relative_time": "00:00:01.333000",
+        "relative_time_us": 1333000,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": false,
+        "picture_type": "P",
+        "timestamp_provenance": "SOURCE_PTS"
+      },
+      {
+        "schema_version": "coframe.frame-index/v1",
+        "asset_id": "coshot-train-mexico-city-ollie-030",
+        "source_sha256": "440c6545b4b4f3a143f72553c63e8c7fd745833692b63c978a4b8fe255de50a8",
+        "stream_index": 0,
+        "frame_index": 5,
+        "pts": 1667,
+        "best_effort_timestamp": 1667,
+        "time_base_num": 1,
+        "time_base_den": 1000,
+        "presentation_time": "00:00:01.667000",
+        "presentation_time_us": 1667000,
+        "relative_time": "00:00:01.667000",
+        "relative_time_us": 1667000,
+        "duration_pts": 333,
+        "duration_us": 333000,
+        "key_frame": false,
+        "picture_type": "P",
+        "timestamp_provenance": "SOURCE_PTS"
+      }
+    ]
+  }
+}

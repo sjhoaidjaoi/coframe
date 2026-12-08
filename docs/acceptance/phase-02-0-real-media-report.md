@@ -36,7 +36,7 @@ PHASE_02_1_GATE=AUTHORIZED
 扫描目录：
 
 ```text
-C:\Users\wangiii\Desktop\coframe-test-media
+<LOCAL_PATH>
 ```
 
 | 项 | 结果 |
@@ -215,7 +215,7 @@ C 与新增 extra 文件没有负责人明确的“原始文件”声明，因�
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts/media_audit/audit_media.ps1 `
-  -MediaRoot "C:\Users\wangiii\Desktop\coframe-test-media" `
+  -MediaRoot "<LOCAL_PATH>" `
   -Manifest ".tools/real-media-audit/manifest-authorized.json" `
   -Output ".tools/real-media-audit/phase-02-0-authorized-20261201T112142Z.json"
 ```

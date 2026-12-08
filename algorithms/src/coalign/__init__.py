@@ -1,4 +1,31 @@
-"""CoAlign package boundary. Formal algorithm implementation begins in Phase 04."""
+"""CoAlign robust cross-device timing evidence and graph optimization."""
 
-__version__ = "0.1.0"
-__all__: list[str] = []
+from coalign.contracts import (
+    AlignmentComponent,
+    AlignmentEdge,
+    AlignmentResult,
+    CoAlignAsset,
+    CoAlignConfig,
+    EvidencePoint,
+    PairEvidence,
+    TimeTransform,
+    rational_round_us,
+)
+from coalign.core import CoAlign
+
+VERSION = "coframe.coalign/v0.1.1"
+
+__version__ = "0.1.1"
+__all__ = [
+    "VERSION",
+    "AlignmentComponent",
+    "AlignmentEdge",
+    "AlignmentResult",
+    "CoAlign",
+    "CoAlignAsset",
+    "CoAlignConfig",
+    "EvidencePoint",
+    "PairEvidence",
+    "TimeTransform",
+    "rational_round_us",
+]

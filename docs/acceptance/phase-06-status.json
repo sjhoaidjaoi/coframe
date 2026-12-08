@@ -1,0 +1,71 @@
+{
+  "schema_version": "coframe.phase06-status/v1",
+  "date": "2026-12-07",
+  "PHASE_05_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_06_AUTHORIZATION": "APPROVED",
+  "PHASE_06_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_07_AUTHORIZATION": "NOT_GRANTED",
+  "eventgraph_algorithm_version": "coframe.eventgraph/v0.1.1",
+  "eventgraph_result_schema": "coframe.eventgraph-result/v2",
+  "storyopt_algorithm_version": "coframe.storyopt/v0.1",
+  "storyopt_config_sha256": "ffb76418bff1ed80766e8314bb5d9bf942c87f28a23c5bb7c959d6dde012e6a0",
+  "storyopt_timeline_schema": "coframe.story-timeline/v1",
+  "database_migration": "0010_phase060",
+  "worker_mysql_api": "PASS_WITH_TESTED_SCOPE",
+  "full_nonmysql": {
+    "tests": 655,
+    "passed": 654,
+    "skipped": 1,
+    "failed": 0
+  },
+  "mysql_worker_api": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0
+  },
+  "real_engineering_timeline": {
+    "status": "FEASIBLE",
+    "clip_count": 6,
+    "duration_us": 18650000,
+    "evidence": "docs/acceptance/evidence/phase-06/real-timeline.json"
+  },
+  "preview_render": {
+    "status": "FULLY_VALIDATED",
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "duration_us": 20400000,
+    "frame_count": 612,
+    "sha256": "fd188fed6bfb0ce18c9a8ef093379ea15c893e59acd715e6983b46e6384e7a0f",
+    "evidence": "docs/acceptance/evidence/phase-06/preview-render.json",
+    "media_in_public_archive": false
+  },
+  "controlled_experiments": {
+    "cases": 15,
+    "evidence": "docs/acceptance/evidence/phase-06/storyopt-experiments.json",
+    "classification": "CONTROLLED_ENGINEERING_FIXTURES"
+  },
+  "static_checks": {
+    "ruff": "PASS",
+    "mypy_strict": "PASS_225_SOURCE_FILES",
+    "alembic_head": "0010_phase060",
+    "alembic_check": "PASS_NO_SCHEMA_DRIFT"
+  },
+  "defect_register": {
+    "issues": 109,
+    "p0": 0,
+    "closed": 61,
+    "open_all_nonclosed": 48
+  },
+  "public_archive": {
+    "path": ".tools/phase-06-storyopt/Phase-06-StoryOpt-review.zip",
+    "members": 75,
+    "sha256_manifest": ".tools/phase-06-storyopt/Phase-06-StoryOpt-review.zip.sha256",
+    "release_manifest": "docs/acceptance/phase-06-archive-release.json"
+  },
+  "user_study": "NOT_RUN",
+  "natural_narrative_quality": "NOT_AVAILABLE",
+  "full_effect_render": "NOT_IMPLEMENTED_PHASE_07_11",
+  "next_gate": "docs/acceptance/phase-07-next-stage-gate.md"
+}

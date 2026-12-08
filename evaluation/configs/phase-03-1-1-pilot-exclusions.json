@@ -1,0 +1,97 @@
+{
+  "schema_version": "coframe.shot-evaluation-exclusions/v1",
+  "dataset_version": "phase-03-1-0-20261203",
+  "evaluation_protocol_version": "shot-eval-v1.0.0",
+  "scope": "PHASE_03_1_1_BASELINE_EVALUATION",
+  "owner_decision": {
+    "source": "负责人本轮书面指令",
+    "local_date": "2026-12-04",
+    "timezone": "Asia/Shanghai",
+    "decision": "DISCONTINUE_THREE_PENDING_ENDPOINT_REVIEWS",
+    "prior_arbitration_path": ".tools/phase-03-1-0-single-annotator/corrections-review/owner-arbitration.json",
+    "prior_arbitration_sha256": "536bdc8665c9f5872462f1187ea44a2fe3c33dab006baf217009a66c00b4fed1"
+  },
+  "preservation": {
+    "dataset_manifest_sha256": "b7643bfd26f95069e0eba20f69061503423090cb509e39a1555d08c36a72a7c3",
+    "split_manifest_sha256": "7512e9579ce1a204d6caf4abf483259bf28ee31a1028fc9c250e9af2660f668d",
+    "annotation_schema_sha256": "ea7a9593c5bbe46e8130bbb78e7a49152bec2dd3390cc36c87b8685e2c9aac20",
+    "evaluation_config_sha256": "29193f76ec5cfb4f34bda5dc6657f82fde68483cd618b62a1e2cbd8ba3f776f9",
+    "historical_correction": {
+      "annotation_id": "manual-1796294304942",
+      "historical_official_server_validation": "PASS",
+      "path": ".tools/phase-03-1-0-single-annotator/pass1-corrections/20261203T134100785033Z/ANNOTATOR_A_PASS1.pub-commons-hdr-pq.corrected.jsonl",
+      "sha256": "fe849bce5bc31a10c25cda7a45586f9dcf6e98f729e5bbc175f478a4b721cf7e",
+      "status": "IN_PROGRESS"
+    },
+    "original_export_locator": "prior arbitration original_exports by pass_id"
+  },
+  "apply_policy": {
+    "match_keys": [
+      "pass_id",
+      "asset_id",
+      "annotation_id"
+    ],
+    "quantitative_disposition": "EXCLUDED_UNVERIFIED_ENDPOINTS",
+    "unverified_time_range": "UNKNOWN_NO_MASK",
+    "source_records_and_splits": "PRESERVE"
+  },
+  "excluded_annotations": [
+    {
+      "annotation_id": "ANNOTATOR_A-PASS1-b4a52aa1-3339-4a0f-bc35-bdb2753aa1c6",
+      "asset_id": "pub-nasa-twin-rover-home",
+      "endpoint_workpacket": ".tools/phase-03-1-0-single-annotator/endpoint-review/PASS1-rover-endpoint-workpacket.json",
+      "endpoint_workpacket_sha256": "73a6dd259cd26d3d7abb28e7cce6c95f9a50b5e6760709f6a04a10951002256e",
+      "frame_index_sha256": "cb8d7bde7b1ff98e9b82a96a96acf3a8808200a5fca863e898b79387e0e0dc8e",
+      "media_sha256": "88347c1180128b5ade758d3dba16dfe811b8cf79f28331356d7ca0f8a6a432e3",
+      "original_export": "ANNOTATOR_A-PASS1-2026-12-03T14-03-19-208Z-1220b22a.jsonl",
+      "original_export_line": 4,
+      "original_export_sha256": "547ac46ae6d616b6565f122cbbb3c648997fc79d76f17bfb1e1b400f1cdc8db9",
+      "pass_id": "PASS1",
+      "prior_disposition": "NEEDS_ENDPOINT_REVIEW",
+      "split": "train",
+      "observed_class_disposition": "FADE_OUT",
+      "confirmed_reference": false,
+      "evaluation_disposition": "EXCLUDED_UNVERIFIED_ENDPOINTS",
+      "reason_code": "PASS1_FADE_INTERVAL_UNCONFIRMED",
+      "reason": "负责人终止剩余端点复核。本轮淡出候选缺第一变化帧、结束端点及尾帧纳入决定。"
+    },
+    {
+      "annotation_id": "ANNOTATOR_A-PASS2-13baf268-7959-4a93-ba70-42e9fd48936e",
+      "asset_id": "pub-commons-hdr-pq",
+      "endpoint_workpacket": ".tools/phase-03-1-0-single-annotator/endpoint-review/PASS2-aircraft-endpoint-workpacket.json",
+      "endpoint_workpacket_sha256": "96c25257eac894a0cf568ef5807082e8096b249edd9c3fd225e61ebc130c77dd",
+      "frame_index_sha256": "e222880bd016fdce6e36aab6f05dc11ee6775c9466b017d13c670e1f342bf0fa",
+      "media_sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "original_export": "ANNOTATOR_A-PASS2-2026-12-03T14-06-05-546Z-6094ee9c.jsonl",
+      "original_export_line": 1,
+      "original_export_sha256": "49dab05d37447050fa5dc6f145f7500763f74944cc16848edf4ed61fb3160381",
+      "pass_id": "PASS2",
+      "prior_disposition": "NEEDS_ENDPOINT_REVIEW",
+      "split": "train",
+      "observed_class_disposition": "OCCLUSION_NEGATIVE",
+      "confirmed_reference": false,
+      "evaluation_disposition": "EXCLUDED_UNVERIFIED_ENDPOINTS",
+      "reason_code": "INDEPENDENT_PASS2_INTERVAL_UNCONFIRMED",
+      "reason": "负责人终止剩余端点复核。遮挡类别已有裁决，PASS2 的独立起点、结束帧和结束模式未确认。"
+    },
+    {
+      "annotation_id": "ANNOTATOR_A-PASS2-f51a2b1e-d7ae-4ba0-8e6e-5d1fd5a102b3",
+      "asset_id": "pub-nasa-twin-rover-home",
+      "endpoint_workpacket": ".tools/phase-03-1-0-single-annotator/endpoint-review/PASS2-rover-endpoint-workpacket.json",
+      "endpoint_workpacket_sha256": "90146191c7edabeb43b5ce15dc9677695d082474c81747d7a98d82b60ce7dee7",
+      "frame_index_sha256": "cb8d7bde7b1ff98e9b82a96a96acf3a8808200a5fca863e898b79387e0e0dc8e",
+      "media_sha256": "88347c1180128b5ade758d3dba16dfe811b8cf79f28331356d7ca0f8a6a432e3",
+      "original_export": "ANNOTATOR_A-PASS2-2026-12-03T14-06-05-546Z-6094ee9c.jsonl",
+      "original_export_line": 3,
+      "original_export_sha256": "49dab05d37447050fa5dc6f145f7500763f74944cc16848edf4ed61fb3160381",
+      "pass_id": "PASS2",
+      "prior_disposition": "NEEDS_ENDPOINT_REVIEW",
+      "split": "train",
+      "observed_class_disposition": "FADE_OUT",
+      "confirmed_reference": false,
+      "evaluation_disposition": "EXCLUDED_UNVERIFIED_ENDPOINTS",
+      "reason_code": "PASS2_FADE_INTERVAL_UNCONFIRMED",
+      "reason": "负责人终止剩余端点复核。本轮淡出候选缺独立的第一变化帧、结束端点及尾帧纳入决定。"
+    }
+  ]
+}

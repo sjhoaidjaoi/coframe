@@ -1,0 +1,153 @@
+{
+  "schema_version": "coframe.phase037-status/v1",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "PHASE_03_6_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_7_AUTHORIZATION": "APPROVED",
+  "PHASE_03_7_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_04_AUTHORIZATION": "NOT_GRANTED",
+  "entry_repair": {
+    "logical_artifact_authorization": "PASS",
+    "complete_authorization_dependencies": "PASS",
+    "query_read_consistency": "PASS",
+    "cache_reuse_recovery": "PASS",
+    "derived_object_integrity": "PASS",
+    "targeted_fault_injection": "PASS"
+  },
+  "integration": {
+    "mysql_version": "8.0.46",
+    "migration": "0007_phase037 (head)",
+    "real_sources": 5,
+    "real_successful_tasks": 5,
+    "asr": "PARTIAL",
+    "asr_segments": 3,
+    "trusted_fingerprints": 167,
+    "shared_physical_artifacts": 2,
+    "api_statuses": {
+      "detail": 200,
+      "feature_bundle": 200,
+      "audio_fingerprints": 200,
+      "transcript": 200
+    },
+    "evidence": ".tools/phase-03-7-integration/run-6d451929be244a7584744cdcb001f1c0/summary.json"
+  },
+  "checks": {
+    "ruff": "PASS",
+    "mypy": {
+      "status": "PASS",
+      "source_files": 188
+    },
+    "alembic_current": "0007_phase037 (head)",
+    "alembic_check": "PASS",
+    "full_non_mysql": {
+      "path": ".tools/phase-03-7-integration/full-nonmysql.junit.xml",
+      "sha256": "4475c4a6b94951a8175ad50b214fced2b2005e70b53ef9efdf96adb58013c6c5",
+      "tests": 589,
+      "passed": 588,
+      "failed": 0,
+      "skipped": 1,
+      "time_seconds": 188.402,
+      "exit_code": 0
+    },
+    "phase036_mysql_regression": {
+      "path": ".tools/phase-03-7-integration/phase036-regression.junit.xml",
+      "sha256": "a9c0760e87f4e9aae74c3af26effe44e7da5f93dbaea57b51108c3ee6f362aba",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 59.083,
+      "exit_code": 0
+    },
+    "phase037_mysql": {
+      "path": ".tools/phase-03-7-integration/phase037-mysql.junit.xml",
+      "sha256": "b053c8f77a6e440b1886721f5921a5013007dc92cf32f5bb3993b2f5f28e9d6b",
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 109.275,
+      "exit_code": 0
+    },
+    "task_queue_and_rel01_mysql": {
+      "path": ".tools/phase-03-7-integration/history-mysql.junit.xml",
+      "sha256": "5fc7bce2321197a852334c6307167f55e619248089d4411d8da17f7822d31df7",
+      "tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 41.084,
+      "exit_code": 0
+    },
+    "media_and_api_mysql": {
+      "path": ".tools/phase-03-7-integration/media-mysql.junit.xml",
+      "sha256": "794baeb0546c8f94007789bbf39cc32ec2bdb51722daaf8f95dd920a912a8495",
+      "tests": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 90.461,
+      "exit_code": 0
+    },
+    "base_mysql": {
+      "path": ".tools/phase-03-7-integration/base-mysql.junit.xml",
+      "sha256": "f91f310f4d014b12a99a3c10a7ca51c4b1a9143c67dd063f21e878e15cafd8f9",
+      "tests": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "time_seconds": 3.998,
+      "exit_code": 0
+    },
+    "combined": {
+      "collected": 626,
+      "passed": 625,
+      "failed": 0,
+      "skipped": 1,
+      "skipped_reason": "Prior control media is access-restricted in this environment",
+      "mysql_tests": 37
+    }
+  },
+  "feature_access": {
+    "feature_bundle_schema": "coframe.feature-bundle/v1",
+    "exact_frame_index": true,
+    "keyframe_images": true,
+    "orb_descriptors": true,
+    "visual_embeddings": true,
+    "audio_pcm_runs": true,
+    "audio_fingerprints": true,
+    "asr_evidence": true,
+    "authorization_and_integrity_revalidated": true
+  },
+  "defect_register": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issues": 78,
+    "status_summary": {
+      "CLOSED": 43,
+      "DEFERRED_NOT_CLOSED": 25,
+      "COVERED_BY_OTHER_EVIDENCE": 1,
+      "RESOLVED_SCOPE_DETAIL": 1,
+      "OPEN": 6,
+      "NOT_RUN": 1,
+      "OPEN_PLANNED": 1
+    },
+    "severity_summary": {
+      "P1": 33,
+      "P2": 39,
+      "P3": 6,
+      "P0": 0
+    }
+  },
+  "unverified": [
+    "Natural same-event multi-device alignment and matching accuracy",
+    "Independent held-out Mandarin/code-switched ASR CER",
+    "Independent ASR speech timestamp ground truth",
+    "Physical low-end device, long-duration, Linux and power-loss certification",
+    "Android analysis/quality product UI",
+    "Full Phase 08 project membership and collaboration authorization",
+    "Final public-release dependency and media license audit",
+    "Phase 03.7 owner acceptance"
+  ],
+  "next_gate": "docs/acceptance/phase-04-next-stage-gate.md",
+  "report": "docs/acceptance/phase-03-7-report.md"
+}

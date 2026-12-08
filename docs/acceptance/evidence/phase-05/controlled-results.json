@@ -1,0 +1,1507 @@
+{
+  "schema_version": "coframe.phase05-controlled/v1",
+  "generated_at_utc": "2026-12-07T14:17:00.573325+00:00",
+  "data_classification": "CONTROLLED_ENGINEERING_FIXTURES_NOT_NATURAL_MULTIDEVICE",
+  "config": {
+    "schema_version": "coframe.eventgraph-config/v1",
+    "max_shots": 500,
+    "max_candidates": 1000,
+    "max_candidate_pairs": 50000,
+    "neighbor_limit": 12,
+    "minimum_segment_us": 800000,
+    "change_threshold": 0.52,
+    "possible_event_threshold": 0.55,
+    "same_event_threshold": 0.7,
+    "strong_content_threshold": 0.66,
+    "merge_density_minimum": 0.67,
+    "cluster_pair_floor": 0.52,
+    "merge_ambiguity_margin": 0.03,
+    "temporal_overlap_tolerance_us": 350000,
+    "maximum_event_phase_gap_us": 1800000000,
+    "duplicate_visual_threshold": 0.94,
+    "context_padding_us": 2000000,
+    "importance_semantic_weight": 0.2,
+    "importance_coverage_weight": 0.2,
+    "importance_quality_weight": 0.15,
+    "importance_audio_weight": 0.1,
+    "importance_novelty_weight": 0.15,
+    "importance_reliability_weight": 0.2
+  },
+  "config_sha256": "20d0a1462f17462b63eca5ba17d3027f788ec263a689e9f0991564d80846e678",
+  "environment": {
+    "python": "3.12.16 (main, Nov 24 2026, 16:59:49) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "cases": [
+    {
+      "case": "same_event_different_viewpoints",
+      "category": "SAME_EVENT",
+      "status": "OK",
+      "elapsed_ms": 3.0607000226154923,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.3333333333333333,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.963717962466488,
+            "creative_score": 0.6854102591599643
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "same_source_duplicate",
+      "category": "DUPLICATE",
+      "status": "OK",
+      "elapsed_ms": 0.3529999521560967,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.3333333333333333,
+            "viewpoint_coverage": 0.5,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.9680000000000001,
+            "creative_score": 0.5862666666666667
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "same_location_different_time",
+      "category": "DIFFERENT_EVENT",
+      "status": "OK",
+      "elapsed_ms": 0.34420000156387687,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "d7a0979fa28d1c063e73c2af543f5c6a9d89776b01a1cbb0eb06e45d80298882",
+          "shot_ids": [
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 1,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "same_music_different_activity",
+      "category": "DIFFERENT_EVENT",
+      "status": "OK",
+      "elapsed_ms": 0.2902999985963106,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "d7a0979fa28d1c063e73c2af543f5c6a9d89776b01a1cbb0eb06e45d80298882",
+          "shot_ids": [
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 1,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 0,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 2,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 2,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "partial_time_overlap",
+      "category": "OVERLAP",
+      "status": "OK",
+      "elapsed_ms": 0.3017000271938741,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.3333333333333333,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.9465898123324398,
+            "creative_score": 0.6819846291331546
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "event_contains_multiple_shots",
+      "category": "MULTI_SHOT",
+      "status": "OK",
+      "elapsed_ms": 0.5429000011645257,
+      "candidates": 3,
+      "events": [
+        {
+          "event_id": "30387993d9073de73bac0ee89ec2932c1d820e5e8d9b8c42ec4f2651578f7f77",
+          "shot_ids": [
+            "a",
+            "b",
+            "c"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.375,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.967819779565088,
+            "creative_score": 0.6945639559130177
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 3,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 3,
+        "truth_candidates": 3,
+        "predicted_candidates": 3,
+        "assigned_truth_candidates": 3,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "long_shot_multiple_events",
+      "category": "LONG_SHOT",
+      "status": "OK",
+      "elapsed_ms": 0.3806999884545803,
+      "candidates": 3,
+      "events": [
+        {
+          "event_id": "86a00b93d68a90fb46c46b6f6ba04cf260ba1730ace7b60c5078ff1067b26ba5",
+          "shot_ids": [
+            "long"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": [
+            "MULTI_EVENT_SHOT_SEGMENTED"
+          ]
+        },
+        {
+          "event_id": "c5a561a0ab8c9f9ed805fc619fed4ad31fd741ea10d1c978261621ecec48f200",
+          "shot_ids": [
+            "long"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": [
+            "MULTI_EVENT_SHOT_SEGMENTED"
+          ]
+        },
+        {
+          "event_id": "db77f6e04032b244cf3f49497ed1dfbbfb90b90d9c8ea256b68900b468459f48",
+          "shot_ids": [
+            "long"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": [
+            "MULTI_EVENT_SHOT_SEGMENTED"
+          ]
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 3,
+        "UNKNOWN": 0
+      },
+      "duplicates": 0,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 3,
+        "truth_candidates": 3,
+        "predicted_candidates": 3,
+        "assigned_truth_candidates": 3,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 3,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "no_audio",
+      "category": "NO_AUDIO",
+      "status": "OK",
+      "elapsed_ms": 0.2962000435218215,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.3333333333333333,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.9629241525423731,
+            "creative_score": 0.6852514971751413
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "no_keyframe",
+      "category": "NO_KEYFRAME",
+      "status": "OK",
+      "elapsed_ms": 0.14160003047436476,
+      "candidates": 1,
+      "events": [
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": [
+            "NO_KEYFRAME_CONTENT_INFORMATION_LIMITED"
+          ]
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 0,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": null,
+        "normalized_mutual_information": null,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 0,
+        "truth_candidates": 1,
+        "predicted_candidates": 1,
+        "assigned_truth_candidates": 1,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "partial_semantic",
+      "category": "PARTIAL_SEMANTICS",
+      "status": "OK",
+      "elapsed_ms": 0.2620999584905803,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.08333333333333333,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.9680000000000001,
+            "creative_score": 0.6362666666666666
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "unrelated_material",
+      "category": "UNRELATED",
+      "status": "OK",
+      "elapsed_ms": 0.2780999639071524,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "d7a0979fa28d1c063e73c2af543f5c6a9d89776b01a1cbb0eb06e45d80298882",
+          "shot_ids": [
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 0.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.7023333333333334
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 1.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.8023333333333335
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 1
+      },
+      "duplicates": 0,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 1.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 2,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 2,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 2,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 2,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "unfinished_alignment",
+      "category": "UNKNOWN_TIME",
+      "status": "PARTIAL",
+      "elapsed_ms": 0.27600000612437725,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "724fe86f456c13cc5edeae033a983bb793c43dc7830c652d38596169d5a0b0cc",
+          "shot_ids": [
+            "a",
+            "b"
+          ],
+          "time_status": "UNKNOWN",
+          "importance": {
+            "information": 0.3333333333333333,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.9680000000000001,
+            "creative_score": 0.6862666666666667
+          },
+          "reasons": [
+            "CROSS_COMPONENT_TIME_NOT_COMPARABLE"
+          ]
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 1,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 0,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "VALID",
+        "pair_precision": 1.0,
+        "pair_recall": 1.0,
+        "pair_f1": 1.0,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "explicit_evidence_conflict",
+      "category": "CONFLICT",
+      "status": "OK",
+      "elapsed_ms": 0.32780005130916834,
+      "candidates": 2,
+      "events": [
+        {
+          "event_id": "d7a0979fa28d1c063e73c2af543f5c6a9d89776b01a1cbb0eb06e45d80298882",
+          "shot_ids": [
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 0,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 1,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 1,
+        "truth_candidates": 2,
+        "predicted_candidates": 2,
+        "assigned_truth_candidates": 2,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    },
+    {
+      "case": "bridge_conflict",
+      "category": "BRIDGE_CONFLICT",
+      "status": "OK",
+      "elapsed_ms": 0.5583000020124018,
+      "candidates": 3,
+      "events": [
+        {
+          "event_id": "45ae5ba3ed08546b3c218c1ee674aa3deaaa862ce9d3e93eb395186c0d011879",
+          "shot_ids": [
+            "c"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "d7a0979fa28d1c063e73c2af543f5c6a9d89776b01a1cbb0eb06e45d80298882",
+          "shot_ids": [
+            "b"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        },
+        {
+          "event_id": "dedb0728338b2e86a95abc7fe52d88ee1d921e149f9ffe4edde0ba6d274d3130",
+          "shot_ids": [
+            "a"
+          ],
+          "time_status": "EXACT",
+          "importance": {
+            "information": 0.2916666666666667,
+            "viewpoint_coverage": 1.0,
+            "time_coverage": 1.0,
+            "technical_quality": 0.84,
+            "audio_value": 1.0,
+            "novelty": 0.0,
+            "evidence_reliability": 0.84,
+            "creative_score": 0.6523333333333334
+          },
+          "reasons": []
+        }
+      ],
+      "assessment_status_counts": {
+        "SAME_EVENT": 2,
+        "POSSIBLY_SAME_EVENT": 0,
+        "DIFFERENT_EVENT": 1,
+        "UNKNOWN": 0
+      },
+      "duplicates": 1,
+      "conflicts": 0,
+      "metrics": {
+        "schema_version": "coframe.eventgraph-evaluation/v1",
+        "status": "NO_TRUTH",
+        "pair_precision": null,
+        "pair_recall": null,
+        "pair_f1": null,
+        "adjusted_rand_index": 1.0,
+        "normalized_mutual_information": 1.0,
+        "merged_event_count": 0,
+        "split_event_count": 0,
+        "unknown_ratio": 0.0,
+        "duplicate_f1": null,
+        "order_accuracy": null,
+        "comparable_pairs": 3,
+        "truth_candidates": 3,
+        "predicted_candidates": 3,
+        "assigned_truth_candidates": 3,
+        "unassigned_truth_candidates": 0,
+        "candidate_coverage": 1.0,
+        "unpredicted_pair_errors": 0
+      },
+      "baselines": {
+        "file_time": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "visual_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "semantic_only": {
+          "cluster_count": 1,
+          "warnings": [
+            "BASELINE_SINGLE_LINKAGE_MAY_CHAIN",
+            "BASELINE_USES_CONTROLLED_ENGINEERING_INPUTS"
+          ]
+        },
+        "fixed_weight": {
+          "cluster_count": 1,
+          "warnings": [
+            "FIXED_WEIGHT_IGNORES_STRICT_MULTIMODAL_SUPPORT_GATE",
+            "UNCONSTRAINED_SINGLE_LINKAGE"
+          ]
+        },
+        "unconstrained": {
+          "cluster_count": 1,
+          "warnings": [
+            "USER_CONSTRAINTS_REMOVED",
+            "ALL_SOFT_LINKS_MAY_CHAIN"
+          ]
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "No independent human event Ground Truth.",
+    "No natural independently captured multi-device accuracy claim.",
+    "Controlled labels test engineering gates rather than semantic generalization."
+  ]
+}

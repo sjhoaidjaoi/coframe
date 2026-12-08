@@ -1,0 +1,18 @@
+{
+  "schema_version": "coframe.phase034-archive-release/v1",
+  "status": "OWNER_REVIEW_REQUIRED",
+  "archive": ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r4.zip",
+  "sha256": "b17027cd5245e6cbe3d51b8edcd6b3c02ee52e8b5fd61a671502c0523feda654",
+  "sha256_sidecar": ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r4.zip.sha256",
+  "file_entries_excluding_directories": 67,
+  "manifest": "SHA256-MANIFEST.json",
+  "manifest_sha256": "cda4365c49018ddebb52a63bcad4bcdcebe16dac8caf610685fa983797257d1",
+  "manifest_member_count": 66,
+  "all_manifest_hashes_verified": true,
+  "raw_audio_video_images_or_bytecode_included": false,
+  "private_path_or_hostname_markers": false,
+  "phase_03_3_r4_archive_unchanged": true,
+  "phase_03_2_r3_archive_unchanged": true,
+  "generated_at": "2026-12-06",
+  "timezone": "Asia/Shanghai"
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "coframe.coshot-compute-profile/v1",
+  "name": "LOW_COMPUTE_CPU_V1",
+  "target": "ordinary laptop CPU without GPU acceleration",
+  "decode_long_edge": 128,
+  "decoder_threads": 1,
+  "opencv_threads": 1,
+  "cache_frames": 42,
+  "motion_model": "homography",
+  "budgets": {
+    "python_working_set_bytes": 167772160,
+    "ffmpeg_peak_working_set_bytes": 167772160,
+    "process_tree_peak_commit_bytes": 1073741824,
+    "wall_seconds_per_media_minute": 3.0,
+    "cancellation_latency_seconds": 2.0
+  },
+  "notes": [
+    "Budgets apply to this fixed evaluation profile, not every deployment machine.",
+    "The wall budget applies to cold-start clips of at least 60 seconds; shorter clips report startup overhead separately.",
+    "FFmpeg and Python working sets are measured separately.",
+    "Process-tree peak commit is not presented as a synchronous working-set sum."
+  ]
+}

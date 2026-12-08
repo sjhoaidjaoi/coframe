@@ -1,0 +1,10 @@
+{
+  "archive": ".tools/phase-03-5-cosense/phase-03-5-cosense-public-r2.zip",
+  "manifest_sha256": "9013d9b48e1720a73625c199176a9b764edaee98c4316a896a84ca637cc7bf76",
+  "member_hashes": 48,
+  "members": 49,
+  "public_media": false,
+  "schema_version": "coframe.phase035-archive-release/v1",
+  "sha256": "bb63ba672bf47854b051e4a615d267f7dcfcc54e976faf2f6165a6b9887e970b",
+  "status": "VERIFIED"
+}

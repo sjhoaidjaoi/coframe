@@ -1,0 +1,168 @@
+{
+  "schema_version": "coframe.phase04-archive-release/v1",
+  "archive": ".tools/phase-04-align/phase-04-public-review.zip",
+  "sha256": "140db8bf0570857fed5eee64b63f53f7ba4cf668b4a6a48e5fe65839a6679c38",
+  "members": 39,
+  "status": "OWNER_REVIEW_REQUIRED",
+  "manifest": {
+    "AGENTS.md": {
+      "bytes": 21008,
+      "sha256": "94194f13c8db38f07cd927cf642f203b2e536f12b554f8e4f2f1ba02a24a28ad"
+    },
+    "pyproject.toml": {
+      "bytes": 3078,
+      "sha256": "67b7df51d4da0cfac3c0d93344db0a284df342c0f1d8d5736dd245fb8218f676"
+    },
+    "algorithms/src/coalign/__init__.py": {
+      "bytes": 573,
+      "sha256": "49e85e8749178cb8bcad13d1a21c7a574ceb9fb550012ed39a6d191be9b49b90"
+    },
+    "algorithms/src/coalign/contracts.py": {
+      "bytes": 6839,
+      "sha256": "f0e1358814e18713e11e2a12027423d09bcddbd618c81470a6290d7d31ec635b"
+    },
+    "algorithms/src/coalign/matching.py": {
+      "bytes": 13201,
+      "sha256": "e0f304290bd78db88a2c002538746d1c474d7202f0ee360918c3e6f5d3b27adc"
+    },
+    "algorithms/src/coalign/graph.py": {
+      "bytes": 17334,
+      "sha256": "144605cc08c10075eb5594c0ebd46e3eaf4008b05f8bbd6409236c60851db274"
+    },
+    "algorithms/src/coalign/core.py": {
+      "bytes": 3822,
+      "sha256": "9ef2fbda3e24a338d323b65fcc7e9bde53231fb8ca5e4e075ba48fec1381e64b"
+    },
+    "backend/migrations/versions/0008_phase040_artifact_auth_repair.py": {
+      "bytes": 10422,
+      "sha256": "4cc7136c16b8e37ec44e0b855ed15372237e64a71378f46087164600a1624868"
+    },
+    "backend/src/coframe_backend/alignment/__init__.py": {
+      "bytes": 160,
+      "sha256": "9d5f995440e126e3c46060fd423ff4914e29598012cdb23f8351ebc6891b4971"
+    },
+    "backend/src/coframe_backend/alignment/service.py": {
+      "bytes": 5485,
+      "sha256": "42f7a3751d9e0adee62b54f938e9e1b5822f10e73c467287cd689f9325e45437"
+    },
+    "backend/src/coframe_backend/alignment/pipeline.py": {
+      "bytes": 10723,
+      "sha256": "d78e542f241013f06fda1ca265e5a22ee208f2ab252bcbe4385ef883dd636d31"
+    },
+    "backend/src/coframe_backend/alignment/repository.py": {
+      "bytes": 5303,
+      "sha256": "11775bba62be1b498158fcd0aac8653f11e52e577360e50ef197d1fca5b5d4a2"
+    },
+    "backend/src/coframe_backend/alignment/api.py": {
+      "bytes": 4171,
+      "sha256": "69c502e09564dfd4a3d41b0a2133d6f64442d8f7b465b74b3af69f68f11881e0"
+    },
+    "backend/src/coframe_backend/analysis/access.py": {
+      "bytes": 11436,
+      "sha256": "b8b28b1e1f398dfc74ae2cecd6e574179c00867ba8b644193fe9745cc2d09c64"
+    },
+    "backend/src/coframe_backend/analysis/repository.py": {
+      "bytes": 39548,
+      "sha256": "d87b6af47448048a1eb82432b059774c2a3c154f31bbd1d59558a9eab524ea4d"
+    },
+    "backend/src/coframe_backend/analysis/pipeline.py": {
+      "bytes": 103813,
+      "sha256": "1bcafefb0e75fe0df8546e5f8e2b935dde5a4c98d7213ca3f7ef0e82097101e3"
+    },
+    "backend/src/coframe_backend/analysis/objects.py": {
+      "bytes": 6111,
+      "sha256": "923935d9d6039d0f8fffd11ba1b797f84a11caf2ac29c43ec91aa85e1018c466"
+    },
+    "contracts/src/coframe_contracts/alignment.py": {
+      "bytes": 1637,
+      "sha256": "a01a1d5d6c45aba864687dafabc8d57030495735d712b3315ec996476e122fca"
+    },
+    "contracts/src/coframe_contracts/analysis.py": {
+      "bytes": 5870,
+      "sha256": "f2d800cefc7662477ad8e1d86ad390a3f8b0651f863c021db80bf0770fc2cd79"
+    },
+    "contracts/src/coframe_contracts/task.py": {
+      "bytes": 5733,
+      "sha256": "275b6b40c5637c18b3f7ce84c4cdc4220475d453853e489acd4c5ee0ce976c15"
+    },
+    "backend/tests/test_phase04_mysql.py": {
+      "bytes": 11240,
+      "sha256": "ab7b22d670721003c09051a1feb9c8040dd6da810379a0f462fe6ea16a38e893"
+    },
+    "tests/test_coalign.py": {
+      "bytes": 5431,
+      "sha256": "5406f2d81b9bdd19fd7cb67dbd39411e7b0e5c5a5a9b1ce7be262f7143e61d01"
+    },
+    "docs/algorithms/phase-04/coalign-research.md": {
+      "bytes": 2049,
+      "sha256": "0ed8c8db44a4372a7823948a853465a053bf99aa8c8b63eb74e8345f704454e2"
+    },
+    "docs/algorithms/phase-04/coalign-implementation.md": {
+      "bytes": 2010,
+      "sha256": "df2e4d7e5cb8a1a546db2ac67bee975d895f26a0bd996b1af61d6c7cfb06aca6"
+    },
+    "docs/algorithms/phase-04/evaluation-protocol.md": {
+      "bytes": 1170,
+      "sha256": "77c9fadae1917677166bc6f1fed8586b8b4ece03668efbd8298f117bc56e2542"
+    },
+    "docs/acceptance/phase-03-7-entry-repair-r2.md": {
+      "bytes": 1436,
+      "sha256": "aecbe3d50265254843217137c4a8afb916fcd020faf5132e3a0d5db1571ab9ce"
+    },
+    "docs/acceptance/phase-04-report.md": {
+      "bytes": 3751,
+      "sha256": "d4acbbc5b26bb4084eab48736a5495ecb76ec1829a3304ead8c0cde6159cc2e1"
+    },
+    "docs/acceptance/phase-04-status.json": {
+      "bytes": 1518,
+      "sha256": "fe2f2542e909632e0139e7b7e36ab099ff1dbae6ca1b62c5762853370325ad4e"
+    },
+    "docs/acceptance/phase-05-next-stage-gate.md": {
+      "bytes": 891,
+      "sha256": "e198c6a7dd723e7d57e34379981d5e010ce13daf5222d10578fbd1c0020e25af"
+    },
+    "docs/acceptance/phase-03-1-2-4-deferred-issues.json": {
+      "bytes": 155958,
+      "sha256": "f6a686caeca5d9dd415b6b26231d2a6f612dd85670170d9230e400951d24e3df"
+    },
+    "docs/acceptance/evidence/phase-04/source-and-license.json": {
+      "bytes": 1160,
+      "sha256": "747688699ea76636345fdcbb2d604bf23e59dd66d06c7ed21f7e10ee0cfeaa66"
+    },
+    "docs/acceptance/evidence/phase-04/controlled-results.json": {
+      "bytes": 2262,
+      "sha256": "c2d234a05fb58209d07b12d40cb227ba147400c232b69ad3adab4c670da012de"
+    },
+    "docs/acceptance/evidence/phase-04/worker-summary.json": {
+      "bytes": 405,
+      "sha256": "75ac38054ad60b6eb8bae6f7872e9db5c9fa4fdf8954b5d7670e1f305f094e3e"
+    },
+    "docs/acceptance/evidence/phase-04/coalign-diagnostic.svg": {
+      "bytes": 1351,
+      "sha256": "0d01dae24c3638ff7cd2f022682174c510df953bfc9210773fdef8e3c5e50d10"
+    },
+    "docs/acceptance/evidence/phase-04/coalign-diagnostic.html": {
+      "bytes": 1506,
+      "sha256": "07200c48f577af09d7e48f23a83246b42078b8345faf52562cc673f45d5419c1"
+    },
+    "evidence/phase04-mysql.junit.xml": {
+      "bytes": 385,
+      "sha256": "52a13d5b38be747362b3a2dc682685981cc9a0c6dd399083d81e20acf5491cb3",
+      "redacted": true
+    },
+    "evidence/full-nonmysql.junit.xml": {
+      "bytes": 75918,
+      "sha256": "5900d37c0551941bbf58c6d27e129c4b713b43a025c050e8599350befe6990f0",
+      "redacted": true
+    },
+    "evidence/controlled-results.json": {
+      "bytes": 2262,
+      "sha256": "c2d234a05fb58209d07b12d40cb227ba147400c232b69ad3adab4c670da012de",
+      "redacted": true
+    },
+    "SHA256SUMS": {
+      "bytes": 4138,
+      "sha256": "a4e40e3317c675e179df46a80eba37498080b5734b3b486810e55e6438085cec"
+    }
+  }
+}

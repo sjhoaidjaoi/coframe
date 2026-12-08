@@ -28,11 +28,13 @@ CoFrame 重点服务朋友结伴旅行、大学校园活动、短途出游和朋
 | 代号 | 暂定目标 | 正式设计 |
 | --- | --- | --- |
 | CoAlign | 跨设备时间锚点、精确偏移/漂移、事件级关联和拒绝机制 | [设计](docs/algorithms/01-coalign-design.md) |
-| EventGraph | 以时间、视角、主体、来源和证据约束构建事件图 | [设计](docs/algorithms/02-eventgraph-design.md) |
+| EventGraph | 以时间、视角、主体、来源和证据约束构建事件图；v0.1 已工程闭环 | [设计与 Phase 05](docs/algorithms/phase-05/algorithm-design.md) |
 | StoryOpt | 将结构化意图与事件图转化为满足硬约束的镜头选择和时间线 | [设计](docs/algorithms/03-storyopt-design.md) |
 | DeltaEdit | 非破坏式局部修改、锁定验证和最小影响范围重规划 | [设计](docs/algorithms/04-deltaedit-design.md) |
 
-这些名称是研发代号。当前只有设计、数学论证、伪代码和实验方案，没有已实现算法或真实性能结果。
+这些名称是研发代号。CoAlign、EventGraph、StoryOpt 已达到分阶段工程验收或负责人
+审查条件；DeltaEdit 仍为后续设计。各阶段均保留自然数据、用户研究和正式成片
+渲染等明确限制，不能据此宣称完整产品已实现。
 
 ## 技术架构
 
@@ -53,9 +55,17 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 ## 当前阶段
 
+2026-12-07，Phase 05 入场修复后的 EventGraph `v0.1.1` 已记录为
+`PASS_WITH_APPROVED_SCOPE`。Phase 06 StoryOpt `v0.1` 已完成真实公开工程
+素材的结构化时间线、MySQL/Worker/API 闭环和 720p 实际预览，当前为
+`OWNER_REVIEW_REQUIRED`，Phase 07 未获授权。
+[Phase 06 报告](docs/acceptance/phase-06-report.md) ·
+[状态](docs/acceptance/phase-06-status.json) ·
+[下一阶段门禁](docs/acceptance/phase-07-next-stage-gate.md)
+
 2026-12-03，Phase 02.4 与 Phase 02 整体正式 `PASS`。负责人通过六部成片播放检查并批准原生设备格式覆盖范围调整。[Phase 02 整体验收](docs/acceptance/phase-02-final-report.md) · [负责人正式签收](docs/acceptance/phase-02-4-owner-signoff.md)
 
-2026-12-03，负责人正式验收 Phase 03.0 为 `PASS` 并批准独立本地归档。已交付算法调研、总体设计、架构补充及只读可行性证据，覆盖真实 CFR/VFR、代理映射、基础视觉统计和 PCM 局部时间。Phase 03.1 未启动，等待单独授权。[Phase 03 总体设计](docs/algorithms/phase-03/overview.md) · [Phase 03.0 正式验收](docs/acceptance/phase-03-0-report.md)
+2026-12-03，负责人正式验收 Phase 03.0 为 `PASS` 并批准独立本地归档。负责人随后单独授权 Phase 03.1，当前只执行 03.1.0 数据集、许可、标注和评测准备，数据规模状态为 `PARTIAL`，等待负责人审查。正式镜头检测算法和 Phase 03.1.1 未启动。[Phase 03 总体设计](docs/algorithms/phase-03/overview.md) · [Phase 03.0 正式验收](docs/acceptance/phase-03-0-report.md) · [Phase 03.1.0 报告](docs/acceptance/phase-03-1-0-report.md)
 
 截至本阶段：
 
@@ -69,6 +79,9 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 - 本地同步缩略图、时间点提帧与 CPU 代理视频已通过 7 个真实素材、35 个派生对象、真实 MySQL 和负责人本机播放验收，状态为 `PASS`；见 [Phase 02.2 验收报告](docs/acceptance/phase-02-2-report.md)。
 - Phase 02.3 已实现版本化剪辑计划、精确解码裁剪、横竖屏 FIT、音轨标准化、多素材顺序拼接、H.264/AAC MP4、MySQL 来源追踪、CLI 和回环 Range API，负责人正式验收为 `PASS`。见 [Phase 02.3 验收报告](docs/acceptance/phase-02-3-report.md)。
 - Phase 02.4 增加可选的 MySQL 持久化媒体任务和独立 Worker。回环 API 和 CLI 共用任务服务，已补验横竖 1080p 实际输出、长片、MOV 容器、HDR 识别及安全拒绝和无音轨混剪。[任务运行手册](docs/development/media-task-guide.md) · [公开测试素材报告](docs/acceptance/phase-02-4-public-test-media.md)
+- Phase 03.1.0 已建立逐文件许可政策、合法公开与授权真实素材清单、25 段可控合成视频、人工标注模板/辅助页、来源组防泄漏划分和冻结评测配置。真实人工边界标注、100 个真实硬切等数量目标仍为 `PARTIAL`，不得宣称镜头检测算法完成。
+- Phase 03.3 已实现 CoQuality 技术画质与疑似无效区间，并在 17 个授权来源、38,059 帧上生成 2,936 个窗口及 536 个新版本质量关键帧。自然人工准确率、低端设备和 Worker 持久化仍未完成。
+- Phase 06 已实现 StoryOpt 意图、事件驱动候选选择、重复/多视角约束、目标时长失败解释、音乐/字幕/滤镜/转场计划、结构化时间线验证及硬切源音频预览适配。完整效果渲染、Android 产品页和真实用户研究仍属后续阶段。[Phase 06 报告](docs/acceptance/phase-06-report.md)
 
 自检状态见 [Phase 02.1 验收报告](docs/acceptance/phase-02-1-report.md)。
 
@@ -90,6 +103,7 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 
 ## 文档导航
 
+- [跨平台项目交接说明](PROJECT-HANDOFF.md)
 - [项目章程](docs/00-project-charter.md)
 - [赛事研究](docs/01-competition-research.md)
 - [官方资料索引](docs/references/official/README.md)
@@ -132,6 +146,12 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [Phase 02 整体候选验收报告](docs/acceptance/phase-02-final-report.md)
 - [Phase 02.4 公开测试素材报告](docs/acceptance/phase-02-4-public-test-media.md)
 - [Phase 02.4 最终负责人播放复核](docs/acceptance/phase-02-4-final-owner-review.md)
+- [Phase 03.1.0 候选验收报告](docs/acceptance/phase-03-1-0-report.md)
+- [Phase 03.1.0 许可报告](docs/acceptance/phase-03-1-0-license-report.md)
+- [Phase 03.1.0 许可政策](docs/acceptance/phase-03-1-0-license-policy.md)
+- [镜头数据集规格](docs/algorithms/phase-03/shot-dataset-specification.md)
+- [镜头人工标注规范](docs/algorithms/phase-03/shot-annotation-guidelines.md)
+- [镜头评测协议](docs/algorithms/phase-03/shot-evaluation-protocol.md)
 - [剪辑计划契约](docs/development/edit-plan-contract.md)
 - [精确裁剪、拼接与音画同步](docs/development/exact-render.md)
 - [本机渲染指南](docs/development/render-guide.md)
@@ -140,4 +160,8 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 
 ## 尚未实现
 
-本项目当前不是可运行产品。登录、项目、上传、视频理解、算法、剪辑、预览、协作和导出均未实现。`PLANNED` 表示已规划，`NOT_IMPLEMENTED` 表示当前不存在。赛事允许披露开源/非开源组成，但没有替项目完成第三方许可审查；最终许可证和公开仓库策略仍由负责人决定。
+本项目当前仍不是完整商业产品。媒体导入、特征、CoAlign、EventGraph、StoryOpt、
+任务与基础 MP4 预览已在分阶段范围通过或待负责人审查；正式音乐/字幕/滤镜/
+复杂转场渲染、多人协作、Android 完整创作流程和正式用户实验仍属后续阶段。
+`PLANNED` 表示已规划，`NOT_IMPLEMENTED` 表示当前不存在。最终许可证和公开仓库
+策略仍由负责人决定。

@@ -37,7 +37,7 @@ REMOTE_CI_STATUS=NOT_RUN
 扫描根目录：
 
 ```text
-C:\Users\wangiii\Desktop\coframe-test-media
+<LOCAL_PATH>
 ```
 
 结果：
@@ -197,7 +197,7 @@ C:\Users\wangiii\Desktop\coframe-test-media
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass `
   -File scripts/media_audit/audit_media.ps1 `
-  -MediaRoot "C:\Users\wangiii\Desktop\coframe-test-media" `
+  -MediaRoot "<LOCAL_PATH>" `
   -Manifest ".tools/real-media-audit/manifest-authorized.json" `
   -Output ".tools/real-media-audit/phase-02-0-authorized-20261201T112142Z.json"
 ```

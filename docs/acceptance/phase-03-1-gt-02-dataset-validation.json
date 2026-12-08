@@ -1,0 +1,1169 @@
+{
+  "schema_version": "coframe.phase031-gt02-dataset-validation/v1",
+  "measured_at_utc": "2026-12-06T08:30:30.712611+00:00",
+  "readiness_status": "CANDIDATE_LOCAL_CHECKS_AND_SCORING_TESTED_WAITING_FOR_CUSTODIAN_AND_REAL_GT",
+  "gates": {
+    "phase_03_1_status": "PARTIAL",
+    "phase_03_2_authorization": "NOT_GRANTED",
+    "frozen_blind_test_access": "NOT_GRANTED",
+    "candidate_download_authorization": "APPROVED_SCOPED",
+    "natural_group_standard_authorization": "APPROVED",
+    "blind_dedup_admin_authorization": "NOT_GRANTED",
+    "blind_freeze_authorization": "NOT_GRANTED",
+    "blind_human_annotation_access": "NOT_GRANTED",
+    "blind_inference_authorization": "NOT_GRANTED",
+    "human_ground_truth": "NOT_RUN",
+    "nonblind_human_annotation_access": "APPROVED",
+    "nonblind_scoring_adapter_development": "APPROVED",
+    "candidate_media_freeze": "NOT_GRANTED"
+  },
+  "candidate_metadata": {
+    "status": "ISOLATED_LOCAL_INSPECTION_COMPLETE_FOR_DOWNLOADED_VERSIONS",
+    "initial_groups": 7,
+    "existing_natural_blind_groups_owner_reported": 5,
+    "approved_minimum_natural_groups": 12,
+    "synthetic_groups_count_towards_minimum": false,
+    "downloaded_and_indexed_versions": 9,
+    "downloaded_publisher_originals": 5,
+    "downloaded_publisher_derivatives": 4,
+    "provisional_candidate_groups": 7,
+    "new_groups_admitted": 0,
+    "natural_groups_needed_for_official_minimum": 7,
+    "provisional_scope": "PUBLIC_RIGHTS_VERSION_LOCAL_MEDIA_AND_SCOPED_DEDUP_ONLY",
+    "source_ledger": "docs/acceptance/phase-03-1-gt-02-sources-license-dedup.md",
+    "source_and_rights_snapshots": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/page-rights-snapshots.json",
+    "snapshots": {
+      "boat-trip": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/boat-trip-page-revision.json",
+        "sha256": "d953fff88df211fbb2445e8949035c43cf7eb96a5b462608bc236db8debcf4c8",
+        "revision_id": 1167461379,
+        "revision_utc": "2026-02-17T08:23:49Z"
+      },
+      "chapel": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/chapel-page-revision.json",
+        "sha256": "d451a6fd04a2ec04a8566d5b07a79458e274bee081e236c472d1f178b12458e6",
+        "revision_id": 879564304,
+        "revision_utc": "2024-05-27T03:32:31Z"
+      },
+      "fireworks": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/fireworks-page-revision.json",
+        "sha256": "d5152ccccff5961d0a6a015a6fa5663ef1b0a4a1198419a107b6118d93f9c24d",
+        "revision_id": 1093840550,
+        "revision_utc": "2025-10-01T21:53:13Z"
+      },
+      "glacier": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/glacier-page-revision.json",
+        "sha256": "92c88f770aae79848754f916726e8572bb5b5bb4e08c80ef484ab3263886cd33",
+        "revision_id": 1019102066,
+        "revision_utc": "2025-04-08T22:20:52Z"
+      },
+      "iisc": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/iisc-page-revision.json",
+        "sha256": "0c93c9714fa5f30ee57a52af6dcecffed14dc9ffa5087c33df0d1319fc5609c5",
+        "revision_id": 1185376036,
+        "revision_utc": "2026-03-23T00:32:58Z"
+      },
+      "india-waterfall": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/india-waterfall-page-revision.json",
+        "sha256": "eca5addb87503983a867a7bf7775aece1f6b819f350342a05b5fdc7ec69ff330",
+        "revision_id": 1045547117,
+        "revision_utc": "2025-06-19T01:12:05Z"
+      },
+      "italy": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/italy-page-revision.json",
+        "sha256": "8d3fa5c403ebb143436c6a2d5dfcb00f709010fd4ec5db360e7ed4ff1871a0fa",
+        "revision_id": 1176273661,
+        "revision_utc": "2026-03-05T11:25:15Z"
+      },
+      "lmu": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/lmu-page-revision.json",
+        "sha256": "c82428fad3b6ee8a9303dbc54340c48cd0d4c83c8ad916ff7711e0526a04da99",
+        "revision_id": 1216886084,
+        "revision_utc": "2026-05-19T18:28:03Z"
+      },
+      "moravia": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/moravia-page-revision.json",
+        "sha256": "015a015ae5743fda9bc04b4f711471b157f5d308f62c0398c88caa37c7d3cd6b",
+        "revision_id": 1206897759,
+        "revision_utc": "2026-05-02T04:35:31Z"
+      },
+      "rotunda": {
+        "status": "FETCH_FAILED",
+        "reason": "HTTP Error 429: Too Many Requests"
+      },
+      "tec": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/tec-page-revision.json",
+        "sha256": "36759b39eed4b055e3f6a0f25f637a3e45ae1fdecbb954981059d2dd1ee48cae",
+        "revision_id": 936442999,
+        "revision_utc": "2024-10-10T00:51:49Z"
+      },
+      "worsleys": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/worsleys-page-revision.json",
+        "sha256": "15a9e4538d166753a243d5c35a8b5c90fae852643c67a15c2050d9d86936d3ee",
+        "revision_id": 497837943,
+        "revision_utc": "2020-10-23T03:10:31Z"
+      },
+      "cc-by-3.0": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/cc-by-3.0-legalcode.html",
+        "sha256": "bf9bcee25ee817f1e520f852234a1af73fe145dd669dcb357fcd2883743f3441",
+        "url": "https://creativecommons.org/licenses/by/3.0/legalcode.en"
+      },
+      "cc-by-4.0": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/cc-by-4.0-legalcode.html",
+        "sha256": "af85d252aa55c8ccc33d2a89f2e16b766a1868e634f1d0ba1d401ab69320eca2",
+        "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en"
+      },
+      "cc-by-sa-3.0": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/cc-by-sa-3.0-legalcode.html",
+        "sha256": "452bec13a0e4a9c844b9c4437902d9ae757e24056f1eccbe0440be72ad74a63e",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode.en"
+      },
+      "cc-by-sa-4.0": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/cc-by-sa-4.0-legalcode.html",
+        "sha256": "90c4db6769d059f7c42902c51ce3a8f91784b488642d63b752060054df7a21d3",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/legalcode.en"
+      },
+      "cc0": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/cc0-legalcode.html",
+        "sha256": "ead3ed533e9a2e2a9db04dac3ce360d769996092ebe533232026f961fd9fdf55",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en"
+      }
+    },
+    "publisher_metadata_snapshots": {
+      "boat-trip": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/boat-trip-imageinfo.json",
+        "sha256": "60529c2b0cfdc80116a851c8c06c239ec7379e090a38503e5cdc71dbe225b86a"
+      },
+      "chapel": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/chapel-imageinfo.json",
+        "sha256": "2ae18da094c8aa72b81c83f74404f3aca5b974f291bb31296b5d2e186bf4b123"
+      },
+      "fireworks": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/fireworks-imageinfo.json",
+        "sha256": "05ad2c2109df2bb758f548c625283f7c7b567603bfd050e4ae11e530fc600bb5"
+      },
+      "glacier": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/glacier-imageinfo.json",
+        "sha256": "5ed821b5202f19ea217f5fde716928a21570a653ab4b934935c9099087686a65"
+      },
+      "iisc": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/iisc-imageinfo.json",
+        "sha256": "1a69e7c4978c60366b4978c63bde87b1d81d1706e15368e40a0c21e851ebafef"
+      },
+      "india-waterfall": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/india-waterfall-imageinfo.json",
+        "sha256": "8d138cac882195bde9b44da7a5295bb08be3a77fc0d6cafd71991faedde58d8f"
+      },
+      "italy": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/italy-imageinfo.json",
+        "sha256": "1415da68cdfa7f567a79f23422e323a2f97dcfa53271d35002db3bb157734ed4"
+      },
+      "lmu": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/lmu-imageinfo.json",
+        "sha256": "4b533a9daa634e0ed2fade33a1f5ab9dd58daecad63db39f7e20445e62f891b4"
+      },
+      "moravia": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/moravia-imageinfo.json",
+        "sha256": "e6d4f056033133f80b6cc13630dea83a31358f38ea18a1344899763053882de8"
+      },
+      "rotunda": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/rotunda-imageinfo.json",
+        "sha256": "489152498cc13faf6f2d91dbe50a17e8dcd3d814ba082e89e0df0e15773b9312"
+      },
+      "tec": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/tec-imageinfo.json",
+        "sha256": "30baa572d3e6a3b95aa1b426b1c6d6297052011e755d19a0c06c48d4c288adf6"
+      },
+      "worsleys": {
+        "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/worsleys-imageinfo.json",
+        "sha256": "73e3361b3aea7d0f6dcae59f87925ac513203095d00b141b3d40d02a25447df0"
+      }
+    },
+    "withheld_before_download": {
+      "lmu": "MINOR_PARTICIPANT_AND_SOUNDTRACK_RIGHTS_UNRESOLVED",
+      "tec": "PARTICIPANT_SOUNDTRACK_AND_EMBEDDED_WORK_RIGHTS_UNRESOLVED",
+      "glacier": "CURRENT_ADDED_AUDIO_AND_TERRITORIAL_SCOPE_UNRESOLVED"
+    },
+    "failed_downloads": {
+      "chapel": {
+        "status": "DOWNLOAD_FAILED",
+        "errors": [
+          "AssertionError: ",
+          "HTTPError: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        ],
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chapel_of_Memories.webm",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Chapel_of_Memories.webm"
+      },
+      "fireworks-crop": {
+        "status": "DOWNLOAD_FAILED",
+        "errors": [
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)",
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)"
+        ],
+        "source_page": "https://commons.wikimedia.org/wiki/File:Fireworks.webmhd.webm",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Fireworks.webmhd.webm"
+      },
+      "italy": {
+        "status": "DOWNLOAD_FAILED",
+        "errors": [
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)",
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)"
+        ],
+        "source_page": "https://commons.wikimedia.org/wiki/File:2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm"
+      },
+      "moravia": {
+        "status": "DOWNLOAD_FAILED",
+        "errors": [
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)",
+          "HTTPError: HTTP Error 429: Too many requests (f061ab2)"
+        ],
+        "source_page": "https://commons.wikimedia.org/wiki/File:MORAVIA_-_CZECH_REPUBLIC_-_4K_TRAVEL_VIDEO.webm",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/MORAVIA_-_CZECH_REPUBLIC_-_4K_TRAVEL_VIDEO.webm"
+      },
+      "worsleys": {
+        "status": "DOWNLOAD_FAILED",
+        "errors": [
+          "AssertionError: ",
+          "HTTPError: HTTP Error 429: Too many requests - please contact noc@wikimedia.org to discuss a less disruptive approach or instead use thumbnail images in sizes listed on https://w.wiki/GHai. (0c640b1)"
+        ],
+        "source_page": "https://commons.wikimedia.org/wiki/File:Worsleys_Track_248.webm",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Worsleys_Track_248.webm"
+      }
+    },
+    "versions": {
+      "boat-trip": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Boat_trip.webm",
+        "publisher_timestamp": "2025-05-24T00:28:55Z",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "publisher_sha1": "d9cf146830496051d1ad84d07372f22a90d541ee",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Boat_trip.webm",
+        "sha256": "800c9a437602b1ae2a5a0c45cbe4ca2840f645eef0dae8ac8800d70500ad1c22",
+        "bytes": 2330685,
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/boat-trip.webm",
+        "metadata_path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/boat-trip-imageinfo.json",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [
+          "opus"
+        ],
+        "raster": [
+          848,
+          478
+        ],
+        "rotation": 0,
+        "display": [
+          848,
+          478
+        ],
+        "frames": 213,
+        "duration_seconds_container": "7.100000",
+        "first_pts": 0,
+        "last_pts": 7067,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "eb18bd1bb8f1c62454eda539a4fbfbd81548cc5d1f5e049357a435d6b6cc5406",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "100/3",
+        "pts_gap_histogram": {
+          "33": 141,
+          "34": 71
+        },
+        "perceptual_hash_frames": 15,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-erikaguetti-istanbul-boat",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/boat-trip.frames.jsonl",
+        "source_key": "boat-trip",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/boat-trip-page-revision.json",
+          "sha256": "d953fff88df211fbb2445e8949035c43cf7eb96a5b462608bc236db8debcf4c8",
+          "revision_id": 1167461379,
+          "revision_utc": "2026-02-17T08:23:49Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/boat-trip-imageinfo.json",
+          "sha256": "60529c2b0cfdc80116a851c8c06c239ec7379e090a38503e5cdc71dbe225b86a"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "chapel-official-derivative": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Chapel_of_Memories.webm",
+        "publisher_timestamp": "2015-11-21T03:12:05Z",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "parent_publisher_sha1": "16a11463714ef38b34cb8de7d6b4ef0f7617fea0",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Chapel_of_Memories.webm/Chapel_of_Memories.webm.480p.vp9.webm",
+        "published_derivative_key": "480p.vp9.webm",
+        "publisher_headers": {
+          "Content-Length": "4832923",
+          "Content-Type": "video/webm",
+          "ETag": "4e487311b48659eabc1c53b434419e2d",
+          "Last-Modified": "Tue, 21 Aug 2018 16:12:13 GMT"
+        },
+        "publisher_checksum_available_for_selected_rendition": false,
+        "metadata_sha256": "63ac76dfda50cbdac6ce0ef0d0d7c7a5b0ec7cc2e3fb0cb52f8aeef47a1f3f01",
+        "bytes": 4832923,
+        "sha256": "5feaf9e1ef02099e168138efae6b7efdad7cfec34e7b344ba7b5a22e0d81b197",
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/chapel-official-derivative.webm",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [
+          "opus"
+        ],
+        "raster": [
+          854,
+          480
+        ],
+        "rotation": 0,
+        "display": [
+          854,
+          480
+        ],
+        "frames": 1146,
+        "duration_seconds_container": "38.245000",
+        "first_pts": 7,
+        "last_pts": 38212,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "10aa6a4d964fa398c837ff85dbe8d30e0522c8bab73c65bde01c01f96cd43e3c",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "1001/30",
+        "pts_gap_histogram": {
+          "33": 725,
+          "34": 420
+        },
+        "perceptual_hash_frames": 77,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-tbryantku-msstate-chapel-2015",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/chapel-official-derivative.frames.jsonl",
+        "source_key": "chapel",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/chapel-page-revision.json",
+          "sha256": "d451a6fd04a2ec04a8566d5b07a79458e274bee081e236c472d1f178b12458e6",
+          "revision_id": 879564304,
+          "revision_utc": "2024-05-27T03:32:31Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/chapel-imageinfo.json",
+          "sha256": "2ae18da094c8aa72b81c83f74404f3aca5b974f291bb31296b5d2e186bf4b123"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "fireworks-original": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/archive/f/f8/20181228214349%21Fireworks.webmhd.webm",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Fireworks.webmhd.webm",
+        "publisher_timestamp": "2014-06-16T01:04:08Z",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "license_basis": "Atsme own-work, VRT 2014062310008537; 2014 original.",
+        "publisher_sha1": "f7d6ecdfb899a57f1023f541ac2df6bc9ab5cc69",
+        "sha256": "cd435150895360943bb508408e207f5cce69cbdc71c87e2e90203922b332da12",
+        "bytes": 8802132,
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/fireworks-original.webm",
+        "metadata_path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/fireworks-imageinfo.json",
+        "earlier_attempt_errors": [],
+        "container": "matroska,webm",
+        "video_codec": "vp8",
+        "audio_codecs": [
+          "vorbis"
+        ],
+        "raster": [
+          1280,
+          720
+        ],
+        "rotation": 0,
+        "display": [
+          1280,
+          720
+        ],
+        "frames": 1010,
+        "duration_seconds_container": "34.665000",
+        "first_pts": 0,
+        "last_pts": 33633,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "86228a7be9153960a4be81edb15a7e799e2280a35bc486ea499fa13666c51c85",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "100/3",
+        "pts_gap_histogram": {
+          "33": 673,
+          "34": 336
+        },
+        "perceptual_hash_frames": 68,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-atsme-fireworks-2014",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/fireworks-original.frames.jsonl",
+        "source_key": "fireworks",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/fireworks-page-revision.json",
+          "sha256": "d5152ccccff5961d0a6a015a6fa5663ef1b0a4a1198419a107b6118d93f9c24d",
+          "revision_id": 1093840550,
+          "revision_utc": "2025-10-01T21:53:13Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/fireworks-imageinfo.json",
+          "sha256": "05ad2c2109df2bb758f548c625283f7c7b567603bfd050e4ae11e530fc600bb5"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "iisc": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/IISc_drive_2024.webm",
+        "source_page": "https://commons.wikimedia.org/wiki/File:IISc_drive_2024.webm",
+        "publisher_timestamp": "2024-03-28T02:24:24Z",
+        "license": "CC0",
+        "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "license_basis": "Commons original, own-work declaration and CC0.",
+        "publisher_sha1": "7f092ec4630bff67993526551398efb1a92352c1",
+        "sha256": "5825489fdefaa1b37090ba65dbf55f18cd5d54be13848c194fcee40693ebbd43",
+        "bytes": 105968813,
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/iisc.webm",
+        "metadata_path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/iisc-imageinfo.json",
+        "earlier_attempt_errors": [],
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [],
+        "raster": [
+          1280,
+          720
+        ],
+        "rotation": 0,
+        "display": [
+          1280,
+          720
+        ],
+        "frames": 2567,
+        "duration_seconds_container": "85.566000",
+        "first_pts": 0,
+        "last_pts": 85533,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "09c3b52d8b2ba2c537edbf75717bd309eb5e852b2a5b4aaf2a34c5d8aae0c3e0",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "100/3",
+        "pts_gap_histogram": {
+          "33": 1711,
+          "34": 855
+        },
+        "perceptual_hash_frames": 172,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-lshyamal-iisc-drive-2024",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/iisc.frames.jsonl",
+        "source_key": "iisc",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/iisc-page-revision.json",
+          "sha256": "0c93c9714fa5f30ee57a52af6dcecffed14dc9ffa5087c33df0d1319fc5609c5",
+          "revision_id": 1185376036,
+          "revision_utc": "2026-03-23T00:32:58Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/iisc-imageinfo.json",
+          "sha256": "1a69e7c4978c60366b4978c63bde87b1d81d1706e15368e40a0c21e851ebafef"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "india-waterfall": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Water_falls.webm",
+        "publisher_timestamp": "2020-02-18T09:14:31Z",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "publisher_sha1": "666ec104f5b5643dde7b0ac20da0c86d759a5dbb",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Water_falls.webm",
+        "sha256": "b10aebf587f7f64adb76573e9e1fd9904a7a219324f628652138ca090d7289a9",
+        "bytes": 1829494,
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/india-waterfall.webm",
+        "metadata_path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/india-waterfall-imageinfo.json",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [
+          "opus"
+        ],
+        "raster": [
+          720,
+          1280
+        ],
+        "rotation": 0,
+        "display": [
+          720,
+          1280
+        ],
+        "frames": 268,
+        "duration_seconds_container": "8.946000",
+        "first_pts": 7,
+        "last_pts": 8907,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "e157f2e84cbac12e7a2fb594c49211e25c769bbfcf640a6c40e070ad263f3189",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "100/3",
+        "pts_gap_histogram": {
+          "33": 178,
+          "34": 89
+        },
+        "perceptual_hash_frames": 18,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-gvignesh493-india-waterfall-2020",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/india-waterfall.frames.jsonl",
+        "source_key": "india-waterfall",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/india-waterfall-page-revision.json",
+          "sha256": "eca5addb87503983a867a7bf7775aece1f6b819f350342a05b5fdc7ec69ff330",
+          "revision_id": 1045547117,
+          "revision_utc": "2025-06-19T01:12:05Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/india-waterfall-imageinfo.json",
+          "sha256": "8d138cac882195bde9b44da7a5295bb08be3a77fc0d6cafd71991faedde58d8f"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "PORTRAIT"
+      },
+      "italy-official-derivative": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm",
+        "publisher_timestamp": "2021-08-10T20:57:51Z",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "parent_publisher_sha1": "e022e3bf8a7c6c88b67b9ecbf2b2a19bc7d2e6b4",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d7/2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm/2_Weeks_In_Italy_-_A_Cinematic_Travel_Film.webm.480p.vp9.webm",
+        "published_derivative_key": "480p.vp9.webm",
+        "publisher_headers": {
+          "Content-Length": "21796253",
+          "Content-Type": "video/webm",
+          "ETag": "314c6ab59b94189369deee3ac2d477de",
+          "Last-Modified": "Tue, 09 Apr 2024 20:35:50 GMT"
+        },
+        "publisher_checksum_available_for_selected_rendition": false,
+        "metadata_sha256": "14fd4acf5f4fc9221313eba05cbb40ae298f1c2ef9c08d71f8f9db521415b26f",
+        "bytes": 21796253,
+        "sha256": "e59c1b22e2bcca8a6cf6dc0a0200b980b9185ee753c609887c05f4ae42e14159",
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/italy-official-derivative.webm",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [],
+        "raster": [
+          854,
+          480
+        ],
+        "rotation": 0,
+        "display": [
+          854,
+          480
+        ],
+        "frames": 6760,
+        "duration_seconds_container": "270.400000",
+        "first_pts": 0,
+        "last_pts": 270360,
+        "last_duration_pts": 40,
+        "time_base": "1/1000",
+        "index_sha256": "cea0d4f97c9972cb422584d5d08e22f652043ead5f5e5416665363d903940cca",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "40",
+        "pts_gap_histogram": {
+          "40": 6759
+        },
+        "perceptual_hash_frames": 520,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-dreamduo-italy-2020",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/italy-official-derivative.frames.jsonl",
+        "source_key": "italy",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/italy-page-revision.json",
+          "sha256": "8d3fa5c403ebb143436c6a2d5dfcb00f709010fd4ec5db360e7ed4ff1871a0fa",
+          "revision_id": 1176273661,
+          "revision_utc": "2026-03-05T11:25:15Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/italy-imageinfo.json",
+          "sha256": "1415da68cdfa7f567a79f23422e323a2f97dcfa53271d35002db3bb157734ed4"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "moravia-official-derivative": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:MORAVIA_-_CZECH_REPUBLIC_-_4K_TRAVEL_VIDEO.webm",
+        "publisher_timestamp": "2020-12-22T13:50:53Z",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "parent_publisher_sha1": "c0cedd5f43d7261c291e684d2bf02cb09ef0154f",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/MORAVIA_-_CZECH_REPUBLIC_-_4K_TRAVEL_VIDEO.webm/MORAVIA_-_CZECH_REPUBLIC_-_4K_TRAVEL_VIDEO.webm.480p.vp9.webm",
+        "published_derivative_key": "480p.vp9.webm",
+        "publisher_headers": {
+          "Content-Length": "6551706",
+          "Content-Type": "video/webm",
+          "ETag": "3af223aef7d443027dd644136fe78adb",
+          "Last-Modified": "Mon, 19 Oct 2026 06:36:06 GMT"
+        },
+        "publisher_checksum_available_for_selected_rendition": false,
+        "metadata_sha256": "8d9aafb930e0e50534a61cb875e0449ecbc6e20e49b8655a032454f8f9781992",
+        "bytes": 6551706,
+        "sha256": "942d894d8442f69abb97b6a81f5a9445170a431418c46566f98e2e00c0f647c4",
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/moravia-official-derivative.webm",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [
+          "opus"
+        ],
+        "raster": [
+          854,
+          480
+        ],
+        "rotation": 0,
+        "display": [
+          854,
+          480
+        ],
+        "frames": 1748,
+        "duration_seconds_container": "60.287000",
+        "first_pts": 0,
+        "last_pts": 60241,
+        "last_duration_pts": 34,
+        "time_base": "1/1000",
+        "index_sha256": "e0424d535e4eaf5b2f2c7cac68e523b90fc101385e880239a0f0a1d8b2c0b62b",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "1000/29",
+        "pts_gap_histogram": {
+          "34": 904,
+          "35": 843
+        },
+        "perceptual_hash_frames": 117,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-dannyrest-moravia-2018",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/moravia-official-derivative.frames.jsonl",
+        "source_key": "moravia",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/moravia-page-revision.json",
+          "sha256": "015a015ae5743fda9bc04b4f711471b157f5d308f62c0398c88caa37c7d3cd6b",
+          "revision_id": 1206897759,
+          "revision_utc": "2026-05-02T04:35:31Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/moravia-imageinfo.json",
+          "sha256": "e6d4f056033133f80b6cc13630dea83a31358f38ea18a1344899763053882de8"
+        },
+        "candidate_disposition": "HOLD_NEAR_DUPLICATE_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      },
+      "rotunda": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Rotunda-And-Lawn-Foggy-Sunrise-Timelapse.webm",
+        "publisher_timestamp": "2024-12-24T18:11:51Z",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "publisher_sha1": "dcec4c1461309c8957f8537f04366823a0343c06",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Rotunda-And-Lawn-Foggy-Sunrise-Timelapse.webm",
+        "sha256": "ca7b25690452e784b2ee832a48d229452b290164c54869ae6bc909fdbbfb32d5",
+        "bytes": 14387053,
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/rotunda.webm",
+        "metadata_path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/rotunda-imageinfo.json",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [],
+        "raster": [
+          1080,
+          1080
+        ],
+        "rotation": 0,
+        "display": [
+          1080,
+          1080
+        ],
+        "frames": 967,
+        "duration_seconds_container": "32.233000",
+        "first_pts": 0,
+        "last_pts": 32200,
+        "last_duration_pts": 33,
+        "time_base": "1/1000",
+        "index_sha256": "d05012212d4438e87f2204c6d0054a1afebe795a9064037e601b166fcfdc95fe",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "100/3",
+        "pts_gap_histogram": {
+          "33": 644,
+          "34": 322
+        },
+        "perceptual_hash_frames": 65,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-juxtaposedjacob-rotunda-timelapse-2024",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/rotunda.frames.jsonl",
+        "source_key": "rotunda",
+        "source_snapshot": {
+          "status": "FETCH_FAILED",
+          "reason": "HTTP Error 429: Too Many Requests"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/rotunda-imageinfo.json",
+          "sha256": "489152498cc13faf6f2d91dbe50a17e8dcd3d814ba082e89e0df0e15773b9312"
+        },
+        "candidate_disposition": "RESERVE_TIME_LAPSE_SCOPE",
+        "display_orientation": "SQUARE"
+      },
+      "worsleys-official-derivative": {
+        "status": "ISOLATED_INSPECTION_PASS",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Worsleys_Track_248.webm",
+        "publisher_timestamp": "2016-04-07T01:43:53Z",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "parent_publisher_sha1": "a1187d64c54f85f10686c06ed6b6e5c8601da4ca",
+        "public_file_url": "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c2/Worsleys_Track_248.webm/Worsleys_Track_248.webm.480p.vp9.webm",
+        "published_derivative_key": "480p.vp9.webm",
+        "publisher_headers": {
+          "Content-Length": "3090844",
+          "Content-Type": "video/webm",
+          "ETag": "fcc7bc419d10c32524f2a328fb9340dd",
+          "Last-Modified": "Sun, 28 Oct 2018 16:12:01 GMT"
+        },
+        "publisher_checksum_available_for_selected_rendition": false,
+        "metadata_sha256": "f6ea3d03cd65bd18f07acbeef2794b07d929b255963853be5532b1834552fecd",
+        "bytes": 3090844,
+        "sha256": "ee519be8f79b5032478bb8ddd52ebb334aa983817f54113f604937e28a37eabd",
+        "media_path": ".tools/phase-03-1-gt-02/candidate-quarantine/media/worsleys-official-derivative.webm",
+        "container": "matroska,webm",
+        "video_codec": "vp9",
+        "audio_codecs": [
+          "opus"
+        ],
+        "raster": [
+          854,
+          480
+        ],
+        "rotation": 0,
+        "display": [
+          854,
+          480
+        ],
+        "frames": 559,
+        "duration_seconds_container": "22.377000",
+        "first_pts": 4,
+        "last_pts": 22324,
+        "last_duration_pts": 40,
+        "time_base": "1/1000",
+        "index_sha256": "cd51541cc60bd05432b9c8db7f8c330e44e1f2ec7840e91c23bb4294d2a142c4",
+        "cadence": "CFR_QUANTIZED_PTS",
+        "exact_nominal_ticks": "40",
+        "pts_gap_histogram": {
+          "40": 558
+        },
+        "perceptual_hash_frames": 43,
+        "isolation": {
+          "windows_job_memory_mib": 1024,
+          "max_processes": 2,
+          "local_only_protocol": true,
+          "max_wall_seconds_per_command": 150
+        },
+        "group_id": "cand-schwede-worsleys-2014",
+        "index_path": ".tools/phase-03-1-gt-02/candidate-quarantine/inspection/worsleys-official-derivative.frames.jsonl",
+        "source_key": "worsleys",
+        "source_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/worsleys-page-revision.json",
+          "sha256": "15a9e4538d166753a243d5c35a8b5c90fae852643c67a15c2050d9d86936d3ee",
+          "revision_id": 497837943,
+          "revision_utc": "2020-10-23T03:10:31Z"
+        },
+        "publisher_metadata_snapshot": {
+          "path": ".tools/phase-03-1-gt-02/candidate-quarantine/provenance/worsleys-imageinfo.json",
+          "sha256": "73e3361b3aea7d0f6dcae59f87925ac513203095d00b141b3d40d02a25447df0"
+        },
+        "candidate_disposition": "PROVISIONAL_READY_FOR_CUSTODIAN_REVIEW",
+        "display_orientation": "LANDSCAPE"
+      }
+    },
+    "media_format_coverage": {
+      "display_counts_all_downloaded": {
+        "LANDSCAPE": 7,
+        "PORTRAIT": 1,
+        "SQUARE": 1
+      },
+      "native_capture_portrait": "NOT_VERIFIED_PORTRAIT_PUBLISHED_ORIGINAL_FOUND",
+      "vfr_detected_in_downloaded_versions": 0
+    },
+    "formal_human_coverage": {
+      "HAS_CUTS": "NOT_RUN",
+      "CONTINUOUS_WITHOUT_CUTS": "NOT_RUN",
+      "HARD_CUT": "NOT_RUN",
+      "FADE_IN": "NOT_RUN",
+      "FADE_OUT": "NOT_RUN",
+      "DISSOLVE_OR_OTHER_GRADUAL": "NOT_RUN",
+      "FAST_MOTION": "NOT_RUN",
+      "FLASH": "NOT_RUN",
+      "EXPOSURE_CHANGE": "NOT_RUN",
+      "OCCLUSION": "NOT_RUN",
+      "LANDSCAPE": "NOT_RUN",
+      "NATIVE_PORTRAIT": "NOT_RUN",
+      "VFR": "NOT_RUN"
+    }
+  },
+  "duplicate_and_leakage_checks": {
+    "local_result": ".tools/phase-03-1-gt-02/candidate-quarantine/dedup/results.json",
+    "protocol": "pHash on real PTS-spaced samples, normal/mirror and central crop; five matches <=8 bits",
+    "historical_manifest_coverage": {
+      "phase03_1_0": "train/validation",
+      "p03115": "supplemental/synthetic",
+      "coshot_public_configs": [
+        "public-sources.json",
+        "competition-public.json"
+      ]
+    },
+    "max_media_duration_seconds_per_reference": 900,
+    "max_decode_wall_seconds_per_reference": 150,
+    "references": {
+      "train": 30,
+      "validation": 11,
+      "historical_coshot_train": 4,
+      "historical_coshot_validation": 5,
+      "supplemental_validation": 10,
+      "synthetic_validation": 8
+    },
+    "hash_unique_files": 68,
+    "errors": [],
+    "against_nonblind_and_history": {
+      "boat-trip": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "chapel-official-derivative": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "fireworks-original": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "iisc": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "india-waterfall": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "italy-official-derivative": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "moravia-official-derivative": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": [
+          {
+            "asset_id": "pub-blender-tears-of-steel",
+            "scope": "train",
+            "match": "PHASH_REVIEW",
+            "alignment": {
+              "left_sample_index": 83,
+              "right_sample_index": 1461,
+              "sample_stride": [
+                1,
+                1
+              ],
+              "matched_samples": 5
+            }
+          },
+          {
+            "asset_id": "pub-commons-hoian-market",
+            "scope": "supplemental_validation",
+            "match": "PHASH_REVIEW",
+            "alignment": {
+              "left_sample_index": 83,
+              "right_sample_index": 291,
+              "sample_stride": [
+                1,
+                1
+              ],
+              "matched_samples": 5
+            }
+          }
+        ]
+      },
+      "rotunda": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      },
+      "worsleys-official-derivative": {
+        "compared_by_scope": {
+          "train": 30,
+          "validation": 11,
+          "historical_coshot_train": 4,
+          "historical_coshot_validation": 5,
+          "supplemental_validation": 10,
+          "synthetic_validation": 8
+        },
+        "short_items_pending": 0,
+        "hits": []
+      }
+    },
+    "within_candidates": [],
+    "existing_blind_dedup": "NOT_AUTHORIZED",
+    "historical_paris_version": "ACTUAL_TUNING_BYTES_VERIFIED_FROM_HISTORICAL_ACQUISITION_SHA1_AND_SHA256",
+    "existing_frozen_blind_dedup": "BLOCKED_BY_SEPARATE_ADMIN_AUTHORIZATION",
+    "blind_dedup_admin_conclusion": null
+  },
+  "nonblind_preflight": {
+    "assets": 16,
+    "dataset_version": "phase-03-1-0-20261203",
+    "duration_us": 2239661229,
+    "indexed_frames_validated": 66828,
+    "observed_return_file_counts_in_gt02_intake": {
+      "ANNOTATOR_A": 0,
+      "ANNOTATOR_B": 0,
+      "ARBITRATION": 0,
+      "OWNER": 0
+    },
+    "source_and_frozen_index_validated": 16,
+    "source_identity_prescreen": {
+      "candidate_hits": {
+        "cand-atsme-fireworks-2014": 0,
+        "cand-dannyrest-moravia-2018": 0,
+        "cand-dreamduo-italy-2020": 0,
+        "cand-lmu-elsaban-2017": 0,
+        "cand-nps-glacier-future-2015": 0,
+        "cand-schwede-worsleys-2014": 0,
+        "cand-tec-ulacia-2015": 0
+      },
+      "method": "EXACT_PUBLIC_ORIGIN_ID_ONLY",
+      "public_r1_assets_examined": 14,
+      "public_r1_assets_with_comparable_keys": 4
+    },
+    "split_counts": {
+      "train": 12,
+      "validation": 4
+    },
+    "status": "PASS",
+    "workpacket_sha256": {
+      "ANNOTATOR_A": "4857608450c4d16a69629fdc0e7dbc4e8edd45a65f40c95bfbff5ebc9b3e69d8",
+      "ANNOTATOR_B": "eff23cf6c54c7fe885935a1e22eb4fba6344bb1ec5be664d4d282fc75cafb973"
+    }
+  },
+  "viewer": {
+    "status": "PASS",
+    "annotation_slot": "ANNOTATOR_A",
+    "annotation_url": "http://127.0.0.1:8765/",
+    "bound_address": "127.0.0.1",
+    "page_http_status": 200,
+    "asset_list_http_status": 200,
+    "asset_count": 16,
+    "authorized_media_range_http_status": 206,
+    "exact_frame_http_status": 200,
+    "public_smoke_asset_id": "pub-commons-hdr-pq",
+    "display_frame_index": 1,
+    "source_pts": 17,
+    "source_time_base": [
+      1,
+      1000
+    ],
+    "preview_http_status": 200,
+    "preview_sha256_verified": true,
+    "out_of_scope_sentinel_http_status": 404,
+    "annotation_rows_generated": 0,
+    "annotator_b": "WAITING_FOR_A_HANDOFF",
+    "health_recheck_http_status": 200,
+    "annotator_a": "STARTED_OWNER_CONFIRMED_AWAITING_HANDOFF",
+    "draft_progress": "UNOBSERVED"
+  },
+  "human_artifacts": {
+    "accepted_submissions": {
+      "ANNOTATOR_A": 0,
+      "ANNOTATOR_B": 0
+    },
+    "comparison_generated": false,
+    "adjudication_performed": false,
+    "real_seal_created": false,
+    "independent_owner_receipt_received": false,
+    "scope": "GT02_INTAKE_AT_RECORDED_CHECK_TIME",
+    "annotator_a_started_owner_confirmed": true
+  },
+  "nonblind_scoring": {
+    "status": "FORMAL_NOT_RUN",
+    "adapter_status": "PASS_TARGETED_SYNTHETIC_AND_AUTHORIZED_NONBLIND_FIXTURES",
+    "formal_scoring_prerequisites": "REAL_AB_COMPLETION_ARBITRATION_SEAL_EXTERNAL_OWNER_RECEIPT",
+    "scoring_executed_on_real_human_labels": false,
+    "accepted_methods": [
+      "CoShot",
+      "B1",
+      "B2",
+      "B3",
+      "B4"
+    ],
+    "accepted_splits": [
+      "train",
+      "validation"
+    ],
+    "matching_reuse": "shot_dataset.exact_matching.match_candidates",
+    "entry_point": "evaluation/src/coframe_evaluation/shot_dataset/gt_scoring.py",
+    "verified_inputs": "evaluation/src/coframe_evaluation/shot_dataset/gt_scoring_inputs.py",
+    "tests": "tests/test_gt_scoring.py",
+    "targeted_tests": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "junit": "docs/acceptance/evidence/phase-03-1-gt-02/scoring-junit.xml",
+    "lint": {
+      "ruff_check": "PASS",
+      "ruff_format_check": "PASS",
+      "mypy": "PASS"
+    }
+  },
+  "android_security_evidence": {
+    "status": "PASS_ORIGINAL_EVIDENCE_RECONCILED",
+    "index": "docs/acceptance/evidence/phase-03-1-gt-02/android-security-archive.json",
+    "files_archived": 13,
+    "runs": [
+      {
+        "stage": "before-debug",
+        "configuration": "debugRuntimeClasspath",
+        "coordinates": 144,
+        "guava": "33.3.1-android",
+        "matched_advisory_ids": [
+          "GHSA-xxph-c9ww-hj94"
+        ],
+        "scanner_exit_code_recorded_in_prior_evidence": 1
+      },
+      {
+        "stage": "after-debug",
+        "configuration": "debugRuntimeClasspath",
+        "coordinates": 144,
+        "guava": "33.7.2-android",
+        "matched_advisory_ids": [],
+        "scanner_exit_code_recorded_in_prior_evidence": 0
+      },
+      {
+        "stage": "after-release",
+        "configuration": "releaseRuntimeClasspath",
+        "coordinates": 139,
+        "guava": "33.7.2-android",
+        "matched_advisory_ids": [],
+        "scanner_exit_code_recorded_in_prior_evidence": 0
+      }
+    ],
+    "original_unit_tests": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "scanner_rerun": false
+  },
+  "ffmpeg_full_static_dependency_audit": "OPEN_BLOCKED",
+  "prohibited_actions": {
+    "frozen_blind_media_labels_or_predictions_opened": false,
+    "formal_split_changed": false,
+    "blind_or_candidate_inference_executed": false,
+    "frozen_model_or_thresholds_changed": false,
+    "made_git_commit_or_push": false
+  }
+}

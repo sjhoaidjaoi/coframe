@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     db_pool_size: int = Field(default=5, ge=1, le=32)
     db_pool_recycle: int = Field(default=1800, ge=60)
     db_connect_timeout: int = Field(default=5, ge=1, le=30)
+    db_read_timeout: int = Field(default=60, ge=1, le=300)
 
     cors_origins: str = ""
     media_root: Path = Path("./media_data")
@@ -81,6 +82,26 @@ class Settings(BaseSettings):
     media_task_timeout_seconds: int = Field(default=1800, ge=1, le=7200)
     media_task_threads: int = Field(default=2, ge=1, le=4)
     media_task_max_sources: int = Field(default=16, ge=1, le=32)
+    analysis_enabled: bool = False
+    analysis_api_enabled: bool = False
+    analysis_authorization_manifest: Path | None = None
+    analysis_model_root: Path = Path("./.tools/phase-03-5-cosense/models")
+    analysis_max_keyframes: int = Field(default=200, ge=1, le=500)
+    analysis_max_windows: int = Field(default=20_000, ge=1, le=100_000)
+    analysis_max_semantic_items: int = Field(default=2_000, ge=1, le=10_000)
+    analysis_bundle_max_records: int = Field(default=100_000, ge=1, le=1_000_000)
+    alignment_enabled: bool = False
+    alignment_api_enabled: bool = False
+    eventgraph_enabled: bool = False
+    eventgraph_api_enabled: bool = False
+    storyopt_enabled: bool = False
+    storyopt_api_enabled: bool = False
+    storyopt_music_manifest: Path | None = None
+    analysis_max_artifact_bytes: int = Field(
+        default=64 * 1024**2,
+        ge=1024,
+        le=1024**3,
+    )
 
     @field_validator("app_env")
     @classmethod
@@ -100,14 +121,26 @@ class Settings(BaseSettings):
             raise ValueError(f"LOG_LEVEL must be one of {sorted(allowed)}")
         return normalized
 
-    @field_validator("media_root", "media_test_root", "ffmpeg_path", "ffprobe_path")
+    @field_validator(
+        "media_root",
+        "media_test_root",
+        "ffmpeg_path",
+        "ffprobe_path",
+        "analysis_model_root",
+    )
     @classmethod
     def resolve_project_path(cls, value: Path) -> Path:
         """Resolve relative operational paths against the repository root."""
 
         return value.resolve() if value.is_absolute() else (PROJECT_ROOT / value).resolve()
 
-    @field_validator("media_authorization_manifest", "media_task_inbox", mode="before")
+    @field_validator(
+        "media_authorization_manifest",
+        "media_task_inbox",
+        "analysis_authorization_manifest",
+        "storyopt_music_manifest",
+        mode="before",
+    )
     @classmethod
     def resolve_optional_project_path(cls, value: object) -> Path | None:
         """Resolve the optional authorization manifest against the repository root."""

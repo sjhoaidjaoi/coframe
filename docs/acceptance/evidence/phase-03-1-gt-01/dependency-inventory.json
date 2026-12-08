@@ -1,0 +1,88 @@
+{
+  "schema_version": "coframe.phase031-gt01-dependency-inventory/v1",
+  "scanned_at": "2026-12-06",
+  "network_used_for_vulnerability_database": true,
+  "python": {
+    "interpreter": "3.12.16",
+    "installed_distribution_count": 46,
+    "uv_lock_package_count": 44,
+    "uv_lock_revision": 5,
+    "package_inventory": "python-packages.json",
+    "primary_versions": {
+      "fastapi": "0.165.0",
+      "starlette": "1.10.0",
+      "sqlalchemy": "2.1.9",
+      "pymysql": "1.2.4",
+      "pydantic": "2.14.4",
+      "cryptography": "50.0.2",
+      "numpy": "2.5.5",
+      "opencv-python": "5.1.0.95"
+    },
+    "vulnerability_scan": {
+      "status": "PASS",
+      "tool": "pip-audit 2.10.1",
+      "database_source": "OSV",
+      "scanned_at": "2026-12-06",
+      "project_environment_packages": 46,
+      "project_vulnerabilities_found": 0,
+      "evaluation_lock_packages": 13,
+      "evaluation_lock_vulnerabilities_found": 0,
+      "project_report": "pip-audit-project.json",
+      "evaluation_lock_report": "pip-audit-evaluation-lock.json",
+      "project_command": "python -m pip_audit --path .venv/Lib/site-packages --format=json --vulnerability-service osv",
+      "evaluation_lock_command": "python -m pip_audit -r evaluation/dependencies/shot-baselines-win-amd64.lock --no-deps --disable-pip --format=json --vulnerability-service osv"
+    }
+  },
+  "android": {
+    "gradle": "9.6.0",
+    "jdk": "17.0.21.1+2",
+    "configuration": "debugRuntimeClasspath",
+    "offline_resolution": "PASS",
+    "dependency_tree_log": "android-debug-runtime-dependencies.log",
+    "dependency_tree_lines": 949,
+    "direct_dependencies": {
+      "android_gradle_plugin": "9.5.3",
+      "kotlin_compose_plugin": "2.2.10",
+      "compose_bom": "2026.11.01",
+      "androidx_core_ktx": "1.19.1",
+      "activity_compose": "1.13.0",
+      "lifecycle": "2.11.1",
+      "camera": "1.7.0",
+      "media3": "1.11.1",
+      "okhttp": "5.5.1",
+      "coroutines": "1.11.0",
+      "espresso": "3.7.0"
+    },
+    "vulnerability_scan": {
+      "status": "BLOCKED_TOOL_UNAVAILABLE",
+      "tools_available": false,
+      "database_source": null
+    }
+  },
+  "native_media": {
+    "ffmpeg_version": "9.1",
+    "ffmpeg_source_commit": "74e4393595",
+    "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+    "opencv_version": "5.1.0",
+    "opencv_distribution_version": "5.1.0.95",
+    "numpy_version": "2.5.5",
+    "maintenance_and_cve_status": "NOT_VERIFIED"
+  },
+  "lockfile_sha256": {
+    "pyproject.toml": "41fbe28982641b0d47066f9aa7ef424c0ac9e2c7704921045376ead91a263b27",
+    "uv.lock": "0a6964bd9467c7d38dfe76adfff4e21bcf5ca2ee7673bd14d73e4cae84f72ea8",
+    "evaluation/dependencies/shot-baselines.in": "86bababb87b99e76ae8b2167fe567e083ccd5acd493e8252471d38b94e157369",
+    "evaluation/dependencies/shot-baselines-win-amd64.lock": "1ce2315802eb076590866554d826c0fb2444e6e6666c84b1b94750eaf39609e8",
+    "infra/toolchains/ffmpeg.lock.json": "acec48cda1d059be174585492b1e019d22e7a76c51bb0db951091c0db88e1331",
+    "android/app/build.gradle.kts": "3737a9a1866d88800f7ddfbf9a9719b1342f2ec190468ddf0b20e2995003769a",
+    "android/build.gradle.kts": "65097b5add65917f158fe862a35881f104186524535fadc03c3fcfa44eda4b60",
+    "android/gradle.properties": "c90f221b958d4ad8c4bdc17c6b57909b454fec6d9361fba4a740bbf1968fe486"
+  },
+  "limitations": [
+    "Dependency inventory is not a CVE scan.",
+    "No trusted vulnerability database or scanner is installed.",
+    "No external service received dependency inventories or project files.",
+    "FFmpeg upstream advisories were not checked online."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "actual_cache_peak_frames": 42,
+  "analysis_long_edge": 128,
+  "analysis_threads": 1,
+  "asset_id": "perf03124-30min-720p30",
+  "cache_capacity_frames": 42,
+  "cache_peak_frames": 42,
+  "decisions": 0,
+  "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+  "duration_seconds": 1799.9666666666667,
+  "evidence_flags": {
+    "cache_frames": 42,
+    "fade_maximum_previous_step": 0.035,
+    "fade_minimum_block_drop": 0.008,
+    "fade_minimum_negative_fraction": 0.55,
+    "fade_minimum_structure_correlation": 0.82,
+    "fade_motion_onset": true,
+    "flash": true,
+    "flash_threshold": 0.105,
+    "fusion": true,
+    "lookahead_ms": 820,
+    "minimum_overlap": 0.68,
+    "motion_model": "homography",
+    "occlusion": true,
+    "transition": true,
+    "transition_threshold": 0.0038
+  },
+  "frames_per_second": 665.8918644882721,
+  "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+  "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+  "process_tree_peak_commit": {
+    "peak_job_commit_bytes": 842924032,
+    "peak_process_commit_bytes": 842924032,
+    "status": "PASS"
+  },
+  "processed": 54000,
+  "profile": "LOW_COMPUTE_CPU_V1",
+  "python_cpu_seconds": 81.0625,
+  "python_lifetime_peak_working_set_bytes": 88035328,
+  "runtime": {
+    "numpy": "2.5.5",
+    "opencv": "5.1.0",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.16"
+  },
+  "seconds_per_media_minute": 2.703191659105082,
+  "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+  "wall_seconds": 81.09424800000852
+}

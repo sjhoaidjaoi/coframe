@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="100.026" timestamp="2026-12-07T22:50:49.828883+08:00" hostname="LAPTOP-78BR211V"><testcase classname="backend.tests.test_phase050_mysql" name="test_phase050_real_worker_eventgraph_api_and_withdrawal" time="38.115" /><testcase classname="backend.tests.test_phase060_mysql" name="test_phase060_real_storyopt_worker_api_and_withdrawal" time="60.616" /></testsuite></testsuites>

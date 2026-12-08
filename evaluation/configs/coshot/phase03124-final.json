@@ -1,0 +1,63 @@
+{
+  "acceptance_thresholds": {
+    "GRADUAL_INTERVAL_F1": 0.6,
+    "GRADUAL_INTERVAL_IOU": 0.5,
+    "HARD_CUT_BOUNDARY_TOLERANCE_MS": 100,
+    "HARD_CUT_F1": 0.8
+  },
+  "algorithm_version": "coframe.coshot/v0.2.3",
+  "base_config": {
+    "background_frames": 24,
+    "background_ms": 1250,
+    "cache_frames": 100,
+    "context_ms": 170,
+    "coverage_threshold": 0.5,
+    "feature_edge": 48,
+    "gain_threshold": 0.7,
+    "gap_ms": 150,
+    "guard_ms": 65,
+    "medoid_samples": 6,
+    "peak_threshold": 2.8,
+    "schema_version": "coframe.coshot-config/v1",
+    "state_threshold": 3.0,
+    "texture_floor": 0.005,
+    "use_scales": true,
+    "use_structure": true,
+    "verify_state": true
+  },
+  "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+  "development_manifest_sha256": "23c792e2e7b2054a0e21703efb0f62838d825993afd5ded4167953bfbe465a43",
+  "frozen_at_utc": "2026-12-05T14:11:13.880786+00:00",
+  "fusion_config": {
+    "cache_frames": 108,
+    "fade_maximum_previous_step": 0.035,
+    "fade_minimum_block_drop": 0.008,
+    "fade_minimum_negative_fraction": 0.55,
+    "fade_minimum_structure_correlation": 0.82,
+    "fade_motion_onset": true,
+    "flash": true,
+    "flash_threshold": 0.105,
+    "fusion": true,
+    "lookahead_ms": 820,
+    "minimum_overlap": 0.68,
+    "motion_model": "homography",
+    "occlusion": true,
+    "schema_version": "coframe.coshot-fusion-config/v2",
+    "transition": true,
+    "transition_threshold": 0.0038
+  },
+  "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+  "runtime": {
+    "ffmpeg": "9.1",
+    "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+    "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+    "opencv": "5.1.0",
+    "python": "3.12.16"
+  },
+  "schema_version": "coframe.phase03124-final-freeze/v1",
+  "selected_during": "DEVELOPMENT_SPLIT_ONLY",
+  "source_sha256": "8f599bbc9e32b639bee27e23cfbac1f7168b964642663f0d727dc5714a853510",
+  "validation_manifest_sha256": "b7cd4f773e4a86004164b8e67d4cdaf6175fde881306e2ce990bb3b1b1294e87",
+  "validation_preregistration_sha256": "59d61098944353df14c9d0483a03e271b4b1000e8663084fc0dc8a4f39e1a768",
+  "validation_was_registered_before_final_candidate_run": true
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": "coframe.coshot-train-grid/v1",
+  "selection": "maximize exact hard-cut micro F1, then minimize FP, then prefer first grid row",
+  "dataset": "synthetic train controls only",
+  "parameters": {
+    "peak_threshold": [2.8, 3.8],
+    "state_threshold": [3.2, 4.6],
+    "coverage_threshold": [0.5, 0.7]
+  }
+}

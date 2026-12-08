@@ -1,0 +1,159 @@
+{
+  "schema_version": "coframe.phase031-gt01-dataset-plan/v1",
+  "phase": "Phase 03.1-GT-01",
+  "generated_at": "2026-12-06",
+  "dataset_root": ".tools/phase-03-1-0-dataset",
+  "source_documents": [
+    "docs/algorithms/phase-03/implementation-roadmap.md",
+    "docs/algorithms/phase-03/shot-evaluation-protocol.md",
+    "docs/algorithms/phase-03/shot-annotation-guidelines.md",
+    "docs/acceptance/phase-03-1-0-report.md",
+    "docs/acceptance/phase-03-1-1-5-report.md",
+    "docs/acceptance/phase-03-1-2-4-final-review.md"
+  ],
+  "original_frozen_requirements": {
+    "blind_source_requirement_exact_text": "12 个以上盲测源作为试行样本且分组",
+    "blind_source_threshold": 12,
+    "threshold_relation": "GREATER_THAN_OR_EQUAL_TO_12",
+    "not_greater_than_12": true,
+    "source_group_resampling": true,
+    "source_group_isolation": "A source group, exact SHA-256 and known derived family must not cross train, validation or blind_test.",
+    "split_seed": 20261203,
+    "target_ratios": {
+      "train": 0.6,
+      "validation": 0.2,
+      "blind_test": 0.2
+    },
+    "hard_cut_tolerance_ms_primary": 100,
+    "hard_cut_tolerance_ms_sensitivity": [
+      50,
+      250
+    ],
+    "hard_cut_matching": "one_to_one_maximum_matches_then_minimum_total_absolute_error",
+    "gradual_iou_threshold_primary": 0.5,
+    "gradual_iou_threshold_sensitivity": [
+      0.25,
+      0.75
+    ],
+    "gradual_matching": "one_to_one_maximum_matches_then_maximum_total_iou",
+    "hard_cut_f1_acceptance_threshold": 0.8,
+    "gradual_interval_f1_acceptance_threshold": 0.6,
+    "gradual_interval_iou_acceptance_threshold": 0.5,
+    "annotation_protocol": "shot-annotation/v1.1",
+    "two_independent_annotators_required_by_current_guideline": true,
+    "arbitration_required_for_disagreement": true,
+    "AI_assisted_labels_are_not_ground_truth": true
+  },
+  "current_dataset_counts": {
+    "formal_assets_total": 52,
+    "source_groups_total": 47,
+    "non_synthetic_assets": 27,
+    "natural_real_assets": 22,
+    "public_animation_assets": 3,
+    "public_visualization_assets": 2,
+    "synthetic_assets": 25,
+    "splits": {
+      "train": {
+        "assets": 30,
+        "source_groups": 27,
+        "natural_real_assets": 12,
+        "natural_real_source_groups": 10,
+        "natural_real_duration_minutes": 25.704,
+        "synthetic_assets": 14,
+        "synthetic_source_groups": 13
+      },
+      "validation": {
+        "assets": 11,
+        "source_groups": 10,
+        "natural_real_assets": 4,
+        "natural_real_source_groups": 4,
+        "natural_real_duration_minutes": 11.624,
+        "synthetic_assets": 6,
+        "synthetic_source_groups": 5
+      },
+      "blind_test": {
+        "assets": 11,
+        "source_groups": 10,
+        "natural_real_assets": 6,
+        "natural_real_source_groups": 5,
+        "natural_real_duration_minutes": 19.36,
+        "synthetic_assets": 5,
+        "synthetic_source_groups": 5
+      }
+    },
+    "nonblind_natural_real": {
+      "assets": 16,
+      "source_groups": 14,
+      "duration_minutes": 37.328
+    },
+    "nonblind_workpacket_all_non_synthetic": {
+      "assets": 21,
+      "duration_minutes": 51.671
+    },
+    "natural_real_total": {
+      "assets": 22,
+      "duration_minutes": 56.688
+    }
+  },
+  "blind_threshold_audit": {
+    "status": "NOT_MET",
+    "all_blind_assets": 11,
+    "all_blind_source_groups": 10,
+    "minimum_additional_all_type_assets_if_counting_assets": 1,
+    "minimum_additional_all_type_source_groups": 2,
+    "natural_real_blind_source_groups": 5,
+    "minimum_additional_natural_real_source_groups_if_only_natural_data_counts": 7,
+    "blind_labels_read": false,
+    "blind_media_read": false,
+    "decision_required": "The frozen protocol does not explicitly say whether synthetic blind assets count. Do not relabel, split or reuse existing assets. The safest natural-video interpretation requires seven additional independent natural source groups."
+  },
+  "prepared_annotation_session": {
+    "path": "docs/acceptance/evidence/phase-03-1-gt-01/nonblind-session",
+    "blind_test_read": false,
+    "algorithm_predictions_exposed": false,
+    "other_annotator_observations_exposed": false,
+    "annotators": [
+      "ANNOTATOR_A",
+      "ANNOTATOR_B"
+    ],
+    "assets": 16,
+    "duration_minutes": 37.328,
+    "scope": "Accepted non-blind natural real videos from train and validation"
+  },
+  "human_work_estimate": {
+    "basis": "Actual local durations; no human annotation has been performed.",
+    "nonblind_natural_real_two_annotator_raw_viewing_minutes": 74.656,
+    "nonblind_all_non_synthetic_two_annotator_raw_viewing_minutes": 103.342,
+    "current_natural_real_all_if_blind_authorized_raw_viewing_minutes": 113.376,
+    "review_overhead_multiplier_range": [
+      1.5,
+      2.5
+    ],
+    "estimated_nonblind_natural_real_human_minutes_range": [
+      111.984,
+      186.64
+    ],
+    "estimated_nonblind_all_non_synthetic_human_minutes_range": [
+      155.013,
+      258.355
+    ],
+    "arbitration_estimate": "NOT_ESTIMABLE until independent annotations reveal disagreement count",
+    "additional_blind_duration": "UNKNOWN until at least seven additional natural source groups are selected and authorized",
+    "note": "Ranges include pause, exact-frame review and evidence entry at an explicit planning multiplier. They are estimates, not completed labor."
+  },
+  "workflow": {
+    "owner_authorization_still_required_for_blind": true,
+    "blind_labels_directory_read": false,
+    "blind_media_opened": false,
+    "recommended_annotation_steps": [
+      "Complete non-blind tool validation and pilot review.",
+      "Annotator A and B independently label the same frozen non-blind assets.",
+      "Validate each submission and compute disagreements without changing labels.",
+      "A third person arbitrates disagreements with evidence frames and reasons.",
+      "Owner authorizes a separately frozen blind set containing at least 12 grouped sources.",
+      "Only after labels are frozen may CoShot run once on blind data."
+    ]
+  },
+  "status": "READY_FOR_HUMAN_ANNOTATION",
+  "human_ground_truth_status": "NOT_RUN"
+}

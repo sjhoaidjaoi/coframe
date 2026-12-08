@@ -1,0 +1,237 @@
+{
+  "schema_version": "coframe.phase031-gt01-r1-validation/v1",
+  "validated_at": "2026-12-06",
+  "phase": "Phase 03.1-GT-01-R1",
+  "status": "OWNER_REVIEW_REQUIRED",
+  "preserved_status": {
+    "PHASE_03_1_GT_01_R1_STATUS": "OWNER_REVIEW_REQUIRED",
+    "HUMAN_GROUND_TRUTH": "NOT_RUN",
+    "BLIND_TEST_ACCESS": "NOT_GRANTED",
+    "PHASE_03_1_STATUS": "PARTIAL",
+    "PHASE_03_2_AUTHORIZATION": "NOT_GRANTED"
+  },
+  "scope_controls": {
+    "exact_matching_core_modified": false,
+    "owner_external_exact_matching_verification": "REFERENCED_NOT_RERUN",
+    "frozen_coshot_algorithm_modified": false,
+    "frozen_configuration_modified": false,
+    "original_human_or_ai_labels_modified": false,
+    "historical_zip_overwritten": false,
+    "algorithm_inference_rerun": false,
+    "thirty_minute_performance_rerun": false,
+    "phase_03_2_started": false,
+    "blind_test_media_or_labels_read": false,
+    "blind_test_predictions_accessed": false,
+    "git_reset_clean_stash_add_all_commit_or_push": false
+  },
+  "implemented_controls": {
+    "asset_level_completion_status": "PASS",
+    "complete_viewing_human_attestation": "PASS",
+    "all_suspected_boundaries_confirmation": "PASS",
+    "explicit_no_cut_complete_observation": "PASS",
+    "partial_workpacket_formal_submission_rejected": "PASS",
+    "in_progress_formal_submission_rejected": "PASS",
+    "uncertain_assets_enter_arbitration": "PASS",
+    "draft_save_and_resume": "PASS",
+    "packet_annotation_declaration_source_index_digest_binding": "PASS",
+    "record_status_and_annotator_certainty_separated": "PASS",
+    "complete_uncertain_preserved": "PASS",
+    "complete_certain_preserved": "PASS",
+    "in_progress_probable_preserved": "PASS",
+    "illegal_uncertain_boundary_semantics_rejected": "PASS",
+    "draft_comparison_separated_from_formal": "PASS",
+    "arbitration_closure_and_unresolved_check": "PASS",
+    "immutable_digest_bound_reference_seal": "PASS",
+    "seal_tamper_detection": "PASS",
+    "viewer_host_origin_and_size_hardening": "PASS",
+    "viewer_asset_scope_enforcement": "PASS",
+    "viewer_shutdown_resource_release": "PASS"
+  },
+  "scoring_protocol_audit": {
+    "protocol_version": "shot-eval-v1.0.0",
+    "hard_cut_tolerance_ms": 100,
+    "gradual_iou_threshold": 0.5,
+    "time_source": "SOURCE_DISPLAY_PTS_IN_MICROSECONDS",
+    "interval_semantics": "LEFT_CLOSED_RIGHT_OPEN",
+    "phase_03_1_2_4_frame_index_iou_defect_removed": true,
+    "phase_03_1_2_4_fixed_duration_defect_removed": true,
+    "candidate_and_final_metric_sets_separated": true,
+    "b1_b2_b3_hard_cut_audit": "PASS_EXACT_PTS_ALREADY_USED",
+    "b4_scoring_audit": "PASS_EXACT_PTS_ALREADY_USED",
+    "older_coshot_scoring_audit": "PASS_EXACT_PTS_ALREADY_USED",
+    "vfr_eof_and_rational_time_base_tests": "PASS",
+    "exact_matching_algorithm_unchanged": true
+  },
+  "scoring_replay": {
+    "command": ".venv/Scripts/python.exe -B -m coframe_evaluation.coshot_phase03124.scoring .tools/phase-03-1-2-4/independent-controls-r3 validation .tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r3 .tools/phase-03-1-gt-01-r1/scoring-vfr-candidate-final.json",
+    "exit_code": 0,
+    "algorithm_decisions_changed": false,
+    "decision_source": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r3/assets",
+    "result_path": ".tools/phase-03-1-gt-01-r1/scoring-vfr-candidate-final.json",
+    "result_sha256": "0a94c773b876daba5ef092a5d94efa8539bc02a1a94d7caa932c2aa151efe2d0",
+    "hard_cut_f1": 0.9090909090909091,
+    "gradual_interval_f1": 0.8888888888888888,
+    "candidate_f1": 0.9,
+    "previous_duration_seconds": 52.43333333333334,
+    "exact_duration_seconds": 52.433329,
+    "headline_metrics_changed": false,
+    "ai_reference_diagnostic_rescore": {
+      "command": ".venv/Scripts/python.exe -B -c \"from coframe_evaluation.coshot_phase03124.natural import compare; compare(Path('.tools/phase-03-1-gt-01-r1/natural-v023-final-rescore'))\"",
+      "algorithm_inference_rerun": false,
+      "old_event_match_rate": 0.9111111111111111,
+      "corrected_event_match_rate": 0.8888888888888888,
+      "result_sha256": "c943bc07255407bdb7ac382262863eb7e7f2a91916b0b67c7c73090c82577b8c",
+      "interpretation": "AI reference diagnostic only; not human accuracy"
+    }
+  },
+  "tests": {
+    "targeted_python": {
+      "command": ".venv/Scripts/python.exe -B -m pytest -q --basetemp .tools/phase-03-1-gt-01-r1/final-basetemp-r2 --junitxml docs/acceptance/evidence/phase-03-1-gt-01-r1/targeted-junit.xml tests/test_exact_matching.py tests/test_phase03124_scoring.py tests/test_gt_annotation.py tests/test_phase031_gt01_r1.py tests/test_endpoint_review.py tests/test_coshot_single_annotator.py tests/test_shot_dataset.py tests/test_viewer_race.py",
+      "environment": "ORDINARY_WINDOWS_LOOPBACK",
+      "tests": 63,
+      "passed": 63,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "junit_path": "docs/acceptance/evidence/phase-03-1-gt-01-r1/targeted-junit.xml",
+      "junit_sha256": "280dba324a66d2d661881ccb2111ed981074d2fb9c31f13af5e58090fc256def"
+    },
+    "viewer_node_state_machine": {
+      "command": "node tests/viewer_race.test.mjs",
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "viewer_chromium": {
+      "command": ".venv/Scripts/python.exe -B tests/viewer_chromium_e2e.py --output .tools/phase-03-1-gt-01-r1/viewer-chromium-e2e",
+      "status": "PASS",
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "browser": "Chromium 145.0.7632.6",
+      "playwright": "1.58.0",
+      "report_path": ".tools/phase-03-1-gt-01-r1/viewer-chromium-e2e/chromium-e2e.json",
+      "report_sha256": "179acfa993810c8982e269711eeac3a2179db38a3ff0c5bc1e5ed97b83deeec3"
+    },
+    "loopback_smoke": {
+      "status": "PASS",
+      "source_and_index_digests_returned": true,
+      "conflict_rejected": true,
+      "blind_test_read": false,
+      "result_path": ".tools/phase-03-1-gt-01-r1/tool-smoke.json",
+      "result_sha256": "f1ba39f93e6504f57ca83fca00db0a0e2ba6ba37815b7106fde1c22b1e9394fb"
+    },
+    "static": {
+      "ruff_check": "PASS",
+      "ruff_format_check": "PASS",
+      "mypy_modified_production_sources": 9,
+      "mypy_errors": 0,
+      "compileall": "PASS",
+      "defect_registry_json_parse": "PASS",
+      "defect_registry_total": 33,
+      "defect_registry_severity_summary_matches": true
+    }
+  },
+  "security_scan": {
+    "local_viewer_http": "PASS",
+    "host_dns_rebinding_rejection": "PASS",
+    "cross_origin_rejection": "PASS",
+    "request_length_and_size_limits": "PASS",
+    "unauthorized_asset_rejection": "PASS",
+    "malformed_semantic_record_rejection": "PASS",
+    "shutdown_resource_release": "PASS",
+    "python_dependency_advisory_scan": "HISTORICAL_OSV_EVIDENCE_RETAINED; CURRENT_REMOTE_SCAN_NOT_RERUN",
+    "android_dependency_graph": {
+      "status": "BLOCKED",
+      "attempted_command": ".\\android\\gradlew.bat :app:dependencies --configuration debugRuntimeClasspath --offline --no-daemon --console=plain",
+      "observed": "No output within the bounded execution window; process interrupted without a dependency graph."
+    },
+    "ffmpeg_binary_inventory": {
+      "status": "PASS",
+      "version": "9.1-essentials_build-www.gyan.dev",
+      "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+      "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+    },
+    "ffmpeg_cve_scan": {
+      "status": "BLOCKED",
+      "reason": "No approved FFmpeg/native CVE database scanner was available in this environment."
+    },
+    "overall_dependency_vulnerability_signoff": "NOT_RUN",
+    "public_network_opened": false
+  },
+  "blind_data_plan": {
+    "current_natural_real_source_groups": 5,
+    "minimum_natural_real_source_groups": 12,
+    "minimum_additional_independent_source_groups": 7,
+    "existing_blind_set_changed": false,
+    "blind_media_or_labels_read": false,
+    "blind_inference_run": false,
+    "planned_checks": [
+      "source legality and license review",
+      "shooting and participant authorization where applicable",
+      "SHA-256 and known-derived-family duplicate review",
+      "perceptual duplicate review without automatic originality claims",
+      "source_work and source_group isolation",
+      "train/validation leakage prevention",
+      "dataset/version/workpacket freeze",
+      "owner authorization before media, labels or inference"
+    ]
+  },
+  "artifact_sha256": {
+    ".tools/phase-03-1-gt-01-r1/GT-01-R1-source-test.patch": "9238e61729bc9a53ea951264e5529884ac53900364f6bbf52c52da7feffa5017",
+    "docs/acceptance/phase-03-1-gt-01-r1-report.md": "ab942bf8e47928f576d13bbda52947ddd7f49687c40e40b7882bb1e45b151dc4",
+    "docs/acceptance/phase-03-1-gt-01-annotation-guide.md": "d1edb102e9e9095c63c56513107e2a6d6c409b5de1bb41c17ccecde6f406ee83",
+    "docs/acceptance/phase-03-1-2-4-deferred-issues.json": "03639e15b9c7cf3bcd7bfc25f64573262372e8f0df6059d2a0cf7d3950c5cdb2",
+    "evaluation/src/coframe_evaluation/shot_dataset/gt_annotation.py": "4a60f5e8a36a954654a63b629d21a6d64710aefec6cb79796946f23af179a83a",
+    "evaluation/src/coframe_evaluation/shot_dataset/viewer.py": "69a8fa09419361cf7f9789f20c946592ec64c34a2ea93ce2c4dbc56fbc230006",
+    "evaluation/src/coframe_evaluation/shot_dataset/models.py": "422302e53551fe40649dee28bad3cae07f19b2681594e3f5d0fec4c8e0e76d4b",
+    "evaluation/src/coframe_evaluation/shot_dataset/two_pass.py": "604a319fd9cf9e3417551cacf2e7792f207dd8778a67e7c92d5c386e42879c30",
+    "evaluation/src/coframe_evaluation/shot_dataset/annotations.py": "aa206b88c1843deb13ec43e03e0ec1d16ab315c1e6f7283bd3502f8e9d504d3f",
+    "evaluation/src/coframe_evaluation/coshot_phase03124/scoring.py": "114acaf1b74e0e6a385994a4a26ed62fbfccf6e8bbcca2440951d07f6d02ddeb",
+    "evaluation/src/coframe_evaluation/coshot_phase03124/runner.py": "749a63d3fe2797990ddb9d19b054c18b51d08c5f140d2da9bc6dd1ab0afe9149",
+    "evaluation/src/coframe_evaluation/coshot_phase03124/ablation.py": "fd0310fd85b66203d12e975e641d94cca67e33358b896d5c026b0910fcb62351",
+    "evaluation/src/coframe_evaluation/coshot_phase03124/natural.py": "5c10f7fc52dde555aef4b76c9fcd17c83ef9f66578485a442284cfe16344129c",
+    "tests/test_phase031_gt01_r1.py": "cf43e770c8d196cae8cf3f32d5f2633be91cdd0bc7d0a0e398ce3b7c28a77b0f",
+    "tests/test_phase03124_scoring.py": "2142cf00975a35facd188077a05bbfadeed432159b09356d13d5ef71366db585",
+    "tests/test_gt_annotation.py": "e1e2bc1e42dffe47bcc7f675475aed9c10fb6e29dce84d151df388f3d31ee616",
+    "tests/test_coshot_single_annotator.py": "3d38ab4c9293e7f30fcec7620a3ac9c96387b932cfc9fddfba40b6a151041228",
+    "tests/test_shot_dataset.py": "1784e6197453efe67641b729bdbe7ab8dc09b700e673427c320e74ee5ab3bf93",
+    "tests/test_viewer_race.py": "bc507d014f7059dc0f75162c0bac241a63ab7b3c0a284cac769773a91d99dafb",
+    "tests/viewer_race.test.mjs": "75c64075fb3c911d2f5f2b00e42671c3f180e8700b39e5feaf4110b8cb5cade7"
+  },
+  "failed_attempts_preserved": [
+    {
+      "attempt": "initial sandbox viewer security run",
+      "result": "SKIPPED",
+      "cause": "WinError 10013 denied loopback socket connection",
+      "product_code_failure": false,
+      "successful_ordinary_windows_rerun": true
+    },
+    {
+      "attempt": "initial AI-reference diagnostic rescore",
+      "result": "FAIL",
+      "cause": "Harness treated a FrameIndexSummary as the record store",
+      "product_code_failure": false,
+      "successful_rerun": true
+    },
+    {
+      "attempt": "Android offline dependency graph",
+      "result": "BLOCKED",
+      "cause": "Gradle wrapper produced no bounded output and was interrupted",
+      "product_code_failure": false,
+      "successful_rerun": false
+    }
+  ],
+  "not_run": [
+    "real independent human annotation",
+    "real third-person arbitration",
+    "natural human precision, recall and F1",
+    "blind-test media or label access",
+    "blind-test inference or scoring",
+    "Android dependency vulnerability database scan",
+    "FFmpeg/native vulnerability database scan",
+    "30-minute performance rerun"
+  ]
+}

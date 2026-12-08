@@ -1,0 +1,115 @@
+{
+  "schema_version": "coframe.phase031-gt01-tool-failures/v1",
+  "policy": "Failed and retried tests are retained; no test was deleted or marked PASS without a rerun.",
+  "attempts": [
+    {
+      "id": "ANNOTATION-PYTEST-PARENT-MISSING",
+      "status": "ENVIRONMENT_SETUP_FAILURE",
+      "tests_collected_before_setup_error": 6,
+      "passed_before_setup_error": 4,
+      "errors": 2,
+      "cause": "The requested .tools/phase-03-1-gt-01 basetemp parent did not yet exist.",
+      "product_code_failure": false
+    },
+    {
+      "id": "ANNOTATION-PYTEST-FINAL",
+      "status": "PASS",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-junit.xml"
+    },
+    {
+      "id": "LOOPBACK-SMOKE-SANDBOX",
+      "status": "ENVIRONMENT_SOCKET_DENIED",
+      "error": "WinError 10013",
+      "cause": "The restricted sandbox denied loopback socket connection.",
+      "product_code_failure": false
+    },
+    {
+      "id": "LOOPBACK-SMOKE-ORDINARY-WINDOWS",
+      "status": "PASS",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/tool-smoke.json"
+    },
+    {
+      "id": "NODE-EXACT-JUMP-FIRST",
+      "status": "FAIL",
+      "failure": "The test FakeElement lacked valueAsNumber; no production code path was reached.",
+      "product_code_failure": false
+    },
+    {
+      "id": "NODE-EXACT-JUMP-FINAL",
+      "status": "PASS",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/viewer-state-machine.json"
+    },
+    {
+      "id": "ANNOTATION-REGRESSION-SANDBOX",
+      "status": "ENVIRONMENT_PIPE_FAILURE",
+      "tests": 75,
+      "passed": 74,
+      "failed": 1,
+      "cause": "Windows multiprocessing Manager named pipe unavailable before frame-index assertions.",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-junit-sandbox.xml",
+      "product_code_failure": false
+    },
+    {
+      "id": "ANNOTATION-REGRESSION-FINAL",
+      "status": "PASS",
+      "tests": 75,
+      "passed": 75,
+      "failed": 0,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-junit.xml"
+    },
+    {
+      "id": "EVAL-MATCHING-CORRECTED-RUNNER-1",
+      "status": "HARNESS_FAILURE",
+      "failure": "KeyError: duration_seconds during corrected aggregate",
+      "raw_evidence": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected"
+    },
+    {
+      "id": "EVAL-MATCHING-CORRECTED-RUNNER-2",
+      "status": "HARNESS_FAILURE",
+      "failure": "NameError: Fraction was not imported in the corrected runner",
+      "raw_evidence": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r1"
+    },
+    {
+      "id": "EVAL-MATCHING-CORRECTED-RUNNER-3",
+      "status": "HARNESS_FAILURE",
+      "failure": "TypeError: aggregate passed a mapping to a positional rates function",
+      "raw_evidence": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r2"
+    },
+    {
+      "id": "ANNOTATION-REGRESSION-FINAL-V2-SANDBOX",
+      "status": "ENVIRONMENT_FFMPEG_PATH_FAILURE",
+      "tests": 77,
+      "passed": 64,
+      "failed": 13,
+      "cause": "Restricted sandbox temp path made FFmpeg concat input resolution lose the fixture directory before frame-index assertions.",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-sandbox-junit.xml"
+    },
+    {
+      "id": "ANNOTATION-REGRESSION-FINAL-V2-ORDINARY-TEMP",
+      "status": "ENVIRONMENT_TEMP_PERMISSION",
+      "tests": 77,
+      "passed": 29,
+      "errors": 48,
+      "cause": "The first ordinary rerun inherited a sandbox-owned Windows pytest temp root that could not be scanned.",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-ordinary-error-junit.xml"
+    },
+    {
+      "id": "ANNOTATION-REGRESSION-FINAL-V2",
+      "status": "PASS",
+      "tests": 77,
+      "passed": 77,
+      "failed": 0,
+      "errors": 0,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-junit.xml"
+    },
+    {
+      "id": "MYSQL-FINAL-READONLY-SPOTCHECK",
+      "status": "BLOCKED_EXECUTION_ENVIRONMENT",
+      "failure": "WinError 10013 denied the loopback MySQL connection in this session.",
+      "database_mutation_attempted": false
+    }
+  ]
+}

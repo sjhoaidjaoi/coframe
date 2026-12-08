@@ -1,0 +1,17 @@
+{
+  "schema_version": "coframe.phase031-final-engineering/v1",
+  "algorithm_version": "coframe.coshot/v0.2.3",
+  "created_at": "2026-12-06",
+  "selected_during": "ENGINEERING_VALIDATION_ONLY",
+  "frozen_config": "evaluation/configs/coshot/phase03124-final.json",
+  "frozen_config_sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+  "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+  "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+  "source_sha256": "2249ff7b5d0b5188c08b2021761676ff493f88d1f099186ff0334e270b0a8fba",
+  "source_scope": "algorithms/src/coshot_explain_v023/*.py",
+  "historical_pre_perf_source_sha256": "8f599bbc9e32b639bee27e23cfbac1f7168b964642663f0d727dc5714a853510",
+  "decision_contract": "coframe.coshot-fusion-decision/v1",
+  "interval_contract": "coframe.coshot-shot-interval/v1",
+  "input_contract": "coframe.shot-frame-sample/v1",
+  "note": "Binds the post-PERF current source without rewriting the historical Phase 03.1.2.4 freeze."
+}

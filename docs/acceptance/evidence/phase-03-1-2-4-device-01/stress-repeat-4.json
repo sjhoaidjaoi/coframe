@@ -1,0 +1,114 @@
+{
+  "schema_version": "coframe.phase03124-device-stress/v1",
+  "asset_id": "perf03124-10min-720p30",
+  "repeat": 4,
+  "process_pid": 31152,
+  "baseline_after_gc": {
+    "working_set_bytes": 58220544,
+    "peak_working_set_bytes": 59641856,
+    "private_bytes": 815386624,
+    "peak_private_bytes": 817553408
+  },
+  "observations": [
+    {
+      "repetition": 1,
+      "before_gc": {
+        "working_set_bytes": 58220544,
+        "peak_working_set_bytes": 59641856,
+        "private_bytes": 815386624,
+        "peak_private_bytes": 817553408
+      },
+      "result": {
+        "processed_frames": 18000,
+        "expected_frames": 18000,
+        "decisions": 0,
+        "wall_seconds": 26.636479999986477,
+        "actual_cache_peak_frames": 42
+      },
+      "after_gc": {
+        "working_set_bytes": 65757184,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 821030912,
+        "peak_private_bytes": 838053888
+      },
+      "retained_working_set_delta_bytes": 7536640
+    },
+    {
+      "repetition": 2,
+      "before_gc": {
+        "working_set_bytes": 65757184,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 821030912,
+        "peak_private_bytes": 838053888
+      },
+      "result": {
+        "processed_frames": 18000,
+        "expected_frames": 18000,
+        "decisions": 0,
+        "wall_seconds": 26.722417999990284,
+        "actual_cache_peak_frames": 42
+      },
+      "after_gc": {
+        "working_set_bytes": 66691072,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 824352768,
+        "peak_private_bytes": 838053888
+      },
+      "retained_working_set_delta_bytes": 8470528
+    },
+    {
+      "repetition": 3,
+      "before_gc": {
+        "working_set_bytes": 66691072,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 824352768,
+        "peak_private_bytes": 838053888
+      },
+      "result": {
+        "processed_frames": 18000,
+        "expected_frames": 18000,
+        "decisions": 0,
+        "wall_seconds": 26.949450399988564,
+        "actual_cache_peak_frames": 42
+      },
+      "after_gc": {
+        "working_set_bytes": 66678784,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 822210560,
+        "peak_private_bytes": 838053888
+      },
+      "retained_working_set_delta_bytes": 8458240
+    },
+    {
+      "repetition": 4,
+      "before_gc": {
+        "working_set_bytes": 66678784,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 822210560,
+        "peak_private_bytes": 838053888
+      },
+      "result": {
+        "processed_frames": 18000,
+        "expected_frames": 18000,
+        "decisions": 0,
+        "wall_seconds": 26.886657499999274,
+        "actual_cache_peak_frames": 42
+      },
+      "after_gc": {
+        "working_set_bytes": 66736128,
+        "peak_working_set_bytes": 83587072,
+        "private_bytes": 823721984,
+        "peak_private_bytes": 838053888
+      },
+      "retained_working_set_delta_bytes": 8515584
+    }
+  ],
+  "final_after_gc": {
+    "working_set_bytes": 66736128,
+    "peak_working_set_bytes": 83587072,
+    "private_bytes": 823721984,
+    "peak_private_bytes": 838053888
+  },
+  "retained_working_set_delta_bytes": 8515584,
+  "measurement_boundary": "Process working set is sampled after explicit gc; allocator retention can remain resident and is not proof of a live object leak or proof of leak absence."
+}

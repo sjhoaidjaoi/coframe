@@ -228,7 +228,7 @@ foreach($c in $cases){
 ```json
 {
   "checked_at_utc": "2026-11-30T10:02:10.5761478Z",
-  "repo_root": "C:\\Users\\wangiii\\Desktop\\coframe",
+  "repo_root": "<LOCAL_PATH>",
   "required_files": 31,
   "markdown_files": 30,
   "requirement_ids": 118,

@@ -1,0 +1,54 @@
+{
+  "schema_version": "coframe.phase04-status/v1",
+  "date": "2026-12-07",
+  "PHASE_03_7_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_04_AUTHORIZATION": "APPROVED",
+  "PHASE_04_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_05_AUTHORIZATION": "APPROVED",
+  "algorithm_version": "coframe.coalign/v0.1.1",
+  "database_migration": "0008_phase040",
+  "worker_api_integration": "PASS_WITH_TESTED_SCOPE",
+  "controlled_scenarios": 4,
+  "controlled_errors_us": 0,
+  "actual_controlled_offset_us": 2000000,
+  "actual_worker_junit": ".tools/phase-04-align/phase04-mysql.junit.xml",
+  "entry_repair": "docs/acceptance/phase-04-entry-repair-r2.md",
+  "full_non_mysql": {
+    "tests": 630,
+    "passed": 629,
+    "skipped": 1,
+    "failed": 0,
+    "deselected_mysql": 39,
+    "junit": "docs/acceptance/evidence/phase-05/full-nonmysql.junit.xml"
+  },
+  "mysql_modules": {
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "isolation": "MODULE_CLEAN_SCHEMA",
+    "junit_directory": "docs/acceptance/evidence/phase-05/mysql-modules"
+  },
+  "natural_multidevice_accuracy": "UNVERIFIED",
+  "defect_register": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issues": 95,
+    "status_summary": {
+      "CLOSED": 53,
+      "DEFERRED_NOT_CLOSED": 25,
+      "COVERED_BY_OTHER_EVIDENCE": 1,
+      "RESOLVED_SCOPE_DETAIL": 1,
+      "OPEN": 13,
+      "NOT_RUN": 1,
+      "OPEN_PLANNED": 1
+    },
+    "severity_summary": {
+      "P1": 42,
+      "P2": 45,
+      "P3": 8,
+      "P0": 0
+    }
+  },
+  "report": "docs/acceptance/phase-04-report.md",
+  "next_gate": "docs/acceptance/phase-05-next-stage-gate.md"
+}

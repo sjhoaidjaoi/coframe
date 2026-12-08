@@ -1,0 +1,105 @@
+{
+  "schema_version": "coframe.phase035-status/v1",
+  "date": "2026-12-07",
+  "timezone": "Asia/Shanghai",
+  "PHASE_03_4_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_5_AUTHORIZATION": "APPROVED",
+  "PHASE_03_5_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_6_AUTHORIZATION": "APPROVED",
+  "PHASE_03_6_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_03_7_AUTHORIZATION": "NOT_GRANTED",
+  "authorization": {
+    "phase_03_4_r4_reviewed_by_owner": true,
+    "basis": "Owner written conditional authorization for Phase 03.6 after the necessary CoSense entry repair",
+    "phase_03_6_entry_repair": "ASR structured output, bounded process resources, scrubbed child environment, and service-owned authorization were implemented and tested",
+    "entry_repair_verification": ".tools/phase-03-4-coaudio/entry-v011-recheck-verification.json",
+    "record": "docs/acceptance/phase-03-5-next-stage-gate.md"
+  },
+  "coaudio_entry": {
+    "version": "coframe.coaudio/v0.1.1",
+    "state": "PASS_WITH_APPROVED_SCOPE",
+    "natural_authorized_sources": 17,
+    "natural_trusted_fingerprint_sources": 9,
+    "controlled_files": 17,
+    "original_controlled_expectations_passed": 14,
+    "original_controlled_expectations_total": 15,
+    "explicit_ambiguity": "0.3% speed change. Main and secondary independent support 22 and 20; no reliable offset.",
+    "r4_sha256": "b17027cd5245e6cbe3d51b8edcd6b3c02ee52e8b5fd61a671502c0523feda654"
+  },
+  "cosense": {
+    "version": "coframe.cosense/v0.1",
+    "sources": 17,
+    "frames_streamed": 38059,
+    "visual_features": 540,
+    "features_with_orb": 536,
+    "shot_evidence_rows": 453,
+    "no_keyframe_rows_preserved": 4,
+    "controlled_gallery_pairs": 700,
+    "controlled_retrieval": {
+      "precision": 1.0,
+      "recall": 0.8571428571428571,
+      "recall_at_1": 0.9714285714285714,
+      "recall_at_3": 1.0,
+      "map": 0.9857142857142858
+    },
+    "static_stereo_pairs": 4,
+    "static_stereo_expected_relations": 4,
+    "visual_model": {
+      "model": "MobileNetV2 ONNX opset 12",
+      "frames": 52,
+      "outcomes_available": 104,
+      "embedding_dimensions": 1000,
+      "score_type": "MODEL_LOGIT",
+      "evidence": ".tools/phase-03-5-cosense/engineering-final/vision-model.json"
+    },
+    "asr": {
+      "model": "Whisper tiny multilingual q5_1, local whisper.cpp v1.9.5 tag build",
+      "real_mandarin_reference_count": 6,
+      "reference_characters": 108,
+      "cer": 0.3888888888888889,
+      "substitutions": 40,
+      "deletions": 1,
+      "insertions": 1,
+      "missing_text": 0,
+      "silence_false_transcripts": 0,
+      "silence_controls": 1,
+      "timestamp_accuracy": "NOT_EVALUATED_NO_TRUSTED_REFERENCE_TIMESTAMPS",
+      "evidence": ".tools/phase-03-5-cosense/asr-final/asr-metrics.json"
+    }
+  },
+  "checks": {
+    "ruff": "PASS_MODIFIED_PYTHON_SCOPE",
+    "ruff_format": "PASS_MODIFIED_PYTHON_SCOPE",
+    "mypy": "PASS_SHARED_TIME_AND_AFFECTED_ALGORITHM_AND_EVALUATION_PACKAGES",
+    "targeted_junit": {
+      "passed": 97,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "path": ".tools/phase-03-5-cosense/phase035-targeted-r2.junit.xml"
+    },
+    "full_repository": {
+      "collected": 601,
+      "status": "INCOMPLETE",
+      "detail": "The attempt produced no test progress or JUnit before interruption. One unrelated module was skipped during verified collection because scenedetect is unavailable."
+    },
+    "independent_evidence_check": ".tools/phase-03-5-cosense/verification.json",
+    "blind_test_accessed": false,
+    "external_media_upload": false
+  },
+  "archive": {
+    "zip": ".tools/phase-03-5-cosense/phase-03-5-cosense-public-r2.zip",
+    "sidecar": ".tools/phase-03-5-cosense/phase-03-5-cosense-public-r2.zip.sha256",
+    "release_record": "docs/acceptance/phase-03-5-archive-release.json"
+  },
+  "unverified": [
+    "Natural multi-device visual and event semantics accuracy",
+    "Natural multidevice audio accuracy",
+    "Held-out Mandarin and code-switched ASR, and independent speech timing ground truth",
+    "Physical low-resource performance and FFmpeg distribution audit",
+    "Production role permissions and full Phase 08 collaboration authorization",
+    "Phase 03.6 owner acceptance"
+  ],
+  "next_gate": "docs/acceptance/phase-03-6-next-stage-gate.md",
+  "registry": "docs/acceptance/phase-03-1-2-4-deferred-issues.json"
+}

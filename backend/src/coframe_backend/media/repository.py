@@ -215,6 +215,7 @@ class MediaRepository:
         source_size_bytes: int | None,
         authorization_reference: str,
         retention_policy: str,
+        run_id: UUID | None = None,
     ) -> MediaImportRun:
         run = MediaImportRun(
             scope_id=scope_id,
@@ -227,6 +228,8 @@ class MediaRepository:
             retention_policy=retention_policy,
             timings_json={},
         )
+        if run_id is not None:
+            run.id = run_id
         self.session.add(run)
         self.session.flush()
         return run

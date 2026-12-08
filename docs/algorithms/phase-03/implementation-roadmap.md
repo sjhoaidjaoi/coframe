@@ -1,6 +1,8 @@
 # Phase 03 子阶段实施与验收
 
-Phase 03.0 已通过 [负责人正式验收](../../acceptance/phase-03-0-report.md)。Phase 03.1 等待负责人单独授权。此后各子阶段的前置验收与授权分别确认。以下数值是试验前预算或门限建议，正式冻结见 [评测计划](evaluation-plan.md)。
+Phase 03.0 已通过 [负责人正式验收](../../acceptance/phase-03-0-report.md)。负责人随后单独授权 Phase 03.1，当前仅完成 03.1.0 数据准备、许可、人工标注规范和评测冻结，状态为 `PARTIAL`；[03.1.0 报告](../../acceptance/phase-03-1-0-report.md)等待负责人审查。Phase 03.1.1 及后续子阶段仍须分别确认前置验收与授权。以下数值是试验前预算或门限建议，正式冻结见 [评测计划](evaluation-plan.md)。
+
+> **2026-12-06 当前状态：** Phase 03.3 入场修复已通过，CoQuality 发布 `v0.1.1`，状态更新为 `PASS_WITH_APPROVED_SCOPE`。负责人条件授权后，Phase 03.4 CoAudio `v0.1` 已完成纯局部特征、精确 PCM 运行段、指纹、匹配、真实授权音频普查和受控鲁棒性实验，当前为 `OWNER_REVIEW_REQUIRED`；Phase 03.5 未授权。见 [Phase 03.3 入场修复报告](../../acceptance/phase-03-3-entry-repair-report.md)、[Phase 03.4 报告](../../acceptance/phase-03-4-report.md)与 [Phase 03.5 门禁](../../acceptance/phase-03-5-next-stage-gate.md)。
 
 ## 03.1 自适应镜头边界检测
 
@@ -47,6 +49,10 @@ Phase 03.0 已通过 [负责人正式验收](../../acceptance/phase-03-0-report.
 | 关闭及负责人 | 精确映射、无轨不产指纹、音频隐私检查通过。负责人审阅重叠、静音与周期噪声例和相应对象状态 |
 
 ## 03.5 视觉与语义特征、本地 ASR
+
+CoAudio v0.1.1 通过入场复验。CoSense v0.1 工程交付状态为
+`OWNER_REVIEW_REQUIRED`，Phase 03.6 授权为 `NOT_GRANTED`。
+ [CoSense 报告](../../acceptance/phase-03-5-report.md)
 
 | 项 | 候选实施 |
 | --- | --- |

@@ -1,0 +1,71 @@
+schema_version: coframe.shot-evaluation-config/v1
+config_version: shot-eval-v1.0.0
+frozen_at_utc: 2026-12-03T00:00:00Z
+dataset_version: phase-03-1-0-20261203
+status: FROZEN_BEFORE_ALGORITHM_IMPLEMENTATION
+
+hard_cut:
+  main_tolerance_ms: 100
+  sensitivity_tolerances_ms: [50, 250]
+  matching: one_to_one
+  tie_break: maximum_matches_then_minimum_total_absolute_error
+  metrics:
+    - precision
+    - recall
+    - f1
+    - boundary_recall
+    - boundary_precision
+    - mean_boundary_error_ms
+    - median_boundary_error_ms
+    - p95_boundary_error_ms
+
+gradual:
+  main_iou_threshold: 0.5
+  sensitivity_iou_thresholds: [0.25, 0.75]
+  matching: one_to_one
+  tie_break: maximum_matches_then_maximum_total_iou
+  metrics:
+    - interval_precision
+    - interval_recall
+    - interval_f1
+    - mean_interval_iou
+    - gradual_type_accuracy
+
+negative_windows:
+  metrics:
+    - false_positives_per_minute
+    - flash_false_positive_rate
+    - fast_motion_false_positive_rate
+    - camera_shake_false_positive_rate
+    - continuous_shot_false_positive_rate
+  categories:
+    - FLASH_NEGATIVE
+    - MOTION_NEGATIVE
+    - OCCLUSION_NEGATIVE
+    - EXPOSURE_NEGATIVE
+    - CONTINUOUS
+
+performance:
+  metrics:
+    - processing_time_seconds
+    - processing_fps
+    - real_time_factor
+    - cpu_utilization_percent
+    - peak_working_set_bytes
+    - long_video_resource_consumption
+  cold_runs_minimum: 3
+  warm_runs_minimum: 3
+  aggregation: [median, p95]
+
+statistics:
+  bootstrap_iterations: 1000
+  bootstrap_seed: 20261203
+  resampling_unit: source_group
+  report_micro_and_macro: true
+  empty_positive_set: NOT_APPLICABLE
+
+reporting:
+  separate_hard_gradual_and_negative_results: true
+  blind_test_requires_frozen_labels: true
+  blind_test_tuning_forbidden: true
+  synthetic_results_reported_separately: true

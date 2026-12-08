@@ -28,7 +28,7 @@
 
 | 运行依赖 | 兼容性证据及选择 | 本轮安装或实测 |
 | --- | --- | --- |
-| NumPy、SciPy | NumPy 与 SciPy 均发布 CPython 3.12 Windows x64 wheel，BSD-3-Clause 及具体 wheel 第三方通知需复核。NUMPY FFT 先行，SciPy 用在确有 STFT 或稳健信号 API 需求时；审查 ABI、BLAS 线程和 NumPy 版本区间 | 未安装。实验使用 Python 标准库和锁定 FFmpeg，无 ndarray 或 SciPy 实跑 |
+| NumPy、SciPy | NumPy 与 SciPy 均发布 CPython 3.12 Windows x64 wheel，BSD-3-Clause 及具体 wheel 第三方通知需复核。CoAudio 固定使用 NumPy FFT、Hann 窗和局部数组中位数；未使用 SciPy，避免额外运行时依赖 | NumPy `2.5.5` 已进入直接依赖与锁文件并实际运行；SciPy 未安装、未使用 |
 | OpenCV headless | 发行方有 Windows x64 abi3 wheel，Apache 2.0 代码与 wheel 内第三方许可分别核对。选择经过审查的兼容发行，不与其他 cv2 wheel 同时安装，解码仍走锁定 FFmpeg | 未安装，ORB/光流未实跑 |
 | ONNX Runtime CPU | 官方有 CPU 包，PyPI 示例 1.23.2 含 cp312 win_amd64。安装说明明确 Windows C++ 运行库条件；MIT 及运行包第三方许可需复核，实测算子与 Windows 环境 | 未安装。提供者、算子、量化、CPU 内存均未实测 |
 

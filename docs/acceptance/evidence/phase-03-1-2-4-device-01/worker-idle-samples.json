@@ -1,0 +1,141 @@
+{
+  "schema_version": "coframe.phase03124-device-worker-idle/v1",
+  "status": "PASS",
+  "database": {
+    "name": "coframe_test",
+    "environment": "test",
+    "real_mysql": true,
+    "schema_modified": false,
+    "tasks_submitted": 0
+  },
+  "worker_id": "device01-idle-01a24967-58cc-7dfa-8c44-53ad010bd137",
+  "cycles": 13,
+  "interval_seconds": 5.0,
+  "wall_seconds": 60.14138839999214,
+  "baseline": {
+    "working_set_bytes": 70328320,
+    "peak_working_set_bytes": 70328320,
+    "private_bytes": 51630080
+  },
+  "samples": [
+    {
+      "cycle": 1,
+      "elapsed_seconds": 0.06392679997952655,
+      "python_cpu_seconds": 0.046875,
+      "working_set_bytes": 76382208,
+      "peak_working_set_bytes": 76382208,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 2,
+      "elapsed_seconds": 5.0695747999998275,
+      "python_cpu_seconds": 0.046875,
+      "working_set_bytes": 76394496,
+      "peak_working_set_bytes": 76394496,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 3,
+      "elapsed_seconds": 10.075778099999297,
+      "python_cpu_seconds": 0.046875,
+      "working_set_bytes": 76398592,
+      "peak_working_set_bytes": 76398592,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 4,
+      "elapsed_seconds": 15.081349099986255,
+      "python_cpu_seconds": 0.046875,
+      "working_set_bytes": 76410880,
+      "peak_working_set_bytes": 76410880,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 5,
+      "elapsed_seconds": 20.088199299992993,
+      "python_cpu_seconds": 0.0625,
+      "working_set_bytes": 76419072,
+      "peak_working_set_bytes": 76419072,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 6,
+      "elapsed_seconds": 25.094469599978765,
+      "python_cpu_seconds": 0.0625,
+      "working_set_bytes": 76419072,
+      "peak_working_set_bytes": 76419072,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 7,
+      "elapsed_seconds": 30.100967299978947,
+      "python_cpu_seconds": 0.078125,
+      "working_set_bytes": 76419072,
+      "peak_working_set_bytes": 76419072,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 8,
+      "elapsed_seconds": 35.106245499977376,
+      "python_cpu_seconds": 0.078125,
+      "working_set_bytes": 76423168,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 9,
+      "elapsed_seconds": 40.114392699993914,
+      "python_cpu_seconds": 0.078125,
+      "working_set_bytes": 76423168,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 10,
+      "elapsed_seconds": 45.11979860000429,
+      "python_cpu_seconds": 0.09375,
+      "working_set_bytes": 76423168,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 11,
+      "elapsed_seconds": 50.1258181000012,
+      "python_cpu_seconds": 0.09375,
+      "working_set_bytes": 76423168,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 12,
+      "elapsed_seconds": 55.132283799990546,
+      "python_cpu_seconds": 0.09375,
+      "working_set_bytes": 76423168,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54165504
+    },
+    {
+      "cycle": 13,
+      "elapsed_seconds": 60.13992739998503,
+      "python_cpu_seconds": 0.109375,
+      "working_set_bytes": 76361728,
+      "peak_working_set_bytes": 76423168,
+      "private_bytes": 54054912
+    }
+  ],
+  "final": {
+    "cycle": 13,
+    "elapsed_seconds": 60.13992739998503,
+    "python_cpu_seconds": 0.109375,
+    "working_set_bytes": 76361728,
+    "peak_working_set_bytes": 76423168,
+    "private_bytes": 54054912
+  },
+  "retained_working_set_delta_bytes": 6033408,
+  "heartbeat": {
+    "status": "IDLE",
+    "app_version": "0.1.0",
+    "row_version": 12,
+    "persisted": true
+  }
+}

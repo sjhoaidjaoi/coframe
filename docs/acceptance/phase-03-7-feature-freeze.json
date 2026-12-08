@@ -1,0 +1,145 @@
+{
+  "schema_version": "coframe.phase03-algorithm-feature-freeze/v1",
+  "status": "OWNER_REVIEW_REQUIRED",
+  "phase_03_7_authorization": "APPROVED",
+  "phase_04_authorization": "NOT_GRANTED",
+  "algorithm_sources": {
+    "CoShot": [
+      {
+        "path": "algorithms/src/coshot",
+        "files": 3,
+        "sha256": "13c0606d4322ad0e3adc632d7929eb96eb20375f4dd98292ba8d051ef077cf6e"
+      },
+      {
+        "path": "algorithms/src/coshot_explain_v023",
+        "files": 6,
+        "sha256": "d526d3fd9ad3b87ec4becb47d02098f58e29a1257bd93cf618ba82afe26291a6"
+      }
+    ],
+    "CoKey": [
+      {
+        "path": "algorithms/src/cokey",
+        "files": 4,
+        "sha256": "e555e1c174c58f88bbdc5883b22295c6406c16e794036ccbe4b9691229baea48"
+      }
+    ],
+    "CoQuality": [
+      {
+        "path": "algorithms/src/coquality",
+        "files": 5,
+        "sha256": "3c59bce4b9743f3be657b031995bd7d4fbf6d6e6510c6db7cb6967c9ad3e048f"
+      }
+    ],
+    "CoAudio": [
+      {
+        "path": "algorithms/src/coaudio",
+        "files": 7,
+        "sha256": "8889fe2691607c12dc5da56aa84b18b637e1a61d6cd60a74ea56ebdfab1b4b54"
+      }
+    ],
+    "CoSense": [
+      {
+        "path": "algorithms/src/cosense",
+        "files": 4,
+        "sha256": "65437f34d2cd87421bc15f5d2428dba16266651670f702f65992435fb8ca45ba"
+      },
+      {
+        "path": "evaluation/src/coframe_evaluation/cosense/models.py",
+        "files": 1,
+        "sha256": "4bac2ebc54e2f55d73a5b5434b7f9f2e4e63dde23329e6047358fcc852fd6c17"
+      }
+    ]
+  },
+  "algorithm_versions": {
+    "COSHOT": "coframe.coshot/v0.2.3",
+    "COKEY": "coframe.cokey/v0.1.1",
+    "COQUALITY": "coframe.coquality/v0.1.1",
+    "COAUDIO": "coframe.coaudio/v0.1.1",
+    "COSENSE_VISUAL": "coframe.cosense/v0.1",
+    "COSENSE_SEMANTIC": "coframe.cosense/v0.1",
+    "COSENSE_ASR": "coframe.cosense/v0.1"
+  },
+  "algorithm_configs": {
+    "coshot": {
+      "path": "evaluation/configs/coshot/phase03124-final.json",
+      "sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc"
+    },
+    "coquality": {
+      "path": "evaluation/configs/coquality/frozen-v0.1.1.json",
+      "sha256": "e0b2da07501395da925038531f4591ce83a46d71d97fa50cc991dbeb72ac134f"
+    },
+    "cosense": {
+      "path": "evaluation/configs/cosense/frozen.json",
+      "sha256": "d57371c65e232a3b3f340e926f329c9751c78e33ca13059cd0bd9c0bd4eec84f"
+    },
+    "ffmpeg_lock": {
+      "path": "infra/toolchains/ffmpeg.lock.json",
+      "sha256": "acec48cda1d059be174585492b1e019d22e7a76c51bb0db951091c0db88e1331"
+    }
+  },
+  "models": {
+    "mobilenet_sha256": "c0c3f76d93fa3fd6580652a45618618a220fced18babf65774ed169de0432ad5",
+    "imagenet_labels_sha256": "1f386e0d1cb6e28b9c2dac651c3dea6801e98ad1b41a14ce6bb1a093d72069f5",
+    "whisper_weights_sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+    "whisper_windows_source_tag": "v1.9.5",
+    "whisper_windows_source_sha256": "7a7a73071939f16bc028ad2f713f16f26e37afb6cc155d0f19e3d65705d2b1d9",
+    "whisper_windows_files": {
+      "whisper-cli.exe": "57642913fd379b1209cf9b7896a15ba8864c6c108dc03c2a826a29e7a795ea2b"
+    }
+  },
+  "database": {
+    "engine": "MySQL 8.0.46",
+    "migration": "0007_phase037",
+    "feature_cache_history": "NON_UNIQUE_WITH_TRANSACTIONAL_COALESCE",
+    "logical_artifact_references": true
+  },
+  "contracts": {
+    "analysis_run": "coframe.analysis-run/v1",
+    "run_detail": "coframe.analysis-run-detail/v2",
+    "feature_bundle": "coframe.feature-bundle/v1",
+    "cache_identity": "coframe.analysis-cache-key/v1",
+    "time_contract": "coframe.time/source-pts-half-open/v1",
+    "feature_schemas": {
+      "COSHOT": "coframe.coshot-evidence/v1",
+      "COKEY": "coframe.cokey-result/v1",
+      "COQUALITY": "coframe.coquality-result/v1",
+      "COAUDIO": "coframe.audio-feature/v2",
+      "COSENSE_VISUAL": "coframe.visual-feature/v1",
+      "COSENSE_SEMANTIC": "coframe.semantic-feature/v1",
+      "COSENSE_ASR": "coframe.semantic-feature/v1"
+    }
+  },
+  "downstream_uses": {
+    "precise_time_matching": [
+      "COSHOT",
+      "COAUDIO"
+    ],
+    "local_visual_matching": [
+      "COKEY",
+      "COSENSE_VISUAL"
+    ],
+    "coarse_scene_retrieval": [
+      "COSENSE_SEMANTIC"
+    ],
+    "quality_aware_evidence": [
+      "COQUALITY",
+      "COKEY"
+    ],
+    "semantic_event_clues": [
+      "COSENSE_SEMANTIC",
+      "COSENSE_ASR"
+    ]
+  },
+  "known_failure_conditions": [
+    "No trusted object access when scope, asset, feature version, grant, publication, size, SHA-256 or schema verification fails.",
+    "No exact-time claim for EVENT_ONLY or UNKNOWN relations; Phase 03.7 does not implement CoAlign.",
+    "Scene semantics are event clues only and never same-event proof.",
+    "ASR partial/unavailable results remain explicit; Chinese CER and independent timestamp truth are not complete.",
+    "Natural multi-device same-event accuracy and physical low-end/long-duration certification remain deferred."
+  ],
+  "artificial_limits": [
+    "Not a Phase 04 synchronization implementation.",
+    "Not a formal blind or human-ground-truth accuracy result.",
+    "Not final public-release licensing or security certification."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "coframe.phase05-status/v1",
+  "date": "2026-12-07",
+  "PHASE_04_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_05_AUTHORIZATION": "APPROVED",
+  "PHASE_05_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_06_AUTHORIZATION": "APPROVED",
+  "algorithm_version": "coframe.eventgraph/v0.1.1",
+  "result_schema_version": "coframe.eventgraph-result/v2",
+  "entry_repair": "docs/acceptance/phase-05-entry-repair-r1.md",
+  "coalign_patch_version": "coframe.coalign/v0.1.1",
+  "database_migration": "0009_phase050",
+  "worker_mysql_api": "PASS_WITH_TESTED_SCOPE",
+  "controlled_cases": 14,
+  "controlled_results": "docs/acceptance/evidence/phase-05/controlled-results.json",
+  "natural_independent_multidevice_event_gt": "NOT_AVAILABLE",
+  "human_event_ground_truth": "NOT_AVAILABLE",
+  "visualization": "LOCAL_ACTUAL_KEYFRAMES_ONLY_NOT_IN_PUBLIC_ARCHIVE",
+  "full_nonmysql": {
+    "tests": 655,
+    "passed": 654,
+    "skipped": 1,
+    "failed": 0
+  },
+  "mysql_modules": {
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "isolation": "MODULE_CLEAN_SCHEMA"
+  },
+  "defect_register": {
+    "issues": 109,
+    "closed": 61,
+    "open_all_nonclosed": 48,
+    "p0": 0
+  },
+  "next_gate": "docs/acceptance/phase-07-next-stage-gate.md"
+}

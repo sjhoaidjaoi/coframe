@@ -18,6 +18,12 @@ from coframe_contracts.edit import (
     RenderValidation,
     SourceTimeRange,
 )
+from coframe_contracts.eventgraph import (
+    EventGraphConstraintInput,
+    EventGraphInput,
+    EventGraphRunDetail,
+    EventGraphRunStatus,
+)
 from coframe_contracts.media import (
     AudioStreamProbe,
     CadenceSummary,
@@ -32,6 +38,11 @@ from coframe_contracts.media import (
     PacketTimingSummary,
     StreamDecodeResult,
     VideoStreamProbe,
+)
+from coframe_contracts.storyopt import (
+    StoryOptRunDetail,
+    StoryOptRunStatus,
+    StoryOptTaskInput,
 )
 from coframe_contracts.time import (
     INT64_MAX,
@@ -60,6 +71,10 @@ __all__ = [
     "DerivativeRecord",
     "EditPlan",
     "EditPlanValidation",
+    "EventGraphConstraintInput",
+    "EventGraphInput",
+    "EventGraphRunDetail",
+    "EventGraphRunStatus",
     "MediaAssetDetail",
     "MediaAssetSummary",
     "MediaFileProbe",
@@ -75,6 +90,9 @@ __all__ = [
     "RenderResult",
     "RenderValidation",
     "SourceTimeRange",
+    "StoryOptRunDetail",
+    "StoryOptRunStatus",
+    "StoryOptTaskInput",
     "StreamDecodeResult",
     "ThumbnailResult",
     "TimeBase",

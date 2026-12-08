@@ -1,0 +1,283 @@
+{
+  "schema_version": "coframe.phase05-archive-release/v1",
+  "archive": ".tools/phase-05-eventgraph/Phase-05-EventGraph-review.zip",
+  "sha256": "5c4617010eaf07d7e60f2f09f98f9290f09ab6e143414036a0751d34d17b59da",
+  "members": 66,
+  "status": "OWNER_REVIEW_REQUIRED",
+  "phase06_authorization": "NOT_GRANTED",
+  "manifest": {
+    "AGENTS.md": {
+      "bytes": 21008,
+      "sha256": "94194f13c8db38f07cd927cf642f203b2e536f12b554f8e4f2f1ba02a24a28ad"
+    },
+    "pyproject.toml": {
+      "bytes": 3078,
+      "sha256": "67b7df51d4da0cfac3c0d93344db0a284df342c0f1d8d5736dd245fb8218f676"
+    },
+    "algorithms/src/coalign/__init__.py": {
+      "bytes": 623,
+      "sha256": "83eb150f28aaac3a5255f2809054df73acff75fa8d7233e7cf940859890af1ea"
+    },
+    "algorithms/src/coalign/contracts.py": {
+      "bytes": 7828,
+      "sha256": "47df2aec0e07af82f3895af639ae79910a98b74118471964bd051bb97af67892"
+    },
+    "algorithms/src/coalign/core.py": {
+      "bytes": 4469,
+      "sha256": "cd088b9c6d19ba674ad8a0840dd8c6f30e6b424ba0b4696f12babc50ebd89341"
+    },
+    "algorithms/src/coalign/graph.py": {
+      "bytes": 35824,
+      "sha256": "eb163a9ab294948919551ad6c0d310b0e0f90ceb20f82398a63f0347f2662f93"
+    },
+    "algorithms/src/coalign/matching.py": {
+      "bytes": 17219,
+      "sha256": "03114a7450c27ec3757a886bfd473d003c1babac36b6546ee44bedc407ee797c"
+    },
+    "algorithms/src/eventgraph/__init__.py": {
+      "bytes": 626,
+      "sha256": "70d0c3a0df2e750501b404be584d6eaaf6757a8c9c84b6bbff7fb6b1d67dbf22"
+    },
+    "algorithms/src/eventgraph/README.md": {
+      "bytes": 656,
+      "sha256": "0be15fe5426f88c712abac41d76bf3b37c99d5dd437d0e29813690fcc859acaa"
+    },
+    "algorithms/src/eventgraph/baselines.py": {
+      "bytes": 7007,
+      "sha256": "0a24ee2bc95ace967d4703149f312332484839c9e9e8cd654f5f45ff68ff6a07"
+    },
+    "algorithms/src/eventgraph/contracts.py": {
+      "bytes": 12682,
+      "sha256": "992d621abb5c816925f6b2ca8839c40139a92a48824753e75c7e5f0d1a8a9bbd"
+    },
+    "algorithms/src/eventgraph/core.py": {
+      "bytes": 66149,
+      "sha256": "f5daeabfcb81c46cd5b969d74138a870bcc6b4c8ebf153d8c07a3a4ef438a4d8"
+    },
+    "backend/migrations/versions/0006_phase036_analysis_features.py": {
+      "bytes": 26208,
+      "sha256": "4decf34738319c1b02078cd849049b0aa1da002aa4afa4aad368071d593d3b14"
+    },
+    "backend/migrations/versions/0008_phase040_artifact_auth_repair.py": {
+      "bytes": 10837,
+      "sha256": "e58de3b72b6c3a26c30266639900595b1c2e4efe2b6bfc980a0a4a9e63ff206f"
+    },
+    "backend/migrations/versions/0009_phase050_eventgraph.py": {
+      "bytes": 9567,
+      "sha256": "fd3716dd166665905c1aa8ad082172c39f52da66de32b55679bbf6cefe52f575"
+    },
+    "backend/src/coframe_backend/alignment/pipeline.py": {
+      "bytes": 13879,
+      "sha256": "0c90c653cb89bd61fd91c415649c0b1ed25003be536344ef49713da7395a9a43"
+    },
+    "backend/src/coframe_backend/alignment/service.py": {
+      "bytes": 5745,
+      "sha256": "63d2a84285d4e3d9a8ee0a20323ce4c5ce74b0e58ce7c1f94462b76ba5f6ab8a"
+    },
+    "backend/src/coframe_backend/analysis/grants.py": {
+      "bytes": 19018,
+      "sha256": "2d1beffa05bb1c2f93859f1028c181708bc8a58a36b8126a73918a96caab1c32"
+    },
+    "backend/src/coframe_backend/config.py": {
+      "bytes": 7490,
+      "sha256": "2d5ba8ea66e545c9ecc5440a80e0b62cda714084e704e8f8fd6d7a502e7ae51b"
+    },
+    "backend/src/coframe_backend/db/eventgraph_models.py": {
+      "bytes": 8153,
+      "sha256": "8b3b15717db74252241a9ff0f530b5066ad6603dd73512f213fd98636a4458b2"
+    },
+    "backend/src/coframe_backend/db/models.py": {
+      "bytes": 51181,
+      "sha256": "751e4cb65899acf3cff13aaf1e7c45ee506794e64f128be633fa2d896d7d819c"
+    },
+    "backend/src/coframe_backend/eventgraph/__init__.py": {
+      "bytes": 154,
+      "sha256": "0d6037f422ef42545ee9aa3a8b4799ff7c4ab31fda1e4a13dab3e41fc2c8ec53"
+    },
+    "backend/src/coframe_backend/eventgraph/api.py": {
+      "bytes": 5476,
+      "sha256": "7e26466a2b6a97b3b6200d53a8d62ea6786f35951e482c680228a31b68aaa0cd"
+    },
+    "backend/src/coframe_backend/eventgraph/pipeline.py": {
+      "bytes": 25131,
+      "sha256": "c3a86fc12b618f7a8cc69d8986eae087ffb87d303ba85ab4bf311325f3b1e45a"
+    },
+    "backend/src/coframe_backend/eventgraph/repository.py": {
+      "bytes": 15947,
+      "sha256": "2df02eacde3a055e3b4d42eda4628bac2ddb3f1fba9e62f9b194d080e19797c9"
+    },
+    "backend/src/coframe_backend/eventgraph/service.py": {
+      "bytes": 6973,
+      "sha256": "86fda3fdd28d69df48d4c33b9e4ecbaf88d81ed5d5719ce52e937968ae41fc0a"
+    },
+    "backend/src/coframe_backend/main.py": {
+      "bytes": 4485,
+      "sha256": "a901dafdf98f0ef1c38506a39eb936fc9f5d1de8eaf9c919e6d9a645ab57b439"
+    },
+    "backend/src/coframe_backend/media/task_service.py": {
+      "bytes": 21890,
+      "sha256": "31aa27b4f321224cf4e21f3bef2b9a5ef0823692c99b717b842b7fd7a1067203"
+    },
+    "backend/tests/test_eventgraph_contracts.py": {
+      "bytes": 1326,
+      "sha256": "2888c58cc08e8cdb7b900a75b45121945aca9a37489f7ab6b5b774239f4d6b35"
+    },
+    "backend/tests/test_phase050_mysql.py": {
+      "bytes": 12550,
+      "sha256": "8e302d857c34145144492a80a408bb18886141e27f683502d8c2280ed0b06cf0"
+    },
+    "contracts/src/coframe_contracts/__init__.py": {
+      "bytes": 2141,
+      "sha256": "c9807e68f9aa3626b05cba6e4fbc04a0def9b98489fa70bc7ed76f1d8f9dae4b"
+    },
+    "contracts/src/coframe_contracts/eventgraph.py": {
+      "bytes": 2442,
+      "sha256": "66f5217d3adeb32396047ca77dce378aa60bb8f12e40905785fa362da7acdc7b"
+    },
+    "contracts/src/coframe_contracts/task.py": {
+      "bytes": 5900,
+      "sha256": "5ae56ee60a096bf6d798ca4802bdc8e36c1b978f5cfea433cf5a56c209e51f06"
+    },
+    "docs/03-requirements.md": {
+      "bytes": 23354,
+      "sha256": "11788fbdab3e2346ddcadc995eab4b8fc6d1907051f1c7b1f8fbb8e1ef75b51c"
+    },
+    "docs/05-database-design.md": {
+      "bytes": 32936,
+      "sha256": "f1f03c8082a0f80ae5ee7a4f0d3fe085fb92d4512a11b0fe95d15aba3e94f7db"
+    },
+    "docs/11-development-roadmap.md": {
+      "bytes": 24149,
+      "sha256": "ed3927b3ee5cf9c9b4de05945d9de7c04cea06e6b08d53ec1a0b3bcaaf77956b"
+    },
+    "docs/14-requirements-traceability.md": {
+      "bytes": 29029,
+      "sha256": "6291c4966d8060726e0ba427d2185a1234334315e54f3572ca0709836f3e2ecb"
+    },
+    "docs/algorithms/phase-04/coalign-implementation.md": {
+      "bytes": 2010,
+      "sha256": "df2e4d7e5cb8a1a546db2ac67bee975d895f26a0bd996b1af61d6c7cfb06aca6"
+    },
+    "docs/algorithms/phase-05/algorithm-design.md": {
+      "bytes": 4912,
+      "sha256": "c0cde2bd00eac9a9138c23b1a4df45ab44cf685c7373c41a05e1bf47d88e37c5"
+    },
+    "docs/algorithms/phase-05/data-and-license.md": {
+      "bytes": 1239,
+      "sha256": "ecb536d60f6e489557e04cb0ae6fa7ef087116017a54fe63530674647d60bd3f"
+    },
+    "docs/algorithms/phase-05/evaluation-protocol.md": {
+      "bytes": 1765,
+      "sha256": "989bc22b0b48c3879517da57bb9e9b094975b4e82182434095044fac8c692c13"
+    },
+    "docs/algorithms/phase-05/research.md": {
+      "bytes": 3245,
+      "sha256": "6692023beeeaff0f33ccc090c94ceae11a7561ba26f14886e02eefe505aa358f"
+    },
+    "docs/acceptance/phase-03-1-2-4-deferred-issues.json": {
+      "bytes": 172385,
+      "sha256": "3cfedefdac8ce92ce2f239880524e3bb7b3dc3ec79b0b2578f44f1b166161400"
+    },
+    "docs/acceptance/phase-04-entry-repair-r2.md": {
+      "bytes": 3107,
+      "sha256": "2236f357e99f3f8f617f474cf88b1b9c74661af146b6a5a1c9faa2df55d6d42f"
+    },
+    "docs/acceptance/phase-04-status.json": {
+      "bytes": 1717,
+      "sha256": "b81b5da66a556b99b3f49c48f0e469c2fdf398af608d137ffd399212bf8e8a3d"
+    },
+    "docs/acceptance/phase-05-report.md": {
+      "bytes": 4474,
+      "sha256": "4e90d3a65b8d92a2d7c81cb40c3eace5f9b68b7f1ca786b5b9a576956ca191af"
+    },
+    "docs/acceptance/phase-05-status.json": {
+      "bytes": 1107,
+      "sha256": "b1b503ac3c60ceb7838ea28b1cc837526377ab63b3cf1aae81b62505607419dd"
+    },
+    "docs/acceptance/phase-06-next-stage-gate.md": {
+      "bytes": 644,
+      "sha256": "96fea43fd217d41c82ed540bb0b3473bdcefd015cafeeb6995c8f6842c23e5db"
+    },
+    "evaluation/src/coframe_evaluation/eventgraph/__init__.py": {
+      "bytes": 156,
+      "sha256": "aca8bb21ccd31fc64c91d36808930f440ac158d00940eb1a07cc30647d52322a"
+    },
+    "evaluation/src/coframe_evaluation/eventgraph/metrics.py": {
+      "bytes": 6881,
+      "sha256": "60444aa68d169b11bd7d44b43b0a3be1aa85907e41ba962917624ebd0dd88dfb"
+    },
+    "scripts/run_phase05_eventgraph_experiments.py": {
+      "bytes": 11907,
+      "sha256": "3e95d81b2f63fce54b4efff8066707632553f3d26190f2a671d48d4aac9189ca"
+    },
+    "tests/test_coalign.py": {
+      "bytes": 12626,
+      "sha256": "5cff0d286de799a8212dbd2650be87853eb95d9d940cf3cb79d1d9f1b731b6f2"
+    },
+    "tests/test_coalign_matching.py": {
+      "bytes": 2998,
+      "sha256": "1f82e83897f49c22e45f726d49b435949d5ec8f3a6e944375d4d295f1b99ccee"
+    },
+    "tests/test_eventgraph.py": {
+      "bytes": 12995,
+      "sha256": "de0f7975e398f2d39ab06cd50ea7f24fd5aa022f635690d8650f4a23504fc293"
+    },
+    "docs/acceptance/evidence/phase-05/controlled-results.json": {
+      "bytes": 42551,
+      "sha256": "727a7e0f14f839406131fd71f724580217af7ae99d4135ac0b0e1d71da62b448"
+    },
+    "docs/acceptance/evidence/phase-05/verification.json": {
+      "bytes": 2122,
+      "sha256": "c408966d733c148c775b861fc46f37ebb32fa72f11bef58a32fa8af2bfc2c701"
+    },
+    "evidence/full-nonmysql.junit.xml": {
+      "bytes": 80552,
+      "sha256": "807a018cdf47cfcb2160e3d7a14bf610ec197ccfa48108bfc982620012a1dfc1",
+      "redacted": true
+    },
+    "evidence/mysql-modules/media_mysql_integration.junit.xml": {
+      "bytes": 2867,
+      "sha256": "5c32236892cfad265966ef202d9d2003af3b2080d5364cacaf09c3fb1ffe67cb",
+      "redacted": true
+    },
+    "evidence/mysql-modules/mysql_integration.junit.xml": {
+      "bytes": 714,
+      "sha256": "aea82b6fce0e6226507bb95d9d2e42ebf39ac398979fe0ee8b83f4292c7f5923",
+      "redacted": true
+    },
+    "evidence/mysql-modules/phase036_mysql.junit.xml": {
+      "bytes": 390,
+      "sha256": "c85e7589c0785ae5c67b133888be1082a3d5d36456c5a9569cafcce27059ce5d",
+      "redacted": true
+    },
+    "evidence/mysql-modules/phase037_mysql.junit.xml": {
+      "bytes": 398,
+      "sha256": "d8f9a38863fb2b92fc947fa7b429c72ecde8e03ee278dd010c6a01837d399ced",
+      "redacted": true
+    },
+    "evidence/mysql-modules/phase04_mysql.junit.xml": {
+      "bytes": 385,
+      "sha256": "71e773db07d0e7b3a4813e94652dbec8c3b407e8bdb23e41a67f07d407579ce6",
+      "redacted": true
+    },
+    "evidence/mysql-modules/phase050_mysql.junit.xml": {
+      "bytes": 388,
+      "sha256": "60123149193dc8f4fc2475743ed14cc30a92edeedb76642a51c312b22678bd46",
+      "redacted": true
+    },
+    "evidence/mysql-modules/rel01_mysql.junit.xml": {
+      "bytes": 1305,
+      "sha256": "b19c868eda14d77516de0306ea045c9ab0665f3c0345bb5d81169cd0c4abc33b",
+      "redacted": true
+    },
+    "evidence/mysql-modules/task_queue_mysql.junit.xml": {
+      "bytes": 721,
+      "sha256": "7d023b1d0ba9721db25e885b03e6465af643ac6ff6cb302386efd13286f13096",
+      "redacted": true
+    },
+    "SHA256SUMS": {
+      "bytes": 7047,
+      "sha256": "7e9a1af18cfef29cd65e2621308cf510e93ddae40d26234002e67adbf1a8f3bf"
+    }
+  }
+}

@@ -1,6 +1,14 @@
 # Phase 00—14 研发路线 V1.1
 
-2026-12-03 Phase 02.4 与 Phase 02 整体正式通过。Phase 03.0 已由负责人正式验收，Phase 03.1 等待单独授权。
+> **2026-12-07 Phase 03.6 进展。** Phase 03.5 已按负责人批准范围通过；CoSense 结构化 ASR、进程资源和授权入场修复完成。CoShot、CoQuality、CoKey、CoAudio、CoSense 已接入正式 Worker、MySQL 8.x、派生对象、缓存、API、原子发布和基础撤回。Phase 03.6 当前为 `OWNER_REVIEW_REQUIRED`，Phase 03.7 未获授权。 [阶段状态](acceptance/phase-03-6-status.json) · [工程报告](acceptance/phase-03-6-report.md) · [Phase 03.7 门禁](acceptance/phase-03-7-next-stage-gate.md)
+
+2026-12-03 Phase 02.4 与 Phase 02 整体正式通过，Phase 03.0 已由负责人正式验收。负责人随后仅授权 Phase 03.1.0 数据集与评测准备；当前状态为 `PARTIAL`，Phase 03.1.1 未启动。
+
+> **2026-12-06 状态覆盖说明：** 上方段落保留为历史授权记录。之后 Phase 03.1.1 至 03.1.2.4 已陆续执行；当前组件意见和剩余门禁以 [Phase 03.1.2.4 FINAL-01 状态](acceptance/phase-03-1-2-4-final-status.json)及 [下一阶段门禁](acceptance/phase-03-1-next-stage-gate.md)为准。Phase 03.1.2.4 和 Phase 03.1 总体仍为 `PARTIAL`，Phase 03.2 未获授权。
+
+> **2026-12-06 Phase 03.2 覆盖说明：** 负责人已批准 Phase 03.1 限定工程收尾并授权 Phase 03.2。CoKey `v0.1` 已完成实现、真实公开素材实验、基线比较和定向验证，当前为 `OWNER_REVIEW_REQUIRED`；Phase 03.3 未获授权。见 [Phase 03.2 状态](acceptance/phase-03-2-status.json)。
+
+> **2026-12-06 Phase 03.4 覆盖说明：** Phase 03.3 必要入场修复通过，CoQuality `v0.1.1` 状态为 `PASS_WITH_APPROVED_SCOPE`。Phase 03.4 CoAudio `v0.1` 已完成精确 PCM 运行段、局部音频特征、自主时频指纹、局部匹配、真实授权音频普查和受控鲁棒性实验，当前为 `OWNER_REVIEW_REQUIRED`；Phase 03.5 未获授权。见 [Phase 03.3 入场修复](acceptance/phase-03-3-entry-repair-report.md)、[Phase 03.4 状态](acceptance/phase-03-4-status.json)与 [Phase 03.5 门禁](acceptance/phase-03-5-next-stage-gate.md)。
 
 ## 1. 总规章
 
@@ -97,7 +105,7 @@ Phase 02.1 出口检查：
 
 ### Phase 03：素材特征分析
 
-Phase 03.0 的调研、总体设计、架构补充和限用途只读可行性已正式 `PASS`。Phase 03.1 授权为 `PENDING`，实现为 `NOT_STARTED`。[总体设计](algorithms/phase-03/overview.md) · [正式验收](acceptance/phase-03-0-report.md)
+Phase 03.0 的调研、总体设计、架构补充和限用途只读可行性已正式 `PASS`。负责人已单独授权 Phase 03.1；当前完成 03.1.0 数据准备、许可、人工标注规范与评测冻结，但真实人工标注数量未达到目标，状态为 `PARTIAL`，等待负责人审查。Phase 03.1.1 实施仍为 `NOT_STARTED`。[总体设计](algorithms/phase-03/overview.md) · [正式验收](acceptance/phase-03-0-report.md) · [03.1.0 报告](acceptance/phase-03-1-0-report.md)
 
 | 项 | 内容 |
 | --- | --- |
@@ -127,6 +135,13 @@ Phase 03.0 的调研、总体设计、架构补充和限用途只读可行性已
 
 ### Phase 05：EventGraph
 
+> 2026-12-07：CoAlign v0.1.1 入场修复和 EventGraph v0.1 工程实现已完成。
+> 纯算法、受控实验、Worker/MySQL/API、授权撤回和实际 HTML 诊断通过；
+> 状态为 `OWNER_REVIEW_REQUIRED`，Phase 06 未获授权。自然独立多设备事件真值和
+> 人工 Ground Truth 仍缺失。[报告](acceptance/phase-05-report.md) ·
+> [状态](acceptance/phase-05-status.json) ·
+> [Phase 06 门禁](acceptance/phase-06-next-stage-gate.md)
+
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 从镜头与对齐证据形成带时间/视角/来源约束的事件图 |
@@ -150,6 +165,12 @@ Phase 03.0 的调研、总体设计、架构补充和限用途只读可行性已
 | 自动化测试 | 时长、必须/禁止素材、锁定、事件顺序、相邻转场和时长、效果候选参数、不可行、超时、不同意图差异 |
 | 手动验收 | 同一真实素材至少 3 种明显不同创作意图；人工检查叙事 |
 | 通过 | 硬约束满足/冲突报告真实；结果可编辑；求解资源已测 |
+
+2026-12-07 执行状态：EventGraph v0.1.1 入场修复通过后，StoryOpt v0.1 已完成
+规则意图、候选 v2、事件覆盖/多视角/重复处理、结构化时间线、独立验证、
+TaskService/Worker、MySQL `0010_phase060`、API、15 个受控场景、基线与消融，
+以及真实三素材 720p 硬切源音频预览。当前为 `OWNER_REVIEW_REQUIRED`；
+用户研究、自然叙事质量、Android 产品页和正式效果渲染仍属后续阶段。
 
 ### Phase 07：核心产品闭环原型
 

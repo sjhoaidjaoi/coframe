@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import time
 from collections.abc import Callable
 from contextlib import nullcontext
@@ -14,10 +15,16 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from coframe_backend.alignment.pipeline import AlignmentPipeline
+from coframe_backend.alignment.service import AlignmentService
+from coframe_backend.analysis.pipeline import AnalysisPipeline
+from coframe_backend.analysis.service import AnalysisService
 from coframe_backend.config import PROJECT_ROOT, Settings
 from coframe_backend.db.models import MediaAsset, MediaScope, MediaTask, RenderRun
+from coframe_backend.eventgraph.pipeline import EventGraphPipeline
+from coframe_backend.eventgraph.service import EventGraphService
 from coframe_backend.media.access import MediaSourceResolver
-from coframe_backend.media.control import operation, stage
+from coframe_backend.media.control import ArtifactKind, operation, stage, verify_storage_owner
 from coframe_backend.media.derivative_engine import ENGINE_VERSION
 from coframe_backend.media.derivatives import DerivativeService
 from coframe_backend.media.edit_engine import RENDER_ENGINE_VERSION
@@ -28,10 +35,21 @@ from coframe_backend.media.renders import RenderService
 from coframe_backend.media.runner import MediaToolRunner
 from coframe_backend.media.service import MediaImportRequest, MediaImportService
 from coframe_backend.media.storage import MediaStorage, sha256_file
-from coframe_backend.media.task_artifacts import AttemptJournal, recover_attempts, render_id
+from coframe_backend.media.task_artifacts import (
+    AttemptJournal,
+    attempt_artifact_id,
+    recover_attempts,
+    scope_prefix,
+)
 from coframe_backend.media.task_queue import Lease, TaskQueue
 from coframe_backend.media.validation import MediaValidation
+from coframe_backend.storyopt.pipeline import StoryOptPipeline
+from coframe_backend.storyopt.service import StoryOptService
+from coframe_contracts.alignment import AlignmentInput
+from coframe_contracts.eventgraph import EventGraphInput
+from coframe_contracts.storyopt import StoryOptTaskInput
 from coframe_contracts.task import (
+    AnalysisInput,
     ImportInput,
     ProxyInput,
     RenderInput,
@@ -52,6 +70,7 @@ RETRYABLE = frozenset(
         "DATABASE_UNAVAILABLE",
         "MEDIA_IMPORT_BUSY",
         "STORAGE_TEMPORARY_FAILURE",
+        "STORAGE_LOCK_LOST",
         "DERIVATIVE_DATABASE_FAILED",
         "DERIVATIVE_STORAGE_FAILED",
         "RENDER_DATABASE_FAILED",
@@ -59,9 +78,14 @@ RETRYABLE = frozenset(
         "RENDER_STORAGE_FAILED",
         "STORAGE_COMMIT_FAILED",
         "MEDIA_DATABASE_COMMIT_FAILED",
+        "ANALYSIS_MODEL_TEMPORARY_FAILURE",
+        "ANALYSIS_MODEL_TIMEOUT",
+        "ANALYSIS_FRAME_DECODE_TIMEOUT",
         "WORKER_SHUTDOWN",
     }
 )
+
+logger = logging.getLogger("coframe.worker.artifacts")
 
 
 def _denied(code: str, message: str) -> MediaError:
@@ -165,6 +189,24 @@ class TaskService:
             if verify and sha256_file(storage.validate_source(request.source_path)) != spec.sha256:
                 raise MediaError(code="TASK_SOURCE_CHANGED", message="Import source digest changed")
             return (request.authorization_reference, spec.sha256)
+        if isinstance(spec, AnalysisInput):
+            return AnalysisService(self.settings, self.engine).source_identity(
+                submission,
+                verify=verify,
+                publication=publication,
+            )
+        if isinstance(spec, AlignmentInput):
+            return AlignmentService(self.settings, self.engine).source_identity(submission)
+        if isinstance(spec, EventGraphInput):
+            return EventGraphService(self.settings, self.engine).source_identity(
+                submission,
+                publication=publication,
+            )
+        if isinstance(spec, StoryOptTaskInput):
+            return StoryOptService(self.settings, self.engine).source_identity(
+                submission,
+                publication=publication,
+            )
         resolver = MediaSourceResolver(self.settings, storage)
         with self.queue.sessions() if publication is None else nullcontext(publication) as session:
             if isinstance(spec, RenderInput):
@@ -215,6 +257,12 @@ class TaskService:
         )
 
     def submit(self, submission: TaskSubmission) -> TaskStatus:
+        if isinstance(submission.input, AlignmentInput):
+            return AlignmentService(self.settings, self.engine).submit(submission)
+        if isinstance(submission.input, AnalysisInput):
+            return AnalysisService(self.settings, self.engine).submit(submission)
+        if isinstance(submission.input, EventGraphInput):
+            return EventGraphService(self.settings, self.engine).submit(submission)
         return self.queue.submit(submission, self._identity(submission, verify=True))
 
     def result(self, task_id: UUID) -> TaskStatus:
@@ -227,7 +275,30 @@ class TaskService:
             )
         submission = self.queue.payload(task_id)
         spec = submission.input
-        self._source_identity(submission, verify=not isinstance(spec, ImportInput))
+        if isinstance(spec, AlignmentInput):
+            AlignmentService(self.settings, self.engine).source_identity(submission)
+        elif isinstance(spec, EventGraphInput):
+            EventGraphService(self.settings, self.engine).source_identity(submission)
+        else:
+            self._source_identity(submission, verify=not isinstance(spec, ImportInput))
+        if isinstance(spec, AnalysisInput):
+            assert result.result_id is not None
+            AnalysisService(self.settings, self.engine).assert_readable(result.result_id)
+            return result
+        if isinstance(spec, AlignmentInput):
+            assert result.result_id is not None
+            AlignmentService(self.settings, self.engine).assert_readable(result.result_id)
+            return result
+        if isinstance(spec, EventGraphInput):
+            assert result.result_id is not None
+            EventGraphService(self.settings, self.engine).assert_readable(result.result_id)
+            return result
+        if isinstance(spec, StoryOptTaskInput):
+            assert result.result_id is not None
+            StoryOptService(self.settings, self.engine).assert_readable(
+                result.result_id
+            )
+            return result
         if isinstance(spec, (ThumbnailInput, ProxyInput)):
             DerivativeService(self.settings, self.engine).lookup(spec.asset_id, result.result_id)
         elif isinstance(spec, RenderInput) or (
@@ -242,6 +313,14 @@ class TaskService:
 
     def _execute(self, lease: Lease) -> UUID:
         spec = lease.submission.input
+        if isinstance(spec, AnalysisInput):
+            return AnalysisPipeline(self.settings, self.engine).run(lease)
+        if isinstance(spec, AlignmentInput):
+            return AlignmentPipeline(self.settings, self.engine).run(lease)
+        if isinstance(spec, EventGraphInput):
+            return EventGraphPipeline(self.settings, self.engine).run(lease)
+        if isinstance(spec, StoryOptTaskInput):
+            return StoryOptPipeline(self.settings, self.engine).run(lease)
         if isinstance(spec, ImportInput):
             service = MediaImportService(self.settings, self.engine)
             return service.import_one(self._import_request(spec)).asset.id
@@ -277,10 +356,25 @@ class TaskService:
 
     def execute(self, lease: Lease, stop: Event, heartbeat: Callable[[], None]) -> None:
         def authorize(publication: Session | None) -> None:
-            if (
-                self._identity(lease.submission, verify=False, publication=publication)
-                != lease.source_identity
-            ):
+            if isinstance(lease.submission.input, AlignmentInput):
+                current_identity = AlignmentService(self.settings, self.engine).source_identity(
+                    lease.submission,
+                    publication=publication,
+                )
+            elif isinstance(lease.submission.input, EventGraphInput):
+                current_identity = EventGraphService(
+                    self.settings, self.engine
+                ).source_identity(
+                    lease.submission,
+                    publication=publication,
+                )
+            else:
+                current_identity = self._identity(
+                    lease.submission,
+                    verify=False,
+                    publication=publication,
+                )
+            if current_identity != lease.source_identity:
                 raise _denied(
                     "TASK_SOURCE_CHANGED", "Task source identity or authorization changed"
                 )
@@ -325,6 +419,11 @@ class TaskService:
                 code = "DATABASE_UNAVAILABLE"
             else:
                 code = "STORAGE_TEMPORARY_FAILURE"
+            logger.error(
+                "task_execution_failed",
+                extra={"task_id": str(lease.task_id), "error_code": code},
+                exc_info=error,
+            )
             if code != "TASK_LEASE_LOST":
                 try:
                     self.queue.fail(lease, code, retryable=code in RETRYABLE)
@@ -334,11 +433,21 @@ class TaskService:
         finally:
             operation.reset(token)
             if succeeded:
-                journal.finish()
+                try:
+                    journal.finish()
+                except OSError as error:
+                    logger.warning(
+                        "task_recovery_deferred", extra={"error_type": type(error).__name__}
+                    )
 
     def recover(self) -> None:
         storage = MediaStorage(self.settings)
-        if next(storage.temp_root.glob("task-*-publication.json"), None) is not None:
+        if (
+            next(
+                storage.temp_root.glob(f"{scope_prefix(self.queue.scope)}*-publication.json"), None
+            )
+            is not None
+        ):
             importer = MediaImportService(self.settings, self.engine, storage=storage)
             recover_attempts(self.queue, storage, importer)
 
@@ -375,6 +484,7 @@ class AttemptControl:
             raise MediaError(code="WORKER_SHUTDOWN", message="Worker is shutting down")
         if now < self.next_poll:
             return
+        verify_storage_owner()
         progress = None
         if self.expected_us and encoded_us is not None:
             progress = min(95, max(0, 95 * encoded_us // self.expected_us))
@@ -396,6 +506,7 @@ class AttemptControl:
     def complete(self, session: Session, result_id: UUID) -> None:
         assert self.publication_row is not None
         self.checkpoint()
+        verify_storage_owner()
         self.authorize(session)
         self.queue.mark_persistence(session, self.publication_row)
         self.queue.succeed(session, self.publication_row, result_id)
@@ -403,8 +514,9 @@ class AttemptControl:
     def temp_prefix(self) -> str:
         return self.journal.prefix
 
-    def artifact_id(self) -> UUID:
-        return render_id(self.lease.task_id, self.lease.attempt)
+    def artifact_id(self, kind: ArtifactKind = "render") -> UUID:
+        return attempt_artifact_id(self.lease.task_id, self.lease.attempt, kind)
 
     def track_file(self, path: Path, digest: str, size: int) -> None:
+        verify_storage_owner()
         self.journal.record(path, digest, size)

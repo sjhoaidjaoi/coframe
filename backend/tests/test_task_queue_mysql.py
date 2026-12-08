@@ -97,7 +97,7 @@ def test_lease_recovery_progress_and_fencing(queue: tuple[TaskQueue, Engine]) ->
         row.available_at = session.scalar(text("SELECT UTC_TIMESTAMP(6)"))
     current = repository.claim("new-worker")
     assert current is not None and current.attempt == 2
-    assert repository.get(result.task_id).progress is None
+    assert repository.get(result.task_id).progress == 40
     for stale in (lease, replace(current, worker_id="old-worker")):
         with pytest.raises(MediaError) as error:
             repository.renew(stale, TaskStage.FILE_PUBLICATION, None)

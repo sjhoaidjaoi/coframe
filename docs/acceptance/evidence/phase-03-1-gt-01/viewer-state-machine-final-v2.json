@@ -1,0 +1,77 @@
+{
+  "schema_version": "coframe.viewer-race-tests/v1",
+  "execution_mode": "NODE_ASYNC_STATE_MACHINE",
+  "real_browser_automation": "NOT_RUN",
+  "browser_dependency_available": false,
+  "test_count": 13,
+  "passed": 13,
+  "failed": 0,
+  "status": "PASS",
+  "tests": [
+    {
+      "name": "playing_next_uses_requested_frame",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "playing_previous_uses_requested_frame",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rapid_next_five_keeps_each_requested_step",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "rapid_previous_five_keeps_each_requested_step",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pause_and_seeked_share_one_debounced_auto_request",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "auto_events_cannot_override_active_navigation",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "late_older_response_cannot_replace_latest_result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "asset_switch_invalidates_old_response",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "programmatic_seek_does_not_create_auto_parse",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "user_seek_still_resolves_real_frame",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "exact_frame_jump_uses_requested_display_index",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "record_add_edit_delete_and_undo_are_bounded",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "pilot_draft_autosaves_and_resumes_without_cross_annotator_key",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

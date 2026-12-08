@@ -79,14 +79,14 @@
 | REQ-MEDIA-001 | Must | 02 | 上传完成后由 FFprobe 提取容器、流、时长、分辨率、旋转、帧率、PTS、音轨、编码、色彩和文件元数据。状态：`NOT_IMPLEMENTED` |
 | REQ-MEDIA-002 | Must | 02 | 按探测结果生成可选代理视频和缩略图；失败给出可诊断错误码，不依靠扩展名判断格式。状态：`NOT_IMPLEMENTED` |
 | REQ-MEDIA-003 | Must | 03 | 检测视频镜头边界并保存源 PTS 区间、检测方法和置信信息。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-004 | Must | 03 | 为镜头提取代表性关键帧和关键帧时间点。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-005 | Must | 03 | 评估清晰度、抖动、曝光、有效时长和黑场/遮挡等质量指标，并保留可解释分量。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-006 | Must | 03 | 提取短时能量、过零率、频谱、节律等音频特征；无音轨必须显式标记。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-007 | Should | 03 | 生成用于匹配的音频指纹，记录算法、版本、窗口和参数。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-008 | Should | 03 | 可替换适配器生成语音转写和时间戳；原始转写按隐私规则访问。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-009 | Should | 03 | 可替换视觉模型生成场景/物体/语义特征；不把未校准相似度称为概率。状态：`NOT_IMPLEMENTED` |
+| REQ-MEDIA-004 | Must | 03 | 为镜头提取代表性关键帧和关键帧时间点。状态：`IMPLEMENTED_ENGINEERING_REVIEW_REQUIRED`；人工内容质量延期至 Phase 13 |
+| REQ-MEDIA-005 | Must | 03 | 评估清晰度、抖动、曝光、有效时长和黑场/遮挡等质量指标，并保留可解释分量。状态：`IMPLEMENTED_ENGINEERING_REVIEW_REQUIRED`；自然准确率和独立人工评价延期至 Phase 13 |
+| REQ-MEDIA-006 | Must | 03 | 提取短时能量、过零率、频谱、节律等音频特征；无音轨必须显式标记。状态：`IMPLEMENTED_WITH_SCOPE`（能量、过零、频谱、谱通量和无轨/静音已实现；独立节律估计未在本阶段扩展） |
+| REQ-MEDIA-007 | Should | 03 | 生成用于匹配的音频指纹，记录算法、版本、窗口和参数。状态：`IMPLEMENTED_OWNER_REVIEW_REQUIRED`（CoAudio v0.1 局部指纹与匹配） |
+| REQ-MEDIA-008 | Should | 03 | 可替换适配器生成语音转写和时间戳；原始转写按隐私规则访问。CoSense 已完成本机普通话工程验证，真实泛化、时间戳精度和产品集成待验收。 |
+| REQ-MEDIA-009 | Should | 03 | 可替换视觉模型生成场景/物体/语义特征；原始 logit 作为未校准分数。CoSense 已完成本机工程验证，产品集成待验收。 |
 | REQ-MEDIA-010 | Should | 03 | 经用户授权时可读取地理位置；默认不向外部服务发送精确位置。状态：`NOT_IMPLEMENTED` |
-| REQ-MEDIA-011 | Should | 03 | 识别无效片段并保留原因和区间；自动建议不能直接删除原始素材。状态：`NOT_IMPLEMENTED` |
+| REQ-MEDIA-011 | Should | 03 | 识别无效片段并保留原因和区间；自动建议不能直接删除原始素材。状态：`IMPLEMENTED_ENGINEERING_REVIEW_REQUIRED`；取消与人工标签延期至 Phase 13 |
 | REQ-MEDIA-012 | Must | 03 | 特征带内容哈希和版本缓存，同参数重复任务可复用；升级算法不覆盖旧结果。状态：`NOT_IMPLEMENTED` |
 | REQ-PERF-001 | Should | 12 | 采用代理素材、关键帧与流式处理控制内存；不得将完整长视频一次性解码进内存。状态：`NOT_IMPLEMENTED` |
 
@@ -110,42 +110,42 @@
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-EVENT-001 | Must | 05 | 从镜头、时间、场景、来源和授权特征提取事件候选。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-002 | Must | 05 | 通过多模态证据和正/负/时间约束聚类同事件镜头，禁止语义相似度的无限传递合并。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-003 | Must | 05 | 区分 `SAME_EVENT/DIFFERENT_EVENT/UNKNOWN`，并标记 `OVERLAP/SIMULTANEOUS/ALTERNATIVE_VIEW/DUPLICATE/PART_OF`；未比较对保持未知。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-004 | Must | 05 | 同一事件可包含不重叠阶段；时间不重叠不直接 cannot-link，时间重叠不直接 must-link；仅在证据充分时推理 `BEFORE/AFTER/OVERLAP`。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-005 | Must | 05 | 事件、节点、边保存来源、证据、置信度、用户确认和算法版本。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-006 | Must | 05 | 计算事件关键片段和多视角互补质量；重复归并不删除原镜头。状态：`NOT_IMPLEMENTED` |
+| REQ-EVENT-001 | Must | 05 | 从镜头、时间、场景、来源和授权特征提取事件候选。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-002 | Must | 05 | 通过多模态证据和正/负/时间约束聚类同事件镜头，禁止语义相似度的无限传递合并。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-003 | Must | 05 | 区分 `SAME_EVENT/DIFFERENT_EVENT/UNKNOWN`，并标记 `OVERLAP/SIMULTANEOUS/ALTERNATIVE_VIEW/DUPLICATE/PART_OF`；未比较对保持未知。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-004 | Must | 05 | 同一事件可包含不重叠阶段；时间不重叠不直接 cannot-link，时间重叠不直接 must-link；仅在证据充分时推理 `BEFORE/AFTER/OVERLAP`。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-005 | Must | 05 | 事件、节点、边保存来源、证据、置信度、用户确认和算法版本。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-006 | Must | 05 | 计算事件关键片段和多视角互补质量；重复归并不删除原镜头。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
 | REQ-EVENT-007 | Should | 05 | 支持按“第一次登台”“朋友一起看日落”等自然语言检索事件，并返回证据供核对。状态：`NOT_IMPLEMENTED` |
 | REQ-EVENT-008 | Should | 05 | Android 可浏览事件时间与关系图；事件图不取代可编辑影片时间线。状态：`NOT_IMPLEMENTED` |
 | REQ-EVENT-009 | Should | 05 | 用户可调整事件归属和关系，修正冲突必须报告并传播到受影响范围。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-010 | Must | 05 | 新素材只更新受影响候选/连通分量；每次更新生成不可变图版本。状态：`NOT_IMPLEMENTED` |
-| REQ-EVENT-011 | Must | 05 | 提供文件时间聚类、单模态视觉、无约束融合和约束事件图基线。状态：`NOT_IMPLEMENTED` |
+| REQ-EVENT-010 | Must | 05 | 新素材只更新受影响候选/连通分量；每次更新生成不可变图版本。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
+| REQ-EVENT-011 | Must | 05 | 提供文件时间聚类、单模态视觉、无约束融合和约束事件图基线。状态：`IMPLEMENTED_PHASE_05_ENGINEERING` |
 
 ## 8. M06 创作意图理解
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-INTENT-001 | Must | 06 | 接收自然语言中的主题、时长、主线、人物/主体、事件、节奏、风格、原声、字幕、保留/禁用素材和画幅。状态：`NOT_IMPLEMENTED` |
-| REQ-INTENT-002 | Must | 06 | 输出结构化 `CreationIntent`：硬性约束、柔性偏好、来源引用、优先级和 schema 版本。状态：`NOT_IMPLEMENTED` |
-| REQ-INTENT-003 | Must | 06 | 对缺失且影响合法性的信息提出澄清问题；不得自行发明人物身份或用户意图。状态：`NOT_IMPLEMENTED` |
-| REQ-INTENT-004 | Must | 06 | 检测冲突并返回涉及约束；未解决冲突不得静默生成违反硬约束的结果。状态：`NOT_IMPLEMENTED` |
-| REQ-INTENT-005 | Should | 06 | 意图解析器可替换，记录模型/规则版本、超时、错误和隐私策略；无外部模型时有明确降级。状态：`NOT_IMPLEMENTED` |
+| REQ-INTENT-001 | Must | 06 | 接收自然语言中的主题、时长、主线、人物/主体、事件、节奏、风格、原声、字幕、保留/禁用素材和画幅。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-002 | Must | 06 | 输出结构化 `CreationIntent`：硬性约束、柔性偏好、来源引用、优先级和 schema 版本。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-003 | Must | 06 | 对缺失且影响合法性的信息提出澄清问题；不得自行发明人物身份或用户意图。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-004 | Must | 06 | 检测冲突并返回涉及约束；未解决冲突不得静默生成违反硬约束的结果。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-005 | Should | 06 | 意图解析器可替换，记录模型/规则版本、超时、错误和隐私策略；无外部模型时有明确降级。状态：`OWNER_REVIEW_REQUIRED` |
 
 ## 9. M07 自主叙事剪辑（StoryOpt）
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-STORY-001 | Must | 06 | 从事件图生成带源区间、质量、语义相关、事件覆盖、视角互补、重复和节奏特征的镜头候选。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-002 | Must | 06 | 以归一化、可解释的分量组成目标函数，保存权重来源和算法配置。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-003 | Must | 06 | 硬约束包括授权、禁用素材、必须保留、锁定镜头、事件顺序和目标时长容差。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-004 | Must | 06 | 选择 `x_i`、先后 `p_ij`、直接相邻 `a_ij` 分开建模；只有相邻主路径形成单一路径，时长按实际相邻转场计算，大模型不得直接输出最终时间线。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-005 | Must | 06 | 对不可行任务返回冲突原因；超时降级只可调整柔性偏好，不得静默违反硬约束。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-006 | Must | 06 | 生成结构化多轨时间线，包括源区间、输出区间、事件、原声、字幕、转场和锁定。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-007 | Must | 06 | 独立验证器检查时长、授权、顺序、事件覆盖、重叠、锁定和输出区间连续性，并拒绝无效方案。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-008 | Should | 06 | 同一素材在不同主题/节奏/时长意图下可生成明显不同且可解释的候选。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-009 | Should | 06 | 用户可查看镜头入选理由、证据和未入选原因，并可固定满意片段。状态：`NOT_IMPLEMENTED` |
-| REQ-STORY-010 | Must | 06 | 提供时间顺序、质量排序、贪心、LLM 直接方案、约束优化和事件图约束方法对照。状态：`NOT_IMPLEMENTED` |
+| REQ-STORY-001 | Must | 06 | 从事件图生成带源区间、质量、语义相关、事件覆盖、视角互补、重复和节奏特征的镜头候选。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-STORY-002 | Must | 06 | 以归一化、可解释的分量组成目标函数，保存权重来源和算法配置。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-STORY-003 | Must | 06 | 硬约束包括授权、禁用素材、必须保留、锁定镜头、事件顺序和目标时长容差。状态：`OWNER_REVIEW_REQUIRED`，锁定编辑细节延至 Phase 10 |
+| REQ-STORY-004 | Must | 06 | 选择、叙事顺序和直接相邻剪辑路径分开建模；时长按实际相邻转场计算，大模型不得直接输出最终时间线。状态：`OWNER_REVIEW_REQUIRED`，实现为有界 Beam Search/Dynamic materialization 启发式 |
+| REQ-STORY-005 | Must | 06 | 对不可行任务返回冲突原因；超时降级只可调整柔性偏好，不得静默违反硬约束。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-STORY-006 | Must | 06 | 生成结构化多轨时间线，包括源区间、输出区间、事件、原声、字幕、转场和锁定。状态：`OWNER_REVIEW_REQUIRED`，锁定编辑细节延至 Phase 10 |
+| REQ-STORY-007 | Must | 06 | 独立验证器检查时长、授权、顺序、事件覆盖、重叠、锁定和输出区间连续性，并拒绝无效方案。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-STORY-008 | Should | 06 | 同一素材在不同主题/节奏/时长意图下可生成明显不同且可解释的候选。状态：`OWNER_REVIEW_REQUIRED`，受控差异不等于用户满意度 |
+| REQ-STORY-009 | Should | 06 | 用户可查看镜头入选理由、证据和未入选原因，并可固定满意片段。状态：`PARTIAL`，诊断页已实现，固定片段延至 Phase 10 |
+| REQ-STORY-010 | Must | 06 | 提供时间顺序、质量排序、贪心、LLM 直接方案、约束优化和事件图约束方法对照。状态：`PARTIAL`，6 个非外部模型基线已运行；LLM 直接方案因无授权模型/密钥明确为 `NOT_RUN` |
 
 ## 10. M08 非破坏式编辑（DeltaEdit）
 

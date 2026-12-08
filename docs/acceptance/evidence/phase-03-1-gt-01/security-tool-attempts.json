@@ -1,0 +1,65 @@
+{
+  "schema_version": "coframe.phase031-gt01-security-tool-attempts/v1",
+  "attempts": [
+    {
+      "tool": "pip-audit",
+      "status": "PASS",
+      "installed_isolated_version": "2.10.1",
+      "database_source": "OSV",
+      "project_environment_vulnerabilities_found": 0,
+      "evaluation_lock_vulnerabilities_found": 0
+    },
+    {
+      "tool": "safety",
+      "status": "NOT_INSTALLED"
+    },
+    {
+      "tool": "CycloneDX Python",
+      "status": "NOT_INSTALLED"
+    },
+    {
+      "tool": "OSV Scanner",
+      "status": "NOT_INSTALLED"
+    },
+    {
+      "tool": "Grype",
+      "status": "NOT_INSTALLED"
+    },
+    {
+      "tool": "Trivy",
+      "status": "NOT_INSTALLED"
+    },
+    {
+      "tool": "Gradle wrapper offline dependency tree",
+      "status": "INTERRUPTED_NO_OUTPUT",
+      "duration_seconds_approx": 120,
+      "product_code_failure": false
+    },
+    {
+      "tool": "Installed Gradle 9.6.0 in sandbox",
+      "status": "NATIVE_SERVICE_INITIALIZATION_FAILED",
+      "failure": "native-platform.dll could not be loaded",
+      "product_code_failure": false
+    },
+    {
+      "tool": "Installed Gradle 9.6.0 in ordinary Windows environment",
+      "status": "PASS",
+      "command_scope": "--offline app:dependencies --configuration debugRuntimeClasspath",
+      "raw_evidence": "android-debug-runtime-dependencies.log"
+    },
+    {
+      "tool": "pip-audit evaluation lock first attempt",
+      "status": "FAILED_CROSS_INTERPRETER_HASH_MISMATCH",
+      "failure": "The scanner resolved a Python 3.14 NumPy wheel while the frozen lock contained the Python 3.12 wheel hash.",
+      "product_code_failure": false,
+      "successful_rerun": true
+    }
+  ],
+  "vulnerability_database_scans": {
+    "python_project_and_evaluation_lock": "PASS_OSV_NO_KNOWN_VULNERABILITIES",
+    "android": "BLOCKED_TOOL_UNAVAILABLE",
+    "ffmpeg": "NOT_VERIFIED",
+    "opencv_numpy_in_python_lock": "PASS_OSV_NO_KNOWN_VULNERABILITIES"
+  },
+  "external_files_or_dependency_inventories_uploaded": false
+}

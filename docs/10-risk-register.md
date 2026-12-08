@@ -108,3 +108,7 @@ Phase 02.2 的本地授权以当前有效 manifest、原件状态及已知截止
 - 1080p 测试包含真实 720p 输入升采样，不构成真实 1080p 手机素材覆盖；合成 1080p/MOV 已在自动化集成中验证。
 - 完整真实 MOV、无音轨、HDR 和更多设备组合仍保持 `PARTIAL/NOT_COVERED`。Android Media3 与成片显示一致性留待 Android 阶段。
 - 当前项目权限仍是本地 media scope，不是正式多人授权；Phase 08 必须接入 Project 权限并迁移。
+
+## Phase 03.1.2.4 FINAL-01 统一缺陷与技术债务入口
+
+从 FINAL-01 开始，已实际发现的实现缺陷、验收证据缺口和有条件延期项统一登记在 [phase-03-1-2-4-deferred-issues.json](acceptance/phase-03-1-2-4-deferred-issues.json)。本风险表继续保存更宏观的项目、算法和赛事风险，不另建第二份实现缺陷表。后续对应阶段启动时必须同时读取该机器登记表，并保留每项的真实证据、负责人授权状态和关闭回执。

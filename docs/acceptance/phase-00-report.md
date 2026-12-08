@@ -218,7 +218,7 @@ coframe/
 ```json
 {
   "checked_at_utc": "2026-11-30T09:09:40.2599220Z",
-  "repo_root": "C:\\Users\\wangiii\\Desktop\\coframe",
+  "repo_root": "<LOCAL_PATH>",
   "required_files": 29,
   "markdown_files": 28,
   "requirement_ids": 115,

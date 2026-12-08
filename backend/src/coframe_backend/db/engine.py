@@ -29,8 +29,8 @@ def create_database_engine(settings: Settings) -> Engine:
         pool_timeout=settings.db_connect_timeout,
         connect_args={
             "connect_timeout": settings.db_connect_timeout,
-            "read_timeout": settings.db_connect_timeout,
-            "write_timeout": settings.db_connect_timeout,
+            "read_timeout": settings.db_read_timeout,
+            "write_timeout": settings.db_read_timeout,
             "charset": "utf8mb4",
             "init_command": "SET time_zone = '+00:00'",
         },

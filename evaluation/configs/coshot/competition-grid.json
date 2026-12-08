@@ -1,0 +1,10 @@
+{
+  "schema_version": "coframe.coshot-competition-grid/v1",
+  "selection": "maximize tagged intervention F1 at 55 ms, then hard-cut precision, then prefer the earlier train trial",
+  "grid": [
+    {"lookahead_ms": 820, "flash_threshold": 0.105, "motion_model": "affine"},
+    {"lookahead_ms": 820, "flash_threshold": 0.105, "motion_model": "homography"},
+    {"lookahead_ms": 680, "flash_threshold": 0.095, "motion_model": "homography"},
+    {"lookahead_ms": 970, "flash_threshold": 0.115, "motion_model": "homography"}
+  ]
+}

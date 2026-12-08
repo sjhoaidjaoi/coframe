@@ -1,0 +1,37 @@
+{
+  "schema_version": "coframe.coshot-competition-public/v1",
+  "rights_review_date": "2026-12-05",
+  "scope": "Local image-only research with attribution. Original media excluded from the evidence archive.",
+  "sources": [
+    {
+      "asset_id": "pub03122-japan-rain",
+      "split": "train",
+      "source_work_id": "commons:nesnad-japan-rain-2016-07-20",
+      "source_dependency_group": "nesnad-japan-rain-2016-07-20",
+      "file": "japan-rain.webm",
+      "title": "Rain drops - Japan -2016 July 20",
+      "author": "Nesnad",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Rain_drops_-_Japan_-2016_July_20.webm",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Rain_drops_-_Japan_-2016_July_20.webm",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha1": "93cecd76ba5cdd8d6cf689b49973382112386083",
+      "tags": ["foreground motion", "rain"]
+    },
+    {
+      "asset_id": "pub03122-yosemite-sunset",
+      "split": "validation",
+      "source_work_id": "commons:lorax-yosemite-halfdome-2023-07-15",
+      "source_dependency_group": "lorax-yosemite-halfdome-2023-07-15",
+      "file": "yosemite-sunset.webm",
+      "title": "Sunset on Halfdome timelapse Yosemite CA 2023-07-15 20-11-06 1",
+      "author": "G. Edward Johnson (Lorax)",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Sunset_on_Halfdome_timelapse_Yosemite_CA_2023-07-15_20-11-06_1.webm",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Sunset_on_Halfdome_timelapse_Yosemite_CA_2023-07-15_20-11-06_1.webm",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "sha1": "c0aa9bef7beb54c410a7faf6712424310b6b8c07",
+      "tags": ["moving shadows", "exposure drift", "time-lapse"]
+    }
+  ]
+}

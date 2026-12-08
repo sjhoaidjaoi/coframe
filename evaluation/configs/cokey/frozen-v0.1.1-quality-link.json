@@ -1,0 +1,59 @@
+{
+  "schema_version": "coframe.cokey-freeze/v1",
+  "algorithm_version": "coframe.cokey/v0.1.1",
+  "frozen_at_utc": "2026-12-06T12:00:00+00:00",
+  "selection_scope": "PHASE_03_3_ENTRY_REPAIR_FINAL_INTERVAL_QUALITY_LINK",
+  "parameter_tuning_after_final_natural_run": false,
+  "source_sha256": "9239ef64d95cee9b1f6d906dbe1b6baf03af0aa7dca0102ab5e1ec6ce9f55035",
+  "source_scope": [
+    "algorithms/src/cokey/__init__.py",
+    "algorithms/src/cokey/contracts.py",
+    "algorithms/src/cokey/features.py",
+    "algorithms/src/cokey/selector.py"
+  ],
+  "source_files": {
+    "algorithms/src/cokey/__init__.py": "1f16340d806929191ef9f41c12219f21b60d947ae0e0993315329a4858fcf680",
+    "algorithms/src/cokey/contracts.py": "41af11af47dedf95e067b07925572fccab0bcef4d09ee18803d78900ed7cc560",
+    "algorithms/src/cokey/features.py": "ff77c77ecf4068a8820731db2d7ad9cee898d387a8bd30e08dd7cc1839602451",
+    "algorithms/src/cokey/selector.py": "6cdc1e4b5e3653408c6e9a08b00e0c0ca2561c7a5faeccc3b4c442ef486174d6"
+  },
+  "config": {
+    "schema_version": "coframe.cokey-config/v1",
+    "candidate_limit_per_shot": 120,
+    "keyframe_min_per_shot": 1,
+    "keyframe_max_per_shot": 5,
+    "candidate_grid_ms": 250,
+    "boundary_guard_ms": 100,
+    "minimum_keyframe_separation_ms": 120,
+    "seconds_per_extra_keyframe": 45,
+    "complexity_threshold": 0.16,
+    "similarity_scale": 0.22,
+    "coverage_weight": 0.5,
+    "quality_weight": 0.2,
+    "time_weight": 0.18,
+    "redundancy_weight": 0.12,
+    "quality_enabled": true,
+    "diversity_enabled": true,
+    "adaptive_budget": true,
+    "fixed_budget": null,
+    "minimum_valid_quality": 0.05,
+    "provisional_quality_version": "cokey-quality-proxy/v1"
+  },
+  "config_sha256": "3bc24c69c41d9f75eb021a19ebe0369b93c9107e41e7f5e51cc475ec7a1c4ea4",
+  "budget_policy": {
+    "coverage_first": "At least one valid frame per interval when a valid candidate exists.",
+    "validity_before_allocation": "Intervals without a valid candidate consume no keyframe budget.",
+    "extra_frames": "At most 24 extra global frames per source, allocated by interval duration and visual complexity.",
+    "hard_per_shot_limit": 5,
+    "hard_candidate_limit": 120
+  },
+  "legacy_freeze": "evaluation/configs/cokey/frozen-v0.1.1.json",
+  "legacy_artifact_protection": "Phase 03.2 R3 and the earlier Phase 03.3 R4 outputs remain unchanged; this repair has a new identity.",
+  "runtime": {
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "ffmpeg": "9.1"
+  },
+  "claim_boundary": "PROVISIONAL_SHOT_OUTPUT; no natural user-quality ground truth."
+}

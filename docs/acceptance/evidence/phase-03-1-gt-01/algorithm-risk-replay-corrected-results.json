@@ -1,0 +1,1472 @@
+{
+  "algorithm_version": "coframe.coshot/v0.2.3",
+  "base_config": {
+    "background_frames": 24,
+    "background_ms": 1250,
+    "cache_frames": 100,
+    "context_ms": 170,
+    "coverage_threshold": 0.5,
+    "feature_edge": 48,
+    "gain_threshold": 0.7,
+    "gap_ms": 150,
+    "guard_ms": 65,
+    "medoid_samples": 6,
+    "peak_threshold": 2.8,
+    "schema_version": "coframe.coshot-config/v1",
+    "state_threshold": 3.0,
+    "texture_floor": 0.005,
+    "use_scales": true,
+    "use_structure": true,
+    "verify_state": true
+  },
+  "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+  "config": {
+    "cache_frames": 108,
+    "fade_maximum_previous_step": 0.035,
+    "fade_minimum_block_drop": 0.008,
+    "fade_minimum_negative_fraction": 0.55,
+    "fade_minimum_structure_correlation": 0.82,
+    "fade_motion_onset": true,
+    "flash": true,
+    "flash_threshold": 0.105,
+    "fusion": true,
+    "lookahead_ms": 820,
+    "minimum_overlap": 0.68,
+    "motion_model": "homography",
+    "occlusion": true,
+    "schema_version": "coframe.coshot-fusion-config/v2",
+    "transition": true,
+    "transition_threshold": 0.0038
+  },
+  "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+  "dataset": ".tools/phase-03-1-2-4/independent-controls-r3",
+  "metrics": {
+    "assets": 14,
+    "by_asset": {
+      "syn03124-validation-dissolve-motion": {
+        "asset_id": "syn03124-validation-dissolve-motion",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "780fe4e43feee451546008352fbd9597ddb142b0a3836c8d56a1a78d62c22ed8",
+        "motion_attempts": 0,
+        "processed": 112,
+        "python_cpu_seconds": 0.296875,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-dissolve-motion",
+          "counts": {
+            "UNCERTAIN": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 1,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": 56,
+              "kind": "DISSOLVE",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 1,
+          "uncertain_rate": 1.0
+        },
+        "source_sha256": "b1c4ac016f97fdaf90b4884baabf706b8c325e1fcc829eef085ec82217c9c5c9",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3394737000053283
+      },
+      "syn03124-validation-exposure": {
+        "asset_id": "syn03124-validation-exposure",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "NON_EDIT_CHANGE": 1,
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "873b719b324e97694d3b525ae22484659785eac5ffc99901f67ba13acd1bef4d",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-exposure",
+          "counts": {
+            "NON_EDIT_CHANGE": 1,
+            "UNCERTAIN": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": null,
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 2,
+          "reference_edits": [],
+          "uncertain": 1,
+          "uncertain_rate": 0.5
+        },
+        "source_sha256": "d01ea830d84ea44f1880119ad8a8b465a1bbd7556e34f90be1941df851fdf627",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.33216799999354407
+      },
+      "syn03124-validation-fade-motion": {
+        "asset_id": "syn03124-validation-fade-motion",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "GRADUAL_TRANSITION": 1,
+          "UNCERTAIN": 4
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "891cfc75e32894af443e46724c86d7949ea0f4823ec4d7e0bac4fde73145e005",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.296875,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-fade-motion",
+          "counts": {
+            "GRADUAL_TRANSITION": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "matches": [
+              {
+                "end_ms_error": 0.0,
+                "expected_kind": "FADE_OUT",
+                "iou": 1.0,
+                "predicted_kind": "FADE_OUT",
+                "start_ms_error": 0.0
+              }
+            ],
+            "tp": 1
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": 56,
+              "kind": "FADE_OUT",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "0a0f9c153c0e070549b731e44e93c064327288cdd6d82f3c8142ce82c9ba0bfa",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.35454199998639524
+      },
+      "syn03124-validation-fast-pan": {
+        "asset_id": "syn03124-validation-fast-pan",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "NON_EDIT_CHANGE": 111
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "c0145c5058bb7b016460e5084a66e7ed5156f38832d7d17aba8e24a88c44e09d",
+        "motion_attempts": 111,
+        "processed": 112,
+        "python_cpu_seconds": 5.59375,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-fast-pan",
+          "counts": {
+            "NON_EDIT_CHANGE": 2
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": null,
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 2,
+          "reference_edits": [],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "abcba646c6083d1d7a54589d5eee9523474591ad03445912673ba47ac56a72fc",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.5664305000100285
+      },
+      "syn03124-validation-flash-cut": {
+        "asset_id": "syn03124-validation-flash-cut",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "HARD_CUT": 1,
+          "NON_EDIT_CHANGE": 1,
+          "UNCERTAIN": 3
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "1b3d04523aff04285ab6cd6262f18882c7d30d93f4e770784ca32719babd9233",
+        "motion_attempts": 2,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-flash-cut",
+          "counts": {
+            "HARD_CUT": 1,
+            "NON_EDIT_CHANGE": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 1,
+            "references": 1
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [
+              0.0
+            ],
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 2,
+          "reference_edits": [
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 56
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "c874e4bc5e445a31a5d2f1c055a9728e41dcd58516282d77d11ded89c8a7690b",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.32003510001231916
+      },
+      "syn03124-validation-hard-low-contrast": {
+        "asset_id": "syn03124-validation-hard-low-contrast",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "6f553df4b529f875f51947c6d964ca200ed5179c9e9794fcb59f310747d562cd",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-hard-low-contrast",
+          "counts": {
+            "UNCERTAIN": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 1,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 1,
+          "uncertain_rate": 1.0
+        },
+        "source_sha256": "56c6bef75d9c7cd340e9d435c0a66f9e7ead438c7065d0ff81887c593538e694",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3152377999795135
+      },
+      "syn03124-validation-hard-normal": {
+        "asset_id": "syn03124-validation-hard-normal",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "HARD_CUT": 1,
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "816af25a008ba146f1b5a44e77674ee8004e267099b9aee245ca0ce14ccc585f",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.28125,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-hard-normal",
+          "counts": {
+            "HARD_CUT": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [
+              0.0
+            ],
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "4f22cd715e5108b3659c270cd3e366f270235d8955134fa8af9e3554bf10ff08",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.35928940001758747
+      },
+      "syn03124-validation-hard-similar": {
+        "asset_id": "syn03124-validation-hard-similar",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "HARD_CUT": 1,
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "58c88f8322dd9bc76cd2e9913d73a21ec9075623af41ed179ad2fcc44bc82538",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-hard-similar",
+          "counts": {
+            "HARD_CUT": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [
+              0.0
+            ],
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "1def61ac7e9c030c29dcdcd5feddf2e873f2b67c551c069b885a2b3b18a28a20",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.30724319998989813
+      },
+      "syn03124-validation-incomplete-fade": {
+        "asset_id": "syn03124-validation-incomplete-fade",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "UNCERTAIN": 8
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "260a9dea6609d932b772c42d8c04c5cedd9c686e49636472e0bf9f6fa7b536c9",
+        "motion_attempts": 0,
+        "processed": 112,
+        "python_cpu_seconds": 0.234375,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-incomplete-fade",
+          "counts": {
+            "UNCERTAIN": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": null,
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [],
+          "uncertain": 1,
+          "uncertain_rate": 1.0
+        },
+        "source_sha256": "dde1ea4c11a75474d2e5924d80ad7541822b3bbdf1db2b848b803ff9cf29806e",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3072243999922648
+      },
+      "syn03124-validation-occlusion-multi": {
+        "asset_id": "syn03124-validation-occlusion-multi",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {},
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "bbcd549f99cc57eb3f74fb3c0f613fcba7317827edfc2c0a6d04d384397e86be",
+        "motion_attempts": 0,
+        "processed": 112,
+        "python_cpu_seconds": 0.234375,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-occlusion-multi",
+          "counts": {},
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": null,
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 0,
+          "reference_edits": [],
+          "uncertain": 0,
+          "uncertain_rate": null
+        },
+        "source_sha256": "b64d1880d5a46bbe01b7580f1ba6942bd5942f941169aadd255ac95379e9ac03",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3211273000051733
+      },
+      "syn03124-validation-short-shots": {
+        "asset_id": "syn03124-validation-short-shots",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "HARD_CUT": 2,
+          "UNCERTAIN": 2
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "b312e9d5531263f2c433602948ee1d566b21d234f81b51c6e5550d89d713e180",
+        "motion_attempts": 2,
+        "processed": 112,
+        "python_cpu_seconds": 0.234375,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-short-shots",
+          "counts": {
+            "HARD_CUT": 2
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 2
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": null,
+            "fn": 0,
+            "fp": 0,
+            "matches": [],
+            "tp": 0
+          },
+          "hard_cut": {
+            "errors_ms": [
+              0.0,
+              0.0
+            ],
+            "fn": 0,
+            "fp": 0,
+            "tp": 2
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 2,
+          "reference_edits": [
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 32
+            },
+            {
+              "end_frame": null,
+              "kind": "HARD_CUT",
+              "start_frame": 58
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "0e7ce66d2da73732c4acfd77ec8f7f9760ddf1b8036f91c6be93d8843927e4b1",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3156555999885313
+      },
+      "syn03124-validation-tail-short-fade": {
+        "asset_id": "syn03124-validation-tail-short-fade",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "GRADUAL_TRANSITION": 1,
+          "UNCERTAIN": 4
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "96b36815499628458f4044d2fcd65fc527f3758343539c07969159ef835d0ff3",
+        "motion_attempts": 1,
+        "processed": 112,
+        "python_cpu_seconds": 0.296875,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-tail-short-fade",
+          "counts": {
+            "GRADUAL_TRANSITION": 1,
+            "UNCERTAIN": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "matches": [
+              {
+                "end_ms_error": 0.0,
+                "expected_kind": "FADE_OUT",
+                "iou": 1.0,
+                "predicted_kind": "FADE_OUT",
+                "start_ms_error": 0.0
+              }
+            ],
+            "tp": 1
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 2,
+          "reference_edits": [
+            {
+              "end_frame": 109,
+              "kind": "FADE_OUT",
+              "start_frame": 104
+            }
+          ],
+          "uncertain": 1,
+          "uncertain_rate": 0.5
+        },
+        "source_sha256": "033fa9384438f3d45bc90085cb83efd404539ba162b9656c0df2e24fd69d2af1",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.35892189998412505
+      },
+      "syn03124-validation-vfr-dissolve": {
+        "asset_id": "syn03124-validation-vfr-dissolve",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "GRADUAL_TRANSITION": 1,
+          "UNCERTAIN": 3
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "2d7093ffce944aa72f70f2d4b5196bda2b9b333445cf1e77b9eb38f9fb57d1bc",
+        "motion_attempts": 0,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-vfr-dissolve",
+          "counts": {
+            "GRADUAL_TRANSITION": 1
+          },
+          "duration_seconds": 3.9,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "matches": [
+              {
+                "end_ms_error": 0.0,
+                "expected_kind": "DISSOLVE",
+                "iou": 1.0,
+                "predicted_kind": "DISSOLVE",
+                "start_ms_error": 0.0
+              }
+            ],
+            "tp": 1
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": 56,
+              "kind": "DISSOLVE",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "107e979e5af16402b146f747d7eaeb2f48ea671c3a98e00918a60f7c5f3bcda3",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.3216803999966942
+      },
+      "syn03124-validation-wipe": {
+        "asset_id": "syn03124-validation-wipe",
+        "base_config": {
+          "background_frames": 24,
+          "background_ms": 1250,
+          "cache_frames": 100,
+          "context_ms": 170,
+          "coverage_threshold": 0.5,
+          "feature_edge": 48,
+          "gain_threshold": 0.7,
+          "gap_ms": 150,
+          "guard_ms": 65,
+          "medoid_samples": 6,
+          "peak_threshold": 2.8,
+          "schema_version": "coframe.coshot-config/v1",
+          "state_threshold": 3.0,
+          "texture_floor": 0.005,
+          "use_scales": true,
+          "use_structure": true,
+          "verify_state": true
+        },
+        "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+        "cache_peak_frames": 108,
+        "counts": {
+          "GRADUAL_TRANSITION": 1,
+          "UNCERTAIN": 1
+        },
+        "fusion_config": {
+          "cache_frames": 108,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "schema_version": "coframe.coshot-fusion-config/v2",
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+        "index_sha256": "50cc58e44cfe9a7a922b19e5c97af4385f044197173f2a814b0cc0e54e01e16e",
+        "motion_attempts": 0,
+        "processed": 112,
+        "python_cpu_seconds": 0.25,
+        "schema_version": "coframe.phase03124-asset-audit/v1",
+        "scores": {
+          "asset_id": "syn03124-validation-wipe",
+          "counts": {
+            "GRADUAL_TRANSITION": 1
+          },
+          "duration_seconds": 3.7333333333333334,
+          "edit_candidates": {
+            "coverage": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "tp": 1
+          },
+          "flash": {
+            "matched": 0,
+            "references": 0
+          },
+          "gradual": {
+            "classification_accuracy": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "matches": [
+              {
+                "end_ms_error": -33.334,
+                "expected_kind": "WIPE",
+                "iou": 0.875,
+                "predicted_kind": "WIPE",
+                "start_ms_error": 0.0
+              }
+            ],
+            "tp": 1
+          },
+          "hard_cut": {
+            "errors_ms": [],
+            "fn": 0,
+            "fp": 0,
+            "tp": 0
+          },
+          "non_edit_false_alarms": 0,
+          "primary_decisions": 1,
+          "reference_edits": [
+            {
+              "end_frame": 56,
+              "kind": "WIPE",
+              "start_frame": 48
+            }
+          ],
+          "uncertain": 0,
+          "uncertain_rate": 0.0
+        },
+        "source_sha256": "314243c4733f4c640895aaf8cefd8491d75654802e6efd04158f9d409caeb91c",
+        "split": "validation",
+        "status": "PASS",
+        "wall_seconds": 0.30600329997832887
+      }
+    },
+    "candidate_metrics": {
+      "f1": 0.9,
+      "fn": 2,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "tp": 9
+    },
+    "duration_seconds": 52.43333333333334,
+    "edit_metrics": {
+      "f1": 0.9,
+      "fn": 2,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "tp": 9
+    },
+    "final_metrics": {
+      "f1": 0.9,
+      "fn": 2,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "tp": 9
+    },
+    "final_metrics_definition": "HARD_CUT plus gradual interval matches only",
+    "gradual": {
+      "classification_accuracy": 1.0,
+      "f1": 0.8888888888888888,
+      "fn": 1,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8,
+      "tp": 4
+    },
+    "hard_cut": {
+      "f1": 0.9090909090909091,
+      "fn": 1,
+      "fp": 0,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "tp": 5
+    },
+    "non_edit_false_alarms": 0,
+    "non_edit_false_alarms_per_minute": 0.0,
+    "processed_frames": 1568,
+    "uncertain_rate": 0.2777777777777778
+  },
+  "schema_version": "coframe.phase03124-controls-result/v1",
+  "split": "validation"
+}

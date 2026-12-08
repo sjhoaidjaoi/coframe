@@ -1,0 +1,14 @@
+{
+  "algorithm_version": "b4-multi-baseline-fusion/v1",
+  "candidate_id": "v3-t000-fixed_priority-d0",
+  "config_sha256": "d19217566ec6ffe4d35922801787f10dc1304389bff616e9d8ec7c9177e0419d",
+  "parameters": {
+    "alignment_tolerance_us": 0,
+    "doublet_suppression_max_frames": 0,
+    "representative_strategy": "fixed_priority",
+    "vote_threshold": 3
+  },
+  "schema_version": "coframe.b4-config/v1",
+  "search_sha256": "636221e51c7d84615e581f57347e654152c2a1781b9b828872dcfb91e1fe0a8c",
+  "selected_on": "train"
+}

@@ -40,9 +40,9 @@ Phase 01 工程基础、Phase 02.0 媒体工具链及 Phase 02.1 导入/探测�
 | REQ-ASSET-007, REQ-ASSET-008, REQ-ASSET-009 | Must / 08,02 | S1,S3,S4 | [隐私许可](09-privacy-and-licensing.md) | TEST-ASSET-003 | 撤回/独立存储/来源通过；PLANNED |
 | REQ-ASSET-010, REQ-ASSET-011, REQ-ASSET-012 | Must/Should / 02,08 | S1,S2 | [系统架构](04-system-architecture.md) | TEST-ASSET-004 | 缩略图/进度/筛选通过；PLANNED |
 | REQ-MEDIA-001, REQ-MEDIA-002 | Must / 02 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-MEDIA-001 | FFprobe/代理/缩略图真实样例；PLANNED |
-| REQ-MEDIA-003, REQ-MEDIA-004, REQ-MEDIA-005, REQ-MEDIA-006 | Must / 03 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-MEDIA-002 | 镜头/关键帧/质量/音频通过；PLANNED |
-| REQ-MEDIA-007, REQ-MEDIA-008, REQ-MEDIA-009 | Should / 03 | S1,S3 | [技术选型](08-technology-selection.md) | TEST-MEDIA-003 | 指纹/转写/视觉特征可替换；PLANNED |
-| REQ-MEDIA-010, REQ-MEDIA-011, REQ-MEDIA-012 | Should/Must / 03 | S1,S3,S4 | [数据契约](06-data-contracts.md) | TEST-MEDIA-004 | 地理授权/无片段/缓存版本通过；PLANNED |
+| REQ-MEDIA-003, REQ-MEDIA-004, REQ-MEDIA-005, REQ-MEDIA-006 | Must / 03 | S1,S3 | [媒体流程](07-media-pipeline.md) | TEST-MEDIA-002 | 镜头工程限定 PASS；CoQuality `v0.1.1` 入场修复通过；CoAudio `v0.1` 已实现音频基础特征；自然人工真值和独立节律仍延期 |
+| REQ-MEDIA-007, REQ-MEDIA-008, REQ-MEDIA-009 | Should / 03 | S1,S3 | [技术选型](08-technology-selection.md) | TEST-MEDIA-003 | CoAudio v0.1.1 按负责人批准范围通过；本机视觉和普通话转写已完成工程验证；Phase 03.6 已接入 Worker/MySQL/API，当前等待 Phase 03.6 负责人审查 |
+| REQ-MEDIA-010, REQ-MEDIA-011, REQ-MEDIA-012 | Should/Must / 03 | S1,S3,S4 | [数据契约](06-data-contracts.md) | TEST-MEDIA-004 | 质量风险区间工程实现待审查；自然人工评价、地理授权、Worker 缓存版本仍延期 |
 | REQ-PERF-001 | Should / 12 | S5 | [媒体流程](07-media-pipeline.md) | TEST-PERF-001 | 长视频内存受控；PLANNED |
 
 ## 4. CoAlign
@@ -58,20 +58,20 @@ Phase 01 工程基础、Phase 02.0 媒体工具链及 Phase 02.1 导入/探测�
 
 | 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
 | --- | --- | --- | --- | --- | --- |
-| REQ-EVENT-001, REQ-EVENT-002, REQ-EVENT-003 | Must / 05 | S1,S3 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-001 | 候选/约束聚类/多视角通过；PLANNED |
-| REQ-EVENT-004, REQ-EVENT-005, REQ-EVENT-006 | Must / 05 | S1,S3 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-002 | 顺序/证据/关键片段通过；PLANNED |
+| REQ-EVENT-001, REQ-EVENT-002, REQ-EVENT-003 | Must / 05 | S1,S3 | [EventGraph](algorithms/phase-05/algorithm-design.md) | TEST-EVENT-001 | 负责人条件验收；七类入场问题由 v0.1.1 修复，PASS_WITH_APPROVED_SCOPE |
+| REQ-EVENT-004, REQ-EVENT-005, REQ-EVENT-006 | Must / 05 | S1,S3 | [EventGraph](algorithms/phase-05/algorithm-design.md) | TEST-EVENT-002 | 顺序/局部证据/候选 v2/MySQL 图通过；PASS_WITH_APPROVED_SCOPE |
 | REQ-EVENT-007, REQ-EVENT-008, REQ-EVENT-009 | Should / 05 | S1,S2 | [系统架构](04-system-architecture.md) | TEST-EVENT-003 | 检索/可视/修正通过；PLANNED |
-| REQ-EVENT-010, REQ-EVENT-011 | Must / 05 | S3,S5 | [EventGraph](algorithms/02-eventgraph-design.md) | TEST-EVENT-004 | 增量版本/基线通过；PLANNED |
+| REQ-EVENT-010, REQ-EVENT-011 | Must / 05 | S3,S5 | [EventGraph](algorithms/phase-05/algorithm-design.md) | TEST-EVENT-004 | 局部复用在等价证明前禁用，安全全量回退通过；PASS_WITH_APPROVED_SCOPE |
 
 ## 6. 创作意图与叙事
 
 | 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
 | --- | --- | --- | --- | --- | --- |
-| REQ-INTENT-001, REQ-INTENT-002 | Must / 06 | S1,S2 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-INTENT-001 | 结构化意图/版本通过；PLANNED |
-| REQ-INTENT-003, REQ-INTENT-004, REQ-INTENT-005 | Must/Should / 06 | S1,S4 | [风险](10-risk-register.md) | TEST-INTENT-002 | 澄清/冲突/适配器通过；PLANNED |
-| REQ-STORY-001, REQ-STORY-002, REQ-STORY-003 | Must / 06 | S1,S3 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-STORY-001 | 候选/目标/硬约束通过；PLANNED |
-| REQ-STORY-004, REQ-STORY-005, REQ-STORY-006, REQ-STORY-007 | Must / 06 | S1,S3,S5 | [StoryOpt](algorithms/03-storyopt-design.md) | TEST-STORY-002 | 求解/降级/时间线/验证通过；PLANNED |
-| REQ-STORY-008, REQ-STORY-009, REQ-STORY-010 | Should/Must / 06 | S1,S2 | [评测](13-dataset-and-benchmark.md) | TEST-STORY-003 | 意图差异/解释/对照通过；PLANNED |
+| REQ-INTENT-001, REQ-INTENT-002 | Must / 06 | S1,S2 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-INTENT-001 | 规则结构化意图/版本通过；OWNER_REVIEW_REQUIRED |
+| REQ-INTENT-003, REQ-INTENT-004, REQ-INTENT-005 | Must/Should / 06 | S1,S4 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-INTENT-002 | 澄清/冲突/模型不可用时规则降级通过；OWNER_REVIEW_REQUIRED |
+| REQ-STORY-001, REQ-STORY-002, REQ-STORY-003 | Must / 06 | S1,S3 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-STORY-001 | 候选/启发式目标/硬约束通过；OWNER_REVIEW_REQUIRED |
+| REQ-STORY-004, REQ-STORY-005, REQ-STORY-006, REQ-STORY-007 | Must / 06 | S1,S3,S5 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-STORY-002 | 有界选择/失败报告/结构化时间线/独立验证通过；OWNER_REVIEW_REQUIRED |
+| REQ-STORY-008, REQ-STORY-009, REQ-STORY-010 | Should/Must / 06 | S1,S2 | [评测协议](algorithms/phase-06/evaluation-protocol.md) | TEST-STORY-003 | 基线/消融/诊断通过；LLM 直接基线与固定片段编辑仍 PARTIAL |
 
 ## 7. DeltaEdit 与渲染
 
@@ -273,3 +273,15 @@ Phase 02.3 不新增永久需求编号。产品级 Android 剪辑器、多轨、
 | 渲染 profile、效果版本、授权与 MP4 导出。REQ-RENDER-001、REQ-RENDER-003、REQ-RENDER-004、REQ-RENDER-006 | Phase 02 继续使用现有硬切验收基线。Phase 11 复验该基线，并校验版本化导出清单、源和资源摘要、时长、画幅、音频、输出文件及授权 |
 
 Phase 03.0 的验收仍为调研、设计与只读可行性。 [架构差距及兼容规则](04-system-architecture.md#ai-创作与手动编辑的扩展边界)
+
+## Phase 03.1.0 数据与评测准备
+
+负责人授权为 `PHASE_03_1_OWNER_AUTHORIZATION=APPROVED`，当前仅执行 03.1.0。该子阶段没有新增、删除或重编永久需求 ID，也没有实现镜头检测算法或数据库迁移。
+
+| 既有需求 | Phase 03.1.0 证据 | 当前状态 |
+| --- | --- | --- |
+| REQ-MEDIA-003 | 逐文件许可/授权登记、真实显示 PTS、CFR/VFR、完整解码、合成精确边界、标注与划分规范 | `PARTIAL`：数据基础通过候选审查，真实人工边界数量仍不足 |
+| REQ-ENG-003 | 数据版本、公开候选元数据、生成器版本、配置哈希前置字段、真实终端检查记录 | `PARTIAL`：冻结准备完成，正式算法实验未运行 |
+| REQ-PERF-001 | 数据规模、媒体字节、运行时资源评测字段和冷/热运行协议 | `NOT_RUN`：本子阶段不实现检测器，无算法性能结果 |
+
+验收候选证据见 [Phase 03.1.0 报告](acceptance/phase-03-1-0-report.md)、[许可报告](acceptance/phase-03-1-0-license-report.md)、[数据规格](algorithms/phase-03/shot-dataset-specification.md)及[评测协议](algorithms/phase-03/shot-evaluation-protocol.md)。正式状态仍待负责人验收，Phase 03.1.1 不得自动开始。

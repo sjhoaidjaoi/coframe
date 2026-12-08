@@ -1,0 +1,141 @@
+{
+  "schema_version": "coframe.phase03124-device-inventory/v1",
+  "phase": "03.1.2.4-DEVICE-01",
+  "collected_at": "2026-12-06T11:34:42.0580078+08:00",
+  "timezone": "Asia/Shanghai",
+  "available_physical_device_count": 1,
+  "device_selection": {
+    "selected": "current-local-laptop",
+    "reason": "Only one physical device was available to this session.",
+    "configuration_class": "16 GiB memory with high-core-count CPU and discrete GPU; not a low-end CPU or no-GPU physical device."
+  },
+  "cpu": {
+    "model": "AMD Ryzen 9 8945HX with Radeon Graphics",
+    "manufacturer": "AuthenticAMD",
+    "physical_cores": 16,
+    "logical_processors": 32,
+    "reported_max_mhz": 2501,
+    "reported_current_mhz_at_inventory": 2501,
+    "load_percent_at_inventory": 5,
+    "virtualization_firmware_enabled": true
+  },
+  "memory": {
+    "physical_module_count": 1,
+    "physical_module_manufacturer": "Samsung",
+    "physical_module_part_number": "M425R2GA3EB0-CWMOL",
+    "physical_memory_bytes": 17179869184,
+    "physical_memory_gib": 16.0,
+    "configured_speed_mt_s": 5200,
+    "total_visible_memory_kib": 16040484,
+    "total_visible_memory_gib": 15.3,
+    "free_physical_memory_kib_at_inventory": 4655500,
+    "free_physical_memory_gib_at_inventory": 4.44,
+    "total_virtual_memory_kib": 43303460,
+    "free_virtual_memory_kib_at_inventory": 21575180
+  },
+  "storage": {
+    "physical_model": "UMIS RPJYJ1T24MML1AWY",
+    "media_type": "SSD",
+    "bus_type": "NVMe",
+    "health_status": "Healthy",
+    "size_bytes": 1024209543168,
+    "size_gib": 953.87,
+    "volumes": [
+      {
+        "drive_letter": "C",
+        "label": "Windows-SSD",
+        "file_system": "NTFS",
+        "size_bytes": 538655059968,
+        "free_bytes_at_inventory": 71322927104,
+        "free_gib_at_inventory": 66.42
+      },
+      {
+        "drive_letter": "D",
+        "label": "Data",
+        "file_system": "NTFS",
+        "size_bytes": 413108633600,
+        "free_bytes_at_inventory": 71033073664,
+        "free_gib_at_inventory": 66.16
+      },
+      {
+        "drive_letter": "E",
+        "label": "新加卷",
+        "file_system": "NTFS",
+        "size_bytes": 70155497472,
+        "free_bytes_at_inventory": 17380704256,
+        "free_gib_at_inventory": 16.19
+      }
+    ]
+  },
+  "os": {
+    "caption": "Microsoft Windows 11 家庭版 中文版",
+    "version": "10.0.26300",
+    "build": "26300",
+    "architecture": "64-bit",
+    "last_boot": "2026-12-04T19:54:38.5003640+08:00"
+  },
+  "runtimes": {
+    "project_python": {
+      "path": ".venv/Scripts/python.exe",
+      "version": "3.12.16"
+    },
+    "alternate_python": {
+      "path": "D:/develop/Python/python.exe",
+      "version": "3.14.2"
+    },
+    "opencv_project": "5.1.0",
+    "numpy_project": "2.5.5",
+    "opencv_python314": "5.0.0",
+    "numpy_python314": "2.5.4",
+    "ffmpeg": {
+      "version": "9.1",
+      "path": ".tools/ffmpeg/9.1/bin/ffmpeg.exe",
+      "sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07"
+    },
+    "ffprobe": {
+      "version": "9.1",
+      "path": ".tools/ffmpeg/9.1/bin/ffprobe.exe",
+      "sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08"
+    }
+  },
+  "gpu": {
+    "discrete_gpu_present": true,
+    "devices": [
+      {
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "wmi_driver_version": "32.0.16.1656",
+        "nvidia_driver_version": "616.56",
+        "memory_total_mib": 8192
+      },
+      {
+        "name": "AMD Radeon(TM) 610M",
+        "driver_version": "32.0.21030.34003"
+      },
+      {
+        "name": "GameViewer Virtual Display Adapter",
+        "driver_version": "15.6.5.199"
+      }
+    ]
+  },
+  "power": {
+    "active_plan": "平衡",
+    "guid": "381b4222-f694-41f0-9685-ff5bb260df2e"
+  },
+  "current_environment_limits": {
+    "cpu_affinity_mask": 4294967295,
+    "cpu_affinity_logical_processors": 32,
+    "detected_cpu_affinity_restriction": false,
+    "per_measurement_job_commit_budget_bytes": 1073741824,
+    "per_measurement_job_commit_budget_mib": 1024,
+    "user_configured_low_memory_limit": false,
+    "software_cpu_downclocking_used": false,
+    "software_memory_limits_tested_separately": true
+  },
+  "evidence_scope": {
+    "physical_device_measurement": "PASS",
+    "physical_low_end_cpu_measurement": "NOT_RUN",
+    "physical_low_memory_device_measurement": "NOT_RUN",
+    "physical_no_discrete_gpu_measurement": "NOT_RUN",
+    "cpu_or_gpu_downclock_simulation": "NOT_USED"
+  }
+}

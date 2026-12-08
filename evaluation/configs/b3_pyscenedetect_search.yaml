@@ -1,0 +1,28 @@
+{
+  "adapter_version": "b3-exact-pts-timecode-adapter/v1",
+  "algorithm_version": "b3-pyscenedetect-content/v1",
+  "detector_class": "ContentDetector",
+  "detector_version": "scenedetect-0.7.3",
+  "fixed_parameters": {
+    "delta_edges": 0.0,
+    "delta_hue": 1.0,
+    "delta_lum": 1.0,
+    "delta_sat": 1.0,
+    "filter_mode": "MERGE",
+    "kernel_size": null,
+    "luma_only": false,
+    "min_scene_len_seconds": 0.6
+  },
+  "schema_version": "coframe.b3-search/v1",
+  "selection_order": [
+    "max_micro_f1_at_100_ms",
+    "min_difficult_negative_fppm",
+    "min_threshold"
+  ],
+  "selection_split": "train",
+  "thresholds": [
+    18.0,
+    27.0,
+    36.0
+  ]
+}

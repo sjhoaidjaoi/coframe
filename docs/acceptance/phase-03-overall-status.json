@@ -1,0 +1,12 @@
+{
+  "schema_version": "coframe.phase03-overall-status/v1",
+  "date": "2026-12-07",
+  "PHASE_03_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_03_7_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_04_AUTHORIZATION": "NOT_GRANTED",
+  "engineering_scope": "Phase 03.0 through Phase 03.7",
+  "algorithm_feature_freeze": "docs/acceptance/phase-03-7-feature-freeze.json",
+  "phase_03_7_status": "docs/acceptance/phase-03-7-status.json",
+  "phase_04_gate": "docs/acceptance/phase-04-next-stage-gate.md",
+  "defect_register": "docs/acceptance/phase-03-1-2-4-deferred-issues.json"
+}

@@ -1,0 +1,66 @@
+{
+  "schema_version": "coframe.coquality-freeze/v1",
+  "algorithm_version": "coframe.coquality/v0.1.1",
+  "frozen_at_utc": "2026-12-06T12:00:00+00:00",
+  "selection_scope": "PHASE_03_3_ENTRY_REPAIR_FINAL_CONFIG",
+  "parameter_tuning_after_final_run": false,
+  "source_sha256": "1f694adda89c663ee0058a417fbe30687639a4193c08e04730e4772f6ad45445",
+  "source_scope": [
+    "algorithms/src/coquality/__init__.py",
+    "algorithms/src/coquality/cokey_adapter.py",
+    "algorithms/src/coquality/contracts.py",
+    "algorithms/src/coquality/core.py",
+    "algorithms/src/coquality/features.py"
+  ],
+  "source_files": {
+    "algorithms/src/coquality/__init__.py": "cd9ef402bfdd8b8a18fec35e97e8a26909b8d43860054e5923ac342d78eb8baf",
+    "algorithms/src/coquality/cokey_adapter.py": "8d280cdb013917564dd7715ccec41ae7cbe479bf99bc177981ba1576ebd0901d",
+    "algorithms/src/coquality/contracts.py": "31caf3cd978fd44295e4fbebdbf35017eb7fbc91ff0af165bec6be414a61e63f",
+    "algorithms/src/coquality/core.py": "96e8a96c949d751f33f6c509bd60ac19f9f21e85d43d4c81a57b53c2c02d7bc9",
+    "algorithms/src/coquality/features.py": "7fdf4d6a36c0baa09f77f3ad291e56c25877640ba6cd44a1f0e17fe70fef46ba"
+  },
+  "config": {
+    "schema_version": "coframe.coquality-config/v1",
+    "window_ms": 500,
+    "hop_ms": 250,
+    "min_window_frames": 2,
+    "analysis_long_edge": 256,
+    "motion_long_edge": 128,
+    "max_motion_corners": 300,
+    "min_motion_inliers": 8,
+    "optical_flow_max_error": 20.0,
+    "fast_motion_fraction": 0.22,
+    "low_texture_threshold": 0.018,
+    "sharpness_scale": 0.0008,
+    "motion_jitter_scale": 15.0,
+    "repeat_delta_threshold": 0.0025,
+    "risk_enter": 0.72,
+    "risk_exit": 0.45,
+    "risk_exit_windows": 2,
+    "min_risk_duration_ms": 500,
+    "freeze_min_duration_ms": 1800,
+    "merge_gap_ms": 300,
+    "black_luma": 0.035,
+    "severe_dark_fraction": 0.985,
+    "severe_bright_fraction": 0.985,
+    "dominant_flat_fraction": 0.94,
+    "minimum_usable_coverage": 0.5,
+    "motion_enabled": true,
+    "missing_component_policy": "EXCLUDE"
+  },
+  "config_sha256": "1651b69389d53dab5de846bc3c667450afd09eb9182e92dc47b92031b6cd0d68",
+  "resource_policy": {
+    "analysis_long_edge_max": 256,
+    "motion_corners_max": 300,
+    "streaming": true,
+    "full_resolution_video_cache": false
+  },
+  "entry_repair": {
+    "final_interval_risk_binding": true,
+    "hard_technical_rejection": ["BLACK_SCREEN"],
+    "soft_review_retention_factor": 0.72,
+    "boundary_uncertainty_local_window_us": 1000000,
+    "legacy_freeze": "evaluation/configs/coquality/frozen.json"
+  },
+  "claim_boundary": "ENGINEERING_TECHNICAL_QUALITY_ONLY; NO INDEPENDENT HUMAN QUALITY OR AESTHETIC CLAIM"
+}

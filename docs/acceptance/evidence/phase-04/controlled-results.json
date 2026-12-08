@@ -1,0 +1,88 @@
+{
+  "schema_version": "coframe.phase04-controlled-results/v1",
+  "generated_at_utc": "2026-12-07T10:29:13.587188+00:00",
+  "config_sha256": "7554896da374d58419c013cf2fefec4c466befc6d20b96cc98b4106834ec5381",
+  "scenarios": [
+    {
+      "name": "positive_negative",
+      "component_count": 2,
+      "accepted_edges": 2,
+      "rejected_edges": 0,
+      "errors_us": {
+        "b": 0,
+        "y": 0
+      },
+      "passed": true,
+      "iterations": 2
+    },
+    {
+      "name": "three_cycle",
+      "component_count": 1,
+      "accepted_edges": 3,
+      "rejected_edges": 0,
+      "errors_us": {
+        "b": 0,
+        "c": 0
+      },
+      "passed": true,
+      "iterations": 1
+    },
+    {
+      "name": "outlier",
+      "component_count": 1,
+      "accepted_edges": 2,
+      "rejected_edges": 1,
+      "errors_us": {
+        "b": 0,
+        "c": 0
+      },
+      "passed": true,
+      "iterations": 5
+    },
+    {
+      "name": "disconnected",
+      "component_count": 2,
+      "accepted_edges": 2,
+      "rejected_edges": 0,
+      "errors_us": {
+        "b": 0,
+        "y": 0
+      },
+      "passed": true,
+      "iterations": 2
+    }
+  ],
+  "baselines": {
+    "file_time_baseline_ab_error_us": 2000000,
+    "plain_ols_errors_us": {
+      "b": 8999999.999999996,
+      "c": 9000000.000000004
+    },
+    "proposed_robust_errors_us": {
+      "b": 0,
+      "c": 0
+    },
+    "plain_ols_rejected_edges": 0,
+    "proposed_rejected_edges": 1
+  },
+  "ablations": {
+    "remove_visual": "Only OFFSET_ONLY; exact-sync requires audio/visual agreement.",
+    "remove_quality": "Not eligible for exact-sync reporting until quality-weighted evidence is enabled.",
+    "remove_cycle_consistency": "Accepted outlier cycle can propagate 25s error.",
+    "remove_robust_rejection": {
+      "b": 8999999.999999996,
+      "c": 9000000.000000004
+    },
+    "fixed_translation_vs_affine": {
+      "affine_identified": false,
+      "reason": "DRIFT_TIME_SPAN_OR_CLUSTER_SUPPORT_INSUFFICIENT",
+      "rate_error": null
+    }
+  },
+  "actual_worker_alignment": {
+    "run_id": "01a2500c-3a8e-7519-b72f-be6a939a0a54",
+    "component_count": 1,
+    "edge_count": 3,
+    "exact_edges": 1
+  }
+}

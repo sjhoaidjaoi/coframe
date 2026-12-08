@@ -1,0 +1,87 @@
+{
+  "schema_version": "coframe.phase03124-final01-diagnostic-retries/v1",
+  "policy": "Failures and retries are retained and are not rewritten as first-pass passes.",
+  "attempts": [
+    {
+      "id": "DEVICE-COSHOT-SANDBOX-FIRST",
+      "status": "FAILED_ENVIRONMENT_FIXTURE",
+      "exit_code": 1,
+      "tests": 68,
+      "passed": 36,
+      "failed": 31,
+      "skipped": 1,
+      "cause": "WinError 5 during fixture hard-link creation",
+      "algorithm_assertions_reached": false,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-2-4-device-01/coshot.junit.xml"
+    },
+    {
+      "id": "DEVICE-COSHOT-ORDINARY-WINDOWS",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests": 68,
+      "passed": 67,
+      "failed": 0,
+      "skipped": 1,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-2-4-device-01/coshot-r1.junit.xml"
+    },
+    {
+      "id": "R6.1-REDACTION-INTERMEDIATE",
+      "status": "FAILED_ASSERTION",
+      "exit_code": 1,
+      "tests": 10,
+      "passed": 9,
+      "failed": 1,
+      "failure": "XML comment serialization did not preserve the expected comment spaces.",
+      "raw_evidence": ".tools/phase-03-1-2-4/r6.1-pytest.log"
+    },
+    {
+      "id": "R6.1-REDACTION-FINAL",
+      "status": "PASS",
+      "exit_code": 0,
+      "tests": 10,
+      "passed": 10,
+      "failed": 0,
+      "raw_evidence": ".tools/phase-03-1-2-4/r6.1-pytest.log"
+    },
+    {
+      "id": "FINAL01-MYPY-FIRST",
+      "status": "FAILED_TYPE_CHECK",
+      "exit_code": 1,
+      "errors": 2,
+      "failure": "Diagnostic stages list was inferred with object values before arithmetic.",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-2-4-device-01/mypy-imports-skipped.junit.xml"
+    },
+    {
+      "id": "FINAL01-MYPY-FINAL",
+      "status": "PASS",
+      "exit_code": 0,
+      "files_checked": 8,
+      "scope": "The eight new DEVICE/FINAL diagnostic scripts with --follow-imports=skip.",
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-2-4-device-01/mypy-imports-skipped-r2.junit.xml"
+    },
+    {
+      "id": "FILENAME-DIAGNOSTIC-FIRST",
+      "status": "FAILED_DIAGNOSTIC_CODE",
+      "exit_code": 1,
+      "failure": "The diagnostic read MediaProbeResult.format instead of MediaProbeResult.file; Ruff also flagged list concatenation.",
+      "product_code_affected": false,
+      "working_directory": ".tools/phase-03-1-2-4/final-01/filename-path-diagnostic"
+    },
+    {
+      "id": "FILENAME-DIAGNOSTIC-SECOND",
+      "status": "FAILED_ASSERTION",
+      "exit_code": 1,
+      "failure": "The diagnostic passed a relative source path to its absolute-path rejection assertion.",
+      "product_code_affected": false,
+      "working_directory": ".tools/phase-03-1-2-4/final-01/filename-path-diagnostic-v2"
+    },
+    {
+      "id": "FILENAME-DIAGNOSTIC-FINAL",
+      "status": "PASS",
+      "exit_code": 0,
+      "product_probe_files": 4,
+      "raw_evidence": "docs/acceptance/evidence/phase-03-1-2-4-final-01/filename-path-diagnostic.json"
+    }
+  ],
+  "records_deleted_or_hidden": false
+}

@@ -1,0 +1,17 @@
+{
+  "algorithm_version": "b2-hsv-histogram/v1",
+  "candidate_id": "hsv-12x6x6-t050",
+  "config_sha256": "9b4bbe3636efbfadcbe7e5491648ab6287da603eea0a89c78c9acd65b659cfe5",
+  "parameters": {
+    "bins": [
+      12,
+      6,
+      6
+    ],
+    "channels": "HSV",
+    "threshold": 0.5
+  },
+  "schema_version": "coframe.b2-config/v1",
+  "search_sha256": "9a17214edffa2f34e49e160347522ed7f6026177b6c9acb80bfc8eda1d4f8c30",
+  "selected_on": "train"
+}

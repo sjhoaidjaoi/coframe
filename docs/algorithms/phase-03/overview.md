@@ -1,6 +1,8 @@
 # Phase 03 多模态素材特征分析总体设计
 
-2026-12-03，负责人正式验收 Phase 03.0 为 `PASS`。Phase 02 正式归档为 `165377f0057326a1d9c5b004b6cbb41657303d98`。Phase 03.1 未启动，等待单独授权。此目录描述已验收的调研和设计，实际测量见 [正式验收报告](../../acceptance/phase-03-0-report.md)。
+2026-12-03，负责人正式验收 Phase 03.0 为 `PASS`。Phase 02 正式归档为 `165377f0057326a1d9c5b004b6cbb41657303d98`。负责人随后仅授权并完成 Phase 03.1.0 数据准备、许可、标注规范和评测冻结，数据目标状态为 `PARTIAL`；正式检测算法与 Phase 03.1.1 未启动。此目录仍描述总体设计，03.1.0 实际交付见 [候选验收报告](../../acceptance/phase-03-1-0-report.md)。
+
+> **2026-12-06 当前状态：** Phase 03.2 已完成入场定向修复，CoKey `v0.1.1` 保留原 R3 并修复有效预算与输入身份。Phase 03.3 CoQuality `v0.1` 已完成清晰度、曝光、运动、冻结、遮挡、时序风险和新版关键帧接入，当前 `OWNER_REVIEW_REQUIRED`；Phase 03.4 未授权。见 [CoQuality 设计](coquality-algorithm-design.md)、[Phase 03.3 报告](../../acceptance/phase-03-3-report.md)与 [Phase 03.4 门禁](../../acceptance/phase-03-4-next-stage-gate.md)。
 
 ## 产品链路与边界
 

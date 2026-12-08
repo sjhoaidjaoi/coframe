@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import time
-from collections.abc import Iterator
-from contextlib import contextmanager, suppress
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager, nullcontext, suppress
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -13,11 +13,19 @@ from uuid import UUID
 
 from sqlalchemy import Engine, create_engine, pool, text
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from coframe_backend.config import Settings
 from coframe_backend.db.models import MediaImportRun
 from coframe_backend.db.session import create_session_factory
-from coframe_backend.media.control import checkpoint, complete, fence, operation, stage
+from coframe_backend.media.control import (
+    checkpoint,
+    complete,
+    fence,
+    operation,
+    stage,
+    storage_owner_check,
+)
 from coframe_backend.media.errors import MediaError
 from coframe_backend.media.manifest import (
     MediaManifestEntry,
@@ -93,10 +101,19 @@ class MediaImportService:
         self.session_factory = create_session_factory(engine)
 
     @contextmanager
-    def storage_lock(self) -> Iterator[None]:
+    def storage_lock(self, *, wait_seconds: int = 10) -> Iterator[Callable[[], None]]:
         storage_domain = str(self.storage.root.resolve()).casefold()
         lock_name = f"coframe:media:{hashlib.sha256(storage_domain.encode()).hexdigest()[:40]}"
-        lock_engine = create_engine(self.settings.database_url, poolclass=pool.NullPool)
+        timeout = self.settings.db_connect_timeout
+        lock_engine = create_engine(
+            self.settings.database_url,
+            poolclass=pool.NullPool,
+            connect_args={
+                "connect_timeout": timeout,
+                "read_timeout": timeout,
+                "write_timeout": timeout,
+            },
+        )
         try:
             with lock_engine.connect() as connection:
                 controlled = operation.get() is not None
@@ -104,7 +121,7 @@ class MediaImportService:
                     checkpoint()
                     acquired = connection.execute(
                         text("SELECT GET_LOCK(:lock_name, :wait)"),
-                        {"lock_name": lock_name, "wait": 1 if controlled else 10},
+                        {"lock_name": lock_name, "wait": 1 if controlled else wait_seconds},
                     ).scalar_one()
                     if acquired != 0 or not controlled:
                         break
@@ -114,13 +131,30 @@ class MediaImportService:
                         message="Media import lock could not be acquired",
                         status_code=503,
                     )
+
+                def verify_owner() -> None:
+                    if (
+                        connection.invalidated
+                        or connection.scalar(
+                            text("SELECT IS_USED_LOCK(:lock_name) = CONNECTION_ID()"),
+                            {"lock_name": lock_name},
+                        )
+                        != 1
+                    ):
+                        raise MediaError(
+                            code="STORAGE_LOCK_LOST", message="Media storage lock was lost"
+                        )
+
+                token = storage_owner_check.set(verify_owner)
                 try:
-                    yield
+                    yield verify_owner
                 finally:
-                    connection.execute(
-                        text("SELECT RELEASE_LOCK(:lock_name)"),
-                        {"lock_name": lock_name},
-                    )
+                    storage_owner_check.reset(token)
+                    if not connection.invalidated:
+                        connection.execute(
+                            text("SELECT RELEASE_LOCK(:lock_name)"),
+                            {"lock_name": lock_name},
+                        )
         finally:
             lock_engine.dispose()
 
@@ -146,6 +180,8 @@ class MediaImportService:
         scope_id: UUID,
         request: MediaImportRequest,
         size_bytes: int | None,
+        *,
+        run_id: UUID | None = None,
     ) -> UUID:
         with self.session_factory.begin() as session:
             repository = MediaRepository(session, self.storage)
@@ -156,6 +192,7 @@ class MediaImportService:
                 source_size_bytes=size_bytes,
                 authorization_reference=request.authorization_reference,
                 retention_policy=request.retention_policy,
+                run_id=run_id,
             )
             return run.id
 
@@ -171,8 +208,13 @@ class MediaImportService:
         error_code: str | None = None,
         error_summary: str | None = None,
         timings: dict[str, int] | None = None,
+        transaction: Session | None = None,
     ) -> None:
-        with self.session_factory.begin() as session:
+        with (
+            self.session_factory.begin()
+            if transaction is None
+            else nullcontext(transaction) as session
+        ):
             run = session.get(
                 MediaImportRun,
                 run_id,
@@ -234,7 +276,13 @@ class MediaImportService:
             )
 
         scope_id, _scope_code = self._ensure_scope()
-        run_id = self._create_run(scope_id, request, None)
+        control = operation.get()
+        run_id = self._create_run(
+            scope_id,
+            request,
+            None,
+            run_id=None if control is None else control.artifact_id("import"),
+        )
         started = time.perf_counter()
         timings: dict[str, int] = {}
         staged = None
@@ -293,29 +341,32 @@ class MediaImportService:
                         existing_asset_id = None
 
                 if summary is not None and existing_asset_id is not None:
-                    if operation.get() is not None:
-                        if existing_validation_status != "FULLY_VALIDATED" or (
+                    if control is not None and (
+                        existing_validation_status != "FULLY_VALIDATED"
+                        or (
                             existing is not None
                             and existing.authorization_reference != request.authorization_reference
-                        ):
-                            raise MediaError(
-                                code="TASK_DUPLICATE_AUTHORIZATION_INVALID",
-                                message="Duplicate original authorization does not match",
-                                status_code=403,
-                            )
-                        with self.session_factory.begin() as session:
-                            fence(session, publishing=False)
-                            complete(session, existing_asset_id)
+                        )
+                    ):
+                        raise MediaError(
+                            code="TASK_DUPLICATE_AUTHORIZATION_INVALID",
+                            message="Duplicate original authorization does not match",
+                            status_code=403,
+                        )
                     timings["total_ms"] = round((time.perf_counter() - started) * 1000)
                     self.storage.cleanup_temp(staged.temp_path)
-                    self._update_run(
-                        run_id,
-                        status="DUPLICATE",
-                        validation_status=existing_validation_status,
-                        asset_id=existing_asset_id,
-                        sha256=staged.sha256,
-                        timings=timings,
-                    )
+                    with self.session_factory.begin() as session:
+                        fence(session, publishing=False)
+                        self._update_run(
+                            run_id,
+                            status="DUPLICATE",
+                            validation_status=existing_validation_status,
+                            asset_id=existing_asset_id,
+                            sha256=staged.sha256,
+                            timings=timings,
+                            transaction=session,
+                        )
+                        complete(session, existing_asset_id)
                     return MediaImportOutcome(
                         import_run_id=run_id,
                         asset=summary,
@@ -396,6 +447,19 @@ class MediaImportService:
                         )
                         summary = repository.to_summary(asset)
                         asset_id = asset.id
+                        timings["database_ms"] = round(
+                            (time.perf_counter() - database_started) * 1000
+                        )
+                        timings["total_ms"] = round((time.perf_counter() - started) * 1000)
+                        self._update_run(
+                            run_id,
+                            status="COMMITTED",
+                            validation_status=validation.status,
+                            asset_id=asset_id,
+                            sha256=stored.sha256,
+                            timings=timings,
+                            transaction=session,
+                        )
                         complete(session, asset_id)
                 except SQLAlchemyError as exc:
                     raise MediaError(
@@ -403,16 +467,6 @@ class MediaImportService:
                         message="Media file was committed but database persistence failed",
                         status_code=503,
                     ) from exc
-                timings["database_ms"] = round((time.perf_counter() - database_started) * 1000)
-                timings["total_ms"] = round((time.perf_counter() - started) * 1000)
-                self._update_run(
-                    run_id,
-                    status="COMMITTED",
-                    validation_status=validation.status,
-                    asset_id=asset_id,
-                    sha256=stored.sha256,
-                    timings=timings,
-                )
                 return MediaImportOutcome(
                     import_run_id=run_id,
                     asset=summary,
@@ -513,15 +567,18 @@ class MediaImportService:
         error: MediaError,
         timings: dict[str, int],
     ) -> None:
-        with suppress(SQLAlchemyError):
-            self._update_run(
-                run_id,
-                status="FAILED",
-                validation_status="FAILED",
-                error_code=error.code,
-                error_summary=error.message[:1000],
-                timings=timings,
-            )
+        with suppress(SQLAlchemyError), self.session_factory.begin() as session:
+            run = session.get(MediaImportRun, run_id, with_for_update=True)
+            if run is not None and run.status not in {"COMMITTED", "DUPLICATE"}:
+                self._update_run(
+                    run_id,
+                    status="FAILED",
+                    validation_status="FAILED",
+                    error_code=error.code,
+                    error_summary=error.message[:1000],
+                    timings=timings,
+                    transaction=session,
+                )
 
     @staticmethod
     def _authorization_failure(request: MediaImportRequest) -> str | None:

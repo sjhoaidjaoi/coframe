@@ -1,0 +1,39 @@
+{
+  "algorithm": "coframe.coshot/v0.1",
+  "algorithm_source_sha256": "ffa5ebbc8f8f1a0b008a2cc30e7cca938d077d1713717797b1b135c8982853ef",
+  "config": {
+    "background_frames": 24,
+    "background_ms": 1250,
+    "cache_frames": 100,
+    "context_ms": 170,
+    "coverage_threshold": 0.5,
+    "feature_edge": 48,
+    "gain_threshold": 0.7,
+    "gap_ms": 150,
+    "guard_ms": 65,
+    "medoid_samples": 6,
+    "peak_threshold": 2.8,
+    "schema_version": "coframe.coshot-config/v1",
+    "state_threshold": 4.6,
+    "texture_floor": 0.005,
+    "use_scales": true,
+    "use_structure": true,
+    "verify_state": true
+  },
+  "config_sha256": "f1e415c52a648cd391f879ed30031d6bed54849e8a7ae470f5deb98d3cc9284d",
+  "decode_settings": {
+    "long_edge": 128,
+    "threads": 1,
+    "timeout_seconds": 120
+  },
+  "ffmpeg_sha256": "ed8f66cb877087a96f5bbb40a2944f0e764f2ad8870d5cb647360d912e62bc07",
+  "ffprobe_sha256": "df0199f606faa88e9ad192732a7c3987acfb647663534c297772e17730611a08",
+  "numpy_version": "2.5.5",
+  "opencv_version": "5.1.0",
+  "python_version": "3.12.16",
+  "schema_version": "coframe.coshot-freeze/v1",
+  "train_grid_sha256": "4cee369781a65ee75eafaaf08b9130eb1382d6c7d632bc1d53e6ad8866cbfe9e",
+  "train_search_sha256": "02eee661663caa6764b45681f1aa05f0e5c4f57aea6db445f42e25ba29383d72",
+  "training_manifest_sha256": "91776fb56dddc06ea677a59de2d4b65006d5cc2dcb3af7e0d885e7ab52f0944b",
+  "trial": 2
+}

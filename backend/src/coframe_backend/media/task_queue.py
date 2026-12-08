@@ -279,7 +279,6 @@ class TaskQueue:
             row.started_at = row.started_at or now
             row.lease_expires_at = now + timedelta(seconds=self.settings.media_task_lease_seconds)
             row.stage = TaskStage.SOURCE_VALIDATION
-            row.progress = None
             row.error_code = row.error_message = None
             _record(session, row, now)
             return Lease(

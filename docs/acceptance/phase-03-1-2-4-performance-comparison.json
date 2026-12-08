@@ -1,0 +1,1381 @@
+{
+  "schema_version": "coframe.phase03124-perf01-comparison/v1",
+  "phase_status": "PARTIAL",
+  "performance_status": "OWNER_REVIEW_REQUIRED",
+  "git_head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+  "asset": {
+    "id": "perf03124-30min-720p30",
+    "expected_frames": 54000,
+    "fps": 30,
+    "height": 720,
+    "minutes": 30,
+    "version": "coframe.phase03124.long-fixture/v1",
+    "vf": "testsrc2",
+    "width": 1280,
+    "sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+    "index_sha256": "1eed4644a7bdc0012cbde721814727ac46c50e2e95c39cb4914ece513124f487",
+    "time_base_num": 1,
+    "time_base_den": 15360,
+    "first_pts": 0,
+    "last_pts": 27647488,
+    "duration_seconds_used_for_speed_ratio": 1799.9666666666667
+  },
+  "hardware": {
+    "processor": "AMD Ryzen 9 8945HX",
+    "logical_processors": 32,
+    "runtime": {
+      "numpy": "2.5.5",
+      "opencv": "5.1.0",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16"
+    },
+    "ffmpeg": "9.1"
+  },
+  "protocol": {
+    "trial_order": [
+      "before-1",
+      "before-2",
+      "before-3",
+      "after-1",
+      "after-2",
+      "after-3"
+    ],
+    "warmup_asset": "perf03124-10min-720p30",
+    "dedicated_process_per_run": true,
+    "filesystem_cache_flushed": false,
+    "application_output_cache": false,
+    "analysis_long_edge": 128,
+    "decode_threads": 1,
+    "opencv_threads": 1,
+    "opencl": false,
+    "baseline_detector_and_optimized_sha256": {
+      "before": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+      "after": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b"
+    },
+    "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+    "timing_evidence": {
+      "before": ".tools/phase-03-1-2-4/perf-01/before-{1,2,3}.json",
+      "after": ".tools/phase-03-1-2-4/perf-01/final/after-{1,2,3}.json"
+    },
+    "code_diffs": [
+      ".tools/phase-03-1-2-4/perf-01/final/core.patch",
+      ".tools/phase-03-1-2-4/perf-01/final/fusion.patch"
+    ]
+  },
+  "historic_baseline": {
+    "path": ".tools/phase-03-1-2-4/performance-30min-v023-final/performance.json",
+    "processed": 54000,
+    "wall_seconds": 172.80330299999332,
+    "python_cpu_seconds": 171.828125,
+    "frames_per_second": 312.49402680689553,
+    "seconds_per_media_minute": 5.7602167706807155,
+    "python_lifetime_peak_working_set_bytes": 73756672
+  },
+  "trials": {
+    "before": [
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 311.4397719644853,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 831754240,
+          "peak_process_commit_bytes": 831754240,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 171.5625,
+        "python_lifetime_peak_working_set_bytes": 77553664,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 5.779715681771991,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 173.3882595000032,
+        "python_equivalent_core_utilization_pct": 98.94701088455002
+      },
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 312.48348503081473,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 838017024,
+          "peak_process_commit_bytes": 838017024,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 171.671875,
+        "python_lifetime_peak_working_set_bytes": 84176896,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 5.760411094279505,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 172.80913259999943,
+        "python_equivalent_core_utilization_pct": 99.34189959587852
+      },
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 309.0736154439145,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 838090752,
+          "peak_process_commit_bytes": 838090752,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 173.15625,
+        "python_lifetime_peak_working_set_bytes": 84279296,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 5.8239631078352865,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 174.7156576999987,
+        "python_equivalent_core_utilization_pct": 99.10745967446356
+      }
+    ],
+    "after": [
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 666.654169781525,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 845336576,
+          "peak_process_commit_bytes": 845336576,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 80.921875,
+        "python_lifetime_peak_working_set_bytes": 89980928,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 2.700100615196832,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 81.00151840000763,
+        "python_equivalent_core_utilization_pct": 99.90167665794321
+      },
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 667.1394700563437,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 844931072,
+          "peak_process_commit_bytes": 844931072,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 80.484375,
+        "python_lifetime_peak_working_set_bytes": 91131904,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 2.6981364688235367,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 80.9425951000012,
+        "python_equivalent_core_utilization_pct": 99.43389497280748
+      },
+      {
+        "actual_cache_peak_frames": 42,
+        "analysis_long_edge": 128,
+        "analysis_threads": 1,
+        "asset_id": "perf03124-30min-720p30",
+        "cache_capacity_frames": 42,
+        "cache_peak_frames": 42,
+        "decisions": 0,
+        "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+        "duration_seconds": 1799.9666666666667,
+        "evidence_flags": {
+          "cache_frames": 42,
+          "fade_maximum_previous_step": 0.035,
+          "fade_minimum_block_drop": 0.008,
+          "fade_minimum_negative_fraction": 0.55,
+          "fade_minimum_structure_correlation": 0.82,
+          "fade_motion_onset": true,
+          "flash": true,
+          "flash_threshold": 0.105,
+          "fusion": true,
+          "lookahead_ms": 820,
+          "minimum_overlap": 0.68,
+          "motion_model": "homography",
+          "occlusion": true,
+          "transition": true,
+          "transition_threshold": 0.0038
+        },
+        "frames_per_second": 665.8709804393726,
+        "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+        "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+        "process_tree_peak_commit": {
+          "peak_job_commit_bytes": 844357632,
+          "peak_process_commit_bytes": 844357632,
+          "status": "PASS"
+        },
+        "processed": 54000,
+        "profile": "LOW_COMPUTE_CPU_V1",
+        "python_cpu_seconds": 80.8125,
+        "python_lifetime_peak_working_set_bytes": 90558464,
+        "runtime": {
+          "numpy": "2.5.5",
+          "opencv": "5.1.0",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "python": "3.12.16"
+        },
+        "seconds_per_media_minute": 2.703276440674563,
+        "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+        "wall_seconds": 81.09679139999207,
+        "python_equivalent_core_utilization_pct": 99.64944186436443
+      }
+    ]
+  },
+  "medians": {
+    "before": {
+      "wall_seconds": 173.3882595000032,
+      "python_cpu_seconds": 171.671875,
+      "frames_per_second": 311.4397719644853,
+      "seconds_per_media_minute": 5.779715681771991,
+      "python_lifetime_peak_working_set_bytes": 84176896,
+      "peak_job_commit_bytes": 838017024,
+      "median_python_equivalent_core_utilization_pct": 99.10745967446356
+    },
+    "after": {
+      "wall_seconds": 81.00151840000763,
+      "python_cpu_seconds": 80.8125,
+      "frames_per_second": 666.654169781525,
+      "seconds_per_media_minute": 2.700100615196832,
+      "python_lifetime_peak_working_set_bytes": 90558464,
+      "peak_job_commit_bytes": 844931072,
+      "median_python_equivalent_core_utilization_pct": 99.64944186436443
+    }
+  },
+  "wall_time_reduction_pct": 53.283158482823254,
+  "speedup": 2.1405556701266337,
+  "ffmpeg_normalized_replay": {
+    "asset_id": "perf03124-30min-720p30",
+    "ffmpeg_colour_normalization": "SOURCE_COLOUR_PROVEN",
+    "ffmpeg_cpu_seconds": 57.15625,
+    "ffmpeg_peak_working_set_bytes": 29970432,
+    "ffmpeg_wall_seconds": 28.797441899980186,
+    "raw_bytes": 1492992000,
+    "runtime": {
+      "numpy": "2.5.5",
+      "opencv": "5.1.0",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16"
+    },
+    "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+    "processed": 54000
+  },
+  "ffmpeg_source_decode_null_sink": {
+    "asset_id": "perf03124-30min-720p30",
+    "ffmpeg_cpu_seconds": 30.765625,
+    "ffmpeg_peak_working_set_bytes": 30720000,
+    "ffmpeg_wall_seconds": 20.933589799999027,
+    "processed": 54000,
+    "runtime": {
+      "numpy": "2.5.5",
+      "opencv": "5.1.0",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16"
+    },
+    "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229"
+  },
+  "profile_prefix": {
+    "before": {
+      "asset_id": "perf03124-30min-720p30",
+      "cprofile": false,
+      "decisions": 0,
+      "detector_sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+      "initial_sha256_seconds": 0.3497835999878589,
+      "probe_and_index_seconds": 0.09676179999951273,
+      "processed": 2400,
+      "runtime": {
+        "numpy": "2.5.5",
+        "opencv": "5.1.0",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.12.16"
+      },
+      "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+      "stages": {
+        "anchor_search": {
+          "calls": 7197,
+          "p50_ms": 0.1440000196453184,
+          "p95_ms": 0.21777999936603004,
+          "p99_ms": 0.3258040070068091,
+          "seconds": 1.090404800925171
+        },
+        "background_median_and_mad": {
+          "calls": 9577,
+          "p50_ms": 0.30330001027323306,
+          "p95_ms": 0.4261199908796686,
+          "p99_ms": 0.6428319984115656,
+          "seconds": 3.1006838015455287
+        },
+        "candidate_reduction": {
+          "calls": 9577,
+          "p50_ms": 0.02400000812485814,
+          "p95_ms": 0.03452000091783691,
+          "p99_ms": 0.06560000474564731,
+          "seconds": 0.2501772013492882
+        },
+        "core_candidate_proposal": {
+          "calls": 2399,
+          "p50_ms": 0.000700005330145359,
+          "p95_ms": 0.0010999792721122503,
+          "p99_ms": 0.001502010854892431,
+          "seconds": 0.00194040042697452
+        },
+        "core_feature_extract": {
+          "calls": 2400,
+          "p50_ms": 0.4353500116849318,
+          "p95_ms": 0.8025950257433574,
+          "p99_ms": 0.8931059902533888,
+          "seconds": 1.2210146998695564
+        },
+        "core_signal_total": {
+          "calls": 2399,
+          "p50_ms": 2.2557000047527254,
+          "p95_ms": 2.746920016943477,
+          "p99_ms": 2.931275996961631,
+          "seconds": 5.560694899846567
+        },
+        "decoder_next": {
+          "calls": 2400,
+          "p50_ms": 0.18295001063961536,
+          "p95_ms": 0.2725050086155533,
+          "p99_ms": 0.3207399972598059,
+          "seconds": 0.9634794004959986
+        },
+        "feature_distances": {
+          "calls": 9577,
+          "p50_ms": 0.04809998790733516,
+          "p95_ms": 0.06662000669166435,
+          "p99_ms": 0.125771997263655,
+          "seconds": 0.49284799688030034
+        },
+        "fusion_candidate_review": {
+          "calls": 2399,
+          "p50_ms": 0.0777999812271446,
+          "p95_ms": 0.18253999296575774,
+          "p99_ms": 0.23840401088818905,
+          "seconds": 0.18367380028939806
+        },
+        "fusion_observation": {
+          "calls": 2400,
+          "p50_ms": 0.1297999988310039,
+          "p95_ms": 0.23883501417003553,
+          "p99_ms": 0.303319981321692,
+          "seconds": 0.3020543009333778
+        },
+        "opencv_colour_conversion": {
+          "calls": 7200,
+          "p50_ms": 0.0036999990697950125,
+          "p95_ms": 0.008500006515532732,
+          "p99_ms": 0.10219999268883839,
+          "seconds": 0.04166210145922378
+        },
+        "opencv_resize": {
+          "calls": 4800,
+          "p50_ms": 0.02570002106949687,
+          "p95_ms": 0.05950001650489867,
+          "p99_ms": 0.06850999750895446,
+          "seconds": 0.12271449973923154
+        }
+      },
+      "wall_seconds": 8.317364099988481
+    },
+    "after": {
+      "asset_id": "perf03124-30min-720p30",
+      "cprofile": false,
+      "decisions": 0,
+      "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+      "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+      "initial_sha256_seconds": 0.32531730001210235,
+      "probe_and_index_seconds": 0.08853050001198426,
+      "processed": 2400,
+      "runtime": {
+        "numpy": "2.5.5",
+        "opencv": "5.1.0",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.12.16"
+      },
+      "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+      "stages": {
+        "anchor_search": {
+          "calls": 7197,
+          "p50_ms": 0.001700012944638729,
+          "p95_ms": 0.0027999922167509794,
+          "p99_ms": 0.004599976819008589,
+          "seconds": 0.014465500542428344
+        },
+        "background_median_and_mad": {
+          "calls": 9577,
+          "p50_ms": 0.08080000407062471,
+          "p95_ms": 0.11809999705292284,
+          "p99_ms": 0.18164799315854904,
+          "seconds": 0.8259784021356609
+        },
+        "candidate_reduction": {
+          "calls": 9577,
+          "p50_ms": 0.02039998071268201,
+          "p95_ms": 0.030719995265826475,
+          "p99_ms": 0.05754800164140756,
+          "seconds": 0.21460600101272576
+        },
+        "core_candidate_proposal": {
+          "calls": 2399,
+          "p50_ms": 0.000700005330145359,
+          "p95_ms": 0.00100000761449337,
+          "p99_ms": 0.0019999861251562834,
+          "seconds": 0.00183659911272116
+        },
+        "core_feature_extract": {
+          "calls": 2400,
+          "p50_ms": 0.4084999964106828,
+          "p95_ms": 0.8395450175157746,
+          "p99_ms": 0.8891079889144747,
+          "seconds": 1.2113621990720276
+        },
+        "core_signal_total": {
+          "calls": 2399,
+          "p50_ms": 0.6322000117506832,
+          "p95_ms": 0.786330018308945,
+          "p99_ms": 1.0165140265598893,
+          "seconds": 1.5779060011263937
+        },
+        "decoder_next": {
+          "calls": 2400,
+          "p50_ms": 0.13294999371282756,
+          "p95_ms": 0.2373050010646693,
+          "p99_ms": 0.2818059921264647,
+          "seconds": 0.8432691003836226
+        },
+        "feature_distances": {
+          "calls": 9577,
+          "p50_ms": 0.04019998596049845,
+          "p95_ms": 0.057199998991563916,
+          "p99_ms": 0.09804398985579597,
+          "seconds": 0.41271069974754937
+        },
+        "fusion_candidate_review": {
+          "calls": 2399,
+          "p50_ms": 0.040099985199049115,
+          "p95_ms": 0.1023299933876842,
+          "p99_ms": 0.19459199684206388,
+          "seconds": 0.16302819954580627
+        },
+        "fusion_observation": {
+          "calls": 2400,
+          "p50_ms": 0.07455000013578683,
+          "p95_ms": 0.17264500493183707,
+          "p99_ms": 0.26480297936359415,
+          "seconds": 0.252283899782924
+        },
+        "opencv_colour_conversion": {
+          "calls": 7200,
+          "p50_ms": 0.003400025889277458,
+          "p95_ms": 0.007700000423938036,
+          "p99_ms": 0.017405987018719444,
+          "seconds": 0.032172899052966386
+        },
+        "opencv_resize": {
+          "calls": 4800,
+          "p50_ms": 0.02549999044276774,
+          "p95_ms": 0.05829997826367617,
+          "p99_ms": 0.061902005691081334,
+          "seconds": 0.10856089985463768
+        }
+      },
+      "wall_seconds": 4.121520400018198
+    }
+  },
+  "correctness_groups": {
+    "independent": {
+      "status": "PASS",
+      "different_assets": [],
+      "assets": 14,
+      "frames": 1568,
+      "decisions": 152,
+      "intervals": 27,
+      "selected_kinds": {
+        "UNCERTAIN": 30,
+        "EXPOSURE_CHANGE": 1,
+        "FADE_OUT": 2,
+        "CAMERA_MOTION": 111,
+        "FLASH": 1,
+        "HARD_CUT": 5,
+        "DISSOLVE": 1,
+        "WIPE": 1
+      },
+      "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+      "before_output_sha256": "221382d8d3359d9139f45f1e7ebef74fba621c91055c6befda5969d113686143",
+      "after_output_sha256": "221382d8d3359d9139f45f1e7ebef74fba621c91055c6befda5969d113686143",
+      "before_stages": {
+        "decision_serialization": {
+          "calls": 152,
+          "p50_ms": 0.023300002794712782,
+          "p95_ms": 0.05786502006230872,
+          "p99_ms": 0.13807499810354892,
+          "seconds": 0.005110999860335141
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.06055000994820148,
+          "p95_ms": 0.10083999077323821,
+          "p99_ms": 0.14368798409122968,
+          "seconds": 0.0008980000275187194
+        }
+      },
+      "after_stages": {
+        "decision_serialization": {
+          "calls": 152,
+          "p50_ms": 0.024649998522363603,
+          "p95_ms": 0.06547000375576316,
+          "p99_ms": 0.08298200642457235,
+          "seconds": 0.004896099970210344
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.05979998968541622,
+          "p95_ms": 0.0776399960159324,
+          "p99_ms": 0.09240800252882761,
+          "seconds": 0.0008456999785266817
+        }
+      },
+      "representative_primary_boundaries": {
+        "syn03124-validation-vfr-dissolve": [
+          {
+            "kind": "DISSOLVE",
+            "score": 0.91,
+            "start_frame": 48,
+            "start_pts": "27136",
+            "start_time_us": "1766667",
+            "end_frame": 56,
+            "end_pts": "31232",
+            "end_time_us": "2033333"
+          }
+        ]
+      },
+      "evidence": [
+        ".tools/phase-03-1-2-4/perf-01/before-independent.json",
+        ".tools/phase-03-1-2-4/perf-01/final/after-independent.json"
+      ]
+    },
+    "development": {
+      "status": "PASS",
+      "different_assets": [],
+      "assets": 14,
+      "frames": 1568,
+      "decisions": 150,
+      "intervals": 27,
+      "selected_kinds": {
+        "UNCERTAIN": 25,
+        "EXPOSURE_CHANGE": 4,
+        "FADE_OUT": 2,
+        "CAMERA_MOTION": 111,
+        "FLASH": 1,
+        "HARD_CUT": 5,
+        "DISSOLVE": 1,
+        "WIPE": 1
+      },
+      "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+      "before_output_sha256": "3c0ac2b673f63f07a3df78fa526dee07b2dce3420b50e962109d0b1108e1faf7",
+      "after_output_sha256": "3c0ac2b673f63f07a3df78fa526dee07b2dce3420b50e962109d0b1108e1faf7",
+      "before_stages": {
+        "decision_serialization": {
+          "calls": 150,
+          "p50_ms": 0.027349989977665246,
+          "p95_ms": 0.0552650133613497,
+          "p99_ms": 0.07122598937712608,
+          "seconds": 0.004659200087189674
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.06290001329034567,
+          "p95_ms": 0.11373999877832829,
+          "p99_ms": 0.12746798223815858,
+          "seconds": 0.000940000027185306
+        }
+      },
+      "after_stages": {
+        "decision_serialization": {
+          "calls": 150,
+          "p50_ms": 0.02300000051036477,
+          "p95_ms": 0.06132001435616981,
+          "p99_ms": 0.07191399461589752,
+          "seconds": 0.0043474001286085695
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.060649996157735586,
+          "p95_ms": 0.07397000008495525,
+          "p99_ms": 0.07823401741916312,
+          "seconds": 0.0008376000332646072
+        }
+      },
+      "representative_primary_boundaries": {
+        "syn03124-train-fade-motion": [
+          {
+            "kind": "FADE_OUT",
+            "score": 0.91,
+            "start_frame": 48,
+            "start_pts": "24576",
+            "start_time_us": "1600000",
+            "end_frame": 56,
+            "end_pts": "28672",
+            "end_time_us": "1866667"
+          }
+        ],
+        "syn03124-train-vfr-dissolve": [
+          {
+            "kind": "DISSOLVE",
+            "score": 0.91,
+            "start_frame": 48,
+            "start_pts": "27136",
+            "start_time_us": "1766667",
+            "end_frame": 56,
+            "end_pts": "31232",
+            "end_time_us": "2033333"
+          }
+        ]
+      },
+      "evidence": [
+        ".tools/phase-03-1-2-4/perf-01/before-development.json",
+        ".tools/phase-03-1-2-4/perf-01/final/after-development.json"
+      ]
+    },
+    "hard": {
+      "status": "PASS",
+      "different_assets": [],
+      "assets": 14,
+      "frames": 1344,
+      "decisions": 137,
+      "intervals": 30,
+      "selected_kinds": {
+        "FADE_OUT": 5,
+        "UNCERTAIN": 34,
+        "FADE_IN": 1,
+        "HARD_CUT": 4,
+        "CAMERA_MOTION": 92,
+        "FLASH": 1
+      },
+      "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+      "before_output_sha256": "127ab46a9deed164aabf056436010f7cfe9c44135890eee00d61f0574659ced6",
+      "after_output_sha256": "127ab46a9deed164aabf056436010f7cfe9c44135890eee00d61f0574659ced6",
+      "before_stages": {
+        "decision_serialization": {
+          "calls": 137,
+          "p50_ms": 0.02680000034160912,
+          "p95_ms": 0.05947998724877832,
+          "p99_ms": 0.08390399045310906,
+          "seconds": 0.004376600089017302
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.0542499910807237,
+          "p95_ms": 0.08334499434567988,
+          "p99_ms": 0.08370899711735545,
+          "seconds": 0.0008193999819923192
+        }
+      },
+      "after_stages": {
+        "decision_serialization": {
+          "calls": 137,
+          "p50_ms": 0.02440001117065549,
+          "p95_ms": 0.06338001112453637,
+          "p99_ms": 0.08824800257571042,
+          "seconds": 0.004237800283590332
+        },
+        "validated_interval_construction": {
+          "calls": 14,
+          "p50_ms": 0.05225000495556742,
+          "p95_ms": 0.08445001149084419,
+          "p99_ms": 0.08913001685868947,
+          "seconds": 0.0008082999847829342
+        }
+      },
+      "representative_primary_boundaries": {},
+      "evidence": [
+        ".tools/phase-03-1-2-4/perf-01/before-hard.json",
+        ".tools/phase-03-1-2-4/perf-01/final/after-hard.json"
+      ]
+    },
+    "collier": {
+      "status": "PASS",
+      "different_assets": [],
+      "assets": 1,
+      "frames": 1799,
+      "decisions": 61,
+      "intervals": 27,
+      "selected_kinds": {
+        "HARD_CUT": 24,
+        "UNCERTAIN": 29,
+        "CAMERA_MOTION": 7,
+        "FADE_OUT": 1
+      },
+      "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+      "before_output_sha256": "cbd5358497dfde28442c22676e6f7935c02d5992397ac25e6bcf75ecbdf5868f",
+      "after_output_sha256": "cbd5358497dfde28442c22676e6f7935c02d5992397ac25e6bcf75ecbdf5868f",
+      "before_stages": {
+        "decision_serialization": {
+          "calls": 61,
+          "p50_ms": 0.05190001684240997,
+          "p95_ms": 0.08009999874047935,
+          "p99_ms": 0.09521999745629726,
+          "seconds": 0.0029255998670123518
+        },
+        "validated_interval_construction": {
+          "calls": 1,
+          "p50_ms": 0.5247000080998987,
+          "p95_ms": 0.5247000080998987,
+          "p99_ms": 0.5247000080998987,
+          "seconds": 0.0005247000080998987
+        }
+      },
+      "after_stages": {
+        "decision_serialization": {
+          "calls": 61,
+          "p50_ms": 0.051300012273713946,
+          "p95_ms": 0.08969998452812433,
+          "p99_ms": 0.14032000908628103,
+          "seconds": 0.003071900049690157
+        },
+        "validated_interval_construction": {
+          "calls": 1,
+          "p50_ms": 0.5945000157225877,
+          "p95_ms": 0.5945000157225877,
+          "p99_ms": 0.5945000157225877,
+          "seconds": 0.0005945000157225877
+        }
+      },
+      "representative_primary_boundaries": {
+        "pub03121-collier-graduation": [
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 15,
+            "start_pts": "15015",
+            "start_time_us": "500500",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 131,
+            "start_pts": "131131",
+            "start_time_us": "4371033",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 239,
+            "start_pts": "239239",
+            "start_time_us": "7974633",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 337,
+            "start_pts": "337337",
+            "start_time_us": "11244567",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 420,
+            "start_pts": "420420",
+            "start_time_us": "14014000",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 514,
+            "start_pts": "514514",
+            "start_time_us": "17150467",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 592,
+            "start_pts": "592592",
+            "start_time_us": "19753067",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 664,
+            "start_pts": "664664",
+            "start_time_us": "22155467",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 724,
+            "start_pts": "724724",
+            "start_time_us": "24157467",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 790,
+            "start_pts": "790790",
+            "start_time_us": "26359667",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 928,
+            "start_pts": "928928",
+            "start_time_us": "30964267",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1006,
+            "start_pts": "1007006",
+            "start_time_us": "33566867",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1042,
+            "start_pts": "1043042",
+            "start_time_us": "34768067",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1144,
+            "start_pts": "1145144",
+            "start_time_us": "38171467",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1199,
+            "start_pts": "1200199",
+            "start_time_us": "40006633",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1203,
+            "start_pts": "1204203",
+            "start_time_us": "40140100",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1277,
+            "start_pts": "1278277",
+            "start_time_us": "42609233",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1315,
+            "start_pts": "1316315",
+            "start_time_us": "43877167",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1401,
+            "start_pts": "1402401",
+            "start_time_us": "46746700",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1478,
+            "start_pts": "1479478",
+            "start_time_us": "49315933",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1523,
+            "start_pts": "1524523",
+            "start_time_us": "50817433",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1593,
+            "start_pts": "1594593",
+            "start_time_us": "53153100",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1627,
+            "start_pts": "1628627",
+            "start_time_us": "54287567",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "HARD_CUT",
+            "score": 0.78,
+            "start_frame": 1697,
+            "start_pts": "1698697",
+            "start_time_us": "56623233",
+            "end_frame": null,
+            "end_pts": null,
+            "end_time_us": null
+          },
+          {
+            "kind": "FADE_OUT",
+            "score": 0.91,
+            "start_frame": 1778,
+            "start_pts": "1779778",
+            "start_time_us": "59325933",
+            "end_frame": 1784,
+            "end_pts": "1785784",
+            "end_time_us": "59526133"
+          }
+        ]
+      },
+      "evidence": [
+        ".tools/phase-03-1-2-4/perf-01/before-collier.json",
+        ".tools/phase-03-1-2-4/perf-01/final/after-collier.json"
+      ]
+    },
+    "japan": {
+      "status": "PASS",
+      "different_assets": [],
+      "assets": 1,
+      "frames": 998,
+      "decisions": 23,
+      "intervals": 2,
+      "selected_kinds": {
+        "UNCERTAIN": 4,
+        "HARD_CUT": 1,
+        "CAMERA_MOTION": 18
+      },
+      "config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+      "before_output_sha256": "f663ba9d2f55e43f7eda3e926d69fe0496b2129dc5d21939ee3078007c8703d0",
+      "after_output_sha256": "f663ba9d2f55e43f7eda3e926d69fe0496b2129dc5d21939ee3078007c8703d0",
+      "before_stages": {
+        "decision_serialization": {
+          "calls": 23,
+          "p50_ms": 0.037299992982298136,
+          "p95_ms": 0.06988001405261456,
+          "p99_ms": 0.08643399807624522,
+          "seconds": 0.0009443999733775854
+        },
+        "validated_interval_construction": {
+          "calls": 1,
+          "p50_ms": 0.2516999957151711,
+          "p95_ms": 0.2516999957151711,
+          "p99_ms": 0.2516999957151711,
+          "seconds": 0.0002516999957151711
+        }
+      },
+      "after_stages": {
+        "decision_serialization": {
+          "calls": 23,
+          "p50_ms": 0.03190001007169485,
+          "p95_ms": 0.05587002087850122,
+          "p99_ms": 0.06426601379644127,
+          "seconds": 0.0008132999355439097
+        },
+        "validated_interval_construction": {
+          "calls": 1,
+          "p50_ms": 0.21470000501722097,
+          "p95_ms": 0.21470000501722097,
+          "p99_ms": 0.21470000501722097,
+          "seconds": 0.00021470000501722097
+        }
+      },
+      "representative_primary_boundaries": {},
+      "evidence": [
+        ".tools/phase-03-1-2-4/perf-01/before-japan.json",
+        ".tools/phase-03-1-2-4/perf-01/final/after-japan.json"
+      ]
+    }
+  },
+  "pytest": {
+    "performance": {
+      "status": "PASS",
+      "cases": 8,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passed": 8,
+      "exit_code": 0,
+      "command": "& .\\.venv\\Scripts\\python.exe -B -m pytest -q --color=no tests/test_coshot_perf01.py tests/test_coshot_phase03124_performance_config.py --basetemp .tools/phase-03-1-2-4/perf-01/final/pytest-performance --junitxml .tools/phase-03-1-2-4/perf-01/final/performance.junit.xml",
+      "log": ".tools/phase-03-1-2-4/perf-01/final/performance.log",
+      "junit": ".tools/phase-03-1-2-4/perf-01/final/performance.junit.xml"
+    },
+    "coshot": {
+      "status": "PASS",
+      "cases": 68,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passed": 68,
+      "exit_code": 0,
+      "command": "& .\\.venv\\Scripts\\python.exe -B -m pytest -q --color=no tests/test_coshot_collection.py tests/test_coshot_detector.py tests/test_coshot_explain_flash.py tests/test_coshot_explain_fusion.py tests/test_coshot_explain_motion.py tests/test_coshot_explain_occlusion.py tests/test_coshot_explain_transition.py tests/test_coshot_perf01.py tests/test_coshot_phase03123_controls.py tests/test_coshot_phase03124_performance_config.py tests/test_coshot_phase03124_transition.py tests/test_coshot_single_annotator.py tests/test_coshot_synthetic.py --basetemp .tools/phase-03-1-2-4/perf-01/final/pytest-coshot --junitxml .tools/phase-03-1-2-4/perf-01/final/coshot.junit.xml",
+      "log": ".tools/phase-03-1-2-4/perf-01/final/coshot.log",
+      "junit": ".tools/phase-03-1-2-4/perf-01/final/coshot.junit.xml"
+    },
+    "baselines-timestamps": {
+      "status": "PASS",
+      "cases": 174,
+      "failures": 0,
+      "errors": 0,
+      "skips": 1,
+      "passed": 173,
+      "exit_code": 0,
+      "command": "& .\\.venv\\Scripts\\python.exe -B -m pytest -q --color=no tests/test_b1_grayscale_diff.py tests/test_b2_hsv_histogram.py tests/test_b3_pyscenedetect.py tests/test_b4_evidence_fusion.py tests/test_frame_index.py tests/test_shot_baseline_input.py --basetemp .tools/phase-03-1-2-4/perf-01/final/pytest-baselines-timestamps --junitxml .tools/phase-03-1-2-4/perf-01/final/baselines-timestamps.junit.xml",
+      "log": ".tools/phase-03-1-2-4/perf-01/final/baselines-timestamps.log",
+      "junit": ".tools/phase-03-1-2-4/perf-01/final/baselines-timestamps.junit.xml"
+    },
+    "b3-locked": {
+      "status": "PASS",
+      "cases": 11,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "passed": 11,
+      "exit_code": 0,
+      "command": "& .\\.tools\\shot-baseline-venv\\Scripts\\python.exe -B -c \"import sys; sys.path.append('.venv/Lib/site-packages'); import pytest; raise SystemExit(pytest.main(sys.argv[1:]))\" -q --color=no tests/test_b3_pyscenedetect.py --basetemp .tools/phase-03-1-2-4/perf-01/final/pytest-b3-locked --junitxml .tools/phase-03-1-2-4/perf-01/final/b3-locked.junit.xml",
+      "log": ".tools/phase-03-1-2-4/perf-01/final/b3-locked.log",
+      "junit": ".tools/phase-03-1-2-4/perf-01/final/b3-locked.junit.xml"
+    },
+    "full-non-mysql": {
+      "status": "PASS",
+      "cases": 406,
+      "failures": 0,
+      "errors": 0,
+      "skips": 1,
+      "passed": 405,
+      "exit_code": 0,
+      "command": "& .\\.venv\\Scripts\\python.exe -B -m pytest -q --color=no backend/tests tests -m \"not mysql\" --basetemp .tools/phase-03-1-2-4/perf-01/final/pytest-full-non-mysql --junitxml .tools/phase-03-1-2-4/perf-01/final/full-non-mysql.junit.xml",
+      "log": ".tools/phase-03-1-2-4/perf-01/final/full-non-mysql.log",
+      "junit": ".tools/phase-03-1-2-4/perf-01/final/full-non-mysql.junit.xml",
+      "deselected": 27,
+      "warnings": 1,
+      "wall_seconds": 164.44,
+      "environment": {
+        "COFRAME_ENV_FILE": ".tools/phase-03-1-2-4/perf-01/final/unused.env"
+      }
+    }
+  },
+  "authoritative_case_coverage": {
+    "old": {
+      "cases": 389,
+      "failures": 0,
+      "errors": 0,
+      "skips": 2
+    },
+    "old_cases_missing": [],
+    "additional_cases": 17,
+    "skipped_case_ids": [
+      [
+        "",
+        "tests.test_b3_pyscenedetect"
+      ]
+    ],
+    "authoritative_junit": ".tools/phase-03-1-2-4/regression-junit-r4.xml",
+    "old_case_ids_covered": 389,
+    "old_cases_passed": 388,
+    "old_cases_skipped_in_default_environment": 1
+  },
+  "protected_file_integrity": [
+    {
+      "path": "evaluation/configs/coshot/phase03124-final.json",
+      "sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+      "after_sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+      "unchanged": true
+    },
+    {
+      "path": "evaluation/configs/coshot/low-compute-profile.json",
+      "sha256": "0dc0496d37b62a03e92ce960c1bc53a79269097edae28bf1abd8ed75a97168ce",
+      "after_sha256": "0dc0496d37b62a03e92ce960c1bc53a79269097edae28bf1abd8ed75a97168ce",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/performance-long/train.json",
+      "sha256": "f57a7ea82fe2feef5c6e6781d31e4abfb55661eb5d8894e62527fe0b430b5f2b",
+      "after_sha256": "f57a7ea82fe2feef5c6e6781d31e4abfb55661eb5d8894e62527fe0b430b5f2b",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/performance-long/indexes/perf03124-30min-720p30.jsonl",
+      "sha256": "1eed4644a7bdc0012cbde721814727ac46c50e2e95c39cb4914ece513124f487",
+      "after_sha256": "1eed4644a7bdc0012cbde721814727ac46c50e2e95c39cb4914ece513124f487",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/independent-controls-r3/train.json",
+      "sha256": "23c792e2e7b2054a0e21703efb0f62838d825993afd5ded4167953bfbe465a43",
+      "after_sha256": "23c792e2e7b2054a0e21703efb0f62838d825993afd5ded4167953bfbe465a43",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/independent-controls-r3/validation.json",
+      "sha256": "b7cd4f773e4a86004164b8e67d4cdaf6175fde881306e2ce990bb3b1b1294e87",
+      "after_sha256": "b7cd4f773e4a86004164b8e67d4cdaf6175fde881306e2ce990bb3b1b1294e87",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-3/hard-controls-validation/validation.json",
+      "sha256": "d26f01b4ff2079d7032450baab90d4ea80e545244310c7b50e4200066fb3f8aa",
+      "after_sha256": "d26f01b4ff2079d7032450baab90d4ea80e545244310c7b50e4200066fb3f8aa",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5.zip",
+      "sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "after_sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5-internal.zip",
+      "sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "after_sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r6.zip",
+      "sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "after_sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "unchanged": true
+    },
+    {
+      "path": "algorithms/src/coshot/detector.py",
+      "sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+      "after_sha256": "932c02f06f079a5e3574246f1ab492e47eab6fa9d28f6195967a07fbf41e2fee",
+      "unchanged": true
+    },
+    {
+      "path": "algorithms/src/coshot_explain/fusion.py",
+      "sha256": "8658beb4023c45d91ab2e80c4510ba56f5d7592f2ea0ec7d4185062eb5ad0685",
+      "after_sha256": "8658beb4023c45d91ab2e80c4510ba56f5d7592f2ea0ec7d4185062eb5ad0685",
+      "unchanged": true
+    }
+  ],
+  "gates": {
+    "full_54000_frames_each_trial": true,
+    "every_optimized_trial_within_90_seconds_and_3_seconds_per_media_minute": true,
+    "memory_budgets": true,
+    "long_decision_counts_equal": true,
+    "saved_decisions_and_intervals_equal_on_all_control_and_public_groups": true,
+    "pytest_regressions_pass": true,
+    "protected_inputs_and_archives_sha256_equal": true
+  }
+}

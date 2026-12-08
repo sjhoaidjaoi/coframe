@@ -1,0 +1,135 @@
+{
+  "algorithm_identity": {
+    "algorithm_version": "coframe.coshot/v0.2.3",
+    "base_config_sha256": "335a2c6bc2266b9af33d6583e8a0a2a66281ba91c2bfff40c030fcdaf923c68d",
+    "frozen_config_sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+    "fusion_config_sha256": "6c497fe3fb1a6cfe67044a7dfbd6ad622d0f9447707c52a292e26e3d3aeede69",
+    "source_sha256": "2249ff7b5d0b5188c08b2021761676ff493f88d1f099186ff0334e270b0a8fba"
+  },
+  "archives": {
+    "historical_r5_r6_preserved": true,
+    "local_review": ".tools/phase-03-1-final-engineering/phase-03-1-final-engineering-r7-r2-local-review.zip",
+    "local_review_excludes_raw_video": true,
+    "public": ".tools/phase-03-1-final-engineering/phase-03-1-final-engineering-r7-r2.zip",
+    "public_excludes_raw_media_and_contact_sheets": true
+  },
+  "date": "2026-12-06",
+  "deferred_issue_register": "docs\\acceptance\\phase-03-1-2-4-deferred-issues.json",
+  "deferred_not_closed_issue_ids": [
+    "ALG-DISSOLVE-MOTION-01",
+    "ALG-FIREWORKS-FLASH-01",
+    "ALG-LOW-CONTRAST-01",
+    "ALG-WIPE-EDGE-01",
+    "DEVICE-COMPAT-01",
+    "DEVICE-MEM-01",
+    "DEVICE-PHYS-LOW-CPU-01",
+    "DEVICE-PHYS-LOW-MEM-01",
+    "DEVICE-PHYS-NOGPU-01",
+    "EVAL-BLIND-COUNT-01",
+    "EVAL-HUMAN-GT-01",
+    "INT-COSHOT-WORKER-01",
+    "PERF-COLD-CACHE-01",
+    "PERF-VFR-LONG-01",
+    "REL-LINUX-01",
+    "REL-MYSQL-OFFLINE-01",
+    "REL-POWER-LOSS-01",
+    "REL-WORKER-LONG-01",
+    "SEC-PROJECT-AUTH-01"
+  ],
+  "engineering_gates": {
+    "all_frames_processed": true,
+    "decision_frame_identity": "PASS",
+    "frozen_identity": "PASS",
+    "natural_metric_status": "NOT_APPLICABLE_NO_COMPLETE_HUMAN_LABELS",
+    "shot_partition": "PASS",
+    "subprocess_release": "PASS",
+    "visual_review_status": "AI_ASSISTED_ENGINEERING_CHECK_NOT_GROUND_TRUTH"
+  },
+  "engineering_status": "PASS",
+  "formal_blind_evaluation": "DEFERRED_NOT_CLOSED",
+  "git_head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+  "git_mutations": {
+    "clean": false,
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "stash": false
+  },
+  "human_ground_truth": "DEFERRED_NOT_CLOSED",
+  "known_failures": [
+    "ALG-FIREWORKS-FLASH-01"
+  ],
+  "natural_precision_recall_f1": "NOT_APPLICABLE_NO_COMPLETE_INDEPENDENT_HUMAN_LABELS",
+  "open_nonblocking_issue_ids": [
+    "SEC-DEPENDENCY-VULN-01"
+  ],
+  "owner_authorization": {
+    "coshot_worker_integration": "DEFER_TO_PHASE_03_6",
+    "human_ground_truth_and_blind_evaluation": "DEFER_TO_PHASE_13",
+    "limited_engineering_acceptance": "APPROVED",
+    "low_end_long_duration_and_cross_platform": "DEFER_TO_PHASE_12",
+    "phase_03_2_authorization": "NOT_GRANTED_READY_FOR_OWNER_APPROVAL",
+    "project_membership_and_authorization_revocation": "DEFER_TO_PHASE_08",
+    "received_at": "2026-12-06",
+    "source": "Owner Phase 03.1 final engineering acceptance instruction"
+  },
+  "phase_03_2_authorization": "NOT_GRANTED",
+  "phase_03_2_readiness": "READY_FOR_OWNER_APPROVAL",
+  "phase_03_2_start_conditions": [
+    "Owner explicitly approves the limited Phase 03.1 closure.",
+    "Owner separately authorizes Phase 03.2.",
+    "CoShot intervals are consumed as PROVISIONAL_SHOT_OUTPUT.",
+    "UNKNOWN boundaries and suspicious short intervals remain explicit.",
+    "Source PTS identity remains mandatory for every keyframe."
+  ],
+  "phase_status": "PASS_WITH_APPROVED_SCOPE",
+  "public_media_sample": {
+    "asset_count": 17,
+    "duration_seconds": 1409.199,
+    "processed_frames": 38059,
+    "raw_media_included_in_report": false,
+    "source_group_count": 17,
+    "synthetic_media_used": false
+  },
+  "resource_observation": {
+    "maximum_cache_peak_frames": 108,
+    "process_working_set_end_bytes": 182951936,
+    "process_working_set_start_bytes": 63901696,
+    "scope": "CURRENT_PROCESS_ONLY; prior PERF-01 process-tree evidence remains authoritative"
+  },
+  "schema_version": "coframe.phase031-final-engineering-status/v1",
+  "security": {
+    "blind_test_accessed": false,
+    "external_model_called": false,
+    "ffmpeg_static_dependency_audit": "OPEN_BLOCKED",
+    "locked_ffmpeg_used": true,
+    "public_release_security_signoff": "NOT_GRANTED",
+    "raw_media_isolated": true,
+    "subprocess_residue": "NONE_OBSERVED",
+    "untrusted_public_media_service": "DISABLED"
+  },
+  "test_summary": {
+    "consolidated_unique_status": "146_PASS_1_SKIP_0_FAIL",
+    "final_scoring": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 33
+    },
+    "initial_sandbox_failure_evidence": ".tools\\phase-03-1-final-engineering\\targeted.junit.xml",
+    "skipped_identity_covered_by_other_evidence": "tests.test_coshot_explain_fusion::test_compensation_preserves_persistent_new_state",
+    "synthetic_single_retry": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "targeted_run_with_initial_retry": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 1,
+      "tests": 147
+    }
+  },
+  "timezone": "Asia/Shanghai"
+}

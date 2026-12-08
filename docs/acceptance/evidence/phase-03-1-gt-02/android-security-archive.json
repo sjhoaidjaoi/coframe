@@ -1,0 +1,139 @@
+{
+  "schema_version": "coframe.phase031-gt02-android-evidence-archive/v1",
+  "status": "PASS_ORIGINAL_EVIDENCE_RECONCILED",
+  "archive_access": "LOCAL_ONLY_ORIGINALS_CONTAIN_DEVICE_OR_FILESYSTEM_METADATA",
+  "build_config": {
+    "file": "android/app/build.gradle.kts",
+    "sha256": "8cbdc9810d7f91c1c61abc63ef6b2a4688f72b5a153aef37e63fdbeee29f4496"
+  },
+  "runs": [
+    {
+      "stage": "before-debug",
+      "configuration": "debugRuntimeClasspath",
+      "coordinates": 144,
+      "guava": "33.3.1-android",
+      "matched_advisory_ids": [
+        "GHSA-xxph-c9ww-hj94"
+      ],
+      "scanner_exit_code_recorded_in_prior_evidence": 1
+    },
+    {
+      "stage": "after-debug",
+      "configuration": "debugRuntimeClasspath",
+      "coordinates": 144,
+      "guava": "33.7.2-android",
+      "matched_advisory_ids": [],
+      "scanner_exit_code_recorded_in_prior_evidence": 0
+    },
+    {
+      "stage": "after-release",
+      "configuration": "releaseRuntimeClasspath",
+      "coordinates": 139,
+      "guava": "33.7.2-android",
+      "matched_advisory_ids": [],
+      "scanner_exit_code_recorded_in_prior_evidence": 0
+    }
+  ],
+  "artifacts": [
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-copied-cache.log",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/before-debug/targeted-gradle-copied-cache.log",
+      "sha256": "a3e0a2f08ea32127c2fd966331a113371a330644eefa8eced44fbe514e8dbe6e",
+      "bytes": 75708
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-copied-cache-debugRuntimeClasspath.cdx.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/before-debug/targeted-gradle-copied-cache-debugRuntimeClasspath.cdx.json",
+      "sha256": "2be3e775ba235774b88326b96444b998249e66b56ac7784a6629f0f4272e540f",
+      "bytes": 30099
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-copied-cache-osv-scanner-debug.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/before-debug/targeted-gradle-copied-cache-osv-scanner-debug.json",
+      "sha256": "9801b3403f27ef3bbded0679f1aafc8c91f73173e54794df02ec5ba25195d066",
+      "bytes": 56305
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-retry.log",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-debug/targeted-gradle-guava-retry.log",
+      "sha256": "5f53e1a38acfbd0337401be3789830fea384f20d87d76011b0f1f461872c4642",
+      "bytes": 79023
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-retry-debugRuntimeClasspath.cdx.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-debug/targeted-gradle-guava-retry-debugRuntimeClasspath.cdx.json",
+      "sha256": "e6b802524c6beae60db30430279d98104331c8636a16cbfb55c4d8f43d2b0346",
+      "bytes": 30099
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-retry-osv-scanner-debug.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-debug/targeted-gradle-guava-retry-osv-scanner-debug.json",
+      "sha256": "c7d2f236c0795f12d1db5c4f98201a107784181ada8fb86043b958842f0c51b5",
+      "bytes": 37848
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-release-retry.log",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-release/targeted-gradle-guava-release-retry.log",
+      "sha256": "8440b8f288c41309156785c7c8aad498f07361d0aea81c7d241c38191f3b1c6c",
+      "bytes": 64072
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-release-retry-releaseRuntimeClasspath.cdx.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-release/targeted-gradle-guava-release-retry-releaseRuntimeClasspath.cdx.json",
+      "sha256": "8e68716143abcf5e33affdb574cebcf80ec505ae510d9d910a5b7370e22a59a9",
+      "bytes": 29060
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/targeted-gradle-guava-release-retry-osv-scanner-release.json",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/after-release/targeted-gradle-guava-release-retry-osv-scanner-release.json",
+      "sha256": "86ed04fec0dc727b2493d8f79dcca426051b67184c416b6356391309fe7125f8",
+      "bytes": 36559
+    },
+    {
+      "original": "android/app/build/test-results/testDebugUnitTest/TEST-io.coframe.app.data.SystemApiClientTest.xml",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/debug-build/TEST-io.coframe.app.data.SystemApiClientTest.xml",
+      "sha256": "fbc575cdb928c4360fd02d1be035ad23d818cc1eee5460f9025528fe35a42cee",
+      "bytes": 569
+    },
+    {
+      "original": "android/app/build/test-results/testDebugUnitTest/TEST-io.coframe.app.ui.MainViewModelTest.xml",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/debug-build/TEST-io.coframe.app.ui.MainViewModelTest.xml",
+      "sha256": "82a17065326798bc878999155b917b1a2e1c2ebac2c538dd05c6c6d3b739665b",
+      "bytes": 708
+    },
+    {
+      "original": "android/app/build/reports/lint-results-debug.sarif",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/debug-build/lint-results-debug.sarif",
+      "sha256": "d5ec35f2eaa0439a94bfe26e750c9d185d2f229d137ed407fca3c802a1fc2bd9",
+      "bytes": 3841
+    },
+    {
+      "original": ".tools/phase-03-1-gt-01-r1/guava-33.7.2-android-publisher.pom",
+      "archive_copy": ".tools/phase-03-1-gt-02/android-security-originals/guava/guava-33.7.2-android-publisher.pom",
+      "sha256": "f7f6481d044bb0c3fd94f8be74a703c61dce54bc5d6c84bdcec9c1d9bfa27f1d",
+      "bytes": 9982
+    }
+  ],
+  "original_debug_build_test_and_lint_log": "after-debug/targeted-gradle-guava-retry.log",
+  "original_unit_tests": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "prior_security_report": "docs/acceptance/phase-03-1-gt-01-r1-final-security.md",
+  "prior_remediation_patch": "docs/acceptance/evidence/phase-03-1-gt-01-r1-final/source-tests.patch",
+  "upstream_advisory": "https://github.com/google/guava/security/advisories/GHSA-xxph-c9ww-hj94",
+  "upstream_release": "https://github.com/google/guava/releases/tag/v33.7.2",
+  "osv_database": {
+    "original": ".tools/phase-03-1-gt-01-r1/osv-maven.zip",
+    "sha256": "5a6d6ef03ef1de137e4ad45c98d0354f002d0c8d479d558e9c05bd1e8b2f070c"
+  },
+  "osv_scanner": {
+    "version": "2.7.1",
+    "original": ".tools/phase-03-1-gt-01-r1/osv-scanner_windows_amd64.exe",
+    "sha256": "7121dcf420aefbbf89a7f0050c4d3094e079ff93afd334dfc96f16b02ec85800"
+  },
+  "scanner_rerun": false,
+  "ffmpeg_static_dependency_audit": "OPEN_BLOCKED"
+}

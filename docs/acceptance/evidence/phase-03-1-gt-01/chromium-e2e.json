@@ -1,0 +1,1029 @@
+{
+  "status": "PASS",
+  "browser": {
+    "engine": "chromium",
+    "version": "145.0.7632.6"
+  },
+  "cases": [
+    {
+      "name": "forward-backward",
+      "status": "PASS",
+      "screenshot": "forward-backward.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=0"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": [
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ]
+    },
+    {
+      "name": "rapid-steps",
+      "status": "PASS",
+      "screenshot": "rapid-steps.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.1,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.1,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=3",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=4",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=5",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=6",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=5",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=4",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=3",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=3",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=4",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=5",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=5",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=4",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=3",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "step-during-playback",
+      "status": "PASS",
+      "screenshot": "step-during-playback.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "playing",
+          "trusted": true,
+          "time": 0.000254,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "pause",
+          "trusted": true,
+          "time": 0.012471,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "native-timeline-drag",
+      "status": "PASS",
+      "screenshot": "native-timeline-drag.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.021834,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.707389,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 1.392944,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 2.0785,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 2.764055,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 3.449781,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 4.135337,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 4.820892,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 5.506447,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 5.506447,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 5.5,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 5.5,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=4.820892",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=5.506447"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=4.820892",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "repeated-pause-seeked",
+      "status": "PASS",
+      "screenshot": "repeated-pause-seeked.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "playing",
+          "trusted": true,
+          "time": 0.000187,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "pause",
+          "trusted": true,
+          "time": 0.08,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.08,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.08,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "playing",
+          "trusted": true,
+          "time": 0.080121,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "pause",
+          "trusted": true,
+          "time": 0.16,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.16,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.16,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.166667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.166667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.160000"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "responses-out-of-order",
+      "status": "PASS",
+      "screenshot": "responses-out-of-order.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "rapid-asset-switch",
+      "status": "PASS",
+      "screenshot": "rapid-asset-switch.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-nasa-artemis-ii-rollout"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-nasa-artemis-ii-rollout"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-nasa-artemis-ii-rollout&relative_time_seconds=0.000000"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "aborted-request-recovery",
+      "status": "PASS",
+      "screenshot": "aborted-request-recovery.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "dom-backend-identity",
+      "status": "PASS",
+      "screenshot": "dom-backend-identity.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.016667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033333,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.05,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.05,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.066667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.066667,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=2",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=3",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-bbb-1080p-10s&index=4"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    },
+    {
+      "name": "vfr-adjacent-frames",
+      "status": "PASS",
+      "screenshot": "vfr-adjacent-frames.png",
+      "media_events": [
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-bbb-1080p-10s"
+        },
+        {
+          "name": "loadedmetadata",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": -0.0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.017,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.017,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeking",
+          "trusted": true,
+          "time": 0.033,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        },
+        {
+          "name": "seeked",
+          "trusted": true,
+          "time": 0.033,
+          "src": "http://127.0.0.1:54470/media/pub-commons-hdr-pq"
+        }
+      ],
+      "api": [
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-commons-hdr-pq&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame-at?asset_id=pub-commons-hdr-pq&relative_time_seconds=0.000000",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-commons-hdr-pq&index=1",
+        "http://127.0.0.1:54470/api/frame?asset_id=pub-commons-hdr-pq&index=2"
+      ],
+      "request_failures": [
+        {
+          "url": "http://127.0.0.1:54470/api/frame-at?asset_id=pub-bbb-1080p-10s&relative_time_seconds=0.000000",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://127.0.0.1:54470/media/pub-commons-hdr-pq",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "page_errors": [],
+      "console": []
+    }
+  ],
+  "playwright_version": "1.58.0",
+  "sources": {
+    "pub-bbb-1080p-10s": {
+      "sha256": "1bb2a62abfcb5c4bf2e9216b63ba715b358f22c9fa8e68ca7149c4788b906826",
+      "cadence": "CFR"
+    },
+    "pub-commons-hdr-pq": {
+      "sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "cadence": "VFR"
+    },
+    "pub-nasa-artemis-ii-rollout": {
+      "sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+      "cadence": "CFR"
+    }
+  },
+  "vfr_adjacent": [
+    {
+      "schema_version": "coframe.frame-index/v1",
+      "asset_id": "pub-commons-hdr-pq",
+      "source_sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "stream_index": 0,
+      "frame_index": 0,
+      "pts": 0,
+      "best_effort_timestamp": 0,
+      "time_base_num": 1,
+      "time_base_den": 1000,
+      "presentation_time": "00:00:00.000000",
+      "presentation_time_us": 0,
+      "relative_time": "00:00:00.000000",
+      "relative_time_us": 0,
+      "duration_pts": 17,
+      "duration_us": 17000,
+      "key_frame": true,
+      "picture_type": "I",
+      "timestamp_provenance": "SOURCE_PTS"
+    },
+    {
+      "schema_version": "coframe.frame-index/v1",
+      "asset_id": "pub-commons-hdr-pq",
+      "source_sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "stream_index": 0,
+      "frame_index": 1,
+      "pts": 17,
+      "best_effort_timestamp": 17,
+      "time_base_num": 1,
+      "time_base_den": 1000,
+      "presentation_time": "00:00:00.017000",
+      "presentation_time_us": 17000,
+      "relative_time": "00:00:00.017000",
+      "relative_time_us": 17000,
+      "duration_pts": 17,
+      "duration_us": 17000,
+      "key_frame": false,
+      "picture_type": "P",
+      "timestamp_provenance": "SOURCE_PTS"
+    },
+    {
+      "schema_version": "coframe.frame-index/v1",
+      "asset_id": "pub-commons-hdr-pq",
+      "source_sha256": "6103b3025748b87ecb27d4abaed363f41a25ca1a4f067dcb655ec54a58064646",
+      "stream_index": 0,
+      "frame_index": 2,
+      "pts": 33,
+      "best_effort_timestamp": 33,
+      "time_base_num": 1,
+      "time_base_den": 1000,
+      "presentation_time": "00:00:00.033000",
+      "presentation_time_us": 33000,
+      "relative_time": "00:00:00.033000",
+      "relative_time_us": 33000,
+      "duration_pts": 17,
+      "duration_us": 17000,
+      "key_frame": false,
+      "picture_type": "P",
+      "timestamp_provenance": "SOURCE_PTS"
+    }
+  ]
+}

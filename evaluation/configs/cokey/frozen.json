@@ -1,0 +1,56 @@
+{
+  "schema_version": "coframe.cokey-freeze/v1",
+  "algorithm_version": "coframe.cokey/v0.1",
+  "frozen_at_utc": "2026-12-06T09:45:00+00:00",
+  "selection_scope": "DOCUMENTED_DEFAULT_CONFIG_USED_FOR_ALL_FINAL_COMPARISONS",
+  "parameter_tuning_after_final_natural_run": false,
+  "source_sha256": "88896a9b0c2ce03fdbbd3f85841d33fbf41333a2ad8d8413a1cf921c13a4436f",
+  "source_scope": [
+    "algorithms/src/cokey/__init__.py",
+    "algorithms/src/cokey/contracts.py",
+    "algorithms/src/cokey/features.py",
+    "algorithms/src/cokey/selector.py"
+  ],
+  "source_files": {
+    "algorithms/src/cokey/__init__.py": "35fa231b17cae2c843c606f634f38d846aef632910ac06851dcdbe7fa3c3d82a",
+    "algorithms/src/cokey/contracts.py": "b256c6f0d7f87d473852e1aa387c678cbbf78705fe2e1e2feb9e7a43062ea586",
+    "algorithms/src/cokey/features.py": "f428abd35d76a174e8751a7ae34648aea533bd31986ed73f57a52caf90f21de9",
+    "algorithms/src/cokey/selector.py": "1371f126f93e4b1ccdc1b1dd45b8c6644b19de502c6bb6985898e4f1344030e4"
+  },
+  "config": {
+    "schema_version": "coframe.cokey-config/v1",
+    "candidate_limit_per_shot": 120,
+    "keyframe_min_per_shot": 1,
+    "keyframe_max_per_shot": 5,
+    "candidate_grid_ms": 250,
+    "boundary_guard_ms": 100,
+    "minimum_keyframe_separation_ms": 120,
+    "seconds_per_extra_keyframe": 45,
+    "complexity_threshold": 0.16,
+    "similarity_scale": 0.22,
+    "coverage_weight": 0.5,
+    "quality_weight": 0.2,
+    "time_weight": 0.18,
+    "redundancy_weight": 0.12,
+    "quality_enabled": true,
+    "diversity_enabled": true,
+    "adaptive_budget": true,
+    "fixed_budget": null,
+    "minimum_valid_quality": 0.05,
+    "provisional_quality_version": "cokey-quality-proxy/v1"
+  },
+  "config_sha256": "3bc24c69c41d9f75eb021a19ebe0369b93c9107e41e7f5e51cc475ec7a1c4ea4",
+  "budget_policy": {
+    "coverage_first": "At least one valid frame per interval when a valid candidate exists.",
+    "extra_frames": "At most 24 extra global frames per source, allocated by interval duration and visual complexity.",
+    "hard_per_shot_limit": 5,
+    "hard_candidate_limit": 120
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "ffmpeg": "9.1"
+  },
+  "claim_boundary": "PROVISIONAL_SHOT_OUTPUT; no natural user-quality ground truth."
+}

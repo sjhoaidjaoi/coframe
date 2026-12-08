@@ -1,0 +1,160 @@
+{
+  "algorithm": {
+    "config_sha256": "3bc24c69c41d9f75eb021a19ebe0369b93c9107e41e7f5e51cc475ec7a1c4ea4",
+    "frozen_config_sha256": "6711bd75c5a08c767a1963228aca1ff2e94bcf3bd70e2a41a483cdc83d813ee9",
+    "source_sha256": "88896a9b0c2ce03fdbbd3f85841d33fbf41333a2ad8d8413a1cf921c13a4436f",
+    "upstream_state": "PROVISIONAL_SHOT_OUTPUT",
+    "version": "coframe.cokey/v0.1"
+  },
+  "archives": {
+    "local_review": ".tools/phase-03-2-cokey/phase-03-2-cokey-r3-local-review.zip",
+    "local_review_excludes_raw_video": true,
+    "public": ".tools/phase-03-2-cokey/phase-03-2-cokey-r3.zip",
+    "public_excludes_raw_media_and_images": true
+  },
+  "baseline_comparison": {
+    "cluster_content_coverage": 0.6406682664980174,
+    "cluster_redundancy": 0.40606880888592106,
+    "content_target_vs_strongest_baseline": "NOT_MET",
+    "midpoint_content_coverage": 0.5789927515787705,
+    "quality_content_coverage": 0.6002666217989968,
+    "quality_redundancy": 0.5684064300545754,
+    "strongest_baseline_observed": "cluster",
+    "uniform_content_coverage": 0.5861397861456126,
+    "uniform_redundancy": 0.3497939900451083
+  },
+  "cokey_engineering_gates": "PASS_WITH_RECORDED_LIMITATIONS",
+  "controlled_synthetic": {
+    "budget": 4,
+    "cluster_groups_covered": 4,
+    "cokey_groups_covered": 4,
+    "known_content_groups": 6,
+    "midpoint_groups_covered": 1,
+    "quality_groups_covered": 2,
+    "scope": "ENGINEERING_CONTROLLED_NOT_HUMAN_GROUND_TRUTH",
+    "uniform_groups_covered": 4
+  },
+  "date": "2026-12-06",
+  "defect_registry": {
+    "issue_count": 46,
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "status_summary": {
+      "CLOSED": 18,
+      "COVERED_BY_OTHER_EVIDENCE": 2,
+      "DEFERRED_NOT_CLOSED": 23,
+      "NOT_RUN": 1,
+      "OPEN": 1,
+      "RESOLVED_SCOPE_DETAIL": 1
+    }
+  },
+  "deferred_to_phase_03_3": [
+    "COKEY-QUALITY-PROXY-01"
+  ],
+  "deferred_to_phase_03_6": [
+    "INT-COKEY-WORKER-01"
+  ],
+  "deferred_to_phase_12": [
+    "PERF-COKEY-DEVICE-01"
+  ],
+  "deferred_to_phase_13": [
+    "COKEY-HUMAN-CONTENT-01",
+    "COKEY-CLUSTER-TARGET-01"
+  ],
+  "evidence": {
+    "media_manifest": ".tools/phase-03-2-cokey/run-r3/media-manifest.jsonl",
+    "natural_results": ".tools/phase-03-2-cokey/run-r3/natural-results.json",
+    "synthetic_results": ".tools/phase-03-2-cokey/run-r3/synthetic-results.json",
+    "verification": ".tools/phase-03-2-cokey/run-r3/verification.json",
+    "visual_review": ".tools/phase-03-2-cokey/run-r3/visual-review"
+  },
+  "evidence_hashes": {
+    "junit": "f993013e4925eb95279adacc70d324735bee61a08223cb8caf9f5d32705768b1",
+    "media_manifest": "87d9c4db913e20ea899015a475d894a33f0c746e3a7388f6beb6e0d81fb6dd14",
+    "natural_results": "409f374bb5a0f7b7e7112137489e6b5737a27e8714e50ebf38c3142195ce9d86",
+    "synthetic_results": "e7d42ee6592f4f301dbeece176b8b0461e6236639a2137db63df84df2c7642bb",
+    "verification": "459e2b7b5f74a6f1f49828f352b14e51f3db4f9d6dae4fd9fa793c5228d62b69"
+  },
+  "git_head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+  "git_mutations": {
+    "clean": false,
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "stash": false
+  },
+  "human_keyframe_content_evaluation": "DEFERRED_NOT_CLOSED",
+  "known_limitations": [
+    "COKEY-HUMAN-CONTENT-01",
+    "COKEY-CLUSTER-TARGET-01",
+    "COKEY-QUALITY-PROXY-01",
+    "PERF-COKEY-DEVICE-01",
+    "INT-COKEY-WORKER-01"
+  ],
+  "natural_sample": {
+    "asset_count": 17,
+    "candidate_frames": 4965,
+    "constrained_budget": 169,
+    "coverage_first_budget": 543,
+    "frames_processed": 38059,
+    "ordinary_shot_count": 451,
+    "short_interval_count": 10,
+    "shot_count": 453,
+    "source_group_count": 17,
+    "transition_count": 2,
+    "uncertain_interval_count": 102
+  },
+  "phase_03_2_status": "OWNER_REVIEW_REQUIRED",
+  "phase_03_3_authorization": "NOT_GRANTED",
+  "phase_03_3_start_conditions": [
+    "Owner reviews and accepts Phase 03.2.",
+    "Owner separately authorizes Phase 03.3.",
+    "Keyframes remain PROVISIONAL and immutable for this version.",
+    "Formal quality results publish a new keyframe/feature version.",
+    "Upstream uncertainty and uncovered-shot reasons remain visible."
+  ],
+  "primary_cokey": {
+    "budget_satisfied": true,
+    "covered_ordinary_shots": 448,
+    "effective_shot_coverage": 0.9933481152993349,
+    "keyframes": 537,
+    "max_feature_cache_bytes_estimate": 1629504,
+    "mean_content_coverage": 0.6442099296755284,
+    "mean_provisional_quality": 0.9391176982423453,
+    "mean_time_coverage": 0.7166232359827308,
+    "mean_visual_redundancy": 0.3913233863333097,
+    "peak_candidates_current_shot": 120,
+    "selection_seconds": 1.2049471999634989,
+    "total_feature_cache_bytes_estimate": 6514080,
+    "uncovered_shots": 3
+  },
+  "resource_observation": {
+    "decode_and_feature_seconds": 143.98750799999107,
+    "process_working_set_end_bytes": 82096128,
+    "process_working_set_start_bytes": 65355776,
+    "scope": "CURRENT_PROCESS_ONLY; bounded feature vectors; decoded pixels are not retained"
+  },
+  "schema_version": "coframe.phase032-status/v1",
+  "tests": {
+    "ast_parse": "PASS",
+    "errors": 0,
+    "failed": 0,
+    "junit": ".tools/phase-03-2-cokey/cokey-final.junit.xml",
+    "mypy": "PASS",
+    "passed": 21,
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "skipped": 0,
+    "tests": 21
+  },
+  "timezone": "Asia/Shanghai",
+  "verification": {
+    "blind_test_accessed": false,
+    "deterministic_assets": 17,
+    "external_model_called": false,
+    "ffmpeg_process_residue": "NONE_OBSERVED",
+    "frozen_identity": "PASS",
+    "half_open_interval_membership": "PASS",
+    "rank_and_budget": "PASS",
+    "source_identity": "PASS"
+  }
+}

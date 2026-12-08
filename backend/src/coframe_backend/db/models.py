@@ -11,6 +11,7 @@ from sqlalchemy import (
     Boolean,
     CheckConstraint,
     DateTime,
+    Float,
     ForeignKey,
     Index,
     Integer,
@@ -22,7 +23,48 @@ from sqlalchemy.orm import Mapped, mapped_column
 from uuid6 import uuid7
 
 from coframe_backend.db.base import Base, utc_now_naive
+from coframe_backend.db.eventgraph_models import (
+    EventGraphAssessment,
+    EventGraphEdge,
+    EventGraphEdgeEvidence,
+    EventGraphEvent,
+    EventGraphInput,
+    EventGraphInputDependency,
+    EventGraphNode,
+    EventGraphRun,
+)
+from coframe_backend.db.storyopt_models import (
+    StoryOptDependency,
+    StoryOptRun,
+    StoryOptTimelineClip,
+)
 from coframe_backend.db.types import SHA256Binary, UUIDBinary
+
+__all__ = [
+    "AlignmentInput",
+    "AlignmentInputDependency",
+    "AlignmentRun",
+    "AnalysisArtifact",
+    "AnalysisArtifactReference",
+    "AnalysisFeatureVersion",
+    "AnalysisGrant",
+    "AnalysisRun",
+    "EventGraphAssessment",
+    "EventGraphEdge",
+    "EventGraphEdgeEvidence",
+    "EventGraphEvent",
+    "EventGraphInput",
+    "EventGraphInputDependency",
+    "EventGraphNode",
+    "EventGraphRun",
+    "MediaAsset",
+    "MediaMetadata",
+    "MediaScope",
+    "MediaTask",
+    "StoryOptDependency",
+    "StoryOptRun",
+    "StoryOptTimelineClip",
+]
 
 MYSQL_DATETIME_6 = DateTime().with_variant(DATETIME(fsp=6), "mysql")
 
@@ -479,4 +521,620 @@ class RenderClipMapping(Base):
     mapping_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+
+
+class AnalysisGrant(Base):
+    """Server-owned per-asset grant for one analysis purpose."""
+
+    __tablename__ = "analysis_grants"
+    __table_args__ = (
+        CheckConstraint(
+            "purpose IN ('ORIGINAL_READ','VISUAL_ANALYSIS','AUDIO_FEATURE',"
+            "'SEMANTIC_EMBEDDING','ASR_TRANSCRIPT','SUBJECT_LABEL','EXPORT')",
+            name="analysis_grant_purpose",
+        ),
+        CheckConstraint(
+            "state IN ('ACTIVE','REVOKED','EXPIRED')",
+            name="analysis_grant_state",
+        ),
+        CheckConstraint("version >= 1", name="analysis_grant_version_positive"),
+        Index(
+            "uq_analysis_grants_scope_asset_purpose_version",
+            "scope_id",
+            "asset_id",
+            "purpose",
+            "version",
+            unique=True,
+        ),
+        Index(
+            "ix_analysis_grants_scope_asset_purpose_state",
+            "scope_id",
+            "asset_id",
+            "purpose",
+            "state",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    purpose: Mapped[str] = mapped_column(String(32), nullable=False)
+    reference: Mapped[str] = mapped_column(String(200), nullable=False)
+    source_manifest_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, default="ACTIVE")
+    expires_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    revoked_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    row_version: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class AnalysisRun(Base):
+    __tablename__ = "analysis_runs"
+    __table_args__ = (
+        CheckConstraint(
+            "lifecycle IN ('RUNNING','SUCCEEDED','PARTIAL','FAILED','CANCELLED','WITHDRAWN')",
+            name="analysis_run_lifecycle",
+        ),
+        Index("uq_analysis_runs_task_id", "task_id", unique=True),
+        Index("ix_analysis_runs_scope_asset_created", "scope_id", "asset_id", "created_at"),
+        Index("ix_analysis_runs_scope_lifecycle", "scope_id", "lifecycle", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    task_id: Mapped[UUID | None] = mapped_column(
+        UUIDBinary(), ForeignKey("media_tasks.id", ondelete="RESTRICT")
+    )
+    schema_version: Mapped[str] = mapped_column(String(40), nullable=False)
+    source_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    source_stream_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    source_time_base_num: Mapped[int] = mapped_column(Integer, nullable=False)
+    source_time_base_den: Mapped[int] = mapped_column(Integer, nullable=False)
+    requested_modules: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    recipe_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    lifecycle: Mapped[str] = mapped_column(String(16), nullable=False)
+    partial_reasons: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    metrics_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False, default=dict)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+    withdrawn_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+
+
+class AnalysisFeatureVersion(Base):
+    __tablename__ = "analysis_feature_versions"
+    __table_args__ = (
+        CheckConstraint(
+            "module IN ('COSHOT','COKEY','COQUALITY','COAUDIO','COSENSE_VISUAL',"
+            "'COSENSE_SEMANTIC','COSENSE_ASR')",
+            name="analysis_feature_module",
+        ),
+        CheckConstraint(
+            "state IN ('AVAILABLE','PARTIAL','UNKNOWN','UNAVAILABLE','FAILED')",
+            name="analysis_feature_state",
+        ),
+        CheckConstraint(
+            "publication_state IN ('PUBLISHED','INVALIDATED')",
+            name="analysis_feature_publication_state",
+        ),
+        Index(
+            "ix_analysis_feature_scope_asset_module_cache",
+            "scope_id",
+            "asset_id",
+            "module",
+            "cache_key",
+        ),
+        Index(
+            "ix_analysis_feature_scope_asset_module_created",
+            "scope_id",
+            "asset_id",
+            "module",
+            "created_at",
+        ),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    created_by_run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="RESTRICT"), nullable=False
+    )
+    module: Mapped[str] = mapped_column(String(24), nullable=False)
+    schema_version: Mapped[str] = mapped_column(String(48), nullable=False)
+    algorithm_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    config_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    cache_key: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    dependency_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    model_weight_sha256: Mapped[bytes | None] = mapped_column(SHA256Binary())
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    reason_code: Mapped[str | None] = mapped_column(String(160))
+    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    summary_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False, default=dict)
+    publication_state: Mapped[str] = mapped_column(String(16), nullable=False, default="PUBLISHED")
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+
+
+class AnalysisRunModule(Base):
+    __tablename__ = "analysis_run_modules"
+    __table_args__ = (
+        CheckConstraint(
+            "module IN ('COSHOT','COKEY','COQUALITY','COAUDIO','COSENSE_VISUAL',"
+            "'COSENSE_SEMANTIC','COSENSE_ASR')",
+            name="analysis_run_module_name",
+        ),
+        Index(
+            "uq_analysis_run_modules_run_module",
+            "run_id",
+            "module",
+            unique=True,
+        ),
+    )
+
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), primary_key=True
+    )
+    module: Mapped[str] = mapped_column(String(24), primary_key=True)
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    cache_hit: Mapped[bool] = mapped_column(Boolean, nullable=False)
+
+
+class AnalysisFeatureDependency(Base):
+    __tablename__ = "analysis_feature_dependencies"
+
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    dependency_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+
+
+class AnalysisArtifact(Base):
+    __tablename__ = "analysis_artifacts"
+    __table_args__ = (
+        CheckConstraint(
+            "kind IN ('KEYFRAME_IMAGE','AUDIO_FINGERPRINT','ORB_DESCRIPTOR',"
+            "'VISUAL_EMBEDDING','STRUCTURED_FEATURE')",
+            name="analysis_artifact_kind",
+        ),
+        CheckConstraint("provider = 'LOCAL'", name="analysis_artifact_provider"),
+        CheckConstraint(
+            "state IN ('COMMITTED','INVALIDATED','DELETING','DELETED')",
+            name="analysis_artifact_state",
+        ),
+        Index(
+            "uq_analysis_artifacts_scope_sha_kind",
+            "scope_id",
+            "sha256",
+            "kind",
+            unique=True,
+        ),
+        Index("ix_analysis_artifacts_scope_run", "scope_id", "created_by_run_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    created_by_run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="RESTRICT"), nullable=False
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    provider: Mapped[str] = mapped_column(String(24), nullable=False, default="LOCAL")
+    kind: Mapped[str] = mapped_column(String(32), nullable=False)
+    object_key: Mapped[str] = mapped_column(String(500), nullable=False)
+    content_type: Mapped[str] = mapped_column(String(120), nullable=False)
+    format_name: Mapped[str] = mapped_column(String(32), nullable=False)
+    schema_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    dtype: Mapped[str | None] = mapped_column(String(32))
+    shape_json: Mapped[list[int] | None] = mapped_column(JSON)
+    size_bytes: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, default="COMMITTED")
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    invalidated_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+
+
+class AnalysisFeatureArtifact(Base):
+    __tablename__ = "analysis_feature_artifacts"
+    __table_args__ = (
+        Index(
+            "uq_analysis_feature_artifacts_link",
+            "feature_version_id",
+            "artifact_id",
+            unique=True,
+        ),
+    )
+
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    artifact_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_artifacts.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    ordinal: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+
+
+class AnalysisArtifactReference(Base):
+    """Logical authorization/version ownership for one physical artifact object."""
+
+    __tablename__ = "analysis_artifact_references"
+    __table_args__ = (
+        CheckConstraint(
+            "state IN ('COMMITTED','INVALIDATED')",
+            name="analysis_artifact_reference_state",
+        ),
+        Index(
+            "uq_analysis_artifact_reference_identity",
+            "feature_version_id",
+            "artifact_id",
+            "authorization_grant_id",
+            unique=True,
+        ),
+        Index(
+            "ix_analysis_artifact_reference_asset_state",
+            "scope_id",
+            "asset_id",
+            "state",
+        ),
+        Index("ix_analysis_artifact_reference_artifact", "artifact_id", "state"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_assets.id", ondelete="RESTRICT"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    artifact_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_artifacts.id", ondelete="RESTRICT"), nullable=False
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    authorization_purpose: Mapped[str] = mapped_column(String(32), nullable=False)
+    reference_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False, default="COMMITTED")
+    resolution_reason: Mapped[str | None] = mapped_column(String(160))
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    invalidated_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+
+
+class AnalysisShot(Base):
+    __tablename__ = "analysis_shots"
+    __table_args__ = (
+        CheckConstraint("start_us >= 0 AND end_us > start_us", name="analysis_shot_range"),
+        Index(
+            "uq_analysis_shots_version_interval",
+            "feature_version_id",
+            "interval_id",
+            unique=True,
+        ),
+        Index("ix_analysis_shots_run_start", "run_id", "start_us"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    interval_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    interval_kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    transition_type: Mapped[str | None] = mapped_column(String(24))
+    start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    start_frame_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    end_frame_index_exclusive: Mapped[int] = mapped_column(Integer, nullable=False)
+    start_pts: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    end_pts: Mapped[int | None] = mapped_column(BigInteger)
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisKeyframe(Base):
+    __tablename__ = "analysis_keyframes"
+    __table_args__ = (
+        Index(
+            "uq_analysis_keyframes_version_key",
+            "feature_version_id",
+            "keyframe_id",
+            unique=True,
+        ),
+        Index("ix_analysis_keyframes_run_frame", "run_id", "frame_index"),
+        Index("ix_analysis_keyframes_shot_rank", "run_id", "shot_interval_id", "rank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    keyframe_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    shot_interval_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    frame_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    pts: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    relative_time_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    rank: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    quality_window_id: Mapped[str | None] = mapped_column(String(64))
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisQualityWindow(Base):
+    __tablename__ = "analysis_quality_windows"
+    __table_args__ = (
+        CheckConstraint("start_us >= 0 AND end_us > start_us", name="analysis_quality_range"),
+        Index(
+            "uq_analysis_quality_version_window",
+            "feature_version_id",
+            "quality_window_id",
+            unique=True,
+        ),
+        Index("ix_analysis_quality_run_time", "run_id", "start_us"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    quality_window_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    shot_interval_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    technical_quality_score: Mapped[float | None] = mapped_column(Float)
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisAudioRun(Base):
+    __tablename__ = "analysis_audio_runs"
+    __table_args__ = (
+        Index("uq_analysis_audio_feature_version", "feature_version_id", unique=True),
+        Index("ix_analysis_audio_run_state", "run_id", "state"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    reason_code: Mapped[str | None] = mapped_column(String(160))
+    audio_stream_index: Mapped[int | None] = mapped_column(Integer)
+    decoded_sample_count: Mapped[int] = mapped_column(BigInteger, nullable=False, default=0)
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisVisualFeature(Base):
+    __tablename__ = "analysis_visual_features"
+    __table_args__ = (
+        Index(
+            "uq_analysis_visual_version_keyframe",
+            "feature_version_id",
+            "keyframe_id",
+            unique=True,
+        ),
+        Index("ix_analysis_visual_run_frame", "run_id", "frame_index"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    keyframe_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    frame_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    uncertainty_json: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+    orb_artifact_id: Mapped[UUID | None] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_artifacts.id", ondelete="RESTRICT")
+    )
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisSemanticFeature(Base):
+    __tablename__ = "analysis_semantic_features"
+    __table_args__ = (
+        CheckConstraint(
+            "variant IN ('IMAGE_EMBEDDING','SCENE_LABELS','ASR_TRANSCRIPT','USER_SUBJECT_LABEL')",
+            name="analysis_semantic_variant",
+        ),
+        Index("ix_analysis_semantic_run_variant", "run_id", "variant", "state"),
+        Index("ix_analysis_semantic_frame", "run_id", "frame_index"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    variant: Mapped[str] = mapped_column(String(24), nullable=False)
+    state: Mapped[str] = mapped_column(String(16), nullable=False)
+    reason_code: Mapped[str | None] = mapped_column(String(160))
+    keyframe_id: Mapped[str | None] = mapped_column(String(64))
+    frame_index: Mapped[int | None] = mapped_column(Integer)
+    start_us: Mapped[int | None] = mapped_column(BigInteger)
+    end_us: Mapped[int | None] = mapped_column(BigInteger)
+    payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+
+
+class AnalysisTranscriptSegment(Base):
+    __tablename__ = "analysis_transcript_segments"
+    __table_args__ = (
+        CheckConstraint("start_us < end_us", name="analysis_transcript_range"),
+        Index(
+            "ix_analysis_transcript_run_time",
+            "run_id",
+            "start_us",
+            "end_us",
+        ),
+        Index("ix_analysis_transcript_grant", "authorization_grant_id"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_runs.id", ondelete="CASCADE"), nullable=False
+    )
+    semantic_feature_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_semantic_features.id", ondelete="CASCADE"),
+        nullable=False,
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("analysis_grants.id", ondelete="RESTRICT"), nullable=False
+    )
+    clock_run_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    start_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    end_us: Mapped[int] = mapped_column(BigInteger, nullable=False)
+    text: Mapped[str] = mapped_column(String(4096), nullable=False)
+    timestamp_granularity: Mapped[str] = mapped_column(String(24), nullable=False)
+
+
+class AlignmentRun(Base):
+    __tablename__ = "alignment_runs"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('SUCCEEDED','PARTIAL','FAILED','WITHDRAWN')",
+            name="alignment_run_status",
+        ),
+        Index("ix_alignment_runs_scope_created", "scope_id", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(UUIDBinary(), primary_key=True, default=uuid7)
+    scope_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(), ForeignKey("media_scopes.id", ondelete="RESTRICT"), nullable=False
+    )
+    task_id: Mapped[UUID | None] = mapped_column(
+        UUIDBinary(), ForeignKey("media_tasks.id", ondelete="RESTRICT")
+    )
+    schema_version: Mapped[str] = mapped_column(String(48), nullable=False)
+    algorithm_version: Mapped[str] = mapped_column(String(64), nullable=False)
+    config_sha256: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    input_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    result_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
+    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    created_at: Mapped[datetime] = mapped_column(
+        MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
+    )
+    completed_at: Mapped[datetime | None] = mapped_column(MYSQL_DATETIME_6)
+
+
+class AlignmentInput(Base):
+    __tablename__ = "alignment_inputs"
+
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("alignment_runs.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    asset_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("media_assets.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    analysis_run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_runs.id", ondelete="RESTRICT"),
+        nullable=False,
+    )
+    feature_bundle_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
+    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
+    feature_version_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False)
+
+
+class AlignmentInputDependency(Base):
+    __tablename__ = "alignment_input_dependencies"
+
+    run_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("alignment_runs.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    feature_version_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_feature_versions.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    authorization_grant_id: Mapped[UUID] = mapped_column(
+        UUIDBinary(),
+        ForeignKey("analysis_grants.id", ondelete="RESTRICT"),
+        primary_key=True,
     )

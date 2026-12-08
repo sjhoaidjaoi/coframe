@@ -1,0 +1,190 @@
+{
+  "schema_version": "coframe.phase03124-device-trial/v1",
+  "asset_id": "perf03124-30min-720p30",
+  "command": [
+    "<LOCAL_PATH>",
+    "-B",
+    "<LOCAL_PATH>",
+    "<LOCAL_PATH>",
+    "--asset-id",
+    "perf03124-30min-720p30"
+  ],
+  "monitor_interval_seconds": 0.25,
+  "exit_code": 0,
+  "wall_seconds_monitor": 81.10620100001688,
+  "samples": 324,
+  "cpu_logical_processors": 32,
+  "cpu_capacity": "100% means all logical processors fully busy",
+  "tree_cpu_average_percent": 4.871602696567156,
+  "tree_cpu_peak_percent": 7.406516846985093,
+  "tree_working_set_average_bytes": 110732679.90123457,
+  "tree_working_set_peak_bytes": 112644096,
+  "peak_process_count": 3,
+  "process_tree_io_read_transfer_bytes": 3879761091,
+  "process_tree_io_write_transfer_bytes": 1522935372,
+  "process_tree_io_scope": "Win32 process-tree transfer counters; pipe and other I/O can be included, so these are not disk-only byte counts",
+  "system_disk_read_bytes_sampled": 0.0,
+  "system_disk_write_bytes_sampled": 0.0,
+  "system_disk_scope": "System-wide PhysicalDisk(_Total) bytes integrated from native PDH samples; may include unrelated host activity",
+  "system_available_memory_average_bytes": 4660775076.345679,
+  "system_available_memory_minimum_bytes": 4245311488.0,
+  "gpu_utilization_average_percent": 1.4878048780487805,
+  "gpu_utilization_peak_percent": 3.0,
+  "gpu_memory_used_average_mib": 1506.341463414634,
+  "gpu_compute_processes_observed": [
+    {
+      "pid": "13404",
+      "process_name": "C:\\Program Files\\WindowsApps\\A-Volute.Nahimic_1.10.15.0_x64__w2gh52qy24etm\\Nahimic3.exe"
+    },
+    {
+      "pid": "14552",
+      "process_name": "C:\\Windows\\System32\\NahimicSvc64.exe"
+    },
+    {
+      "pid": "15864",
+      "process_name": "C:\\Windows\\System32\\ShellHost.exe"
+    },
+    {
+      "pid": "15988",
+      "process_name": "C:\\Windows\\explorer.exe"
+    },
+    {
+      "pid": "16768",
+      "process_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe"
+    },
+    {
+      "pid": "17640",
+      "process_name": "C:\\Windows\\System32\\ApplicationFrameHost.exe"
+    },
+    {
+      "pid": "20516",
+      "process_name": "C:\\Windows\\ImmersiveControlPanel\\SystemSettings.exe"
+    },
+    {
+      "pid": "23036",
+      "process_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe"
+    },
+    {
+      "pid": "23332",
+      "process_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe"
+    },
+    {
+      "pid": "23440",
+      "process_name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe"
+    },
+    {
+      "pid": "23932",
+      "process_name": "C:\\Program Files\\WindowsApps\\MicrosoftWindows.Client.WebExperience_526.28801.60.0_x64__cw5n1h2txyewy\\WidgetBoard.exe"
+    },
+    {
+      "pid": "25448",
+      "process_name": "C:\\Program Files (x86)\\Lenovo\\LeFile\\LeFile.exe"
+    },
+    {
+      "pid": "30752",
+      "process_name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe"
+    },
+    {
+      "pid": "30892",
+      "process_name": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.26101.119.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe"
+    },
+    {
+      "pid": "31280",
+      "process_name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe"
+    },
+    {
+      "pid": "35536",
+      "process_name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe"
+    },
+    {
+      "pid": "36240",
+      "process_name": "D:\\IQIYI Video\\LStyle\\14.10.5.10340\\QyPlayer.exe"
+    },
+    {
+      "pid": "37880",
+      "process_name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    {
+      "pid": "38088",
+      "process_name": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+    },
+    {
+      "pid": "41328",
+      "process_name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+    },
+    {
+      "pid": "43384",
+      "process_name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    },
+    {
+      "pid": "45840",
+      "process_name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedgewebview2.exe"
+    },
+    {
+      "pid": "46704",
+      "process_name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1123.13983.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe"
+    },
+    {
+      "pid": "53264",
+      "process_name": "D:\\Ӧ������\\WPS Office\\12.1.0.29158\\office6\\promecefpluginhost.exe"
+    }
+  ],
+  "gpu_scope": "whole-device NVIDIA telemetry plus nvidia-smi compute-app inventory",
+  "coreshot_result": {
+    "actual_cache_peak_frames": 42,
+    "analysis_long_edge": 128,
+    "analysis_threads": 1,
+    "asset_id": "perf03124-30min-720p30",
+    "cache_capacity_frames": 42,
+    "cache_peak_frames": 42,
+    "decisions": 0,
+    "detector_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+    "duration_seconds": 1799.9666666666667,
+    "evidence_flags": {
+      "cache_frames": 42,
+      "fade_maximum_previous_step": 0.035,
+      "fade_minimum_block_drop": 0.008,
+      "fade_minimum_negative_fraction": 0.55,
+      "fade_minimum_structure_correlation": 0.82,
+      "fade_motion_onset": true,
+      "flash": true,
+      "flash_threshold": 0.105,
+      "fusion": true,
+      "lookahead_ms": 820,
+      "minimum_overlap": 0.68,
+      "motion_model": "homography",
+      "occlusion": true,
+      "transition": true,
+      "transition_threshold": 0.0038
+    },
+    "frames_per_second": 674.2993599785976,
+    "fusion_config_sha256": "01fc28d794335bf507a5a3b06e2b1640820525666bae39947163e55fcd3922e4",
+    "fusion_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+    "process_tree_peak_commit": {
+      "peak_job_commit_bytes": 843821056,
+      "peak_process_commit_bytes": 843821056,
+      "status": "PASS"
+    },
+    "processed": 54000,
+    "profile": "LOW_COMPUTE_CPU_V1",
+    "python_cpu_seconds": 79.421875,
+    "python_lifetime_peak_working_set_bytes": 88965120,
+    "runtime": {
+      "numpy": "2.5.5",
+      "opencv": "5.1.0",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.16"
+    },
+    "seconds_per_media_minute": 2.669486938275845,
+    "source_sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+    "wall_seconds": 80.08312509997631
+  },
+  "residual_processes_after_1s": {},
+  "residual_process_count": 0,
+  "raw": {
+    "process_samples": "<LOCAL_PATH>",
+    "stdout": "<LOCAL_PATH>",
+    "stderr": "<LOCAL_PATH>",
+    "coshot_result": "<LOCAL_PATH>"
+  }
+}

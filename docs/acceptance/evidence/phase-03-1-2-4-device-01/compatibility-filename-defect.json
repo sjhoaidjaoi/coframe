@@ -1,0 +1,16 @@
+{
+  "schema_version": "coframe.phase03124-device-compatibility-defect/v1",
+  "defect_id": "DEVICE-COMPAT-01",
+  "status": "CONFIRMED_NOT_FIXED",
+  "location": "evaluation/src/coframe_evaluation/shot_dataset/coshot_collection.py",
+  "contract": "IndexedAsset.file",
+  "constraint": "^[a-z0-9-]+\\.(webm|mp4)$",
+  "input_file": "中文 空格.mp4",
+  "result": "REJECTED_BEFORE_MEDIA_READ",
+  "exception_type": "pydantic_core._pydantic_core.ValidationError",
+  "error_type": "string_pattern_mismatch",
+  "affected_scope": "Media basename containing non-ASCII characters or spaces.",
+  "unaffected_verified_scope": "Dataset root and parent directories containing Chinese characters and spaces with an ASCII media basename.",
+  "code_changed": false,
+  "reason_not_fixed": "DEVICE-01 requires defect documentation before broad refactoring."
+}

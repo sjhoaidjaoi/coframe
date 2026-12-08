@@ -71,3 +71,9 @@ logs/
 *.log
 *.pid
 tmp/
+
+# Local review/release artifacts and raw test logs
+/*-review.zip
+/*-acceptance.zip
+docs/acceptance/evidence/**/*junit*.xml
+!docs/acceptance/evidence/**/*.redacted.junit.xml

@@ -1,0 +1,146 @@
+{
+  "schema_version": "coframe.phase03124-device-protection/v1",
+  "phase": "03.1.2.4-DEVICE-01",
+  "git": {
+    "head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+    "branch": "main",
+    "staged_entries": 0,
+    "preexisting_modified_tracked_entries": 17,
+    "untracked_entries_after_device_01": 159,
+    "history_changed_by_device_01": false
+  },
+  "protected_resources": [
+    {
+      "category": "frozen_final_config",
+      "path": "evaluation/configs/coshot/phase03124-final.json",
+      "sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "low_compute_config",
+      "path": "evaluation/configs/coshot/low-compute-profile.json",
+      "sha256": "0dc0496d37b62a03e92ce960c1bc53a79269097edae28bf1abd8ed75a97168ce",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "algorithm_source",
+      "path": "algorithms/src/coshot_explain_v023/core.py",
+      "sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+      "modified_by_device_01": false,
+      "matched_all_formal_rounds": true
+    },
+    {
+      "category": "algorithm_source",
+      "path": "algorithms/src/coshot_explain_v023/fusion.py",
+      "sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+      "modified_by_device_01": false,
+      "matched_all_formal_rounds": true
+    },
+    {
+      "category": "frozen_input_video",
+      "path": ".tools/phase-03-1-2-4/performance-long/perf03124-30min-720p30.mp4",
+      "bytes": 644012581,
+      "sha256": "4e46c3e503e5aaa955c9ded5b0d4951a283c8c93aa855d46ce283ec8f005f229",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "frozen_frame_index",
+      "path": ".tools/phase-03-1-2-4/performance-long/indexes/perf03124-30min-720p30.jsonl",
+      "bytes": 28822588,
+      "sha256": "1eed4644a7bdc0012cbde721814727ac46c50e2e95c39cb4914ece513124f487",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "reference_labels",
+      "path": "datasets/shot_detection/supplemental_validation/ground_truth_manifest.jsonl",
+      "sha256": "f777782f95209857af11942588ae3ec269315b17ea2564d34c1b0e53309f579b",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "validation_manifest",
+      "path": "datasets/shot_detection/supplemental_validation/dataset_manifest.json",
+      "sha256": "b7d6f54e04f5a19032fde840fed65d2d74bfcb636c21aeb4e9216ee53e061ba1",
+      "modified_by_device_01": false
+    },
+    {
+      "category": "r5_archive",
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5.zip",
+      "sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "matches_archived_verification": true,
+      "modified_by_device_01": false
+    },
+    {
+      "category": "r6_archive",
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r6.zip",
+      "sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "matches_archived_verification": true,
+      "modified_by_device_01": false
+    }
+  ],
+  "engineering_boundaries": {
+    "algorithm_modified": false,
+    "frozen_config_modified": false,
+    "detection_thresholds_modified": false,
+    "manual_reference_labels_modified": false,
+    "original_video_modified": false,
+    "r5_r6_archives_modified": false,
+    "phase_02_code_modified_by_device_01": false,
+    "database_schema_modified": false,
+    "database_migration_head_before": "0005_phase024",
+    "database_migration_head_after": "0005_phase024",
+    "processing_frame_count_reduced": false,
+    "profile_or_resolution_lowered_for_formal_rounds": false,
+    "history_rewritten": false,
+    "git_reset_clean_or_stash_used": false,
+    "preexisting_worktree_changes_preserved": true
+  },
+  "new_device_tooling": [
+    {
+      "path": "scripts/monitor_phase03124_device_trial.py",
+      "role": "External process-tree CPU, memory, I/O, GPU and residual-process monitor around the existing frozen benchmark entry."
+    },
+    {
+      "path": "scripts/run_phase03124_device_stress.py",
+      "role": "Four repeated short-video inferences in one process with post-GC working-set samples."
+    },
+    {
+      "path": "scripts/run_phase03124_memory_limit.py",
+      "role": "Explicit simulated Windows Job Object commit-limit test."
+    },
+    {
+      "path": "scripts/run_phase03124_path_compat.py",
+      "role": "CoShot execution from a dataset root containing Chinese characters and spaces."
+    },
+    {
+      "path": "scripts/run_phase03124_worker_smoke.py",
+      "role": "Real MySQL and existing Worker smoke test, separate from CoShot."
+    },
+    {
+      "path": "scripts/run_phase03124_worker_idle.py",
+      "role": "Sixty-second real MySQL-backed Worker idle and heartbeat resource test."
+    }
+  ],
+  "validation": {
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy_new_device_scripts": "PASS_WITH_IMPORTS_SKIPPED",
+    "input_source_hash_matches_manifest": true,
+    "input_index_hash_matches_manifest": true,
+    "base_config_hash_matches_freeze": true,
+    "fusion_config_hash_matches_freeze": true,
+    "actual_fusion_receipt_matches_all_formal_rounds": true,
+    "residual_process_checks": [
+      0,
+      0,
+      0
+    ],
+    "coshot_directed_tests": {
+      "tests": 68,
+      "passed": 67,
+      "skipped": 1,
+      "failed": 0,
+      "status": "PASS"
+    },
+    "worker_test_scope_cleanup_verified": true
+  }
+}

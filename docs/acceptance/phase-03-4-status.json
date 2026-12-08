@@ -1,0 +1,132 @@
+{
+  "PHASE_03_3_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_03_4_AUTHORIZATION": "APPROVED",
+  "PHASE_03_4_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_03_5_AUTHORIZATION": "NOT_GRANTED",
+  "date": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "archives": {
+    "public_review": ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r4.zip",
+    "public_review_hash_sidecar": ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r4.zip.sha256",
+    "sha256_manifest_inside_zip": "SHA256-MANIFEST.json",
+    "excludes_raw_audio_video_and_images": true,
+    "failed_packaging_archives_excluded_from_acceptance": [
+      ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r1.zip",
+      ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r2.zip",
+      ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r3.zip"
+    ]
+  },
+  "coaudio": {
+    "algorithm_version": "coframe.coaudio/v0.1",
+    "algorithm_source_sha256": "7a98c665c4f9d3c9ab8b617dc7684c57ec0ee9f5ea5aa147ef084941910b3fca",
+    "config_sha256": "0c91992f80bc8c092942af4ea6d46e2bf1c0ed295d920314370a96df4df56f9f",
+    "frozen_config": "evaluation/configs/coaudio/frozen.json",
+    "source_scope": [
+      "algorithms/src/coaudio/__init__.py",
+      "algorithms/src/coaudio/baselines.py",
+      "algorithms/src/coaudio/contracts.py",
+      "algorithms/src/coaudio/core.py",
+      "algorithms/src/coaudio/features.py",
+      "algorithms/src/coaudio/fingerprint.py",
+      "algorithms/src/coaudio/matching.py"
+    ]
+  },
+  "inventory": {
+    "authorized_sources": 17,
+    "audio_tracks": 11,
+    "no_audio": 6,
+    "digital_silence": 1,
+    "usable_fingerprint_sources": 10
+  },
+  "natural": {
+    "evidence": ".tools/phase-03-4-coaudio/run-r4/natural-results.json",
+    "analysis_frames": 41342,
+    "decoded_samples": 10593656,
+    "peaks": 241455,
+    "fingerprints": 19740,
+    "analysis_seconds": 331.11035079995054,
+    "true_multi_device_pair": "NOT_FOUND",
+    "natural_accuracy": "NOT_CLAIMED",
+    "blind_test_accessed": false,
+    "external_model_called": false
+  },
+  "controlled": {
+    "evidence": ".tools/phase-03-4-coaudio/run-r4/controlled-results.json",
+    "scope": "CONTROLLED_AUDIO_VARIANT",
+    "files": 17,
+    "pairs": 15,
+    "passed": 15,
+    "failed": 0,
+    "known_offset_candidate_ratio": 1.0,
+    "negative_or_ambiguity_pairs": 4,
+    "unsupported_match_claims": 0,
+    "event_relationship_claims": "NOT_EVALUATED"
+  },
+  "verification": {
+    "path": ".tools/phase-03-4-coaudio/verification-r4.json",
+    "sha256": "c6582919609c59f32d1f6d074acb0983295e25a979f5029ac915b933b9509b56",
+    "status": "PASS",
+    "all_clock_runs_bound_to_pcm_samples": true,
+    "all_fingerprints_within_density_ceiling": true,
+    "all_fingerprints_bound_to_clock_runs": true,
+    "phase_03_3_r4_archive_unchanged": true
+  },
+  "tests": {
+    "tests": 81,
+    "passed": 81,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": ".tools/phase-03-4-coaudio/phase034-targeted-r1.junit.xml",
+    "junit_sha256": "b481667c281508306b6ceb8cec9d84d3a7bce546cd63413bd103fbd724f13592",
+    "public_junit": ".tools/phase-03-4-coaudio/phase034-targeted-r1-public.junit.xml",
+    "public_junit_sha256": "962203f37b18fd3e73cc03ed2b6ee310242353caccc4c870e5883b5b24af0faf",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy": "PASS",
+    "mypy_scope": "contracts/src/coframe_contracts algorithms/src/cokey algorithms/src/coquality algorithms/src/coaudio evaluation/src/coframe_evaluation/cokey evaluation/src/coframe_evaluation/coquality evaluation/src/coframe_evaluation/coaudio",
+    "full_repository": {
+      "collected": 573,
+      "status": "NOT_RUN",
+      "detail": "A full-suite attempt produced no stage output for more than 8 minutes and was terminated; it is not recorded as PASS."
+    }
+  },
+  "resources": {
+    "wall_seconds": 531.5369673999958,
+    "process_working_set_start_bytes": 60100608,
+    "process_working_set_end_bytes": 938532864,
+    "scope": "AGGREGATE_ENGINEERING_PROCESS_NOT_SINGLE_STREAM_BUDGET"
+  },
+  "defect_registry": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issue_count": 63,
+    "severity_summary": {
+      "P0": 0,
+      "P1": 25,
+      "P2": 32,
+      "P3": 6
+    },
+    "status_summary": {
+      "CLOSED": 27,
+      "COVERED_BY_OTHER_EVIDENCE": 2,
+      "DEFERRED_NOT_CLOSED": 30,
+      "NOT_RUN": 1,
+      "OPEN": 2,
+      "RESOLVED_SCOPE_DETAIL": 1
+    }
+  },
+  "known_limitations": [
+    "COAUDIO-MULTIDEVICE-NATURAL-01",
+    "INT-COAUDIO-WORKER-01",
+    "PERF-COAUDIO-PHYSICAL-01",
+    "AUDIO-RIGHTS-TRACK-CREDIT-01",
+    "SEC-DEPENDENCY-VULN-01"
+  ],
+  "git_mutations": {
+    "clean": false,
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "stash": false
+  }
+}

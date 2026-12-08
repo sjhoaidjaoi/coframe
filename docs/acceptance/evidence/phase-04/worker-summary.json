@@ -1,0 +1,12 @@
+{
+  "schema_version": "coframe.phase04-alignment/v1",
+  "generated_at_utc": "2026-12-07T10:28:29.369312+00:00",
+  "alignment_run_id": "01a2500c-3a8e-7519-b72f-be6a939a0a54",
+  "component_count": 1,
+  "ab_offset_us": 2000000,
+  "ab_status": "ACCEPTED",
+  "feature_bundle_v2": 200,
+  "feature_bundle_v1": 200,
+  "asr_withdrawal_preserved_alignment": true,
+  "visual_withdrawal_invalidated_alignment": true
+}

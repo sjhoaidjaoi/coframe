@@ -1,0 +1,236 @@
+{
+  "schema_version": "coframe.phase031-gt01-tool-validation/v1",
+  "validated_at": "2026-12-06",
+  "status": "READY_FOR_HUMAN_ANNOTATION",
+  "human_ground_truth_status": "NOT_RUN",
+  "blind_test_read": false,
+  "algorithm_predictions_exposed_to_annotator": false,
+  "prepared_session": {
+    "path": "docs/acceptance/evidence/phase-03-1-gt-01/nonblind-session",
+    "assets": 16,
+    "duration_us": 2239661229,
+    "duration_minutes": 37.32768715,
+    "natural_real_only": true,
+    "splits": [
+      "train",
+      "validation"
+    ],
+    "annotators": [
+      "ANNOTATOR_A",
+      "ANNOTATOR_B"
+    ],
+    "packet_sha256": {
+      "ANNOTATOR_A": "4857608450c4d16a69629fdc0e7dbc4e8edd45a65f40c95bfbff5ebc9b3e69d8",
+      "ANNOTATOR_B": "eff23cf6c54c7fe885935a1e22eb4fba6344bb1ec5be664d4d282fc75cafb973"
+    },
+    "source_and_index_hashes_bound": true
+  },
+  "entry_points": {
+    "prepare": ".venv/Scripts/python.exe -B -m coframe_evaluation.shot_dataset.gt_annotation prepare --output <new-session>",
+    "serve_a": ".venv/Scripts/python.exe -B -m coframe_evaluation.shot_dataset.gt_annotation serve --packet docs/acceptance/evidence/phase-03-1-gt-01/nonblind-session/ANNOTATOR_A-workpacket.json --host 127.0.0.1 --port 8765",
+    "serve_b": ".venv/Scripts/python.exe -B -m coframe_evaluation.shot_dataset.gt_annotation serve --packet docs/acceptance/evidence/phase-03-1-gt-01/nonblind-session/ANNOTATOR_B-workpacket.json --host 127.0.0.1 --port 8766",
+    "compare": ".venv/Scripts/python.exe -B -m coframe_evaluation.shot_dataset.gt_annotation compare --packet-a <A-packet> --submission-a <A.jsonl> --packet-b <B-packet> --submission-b <B.jsonl> --output <comparison.json>"
+  },
+  "implementation_sha256": {
+    "gt_annotation.py": "3299a341a7e472348c1634dd2ae61c9cbbc5e9af5a1da45e67abec9da8fec3e5",
+    "viewer.py": "c9d58c4e4db8903a945bea4dab0a626f300a1546d6c532d4ac22cacb5a0ce6d8",
+    "pilot.py": "00a310fbf311a2eb5c6311a5807e6b6b2bf31905bf685aa414dd38de2793c2f8",
+    "test_gt_annotation.py": "cec32309642969d9e6a7bd8c6f6cae874a19ceb51679628811909b926ede6027",
+    "viewer_race.test.mjs": "488c59edbe4b2cee962caf738c65407811d103b91fd97b27f5f3c8b2ecba7c28",
+    "build_phase031_gt01_archive_manifest.py": "98e5e8fb92cd5c3e0be0939550929e5f61bb18d41b6c3412af8ab09e186e6b9f",
+    "exact_matching.py": "da5a0d4f2ef690df6d193d6810f53464fe124bd5b6f6a2166e06865ef655617c",
+    "annotations.py": "ea46e815cc6a7236c76c4d3daeb8ed79e27b288c08a28a3d00a53520eeccfee9",
+    "two_pass.py": "3112c9b77127960ed183f80e4a8365667a1b9a283d1c83db8d8124a0b76907e8",
+    "scoring.py": "b6eac496679f86bd6885007fd415d69d1cb6efe833653a0d447d52d22c05816f",
+    "runner.py": "b1e615f415dcc25bdd9036a85d163fb9db01866558a46ce20174ed4bf4489597",
+    "test_exact_matching.py": "8e68009ee2e0d24b044ee71f0d89eff52748c317e5eaee39370d45523b5c2713",
+    "test_phase03124_scoring.py": "3d67def89c43019039b44f4ec40e47785c57cb45351619c6ea900e9499e0cadc"
+  },
+  "implemented_controls": {
+    "video_play_pause": "PASS_IMPLEMENTED",
+    "exact_previous_next_display_frame": "PASS",
+    "exact_frame_jump": "PASS",
+    "frame_index_and_source_pts_display": "PASS",
+    "hard_cut": "PASS",
+    "fade_in_fade_out": "PASS",
+    "dissolve": "PASS",
+    "wipe": "PASS",
+    "other_gradual": "PASS",
+    "gradual_start_end_interval": "PASS",
+    "negative_and_uncertain_categories": "PASS",
+    "record_level_complete_status": "PASS",
+    "undo": "PASS",
+    "edit_record_with_stable_id": "PASS",
+    "delete_record": "PASS",
+    "autosave_to_local_browser_storage": "PASS",
+    "resume_incomplete_annotation": "PASS",
+    "standard_jsonl_export": "PASS",
+    "server_side_frame_identity_validation": "PASS",
+    "intra_annotator_conflict_detection": "PASS",
+    "inter_annotator_one_to_one_comparison": "PASS",
+    "source_sha256_and_frame_index_sha256_receipt": "PASS",
+    "cross_annotator_draft_isolation": "PASS",
+    "blind_labels_or_predictions_shown": false
+  },
+  "tests": {
+    "static_checks": {
+      "ruff_check": "PASS",
+      "ruff_format": "PASS",
+      "mypy_sources": 5,
+      "mypy_errors": 0
+    },
+    "annotation_focused_python": {
+      "command": ".venv/Scripts/python.exe -B -m pytest -q tests/test_gt_annotation.py tests/test_endpoint_review.py tests/test_coshot_single_annotator.py",
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "exit_code": 0,
+      "junit": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-junit.xml"
+    },
+    "exact_matching_python": {
+      "command": ".venv/Scripts/python.exe -B -m pytest -q tests/test_exact_matching.py tests/test_phase03124_scoring.py tests/test_gt_annotation.py tests/test_endpoint_review.py tests/test_coshot_single_annotator.py tests/test_shot_dataset.py",
+      "tests": 44,
+      "passed": 44,
+      "failed": 0,
+      "exit_code": 0,
+      "junit": "docs/acceptance/evidence/phase-03-1-gt-01/gt01-tool-final-v2-junit.xml"
+    },
+    "viewer_state_machine": {
+      "command": "node tests/viewer_race.test.mjs",
+      "tests": 13,
+      "passed": 13,
+      "failed": 0,
+      "exit_code": 0,
+      "report": "docs/acceptance/evidence/phase-03-1-gt-01/viewer-state-machine-final-v2.json",
+      "real_browser_automation": "PASS",
+      "real_browser_command": ".venv/Scripts/python.exe -B tests/viewer_chromium_e2e.py --output .tools/phase-03-1-gt-01/viewer-chromium-e2e",
+      "real_browser_engine": "Chromium 145.0.7632.6",
+      "real_browser_tests": 10,
+      "real_browser_passed": 10,
+      "real_browser_failed": 0,
+      "real_browser_report": "docs/acceptance/evidence/phase-03-1-gt-01/chromium-e2e.json",
+      "real_browser_screenshots": "docs/acceptance/evidence/phase-03-1-gt-01/*.png",
+      "real_browser_public_assets_only": true,
+      "real_browser_blind_test_read": false,
+      "real_browser_vfr_start_pts": 0,
+      "real_browser_vfr_next_pts": 17,
+      "real_browser_vfr_third_pts": 33
+    },
+    "loopback_smoke": {
+      "command": ".venv/Scripts/python.exe -B -m coframe_evaluation.shot_dataset.gt_annotation smoke --packet docs/acceptance/evidence/phase-03-1-gt-01/nonblind-session/ANNOTATOR_A-workpacket.json --asset-id pub-nasa-artemis-ii-rollout --output .tools/phase-03-1-gt-01/tool-smoke-postmatching-20261206.json",
+      "status": "PASS",
+      "exit_code": 0,
+      "asset_duration_seconds": 12.233333,
+      "packet_asset_count": 16,
+      "pilot_client_injected": true,
+      "frame0_pts": 0,
+      "frame1_pts": 1000,
+      "source_sha256": "bede3b1e6bcc3d004d2e67e8cb47e91e646ae18d589d6fde63d3d798711e1866",
+      "frame_index_sha256": "71b15806c76b246b4aecc8d2818cba19f155983fecad67ac72aa3c049838367f",
+      "annotation_sha256": "01165971f598004fb3d1aa6e093fbdfad0b88526673d28334e25b443db7580d5",
+      "source_and_index_digests_returned": true,
+      "duplicate_conflict_rejected": true,
+      "blind_test_read": false,
+      "report": "docs/acceptance/evidence/phase-03-1-gt-01/tool-smoke-postmatching.json"
+    },
+    "media_security_targeted": {
+      "final_tests": 22,
+      "passed": 22,
+      "failed": 0,
+      "initial_sandbox_failures": 2,
+      "initial_failure_cause": "WinError 5 at test-only storage hard-link creation",
+      "junit": "docs/acceptance/evidence/phase-03-1-gt-01/security-junit.xml",
+      "initial_junit": "docs/acceptance/evidence/phase-03-1-gt-01/security-junit-initial.xml"
+    },
+    "annotation_dataset_regression": {
+      "final_tests": 77,
+      "passed": 77,
+      "failed": 0,
+      "initial_sandbox_failures": 13,
+      "initial_failure_cause": "Restricted sandbox temp path caused FFmpeg concat resolution to lose the fixture directory",
+      "junit": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-junit.xml",
+      "initial_junit": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-sandbox-junit.xml",
+      "intermediate_errors": 48,
+      "intermediate_failure_cause": "Ordinary Windows rerun could not scan a sandbox-owned pytest temp root",
+      "intermediate_junit": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-ordinary-error-junit.xml",
+      "successful_rerun_condition": "Ordinary Windows with --basetemp inside the workspace"
+    },
+    "exact_scoring_replay": {
+      "status": "PASS",
+      "algorithm_decisions_changed": false,
+      "decision_file_count": 14,
+      "decision_manifest_sha256": "7dd9ff821df12bf7a5c706571074e073ea76e88d592828b58d5857d17a3543ad",
+      "hard_cut_f1": 0.9090909090909091,
+      "gradual_interval_f1": 0.8888888888888888,
+      "result": "docs/acceptance/evidence/phase-03-1-gt-01/algorithm-risk-replay-corrected-results.json",
+      "correction_record": "docs/acceptance/evidence/phase-03-1-gt-01/algorithm-risk-scoring-correction.json"
+    }
+  },
+  "failed_attempts_preserved": [
+    {
+      "attempt": "first pytest",
+      "failure": "Missing .tools/phase-03-1-gt-01 parent directory before pytest basetemp creation",
+      "product_code_failure": false
+    },
+    {
+      "attempt": "first loopback smoke in sandbox",
+      "failure": "WinError 10013 denied loopback socket",
+      "product_code_failure": false,
+      "successful_rerun": true
+    },
+    {
+      "attempt": "first exact-jump Node test",
+      "failure": "FakeElement test harness lacked valueAsNumber",
+      "product_code_failure": false,
+      "successful_rerun": true
+    },
+    {
+      "attempt": "first corrected control replay",
+      "failure": "Corrected aggregate omitted per-asset duration, followed by two runner harness errors before the successful r3 replay.",
+      "product_code_failure": false,
+      "successful_rerun": true,
+      "raw_failure_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/algorithm-risk-scoring-correction.json"
+    },
+    {
+      "attempt": "final annotation regression in restricted sandbox",
+      "failure": "77 collected, 64 passed, 13 failed before frame-index assertions because FFmpeg could not resolve the sandbox temporary concat path.",
+      "product_code_failure": false,
+      "successful_rerun": true,
+      "raw_failure_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-sandbox-junit.xml"
+    },
+    {
+      "attempt": "final annotation regression with sandbox-owned OS temp",
+      "failure": "77 collected, 29 passed, 48 setup errors because the ordinary process could not scan the sandbox-owned Windows temp root.",
+      "product_code_failure": false,
+      "successful_rerun": true,
+      "raw_failure_evidence": "docs/acceptance/evidence/phase-03-1-gt-01/annotation-regression-final-v2-ordinary-error-junit.xml"
+    },
+    {
+      "attempt": "final MySQL revision spot-check",
+      "failure": "WinError 10013 prevented a new loopback MySQL connection; this current-session check is blocked by the execution environment.",
+      "product_code_failure": false,
+      "successful_rerun": false,
+      "historical_evidence_remains": "REL-01 real MySQL evidence remains preserved; no new database mutation was attempted."
+    },
+    {
+      "attempt": "post-matching loopback smoke reuse",
+      "failure": "Two attempted output names already existed and write_json correctly refused to overwrite them.",
+      "product_code_failure": false,
+      "successful_rerun": true,
+      "successful_report": "docs/acceptance/evidence/phase-03-1-gt-01/tool-smoke-postmatching.json"
+    }
+  ],
+  "human_only_actions": [
+    "Watch the assigned videos",
+    "Record boundary decisions and evidence notes",
+    "Attest complete viewing",
+    "Perform independent A and B annotation",
+    "Arbitrate disagreements as a third technical reviewer"
+  ],
+  "not_run": [
+    "Real human annotation",
+    "Arbitration of real human differences",
+    "Natural precision, recall and F1",
+    "Blind-test scoring"
+  ]
+}

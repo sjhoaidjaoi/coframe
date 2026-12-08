@@ -1,0 +1,11 @@
+{
+  "algorithm_version": "b1-grayscale-diff/v1",
+  "config_sha256": "6bb5e5649bd1ed370508a32acfad394ebb1ef29985f0a189be84cc560cdaa3e7",
+  "parameters": {
+    "changed_pixel_delta": 24,
+    "threshold": 0.15
+  },
+  "schema_version": "coframe.b1-config/v1",
+  "search_sha256": "b3a3fd717ebaa8546917550e46c05adfae221821197c9931a397989827979524",
+  "selected_on": "train"
+}

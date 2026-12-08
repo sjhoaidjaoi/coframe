@@ -1,0 +1,29 @@
+{
+  "schema_version": "coframe.phase04-source-license/v1",
+  "public_sources": [
+    {
+      "name": "Tirana traffic lights",
+      "repository_license": "CC BY 4.0",
+      "role": "REAL_PUBLIC_SINGLE_SOURCE_CONTROLLED_DERIVATIVES",
+      "source_manifest": "datasets/shot_detection/supplemental_validation/source_manifest.jsonl"
+    },
+    {
+      "name": "Hoi An market",
+      "repository_license": "CC0",
+      "role": "REAL_PUBLIC_UNRELATED_CONTROL",
+      "source_manifest": "datasets/shot_detection/supplemental_validation/source_manifest.jsonl"
+    }
+  ],
+  "actual_multi_device_video_found": false,
+  "natural_data_gap": "No independently captured multi-camera activity video with authoritative device-time truth was available in the authorized local inventory.",
+  "controlled_variants": [
+    "10-second source derivative",
+    "8-second derivative beginning 2 seconds later",
+    "unrelated public-source control"
+  ],
+  "non_claims": [
+    "Controlled variants are not independent physical cameras.",
+    "Zero controlled offset error is not natural multi-device accuracy.",
+    "No public redistribution decision is made for source media."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "coframe.b4-search/v1",
+  "algorithm_version": "b4-multi-baseline-fusion/v1",
+  "selection_split": "train",
+  "selection_order": [
+    "max_micro_f1_at_100_ms",
+    "min_difficult_negative_fppm",
+    "min_vote_threshold",
+    "min_alignment_tolerance_us",
+    "candidate_id"
+  ],
+  "vote_thresholds": [1, 2, 3],
+  "alignment_tolerances_us": [0, 50000, 100000, 150000],
+  "representative_strategies": [
+    "median_closest",
+    "minimum_total_distance",
+    "fixed_priority"
+  ],
+  "doublet_suppression_max_frames": [0, 2],
+  "input_algorithms": ["b1", "b2", "b3"],
+  "tuning_forbidden_on": ["validation", "supplemental_validation", "synthetic_validation", "blind_test"]
+}

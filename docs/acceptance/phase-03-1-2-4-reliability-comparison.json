@@ -1,0 +1,357 @@
+{
+  "schema_version": "coframe.phase03124-rel01-comparison/v1",
+  "phase_status": "PARTIAL",
+  "reliability_status": "OWNER_REVIEW_REQUIRED",
+  "git_head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+  "environment": {
+    "mysql_version": "8.0.46",
+    "python_version": "3.12.16",
+    "connection": "TCP loopback, independent temporary MySQL instance",
+    "database": "coframe_test",
+    "session_time_zone": "+00:00",
+    "versions_tested": [
+      "0001_phase01",
+      "0002_phase021",
+      "0003_phase022",
+      "0004_phase023",
+      "0005_phase024"
+    ],
+    "migration_head": "0005_phase024",
+    "real_mysql_connected": true,
+    "isolated_instance_stopped": true,
+    "test_credentials_cleared": true
+  },
+  "before_after": [
+    {
+      "finding": "progress",
+      "before": "旧实现重试领取将进度置空；基线测试明确断言 NULL。",
+      "after": "保留进度高水位；重试和陈旧执行权测试通过。"
+    },
+    {
+      "finding": "lost_storage_lock",
+      "before": "代码审计中，任务检查点不检查存储锁连接。",
+      "after": "真实 KILL CONNECTION 导致执行停止，随后用新连接恢复。"
+    },
+    {
+      "finding": "recovery_work",
+      "before": "代码审计中，先领取再恢复，异常日志能中断 Worker。",
+      "after": "先检查恢复，锁忙时延后，损坏日志隔离，正常任务仍完成。"
+    },
+    {
+      "finding": "import_completion",
+      "before": "代码审计中，导入运行记录在成功后另行更新。",
+      "after": "导入审计和成功同事务，强制结束发布进程后可恢复相应尝试。"
+    },
+    {
+      "finding": "unverified_orphan",
+      "before": "代码审计中，候选文件不匹配仍移除恢复日志。",
+      "after": "保留原文件及隔离证据，结果端点拒绝完整性异常。"
+    }
+  ],
+  "migration": {
+    "changed": false,
+    "nonempty_queue_downgrade_guard_tested": true,
+    "empty_schema_downgrade_and_upgrade_tested": true,
+    "final_revision_log": ".tools/phase-03-1-2-4/rel-01/migration-final.log"
+  },
+  "runs": {
+    "baseline": {
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -B -m pytest -q --color=no backend/tests/test_task_queue_mysql.py --basetemp .tools/phase-03-1-2-4/rel-01/pytest-baseline --junitxml .tools/phase-03-1-2-4/rel-01/baseline.junit.xml",
+      "exit_code": 0,
+      "tests": 4,
+      "passed": 4,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "summary": "4 passed in 1.01s",
+      "wall_seconds": 1.011,
+      "log": ".tools/phase-03-1-2-4/rel-01/baseline.log",
+      "junit": ".tools/phase-03-1-2-4/rel-01/baseline.junit.xml"
+    },
+    "existing-targeted": {
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -B -m pytest -q --color=no backend/tests/test_task_queue_mysql.py backend/tests/test_media_mysql_integration.py -k \"test_task or test_concurrent_claim or test_lease_recovery or test_cancel_and_dependencies or test_retry_exhaustion\" --basetemp .tools/phase-03-1-2-4/rel-01/pytest-existing-targeted --junitxml .tools/phase-03-1-2-4/rel-01/existing-targeted.junit.xml",
+      "exit_code": 0,
+      "tests": 9,
+      "passed": 9,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "summary": "9 passed, 14 deselected, 1 warning in 44.88s",
+      "wall_seconds": 44.88,
+      "log": ".tools/phase-03-1-2-4/rel-01/existing-targeted.log",
+      "junit": ".tools/phase-03-1-2-4/rel-01/existing-targeted.junit.xml"
+    },
+    "faults": {
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -B -m pytest -v --color=no --no-header backend/tests/test_rel01_mysql.py --basetemp .tools/phase-03-1-2-4/rel-01/pytest-faults --junitxml .tools/phase-03-1-2-4/rel-01/faults.junit.xml",
+      "exit_code": 0,
+      "tests": 8,
+      "passed": 8,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "summary": "8 passed, 1 warning in 39.03s",
+      "wall_seconds": 39.031,
+      "log": ".tools/phase-03-1-2-4/rel-01/faults.log",
+      "junit": ".tools/phase-03-1-2-4/rel-01/faults.junit.xml"
+    },
+    "full": {
+      "status": "PASS",
+      "command": ".venv/Scripts/python.exe -B -m pytest -q --color=no backend/tests tests --basetemp .tools/phase-03-1-2-4/rel-01/pytest-full --junitxml .tools/phase-03-1-2-4/rel-01/full.junit.xml",
+      "exit_code": 0,
+      "tests": 441,
+      "passed": 440,
+      "failure": 0,
+      "error": 0,
+      "skipped": 1,
+      "summary": "440 passed, 1 skipped, 1 warning in 296.07s (0:04:56)",
+      "wall_seconds": 296.07,
+      "log": ".tools/phase-03-1-2-4/rel-01/full.log",
+      "junit": ".tools/phase-03-1-2-4/rel-01/full.junit.xml"
+    },
+    "b3-locked": {
+      "status": "PASS",
+      "command": ".tools/shot-baseline-venv/Scripts/python.exe -B -c \"import sys; sys.path.append('.venv/Lib/site-packages'); import pytest; raise SystemExit(pytest.main(sys.argv[1:]))\" -q --color=no tests/test_b3_pyscenedetect.py --basetemp .tools/phase-03-1-2-4/rel-01/pytest-b3-locked --junitxml .tools/phase-03-1-2-4/rel-01/b3-locked.junit.xml",
+      "exit_code": 0,
+      "tests": 11,
+      "passed": 11,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "summary": "11 passed in 1.32s",
+      "wall_seconds": 1.321,
+      "log": ".tools/phase-03-1-2-4/rel-01/b3-locked.log",
+      "junit": ".tools/phase-03-1-2-4/rel-01/b3-locked.junit.xml"
+    }
+  },
+  "prior_non_mysql_suite": {
+    "case_ids": 406,
+    "all_present": true,
+    "missing": []
+  },
+  "fault_scenarios": [
+    {
+      "number": 1,
+      "title": "正常任务执行",
+      "result": "PASS",
+      "observed": "通过实际 API 提交并由 Worker 交付可核验结果",
+      "test_cases": {
+        "backend.tests.test_media_mysql_integration::test_real_task_import_derivative_dependency_and_api": "passed"
+      }
+    },
+    {
+      "number": 2,
+      "title": "排队任务取消",
+      "result": "PASS",
+      "observed": "重新构造队列后仍可查原任务，排队取消为终态且无法领取",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_migration_refuses_to_drop_persisted_queue": "passed"
+      }
+    },
+    {
+      "number": 3,
+      "title": "运行中任务取消",
+      "result": "PASS",
+      "observed": "取消请求持久化，Windows FFmpeg 实际退出",
+      "test_cases": {
+        "backend.tests.test_media_mysql_integration::test_task_windows_real_ffmpeg_lifetime[cancel]": "passed"
+      }
+    },
+    {
+      "number": 4,
+      "title": "重复取消",
+      "result": "PASS",
+      "observed": "等待取消完成后重复取消不增加事件",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_cancellation_and_completion_have_one_winner[cancel]": "passed"
+      }
+    },
+    {
+      "number": 5,
+      "title": "重复提交",
+      "result": "PASS",
+      "observed": "两线程提交得到同一任务 ID",
+      "test_cases": {
+        "backend.tests.test_task_queue_mysql::test_concurrent_claim_and_idempotency": "passed"
+      }
+    },
+    {
+      "number": 6,
+      "title": "Worker 领取后崩溃",
+      "result": "PASS",
+      "observed": "真正终止领到任务的进程，第二次尝试完成处理",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[claimed]": "passed"
+      }
+    },
+    {
+      "number": 7,
+      "title": "Worker 执行中崩溃",
+      "result": "PASS",
+      "observed": "终止真实编码中的 Worker，子进程退出并由替换 Worker 完成任务",
+      "test_cases": {
+        "backend.tests.test_media_mysql_integration::test_task_windows_real_ffmpeg_lifetime[crash]": "passed"
+      }
+    },
+    {
+      "number": 8,
+      "title": "输出文件写入中断",
+      "result": "PASS",
+      "observed": "保留部分写出的暂存文件并强制终止进程，对应尝试文件随后清除",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[partial]": "passed"
+      }
+    },
+    {
+      "number": 9,
+      "title": "输出写出、MySQL 完成更新失败",
+      "result": "PASS",
+      "observed": "实际文件链接后杀掉进程或注入提交失败，事务无成功引用，补偿后仅发布一个对象",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[published]": "passed",
+        "backend.tests.test_media_mysql_integration::test_task_publication_compensation_retry_and_permanent_error": "passed"
+      }
+    },
+    {
+      "number": 10,
+      "title": "MySQL 临时断开",
+      "result": "PASS",
+      "observed": "MySQL 真实 KILL CONNECTION，计算检查点发现丢锁并中止，后续连接重试成功",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_killed_storage_connection_interrupts_and_retries": "passed"
+      }
+    },
+    {
+      "number": 11,
+      "title": "任务租约过期",
+      "result": "PASS",
+      "observed": "自然等待崩溃尝试过期，旧尝试无法写状态，进度跨重试保留",
+      "test_cases": {
+        "backend.tests.test_task_queue_mysql::test_lease_recovery_progress_and_fencing": "passed",
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[claimed]": "passed"
+      }
+    },
+    {
+      "number": 12,
+      "title": "多 Worker 并发领取",
+      "result": "PASS",
+      "observed": "同时尝试领取同一任务，仅一个 Worker 获得执行权",
+      "test_cases": {
+        "backend.tests.test_task_queue_mysql::test_concurrent_claim_and_idempotency": "passed"
+      }
+    },
+    {
+      "number": 13,
+      "title": "服务重启后恢复",
+      "result": "PASS",
+      "observed": "独立 Worker 退出，重新构造服务和 Worker 后从 MySQL 恢复",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[claimed]": "passed",
+        "backend.tests.test_rel01_mysql::test_process_crash_recovers_the_actual_work[published]": "passed"
+      }
+    },
+    {
+      "number": 14,
+      "title": "任务失败后重试",
+      "result": "PASS",
+      "observed": "记录故障并按退避重试，文件与结果仅完成发布一次",
+      "test_cases": {
+        "backend.tests.test_media_mysql_integration::test_task_publication_compensation_retry_and_permanent_error": "passed",
+        "backend.tests.test_rel01_mysql::test_killed_storage_connection_interrupts_and_retries": "passed"
+      }
+    },
+    {
+      "number": 15,
+      "title": "重试次数耗尽",
+      "result": "PASS",
+      "observed": "达到尝试上限后保持 FAILED，后续不可领取",
+      "test_cases": {
+        "backend.tests.test_task_queue_mysql::test_retry_exhaustion_capacity_and_scope": "passed"
+      }
+    },
+    {
+      "number": 16,
+      "title": "取消和完成竞争",
+      "result": "PASS",
+      "observed": "取消先和发布先均有确定终态，陈旧尝试无法覆盖状态",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_cancellation_and_completion_have_one_winner[cancel]": "passed",
+        "backend.tests.test_rel01_mysql::test_cancellation_and_completion_have_one_winner[complete]": "passed"
+      }
+    },
+    {
+      "number": 17,
+      "title": "状态与文件不一致",
+      "result": "PASS",
+      "observed": "错误摘要和解析失败的日志隔离，异常文件保留；缺失结果拒绝交付，恢复文件后可正常访问",
+      "test_cases": {
+        "backend.tests.test_rel01_mysql::test_quarantined_journals_do_not_block_work_and_missing_result_is_denied": "passed"
+      }
+    }
+  ],
+  "protected_files": [
+    {
+      "path": "evaluation/configs/coshot/phase03124-final.json",
+      "before_sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+      "after_sha256": "97a49ad0d8b3ae7e3e2853ec10200e147f8a5f5f9557e3a073fd21f107d35edc",
+      "unchanged": true
+    },
+    {
+      "path": "evaluation/configs/coshot/low-compute-profile.json",
+      "before_sha256": "0dc0496d37b62a03e92ce960c1bc53a79269097edae28bf1abd8ed75a97168ce",
+      "after_sha256": "0dc0496d37b62a03e92ce960c1bc53a79269097edae28bf1abd8ed75a97168ce",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5.zip",
+      "before_sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "after_sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r5-internal.zip",
+      "before_sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "after_sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+      "unchanged": true
+    },
+    {
+      "path": ".tools/phase-03-1-2-4/phase-03-1-2-4-acceptance-r6.zip",
+      "before_sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "after_sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+      "unchanged": true
+    },
+    {
+      "path": "algorithms/src/coshot_explain_v023/core.py",
+      "before_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+      "after_sha256": "6053bb0d0d52a4156819ec5f25291ed69320a35992bd1b7c404e92015cd5646b",
+      "unchanged": true
+    },
+    {
+      "path": "algorithms/src/coshot_explain_v023/fusion.py",
+      "before_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+      "after_sha256": "2ec658fb7c1e3831acd435ba7eb0e523151bc4f208657f18ef32de5d6d02c2ca",
+      "unchanged": true
+    }
+  ],
+  "limitations": [
+    "未执行整个 MySQL 服务掉电或长时断网测试",
+    "未执行 Linux 崩溃后子进程生存测试",
+    "隔离日志需人工核对",
+    "未重跑 30 分钟 CoShot 性能实验"
+  ],
+  "mysql_integration_full": {
+    "cases": 35,
+    "passed": 35,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "test_modules": {
+      "backend.tests.test_media_mysql_integration": 19,
+      "backend.tests.test_mysql_integration": 4,
+      "backend.tests.test_rel01_mysql": 8,
+      "backend.tests.test_task_queue_mysql": 4
+    }
+  }
+}

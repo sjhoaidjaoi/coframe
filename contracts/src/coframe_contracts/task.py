@@ -5,11 +5,14 @@ from enum import StrEnum
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 
+from coframe_contracts.alignment import AlignmentInput
 from coframe_contracts.derivative import DerivativeProfile
 from coframe_contracts.edit import EditPlan
+from coframe_contracts.eventgraph import EventGraphInput
 from coframe_contracts.media import ContractModel
+from coframe_contracts.storyopt import StoryOptTaskInput
 
 TASK_SCHEMA: Literal["coframe.media-task/v1"] = "coframe.media-task/v1"
 
@@ -29,6 +32,19 @@ class TaskStage(StrEnum):
     WAITING = "WAITING"
     SOURCE_VALIDATION = "SOURCE_VALIDATION"
     FFMPEG = "FFMPEG"
+    SHOT_ANALYSIS = "SHOT_ANALYSIS"
+    QUALITY_ANALYSIS = "QUALITY_ANALYSIS"
+    KEYFRAME_ANALYSIS = "KEYFRAME_ANALYSIS"
+    AUDIO_ANALYSIS = "AUDIO_ANALYSIS"
+    SENSE_ANALYSIS = "SENSE_ANALYSIS"
+    ALIGNMENT = "ALIGNMENT"
+    ALIGNMENT_PUBLICATION = "ALIGNMENT_PUBLICATION"
+    EVENT_GRAPH = "EVENT_GRAPH"
+    EVENT_GRAPH_PUBLICATION = "EVENT_GRAPH_PUBLICATION"
+    STORY_OPT = "STORY_OPT"
+    STORY_OPT_PUBLICATION = "STORY_OPT_PUBLICATION"
+    FEATURE_VALIDATION = "FEATURE_VALIDATION"
+    ANALYSIS_PUBLICATION = "ANALYSIS_PUBLICATION"
     OUTPUT_VALIDATION = "OUTPUT_VALIDATION"
     FILE_PUBLICATION = "FILE_PUBLICATION"
     DATABASE_PERSISTENCE = "DATABASE_PERSISTENCE"
@@ -78,8 +94,69 @@ class ValidationInput(ContractModel):
     id: UUID
 
 
+AnalysisModule = Literal[
+    "COSHOT",
+    "COKEY",
+    "COQUALITY",
+    "COAUDIO",
+    "COSENSE_VISUAL",
+    "COSENSE_SEMANTIC",
+    "COSENSE_ASR",
+]
+DEFAULT_ANALYSIS_MODULES: tuple[AnalysisModule, ...] = (
+    "COSHOT",
+    "COKEY",
+    "COQUALITY",
+    "COAUDIO",
+    "COSENSE_VISUAL",
+    "COSENSE_SEMANTIC",
+)
+CORE_ANALYSIS_MODULES = frozenset(DEFAULT_ANALYSIS_MODULES)
+
+
+class AnalysisInput(ContractModel):
+    """A server-authorized request; authorization references are never accepted here."""
+
+    task_type: Literal["MULTIMODAL_ANALYSIS"]
+    asset_id: UUID
+    requested_modules: list[AnalysisModule] = Field(
+        default_factory=lambda: list(DEFAULT_ANALYSIS_MODULES),
+        min_length=1,
+        max_length=7,
+    )
+    asr_requested: bool = False
+    visual_model_requested: bool = True
+
+    @field_validator("requested_modules")
+    @classmethod
+    def canonical_modules(cls, values: list[AnalysisModule]) -> list[AnalysisModule]:
+        if len(values) != len(set(values)):
+            raise ValueError("Requested analysis modules must be unique")
+        return sorted(values)
+
+    @model_validator(mode="after")
+    def validate_asr_request(self) -> "AnalysisInput":
+        requested = set(self.requested_modules)
+        if not CORE_ANALYSIS_MODULES.issubset(requested):
+            missing = sorted(CORE_ANALYSIS_MODULES - requested)
+            raise ValueError(
+                "Phase 03.6 unified analysis requires the core modules: " + ",".join(missing)
+            )
+        if self.asr_requested and "COSENSE_ASR" not in self.requested_modules:
+            raise ValueError("ASR cannot be requested without the COSENSE_ASR module")
+        return self
+
+
 TaskInput = Annotated[
-    ImportInput | ThumbnailInput | ProxyInput | RenderInput | ValidationInput,
+    ImportInput
+    | ThumbnailInput
+    | ProxyInput
+    | RenderInput
+    | ValidationInput
+    | AnalysisInput
+    | AlignmentInput
+    | EventGraphInput
+    | StoryOptTaskInput,
     Field(discriminator="task_type"),
 ]
 

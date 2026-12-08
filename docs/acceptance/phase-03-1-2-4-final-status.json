@@ -1,0 +1,301 @@
+{
+  "schema_version": "coframe.phase03124-final-status/v2",
+  "phase": "03.1.2.4-FINAL-01",
+  "reviewed_at": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "phase_status": "PARTIAL",
+  "phase_03_1_status": "PARTIAL",
+  "gt_01_status": "READY_FOR_HUMAN_ANNOTATION",
+  "human_ground_truth_status": "NOT_RUN",
+  "blind_test_access": "NOT_GRANTED",
+  "final_01_status": "OWNER_REVIEW_REQUIRED",
+  "candidate_status": "PASS_WITH_APPROVED_SCOPE",
+  "candidate_status_is_approved": false,
+  "automatic_status_upgrade_performed": false,
+  "owner_component_opinions": {
+    "R6.1": "PASS",
+    "PERF-01": "PASS",
+    "REL-01": "PASS for tested scope",
+    "DEVICE-01": "PASS_WITH_SCOPE"
+  },
+  "overall_decision": {
+    "can_mark_phase_03124_pass_now": false,
+    "reason": "The component reviews pass, but the original Phase 03.1 human/blind Ground Truth gate remains unmet and no written owner exception has been granted.",
+    "p0_findings": 0,
+    "formal_acceptance_gate_blockers": [
+      "EVAL-HUMAN-GT-01",
+      "EVAL-BLIND-COUNT-01"
+    ],
+    "product_integration_blockers": [
+      "INT-COSHOT-WORKER-01",
+      "SEC-PROJECT-AUTH-01"
+    ],
+    "unconditional_phase_03_2_authorization": "NOT_GRANTED"
+  },
+  "conflicts_reported": [
+    {
+      "conflict": "Historical AGENTS/roadmap text says Phase 03.1.1 not started, while later stage reports record completed work.",
+      "resolution": "Added dated superseding status notes without deleting historical text; current authority is the FINAL-01 status and next-stage gate."
+    },
+    {
+      "conflict": "Owner component opinions PASS/PASS_WITH_SCOPE can be mistaken for whole-phase PASS.",
+      "resolution": "Kept Phase 03.1.2.4 and Phase 03.1 as PARTIAL because the original human/blind Ground Truth gate remains unmet."
+    },
+    {
+      "conflict": "R6 ZIP is internally valid but predates the final PERF-01 optimized source.",
+      "resolution": "Preserved R6 unchanged and registered a new immutable FINAL-01 archive action as ARCHIVE-PERF-01."
+    }
+  ],
+  "completed_and_verified": {
+    "coshot_v023_implementation": "PASS",
+    "controlled_and_public_baseline_comparison": "PASS",
+    "ablation": "PASS_WITH_SMALL_SET_LIMITATION",
+    "hard_cut_detection_controlled": "PASS",
+    "gradual_transition_detection_controlled": "PASS_WITH_LIMITATIONS",
+    "fade_motion_fix": "PASS",
+    "flash_exposure_occlusion_motion_competition": "PASS_WITH_RECORDED_LIMITATIONS",
+    "shot_interval_contract": "PASS",
+    "pts_identity_and_vfr_short_control": "PASS",
+    "perf_01_30min_54k_frames": "PASS",
+    "perf_01_memory_budget": "PASS",
+    "rel_01_17_scenarios_in_tested_windows_scope": "PASS",
+    "device_01_current_physical_device_and_masked_gpu": "PASS_WITH_SCOPE",
+    "data_and_archive_protection": "PASS",
+    "r6_1_redaction_final": {
+      "tests": 10,
+      "passed": 10,
+      "failed": 0
+    }
+  },
+  "algorithm_metrics": {
+    "validation_independent_controlled": {
+      "hard_cut_f1": 0.9090909090909091,
+      "hard_cut_recall": 0.8333333333333334,
+      "hard_cut_precision": 1.0,
+      "gradual_interval_f1": 0.8888888888888888,
+      "gradual_interval_recall": 0.8,
+      "gradual_interval_precision": 1.0,
+      "candidate_f1": 0.9,
+      "uncertain_rate": 0.2777777777777778
+    },
+    "old_hard_controls": {
+      "hard_cut_f1": 1.0,
+      "gradual_interval_f1": 1.0,
+      "candidate_f1": 1.0
+    },
+    "real_public_known_hard_cuts": {
+      "known_cuts": 30,
+      "matched_at_100ms": 29,
+      "coshot_recall": 0.9666666666666667,
+      "b1_recall": 1.0,
+      "b2_recall": 0.8333333333333334,
+      "b3_recall": 0.9,
+      "b4_recall": 0.7333333333333333,
+      "full_natural_precision_recall_f1": "NOT_APPLICABLE",
+      "reason": "The public set contains known cuts and negative windows, not complete per-video ground truth."
+    },
+    "ai_reference": {
+      "match_rate": 0.9111111111111111,
+      "matched_events": 41,
+      "reference_events": 45,
+      "ground_truth_status": "AI_ASSISTED_PROVISIONAL",
+      "not_independent_human_truth": true
+    },
+    "known_failures": [
+      "Motion dissolve remains uncertain/missed in the independent controlled validation.",
+      "One low-contrast hard cut remains uncertain.",
+      "One wipe endpoint is 33.334 ms early while interval IoU is 0.875."
+    ]
+  },
+  "ablation_clarification": {
+    "source": ".tools/phase-03-1-2-4/ablation-results.json",
+    "full_controlled_hard_cut_f1": 0.9090909090909091,
+    "full_controlled_gradual_f1": 0.8888888888888888,
+    "no_transition_controlled_gradual_f1": 0.0,
+    "no_transition_true_positives": 0,
+    "no_transition_false_negatives": 5,
+    "scope": "Small controlled validation set; this supports the branch's necessity in that set, not natural-video generalization."
+  },
+  "evaluation_protocol_correction": {
+    "issue_id": "EVAL-MATCHING-01",
+    "status": "CLOSED_WITH_REGRESSION",
+    "algorithm_decisions_unchanged": true,
+    "decision_file_count": 14,
+    "decision_manifest_sha256": "7dd9ff821df12bf7a5c706571074e073ea76e88d592828b58d5857d17a3543ad",
+    "hard_cut_f1": 0.9090909090909091,
+    "gradual_f1": 0.8888888888888888,
+    "evidence": "docs/acceptance/evidence/phase-03-1-gt-01/algorithm-risk-scoring-correction.json",
+    "legacy_aggregates_superseded_for_frozen_metrics": true
+  },
+  "performance_evidence": {
+    "asset": "perf03124-30min-720p30",
+    "frames": 54000,
+    "perf01_optimization_before_median_seconds": 173.388,
+    "perf01_optimization_after_median_seconds": 81.002,
+    "device01_replay_category": "DEVICE_REPLAY_NOT_PERF_AB",
+    "rounds_wall_seconds": [
+      81.0942480000085,
+      80.0831250999763,
+      84.8297895000142
+    ],
+    "median_wall_seconds": 81.0942480000085,
+    "median_frames_per_second": 665.891864488272,
+    "worst_seconds_per_media_minute": 2.82771201503779,
+    "all_rounds_under_90_seconds": true,
+    "all_rounds_under_3_seconds_per_media_minute": true,
+    "cold_os_cache": "NOT_RUN",
+    "warm_cache_scope": true,
+    "owner_decision": "PASS"
+  },
+  "resource_and_device_evidence": {
+    "physical_device": "AMD Ryzen 9 8945HX, 16 cores/32 threads, 16 GiB RAM, NVMe SSD, RTX 5070 Laptop",
+    "physical_low_end_cpu": "NOT_RUN",
+    "physical_low_memory": "NOT_RUN",
+    "physical_no_discrete_gpu": "NOT_RUN",
+    "process_masked_cpu_only": "PASS",
+    "job_commit_1024_mib": "PASS",
+    "job_commit_768_mib": "FAIL_BEFORE_FIRST_FRAME",
+    "residual_processes_formal_rounds": 0,
+    "minimum_hardware_certification": "NOT_ESTABLISHED"
+  },
+  "reliability_evidence": {
+    "mysql_version": "8.0.46",
+    "migration_before": "0005_phase024",
+    "migration_after": "0005_phase024",
+    "schema_modified": false,
+    "fault_scenarios": 17,
+    "fault_scenarios_passed": 17,
+    "lightweight_worker_tasks": 3,
+    "cancel": "PASS",
+    "restart_query": "PASS",
+    "result_read": "PASS",
+    "idle_duration_seconds": 60.14138839999214,
+    "long_multihour_worker_soak": "NOT_RUN",
+    "whole_machine_power_loss": "NOT_RUN",
+    "long_mysql_outage": "NOT_RUN",
+    "linux_recovery": "NOT_RUN"
+  },
+  "verification_counts": {
+    "perf01_final_full_non_mysql": {
+      "tests": 406,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "rel01_full_backend_and_tests": {
+      "tests": 441,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "device01_final_coshot": {
+      "tests": 68,
+      "passed": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 0
+    },
+    "device01_initial_sandbox": {
+      "tests": 68,
+      "passed": 36,
+      "failures": 31,
+      "errors": 0,
+      "skipped": 1,
+      "exit_code": 1,
+      "cause": "TEST_ENVIRONMENT_HARD_LINK_PERMISSION"
+    },
+    "skipped_identities": [
+      {
+        "id": "tests.test_b3_pyscenedetect",
+        "reason": "Main environment lacks scenedetect; separate locked environment passed 11/11."
+      },
+      {
+        "id": "tests.test_coshot_explain_fusion::test_compensation_preserves_persistent_new_state",
+        "reason": "DEVICE environment prior control media was access-restricted; same identity passed in PERF-01 full non-MySQL run."
+      }
+    ]
+  },
+  "mypy_scope": {
+    "new_scripts_checked": 8,
+    "errors": 0,
+    "follow_imports": "skip",
+    "scope_note": "This checks the eight new DEVICE/FINAL scripts, not every transitively imported backend/evaluation module.",
+    "prior_full_mypy_source_count": 139,
+    "junit": "docs/acceptance/evidence/phase-03-1-2-4-device-01/mypy-imports-skipped-r2.junit.xml"
+  },
+  "archive_evidence": {
+    "r5_public_sha256": "2254cb2f8a13bcb8e15402673540876971bb6cab127b87bb854549a6ba4e0472",
+    "r5_internal_sha256": "ce8a038728d0f13d1f042a966498a385ba13c97bba4f8f88713ac354da960c0c",
+    "r6_public_sha256": "3401b3cd0b907f87e2e913a4fca1bfc264ffd5b573672e6921977cdaeb63e006",
+    "r5_internal_sha256_matches_record": true,
+    "r6_zip_crc": "PASS",
+    "r6_contains_post_perf_final_source": false,
+    "missing_from_r6": [
+      "algorithms/src/coshot_explain_v023/core.py",
+      "optimized algorithms/src/coshot_explain_v023/fusion.py",
+      "scripts/measure_phase03124_perf01.py"
+    ],
+    "historical_archives_overwritten": false,
+    "action": "REQUEST_NEW_IMMUTABLE_ARCHIVE_AFTER_OWNER_APPROVAL"
+  },
+  "defect_register": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issue_count": 27,
+    "p0": 0,
+    "p1": 5,
+    "p2": 17,
+    "p3": 5,
+    "all_known_issues_registered": true
+  },
+  "supporting_evidence": {
+    "evidence_integrity": "docs/acceptance/evidence/phase-03-1-2-4-final-01/evidence-integrity.json",
+    "diagnostic_retries": "docs/acceptance/evidence/phase-03-1-2-4-final-01/diagnostic-retries.json",
+    "import_memory_stages": "docs/acceptance/evidence/phase-03-1-2-4-device-01/import-memory-stages-r1.json",
+    "filename_path_diagnostic": "docs/acceptance/evidence/phase-03-1-2-4-final-01/filename-path-diagnostic.json",
+    "historical_path_redaction": "docs/acceptance/evidence/phase-03-1-2-4-final-01/historical-path-redaction.json"
+  },
+  "substantive_blocking_assessment": {
+    "p0_technical_security_or_data_loss_blocker_found": false,
+    "human_ground_truth_readiness": "READY_FOR_HUMAN_ANNOTATION",
+    "formal_phase_03_1_human_ground_truth_gate_met": false,
+    "unconditional_phase_03_2_entry_allowed": false,
+    "conditional_phase_03_2_entry_possible_only_with_owner_written_scope_exception": true,
+    "reason": "No new P0 was found, but missing independent human/blind evidence is an original gate. FINAL-01 cannot waive it by itself."
+  },
+  "next_stage": {
+    "phase_03_1_2_5_defined": false,
+    "phase_03_1_2_5_tasks": [],
+    "next_original_task": "Phase 03.2 representative keyframe extraction",
+    "phase_03_2_started": false,
+    "phase_03_2_authorization_status": "NOT_GRANTED",
+    "candidate_condition": "Owner approves the limited Phase 03.1 closure scope and authorizes Phase 03.2 using provisional CoShot output."
+  },
+  "files_not_modified": {
+    "coshot_algorithm_source_modified_by_final_01": false,
+    "frozen_config_modified": false,
+    "reference_labels_modified": false,
+    "raw_media_modified": false,
+    "database_schema_modified": false,
+    "historical_zips_overwritten": false,
+    "git_reset_clean_stash_add_commit_push_used": false
+  },
+  "documentation_privacy_redaction": {
+    "historical_reports_modified": true,
+    "scope": "Local username absolute paths only",
+    "technical_results_commands_or_metrics_changed": false,
+    "evidence": "docs/acceptance/evidence/phase-03-1-2-4-final-01/historical-path-redaction.json"
+  },
+  "git": {
+    "head": "4d28cb4ff2765bd31e2f1fbe842c2aecdcf7a6ef",
+    "staged_files": 0,
+    "commit_or_push_performed": false
+  },
+  "status_lines": {
+    "PHASE_03_1_2_4_FINAL_STATUS": "OWNER_REVIEW_REQUIRED",
+    "PHASE_03_1_2_4_STATUS": "PARTIAL",
+    "NEXT_PHASE_AUTHORIZATION": "NOT_GRANTED"
+  }
+}

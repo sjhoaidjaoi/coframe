@@ -1,0 +1,23 @@
+{
+  "schema_version": "coframe.shot-initial-acquisition-selection/v1",
+  "reason": "The first public batch reaches the 15-25 new-source target while leaving rate-limited candidates undeleted for later review.",
+  "asset_ids": [
+    "pub-commons-tehran-walk",
+    "pub-commons-alabama-campus",
+    "pub-blender-tears-of-steel",
+    "pub-nasa-spacewalk-101",
+    "pub-nasa-suiting-spacewalk",
+    "pub-nasa-aircraft-maneuverability",
+    "pub-nasa-ttbw-test",
+    "pub-nasa-shock-sensing",
+    "pub-nasa-mars-rover-test",
+    "pub-nasa-mars-helicopter-reel",
+    "pub-nasa-orion-earth",
+    "pub-nasa-artemis-iii-timelapse",
+    "pub-nasa-artemis-ii-rollout",
+    "pub-nasa-x43-flight",
+    "pub-nasa-incentive-flight",
+    "pub-nasa-twin-rover",
+    "pub-nasa-twin-rover-home"
+  ]
+}

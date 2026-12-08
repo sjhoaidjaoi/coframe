@@ -262,6 +262,20 @@ Phase 02.4 的物理队列见 [ADR-011](adr/011-phase-024-mysql-task-queue.md)�
 
 ## 9. 事件图领域
 
+### Phase 05 实际迁移 `0009_phase050`
+
+实际实现新增 `event_graph_runs`、`event_graph_inputs`、
+`event_graph_input_dependencies`、`event_graph_events`、`event_graph_nodes`、
+`event_graph_edges`、`event_graph_assessments` 和
+`event_graph_edge_evidence`。运行表保存不可变 canonical JSON、输入摘要、
+配置摘要和授权快照；规范化表提供事件、节点、关系、assessment 与证据查询。
+
+所有输入依赖绑定实际消费的 `analysis_feature_versions` 和
+`analysis_grants`。授权撤回在同事务内将受影响的 AlignmentRun 和
+EventGraphRun 标为 `WITHDRAWN`，读取仓库再次验证当前授权、特征发布状态和
+对齐依赖。未比较关系不创建 assessment；已比较但不能决定的关系显式保存为
+`UNKNOWN`。
+
 ### `event_graph_versions`
 
 `id`、`project_id`、`version_no BIGINT`、`alignment_run_id`、`status(BUILDING/PUBLISHED/SUPERSEDED/FAILED)`、`algorithm_version`、`parameters_json`、`input_hash`、`created_by`、`published_at`。唯一 `(project_id,version_no)`，索引 `(project_id,status,published_at)`。
@@ -469,3 +483,34 @@ STARTED/STAGED/PROBED/VALIDATED/COMMITTED/DUPLICATE/FAILED/EXCLUDED
 唯一索引 `(asset_id, cache_hash)` 保证相同处理请求只对应一个永久派生记录。派生安全域从 `asset_id` 继承；所有查询先通过当前 scope 和原件授权，不允许仅凭派生 ID 读取。`media_assets.derivative_expires_at` 是可选 UTC 授权截止时间，不替代撤回状态。
 
 状态机为 `REQUESTED → GENERATING → VALIDATED → PUBLISHED`，失败进入 `REJECTED`/`FAILED_COMPENSATED`。数据库只登记已发布且完整验证的对象；失败临时文件清理，提交不确定造成的孤立文件由一致性检查报告。迁移前备份元数据、核对原件计数与授权截止时间；升级后在开发库和测试库执行 `alembic check`。存在派生数据或截止时间时 downgrade 主动拒绝，必须从受控备份恢复。
+
+## Phase 06 StoryOpt 持久化
+
+迁移 `0010_phase060` 新增：
+
+### `storyopt_runs`
+
+不可变叙事结果版本：scope、可选 task、EventGraph run、schema/算法版本、
+config SHA-256、input digest、运行状态、完整 `StoryOptResult` JSON、授权快照和
+UTC 时间。状态为：
+
+```text
+FEASIBLE/INFEASIBLE/UNKNOWN/INVALID/FAILED/WITHDRAWN
+```
+
+`INFEASIBLE/UNKNOWN/INVALID` 也保留诊断记录，但不会提供可预览时间线。
+
+### `storyopt_dependencies`
+
+记录每个结果的 EventGraph 依赖 ID、输入摘要、算法版本和冻结依赖 JSON。
+读取时重新验证 EventGraph、CoAlign、FeatureBundle、特征版本和授权。
+
+### `storyopt_timeline_clips`
+
+将时间线片段投影到可查询表：clip ID、ordinal、candidate/event、asset、
+source SHA-256、源区间、输出区间和完整 clip JSON。约束源区间和输出区间非空；
+原始媒体仍只存于独立媒体存储。
+
+授权撤回会将包含该资产依赖的 StoryOpt run、EventGraph run 和 Alignment run
+同步标记为 `WITHDRAWN`。迁移为纯新增表；回滚前必须导出 StoryOpt JSON 和
+时间线片段。

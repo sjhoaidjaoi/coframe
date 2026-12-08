@@ -1,0 +1,98 @@
+{
+  "schema_version": "coframe.phase031-gt01-scoring-correction/v1",
+  "recorded_at": "2026-12-06",
+  "defect_id": "EVAL-MATCHING-01",
+  "status": "CLOSED_WITH_REGRESSION",
+  "algorithm_source_changed": false,
+  "frozen_config_changed": false,
+  "blind_test_read": false,
+  "original_raw_decisions": {
+    "path": ".tools/phase-03-1-gt-01/algorithm-risk-replay/assets",
+    "decision_file_count": 14,
+    "manifest_sha256": "7dd9ff821df12bf7a5c706571074e073ea76e88d592828b58d5857d17a3543ad"
+  },
+  "corrected_raw_decisions": {
+    "path": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r3/assets",
+    "decision_file_count": 14,
+    "manifest_sha256": "7dd9ff821df12bf7a5c706571074e073ea76e88d592828b58d5857d17a3543ad"
+  },
+  "decision_files_identical": true,
+  "problem": {
+    "legacy_behavior": "The reviewed replay path matched every event category as a point at 55 ms, including gradual intervals. Supporting annotation tools also used greedy one-to-one selection that did not guarantee maximum cardinality.",
+    "frozen_requirement": "Hard cuts use 100 ms one-to-one matching, then minimum total absolute error. Gradual intervals use IoU 0.5 one-to-one matching, then maximum total IoU.",
+    "why_it_matters": "A scoring tool that does not implement the frozen protocol cannot be used as acceptance evidence, even when the observed headline values happen to remain unchanged."
+  },
+  "corrected_results": {
+    "hard_cut": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8333333333333334,
+      "f1": 0.9090909090909091
+    },
+    "gradual": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.8888888888888888,
+      "classification_accuracy": 1.0
+    },
+    "edit_aggregate": {
+      "tp": 9,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.8181818181818182,
+      "f1": 0.9,
+      "definition": "HARD_CUT plus gradual interval matches only; not a frozen acceptance threshold"
+    },
+    "uncertain_rate_primary": 0.2777777777777778,
+    "non_edit_false_alarms_per_minute": 0.0
+  },
+  "superseded_legacy_aggregate": {
+    "final_metrics": {
+      "tp": 10,
+      "fp": 3,
+      "fn": 2,
+      "f1": 0.8
+    },
+    "candidate_metrics": {
+      "tp": 11,
+      "fp": 7,
+      "fn": 1,
+      "f1": 0.7333333333333333
+    },
+    "treatment": "Retained only as history. Do not cite as the frozen hard-cut or gradual-interval result."
+  },
+  "failed_corrected_runner_attempts_preserved": [
+    {
+      "output": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected",
+      "failure": "KeyError: duration_seconds while aggregating corrected records",
+      "product_code_failure": false,
+      "test_harness_failure": true
+    },
+    {
+      "output": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r1",
+      "failure": "NameError: Fraction missing in corrected runner",
+      "product_code_failure": false,
+      "test_harness_failure": true
+    },
+    {
+      "output": ".tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r2",
+      "failure": "TypeError: corrected aggregate called rates with a mapping",
+      "product_code_failure": false,
+      "test_harness_failure": true
+    }
+  ],
+  "final_command": ".venv/Scripts/python.exe -B -m coframe_evaluation.coshot_phase03124.runner .tools/phase-03-1-2-4/independent-controls-r3 validation .tools/phase-03-1-gt-01/algorithm-risk-replay-corrected-r3",
+  "result_file": "docs/acceptance/evidence/phase-03-1-gt-01/algorithm-risk-replay-corrected-results.json",
+  "regression_tests": [
+    "tests/test_exact_matching.py",
+    "tests/test_phase03124_scoring.py",
+    "tests/test_shot_dataset.py::test_annotation_difference_maximizes_one_to_one_hard_cut_cardinality",
+    "tests/test_shot_dataset.py::test_annotation_difference_maximizes_one_to_one_gradual_cardinality"
+  ]
+}

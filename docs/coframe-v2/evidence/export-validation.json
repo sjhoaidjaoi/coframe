@@ -1,0 +1,98 @@
+{
+    "schema_version":  "coframe.r001-export-validation/v1",
+    "generated_at_utc":  "2026-12-09T09:55:11.5236453Z",
+    "ffmpeg_root":  ".tools/ffmpeg/9.1/bin",
+    "artifacts_root":  ".tools/r00.1/artifacts",
+    "files":  [
+                  {
+                      "file_name":  "r001-campus-1080p.mp4",
+                      "sha256":  "8a715f4cf32f62d1c935bdcba4deb15274fdd9a412ac5927ac7b3df8a4b63737",
+                      "byte_size":  2702423,
+                      "duration_seconds":  6.016,
+                      "video":  {
+                                    "codec":  "h264",
+                                    "width":  1920,
+                                    "height":  1080,
+                                    "pixel_format":  "yuvj420p",
+                                    "average_frame_rate":  "30/1",
+                                    "frames":  180,
+                                    "duration_seconds":  6
+                                },
+                      "audio":  {
+                                    "codec":  "aac",
+                                    "sample_rate_hz":  48000,
+                                    "channels":  2,
+                                    "duration_seconds":  6.016,
+                                    "mean_dbfs":  -29,
+                                    "max_dbfs":  -12.2,
+                                    "non_silent":  true
+                                },
+                      "av_duration_delta_ms":  16,
+                      "full_decode_exit_code":  0,
+                      "full_decode_stderr":  "",
+                      "result":  "PASS"
+                  },
+                  {
+                      "file_name":  "r001-travel-1080p.mp4",
+                      "sha256":  "ac26c3a2658418c0454ffdd66301241f7c354fbb80abbf463107e9e18e393608",
+                      "byte_size":  8365705,
+                      "duration_seconds":  9.002667,
+                      "video":  {
+                                    "codec":  "h264",
+                                    "width":  1920,
+                                    "height":  1080,
+                                    "pixel_format":  "yuvj420p",
+                                    "average_frame_rate":  "30/1",
+                                    "frames":  270,
+                                    "duration_seconds":  9
+                                },
+                      "audio":  {
+                                    "codec":  "aac",
+                                    "sample_rate_hz":  48000,
+                                    "channels":  2,
+                                    "duration_seconds":  9.002667,
+                                    "mean_dbfs":  -19.8,
+                                    "max_dbfs":  -4,
+                                    "non_silent":  true
+                                },
+                      "av_duration_delta_ms":  2.667,
+                      "full_decode_exit_code":  0,
+                      "full_decode_stderr":  "",
+                      "result":  "PASS"
+                  },
+                  {
+                      "file_name":  "r001-voice-music-1080x1920.mp4",
+                      "sha256":  "647a087d6044f1caefd3b9c608c5dd64804b3f8db2ca91adb40655750f92b90e",
+                      "byte_size":  1370767,
+                      "duration_seconds":  6.016,
+                      "video":  {
+                                    "codec":  "h264",
+                                    "width":  1080,
+                                    "height":  1920,
+                                    "pixel_format":  "yuvj420p",
+                                    "average_frame_rate":  "30/1",
+                                    "frames":  180,
+                                    "duration_seconds":  6
+                                },
+                      "audio":  {
+                                    "codec":  "aac",
+                                    "sample_rate_hz":  48000,
+                                    "channels":  2,
+                                    "duration_seconds":  6.016,
+                                    "mean_dbfs":  -27.1,
+                                    "max_dbfs":  -11.6,
+                                    "non_silent":  true
+                                },
+                      "av_duration_delta_ms":  16,
+                      "full_decode_exit_code":  0,
+                      "full_decode_stderr":  "",
+                      "result":  "PASS"
+                  }
+              ],
+    "summary":  {
+                    "total":  3,
+                    "passed":  3,
+                    "failed":  0,
+                    "max_av_duration_delta_ms":  16
+                }
+}

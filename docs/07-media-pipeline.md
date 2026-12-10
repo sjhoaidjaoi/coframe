@@ -278,3 +278,47 @@ EditPlan JSON
 ```
 
 正式成片始终读取原件，不使用 Proxy 360。阶段实现单主视频轨道、基础原声、硬切换和 FIT；同步 CLI 与只读本机 API 共用服务。精确时间策略、音视频边界和性能限制见[精确渲染文档](development/exact-render.md)和[渲染指南](development/render-guide.md)。
+
+## Phase 07 自动成片
+
+```text
+MediaAsset + CreationIntent + Music IDs
+  -> AUTO_EDIT 父任务
+  -> 多模态分析子任务
+  -> CoAlign
+  -> EventGraph/v2
+  -> StoryOpt/v0.2
+  -> StoryTimeline/v1
+  -> StoryRenderPlan/v1
+  -> STORY_RENDER 子任务
+  -> 暂存 FFmpeg filtergraph
+  -> FFprobe + 视频/音频完整解码 + 帧数/采样数
+  -> 原子发布 exports/
+  -> 本机 API/UI Range 播放与下载
+```
+
+父任务只持久化阶段和子任务身份，子任务未完成时释放 Worker 租约。创作要求变化
+重新执行 StoryOpt；上游结果在当前授权、来源摘要、特征和配置一致时可复用。
+
+执行计划把每个片段裁剪到实际输出帧网格，统一旋转/SAR/FIT/CFR 后执行硬切、
+`xfade` 叠化或 `fadeblack`。音轨独立裁剪为 AAC 48 kHz stereo；无源音轨时
+补静音，有音乐时应用音量、淡入淡出、sidechain ducking 和 limiter。字幕从
+授权 ASR 源区间映射为输出时间，ASS 文本转义并使用已审查字体。
+
+发布和读取重新验证来源、分析授权、ASR、音乐清单、StoryOpt、RenderPlan 和
+输出 SHA-256。音乐撤回后成片 API 拒绝新读取。Phase 07 仅提供横竖 720p 和
+批准的基础效果；Android Media3、生产级渲染、复杂效果和正式分享仍属后续阶段。
+
+## Phase 07.1 成片质量增强
+
+Phase 07.1 在相同媒体管线上增加：
+
+- 风格最小时长和目标镜头长度；
+- 内容价值、信息密度、连续性、低价值与突兀切换信号；
+- 故事节拍和轻快/舒缓节奏曲线；
+- 真实叠化、淡黑、增强调色、数字推拉和片头/章节/收尾文字；
+- 项目自有音乐、BPM/节拍/能量分析和统一响度；
+- 黑场、冻结、极短镜头、响度和完整解码质量报告。
+
+渲染仍使用锁定 FFmpeg、固定参数数组、临时文件、完整音视频验证和原子发布。
+质量报告只用于工程检查，最终观看结论必须由负责人真实填写。

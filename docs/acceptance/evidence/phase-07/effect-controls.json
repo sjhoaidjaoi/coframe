@@ -1,0 +1,224 @@
+{
+  "schema_version": "coframe.phase07-effect-controls/v1",
+  "base_auto_edit_run_id": "01a2542a-754e-7808-ab4b-fd9751d0750f",
+  "base_render_run_id": "84f4afbd-f701-5320-b358-d7a66a72a84f",
+  "classification": "SAME_SOURCE_CONTROLLED_ENGINEERING_RENDER",
+  "results": {
+    "visual_presets": {
+      "NATURAL": {
+        "sha256": "d1454a9feb5908135167090bcf9e0f293449c2e883bb21a0c2a1483cef093865",
+        "size_bytes": 350223,
+        "rgb_mean_at_500ms": [
+          103.445,
+          103.757,
+          105.516
+        ],
+        "validation": {
+          "schema_version": "coframe.render-validation/v1",
+          "status": "FULLY_VALIDATED",
+          "file_exists": true,
+          "file_size_valid": true,
+          "sha256": "d1454a9feb5908135167090bcf9e0f293449c2e883bb21a0c2a1483cef093865",
+          "full_video_decode": true,
+          "full_audio_decode": true,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_frame_count": 30,
+          "expected_frame_count": 30,
+          "output_duration_us": 1000000,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "errors": []
+        },
+        "timings": {
+          "ffmpeg_render_ms": 700,
+          "input_count": 1,
+          "graph_chars": 512,
+          "quantization_error_us": 0
+        }
+      },
+      "WARM": {
+        "sha256": "09c5bdba341ec78efb9deea521a77435669883d7d3ed0a823401c780d388dfce",
+        "size_bytes": 358804,
+        "rgb_mean_at_500ms": [
+          101.889,
+          101.981,
+          98.506
+        ],
+        "validation": {
+          "schema_version": "coframe.render-validation/v1",
+          "status": "FULLY_VALIDATED",
+          "file_exists": true,
+          "file_size_valid": true,
+          "sha256": "09c5bdba341ec78efb9deea521a77435669883d7d3ed0a823401c780d388dfce",
+          "full_video_decode": true,
+          "full_audio_decode": true,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_frame_count": 30,
+          "expected_frame_count": 30,
+          "output_duration_us": 1000000,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "errors": []
+        },
+        "timings": {
+          "ffmpeg_render_ms": 938,
+          "input_count": 1,
+          "graph_chars": 542,
+          "quantization_error_us": 0
+        }
+      },
+      "COOL": {
+        "sha256": "a0323222a11b37b2c93c506599b9e9044c307ce6564cf9c5e79366d8cfe31e9d",
+        "size_bytes": 351446,
+        "rgb_mean_at_500ms": [
+          99.365,
+          103.744,
+          105.454
+        ],
+        "validation": {
+          "schema_version": "coframe.render-validation/v1",
+          "status": "FULLY_VALIDATED",
+          "file_exists": true,
+          "file_size_valid": true,
+          "sha256": "a0323222a11b37b2c93c506599b9e9044c307ce6564cf9c5e79366d8cfe31e9d",
+          "full_video_decode": true,
+          "full_audio_decode": true,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_frame_count": 30,
+          "expected_frame_count": 30,
+          "output_duration_us": 1000000,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "errors": []
+        },
+        "timings": {
+          "ffmpeg_render_ms": 975,
+          "input_count": 1,
+          "graph_chars": 542,
+          "quantization_error_us": 0
+        }
+      },
+      "MONO": {
+        "sha256": "7422cc26b1f3544ed7b5ea74ca81aa814bf89493bcd00c3cb89609a331a03f68",
+        "size_bytes": 347856,
+        "rgb_mean_at_500ms": [
+          100.382,
+          100.382,
+          100.382
+        ],
+        "validation": {
+          "schema_version": "coframe.render-validation/v1",
+          "status": "FULLY_VALIDATED",
+          "file_exists": true,
+          "file_size_valid": true,
+          "sha256": "7422cc26b1f3544ed7b5ea74ca81aa814bf89493bcd00c3cb89609a331a03f68",
+          "full_video_decode": true,
+          "full_audio_decode": true,
+          "output_width": 1280,
+          "output_height": 720,
+          "output_frame_count": 30,
+          "expected_frame_count": 30,
+          "output_duration_us": 1000000,
+          "video_codec": "h264",
+          "pixel_format": "yuv420p",
+          "errors": []
+        },
+        "timings": {
+          "ffmpeg_render_ms": 649,
+          "input_count": 1,
+          "graph_chars": 504,
+          "quantization_error_us": 0
+        }
+      }
+    },
+    "audio_controls": {
+      "tracks": {
+        "original-only": {
+          "sha256": "8cfff19e0bc2d5d3212b043407061f474f5e62585f891c9ad153be2df5a35d3c",
+          "size_bytes": 713195,
+          "audio": {
+            "pcm_bytes": 384000,
+            "pcm_sha256": "060e2e1fb877773394d27a5f8cf01e57de4f54f5e7b443e3c64aa482af93f7c5",
+            "rms_dbfs": -22.146,
+            "peak_dbfs": -6.681
+          },
+          "validation": {
+            "schema_version": "coframe.render-validation/v1",
+            "status": "FULLY_VALIDATED",
+            "file_exists": true,
+            "file_size_valid": true,
+            "sha256": "8cfff19e0bc2d5d3212b043407061f474f5e62585f891c9ad153be2df5a35d3c",
+            "full_video_decode": true,
+            "full_audio_decode": true,
+            "output_width": 1280,
+            "output_height": 720,
+            "output_frame_count": 60,
+            "expected_frame_count": 60,
+            "output_duration_us": 2000000,
+            "video_codec": "h264",
+            "pixel_format": "yuv420p",
+            "audio_codec": "aac",
+            "audio_sample_rate_hz": 48000,
+            "audio_channels": 2,
+            "audio_sample_count": 96000,
+            "expected_audio_sample_count": 96000,
+            "errors": []
+          },
+          "timings": {
+            "ffmpeg_render_ms": 1185,
+            "input_count": 1,
+            "graph_chars": 768,
+            "quantization_error_us": 0
+          }
+        },
+        "music-mix": {
+          "sha256": "d8dc1204d4eab037f20ca27e3dce9dc118b05370068a6bca92c69e95b8d57fe1",
+          "size_bytes": 713183,
+          "audio": {
+            "pcm_bytes": 384000,
+            "pcm_sha256": "1639fe9165950fe0c1507ff1a0034280d92d9b96aa12473f7bfa35becb669f45",
+            "rms_dbfs": -21.974,
+            "peak_dbfs": -7.197
+          },
+          "validation": {
+            "schema_version": "coframe.render-validation/v1",
+            "status": "FULLY_VALIDATED",
+            "file_exists": true,
+            "file_size_valid": true,
+            "sha256": "d8dc1204d4eab037f20ca27e3dce9dc118b05370068a6bca92c69e95b8d57fe1",
+            "full_video_decode": true,
+            "full_audio_decode": true,
+            "output_width": 1280,
+            "output_height": 720,
+            "output_frame_count": 60,
+            "expected_frame_count": 60,
+            "output_duration_us": 2000000,
+            "video_codec": "h264",
+            "pixel_format": "yuv420p",
+            "audio_codec": "aac",
+            "audio_sample_rate_hz": 48000,
+            "audio_channels": 2,
+            "audio_sample_count": 96000,
+            "expected_audio_sample_count": 96000,
+            "errors": []
+          },
+          "timings": {
+            "ffmpeg_render_ms": 1200,
+            "input_count": 2,
+            "graph_chars": 1264,
+            "quantization_error_us": 0
+          }
+        }
+      },
+      "pcm_not_identical": true,
+      "difference_rms_dbfs": -35.449
+    }
+  },
+  "limitations": [
+    "Controls validate observable preset changes, not aesthetic quality.",
+    "The music source is a project-generated test tone."
+  ]
+}

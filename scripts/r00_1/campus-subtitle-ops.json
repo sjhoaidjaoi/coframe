@@ -1,0 +1,52 @@
+[
+  {
+    "callerId": "subtitle_track",
+    "op": "addTrack",
+    "kind": "video"
+  },
+  {
+    "callerId": "subtitle",
+    "op": "addItem",
+    "item": {
+      "id": "r001-campus-subtitle",
+      "type": "subtitle",
+      "trackId": {
+        "$ref": "subtitle_track#/detail/trackId"
+      },
+      "from": 0,
+      "durationInFrames": 180,
+      "label": "R00.1 campus subtitles",
+      "color": "#ffffff",
+      "fontSize": 46,
+      "fontWeight": "bold",
+      "textAlign": "center",
+      "verticalAlign": "bottom",
+      "source": {
+        "type": "subtitle-import",
+        "fileName": "r001-campus.srt",
+        "format": "srt",
+        "importedAt": 1796809300000
+      },
+      "cues": [
+        {
+          "id": "cue-1",
+          "startSeconds": 0,
+          "endSeconds": 2,
+          "text": "校园活动开场"
+        },
+        {
+          "id": "cue-2",
+          "startSeconds": 2,
+          "endSeconds": 4,
+          "text": "毕业典礼现场"
+        },
+        {
+          "id": "cue-3",
+          "startSeconds": 4,
+          "endSeconds": 6,
+          "text": "同幕 CoFrame 验收"
+        }
+      ]
+    }
+  }
+]

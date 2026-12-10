@@ -32,7 +32,7 @@ class AlignmentRepository:
         self.scope_id = scope_id
         self.access = access
 
-    def _run(self, run_id: UUID) -> AlignmentRun:
+    def _run(self, run_id: UUID, *, lock: bool = True) -> AlignmentRun:
         run = self.session.scalar(
             select(AlignmentRun).where(
                 AlignmentRun.id == run_id,
@@ -57,14 +57,13 @@ class AlignmentRepository:
             )
         analysis = AnalysisRepository(self.session, self.scope_id, self.access)
         for input_row in inputs:
-            analysis._run(input_row.analysis_run_id)
-        list(
-            self.session.scalars(
-                select(AlignmentInputDependency)
-                .where(AlignmentInputDependency.run_id == run.id)
-                .with_for_update()
-            )
+            analysis._run(input_row.analysis_run_id, lock=lock)
+        dependency_query = select(AlignmentInputDependency).where(
+            AlignmentInputDependency.run_id == run.id
         )
+        if lock:
+            dependency_query = dependency_query.with_for_update()
+        list(self.session.scalars(dependency_query))
         by_asset: dict[UUID, list[UUID]] = {}
         purposes_by_asset: dict[UUID, set[AnalysisPurpose]] = {}
         for input_row in inputs:
@@ -82,7 +81,7 @@ class AlignmentRepository:
                 purposes=purposes_by_asset[input_row.asset_id],
                 asset_id=input_row.asset_id,
                 scope_id=self.scope_id,
-                lock=True,
+                lock=lock,
             )
             versions = list(
                 self.session.scalars(

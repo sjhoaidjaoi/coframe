@@ -3,7 +3,7 @@
     "general_project_risk_register": "docs/10-risk-register.md",
     "note": "That file remains the broad project risk matrix. This file is the canonical implementation defect, acceptance gap and technical-debt register from Phase 03.1.2.4 onward."
   },
-  "issue_count": 109,
+  "issue_count": 142,
   "issues": [
     {
       "affected_area": "Annotation completion, export and formal submission",
@@ -2738,13 +2738,17 @@
       "original_evidence_paths": [],
       "reproduction": "Inspect preview-render.json and StoryTimeline effect statuses.",
       "root_cause": "Full rendering is intentionally Phase 07/11 scope.",
-      "proposed_resolution": "Implement and validate each effect in existing edit/render contracts.",
+      "proposed_resolution": "Implemented and validated the approved minimum Phase 07 effects and project-generated music path.",
       "final_acceptance_criteria": "Rendered output and Media3 semantics match planned transitions/audio/subtitles/filters.",
-      "closure_evidence": null,
-      "current_status": "OPEN_PLANNED",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        "algorithms/src/storyopt/render_plan.py",
+        ".tools/phase-07/review/evidence.json"
+      ],
+      "current_status": "CLOSED",
       "blocks_phase_03_2_development": false,
-      "owner_authorization_status": "NOT_AUTHORIZED_YET",
-      "owner_deferral_requested": true,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
       "planned_phase": "Phase 07 / Phase 11",
       "affected_area": "STORYOPT_RENDER_SCOPE"
     },
@@ -2780,13 +2784,17 @@
       "original_evidence_paths": [],
       "reproduction": "Request required music without a configured authorized manifest.",
       "root_cause": "Phase 06 requires local authorized music only and excludes library integration.",
-      "proposed_resolution": "Integrate reviewed local/licensed music sources in Phase 07.",
+      "proposed_resolution": "Implemented and validated the approved minimum Phase 07 effects and project-generated music path.",
       "final_acceptance_criteria": "Music license, beat/mood metadata and render use are traceable and revocation-aware.",
-      "closure_evidence": null,
-      "current_status": "OPEN_PLANNED",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        "algorithms/src/storyopt/render_plan.py",
+        ".tools/phase-07/review/evidence.json"
+      ],
+      "current_status": "CLOSED",
       "blocks_phase_03_2_development": false,
-      "owner_authorization_status": "NOT_AUTHORIZED_YET",
-      "owner_deferral_requested": true,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
       "planned_phase": "Phase 07",
       "affected_area": "STORYOPT_DATA_GAP"
     },
@@ -2810,10 +2818,909 @@
       "owner_deferral_requested": false,
       "planned_phase": "Phase 12",
       "affected_area": "STORYOPT_ALGORITHM_LIMIT"
+    },
+    {
+      "id": "STORYOPT-HARD-CONSTRAINT-01",
+      "title": "StoryOpt hard constraints were reported satisfied without direct evaluation",
+      "severity": "P1",
+      "category": "STORYOPT_CONSTRAINT_CORRECTNESS",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "The former result path inferred satisfaction from issue substrings and omitted several constraint kinds.",
+      "impact": "Impossible event, term, audio, duration, aspect and budget requests could produce FEASIBLE output.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/validation.py",
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Submit missing MUST_INCLUDE_EVENT/TERM, REQUIRE_AUDIO, MAX_DURATION, MIN_DURATION and budget counterexamples.",
+      "root_cause": "Constraint reporting was not a single semantic verifier over actual selected clips.",
+      "proposed_resolution": "Added constraint_report/evaluate_constraint and covered every current ConstraintKind.",
+      "final_acceptance_criteria": "Each constraint has SATISFIED/UNSATISFIED/UNKNOWN/UNSUPPORTED with actual timeline evidence; no string matching.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/validation.py",
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_CONSTRAINT_CORRECTNESS"
+    },
+    {
+      "id": "STORYOPT-TIMELINE-IDENTITY-01",
+      "title": "Independent timeline validation accepted forged event and duration mappings",
+      "severity": "P1",
+      "category": "STORYOPT_TIMELINE_INTEGRITY",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Candidate, event, source/output duration, output frames, transition and authorization identities were incompletely checked.",
+      "impact": "Tampered timelines could be published as renderable.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/validation.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Change a selected event to an unknown ID and alter source/output durations.",
+      "root_cause": "Validation focused on selected candidate ranges and did not reconstruct every mapping.",
+      "proposed_resolution": "Added independent source/event/asset/shot/stream, mapping, adjacency, overlap, audio, subtitle and graph identity checks.",
+      "final_acceptance_criteria": "Forged timelines fail with explicit validation issues.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/validation.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_TIMELINE_INTEGRITY"
+    },
+    {
+      "id": "STORYOPT-TRANSITION-EVIDENCE-01",
+      "title": "Explicit hard cuts and ordinary switches could become unsupported dissolves",
+      "severity": "P1",
+      "category": "STORYOPT_TRANSITION_SEMANTICS",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Same-event exact candidates were treated as a multiview transition without respecting HARD_CUT or local overlap evidence.",
+      "impact": "The rendered edit could contradict user intent and overstate multicamera synchronization.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/core.py",
+        "algorithms/src/storyopt/validation.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Request HARD_CUT with two same-event viewpoints.",
+      "root_cause": "Transition branch did not prioritize hard-cut preference or independently verify overlap.",
+      "proposed_resolution": "HARD_CUT now wins; nonzero multiview transitions require distinct views, independent evidence, same component and overlap.",
+      "final_acceptance_criteria": "Transition kind/evidence is reproduced in the executable plan and validation.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/core.py",
+        "algorithms/src/storyopt/validation.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_TRANSITION_SEMANTICS"
+    },
+    {
+      "id": "STORYOPT-CROP-EVIDENCE-01",
+      "title": "Cropped StoryOpt candidates inherited evidence outside their source interval",
+      "severity": "P1",
+      "category": "STORYOPT_LOCAL_EVIDENCE",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Crop variants copied whole EventGraph candidate keyframes, quality, audio and semantic labels.",
+      "impact": "Selection reasons could rely on content absent from the rendered crop.",
+      "original_evidence_paths": [
+        "algorithms/src/eventgraph/contracts.py",
+        "algorithms/src/eventgraph/core.py",
+        "algorithms/src/storyopt/candidates.py"
+      ],
+      "reproduction": "Create a long candidate with disjoint local evidence windows and inspect each crop variant.",
+      "root_cause": "Candidate construction ignored EventGraph evidence window boundaries and frame samples.",
+      "proposed_resolution": "EventGraph v2 now carries local windows/frame samples; StoryOpt computes crop-local evidence and mapped reference ranges.",
+      "final_acceptance_criteria": "Every crop carries only overlapping evidence, keyframes, quality and frame samples; unsupported exact mapping degrades.",
+      "closure_evidence": [
+        "algorithms/src/eventgraph/contracts.py",
+        "algorithms/src/eventgraph/core.py",
+        "algorithms/src/storyopt/candidates.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_LOCAL_EVIDENCE"
+    },
+    {
+      "id": "STORYOPT-INTENT-NEGATION-01",
+      "title": "Rule intent confused no-subtitles, duplicate suppression, range bounds and focus versus must-include",
+      "severity": "P1",
+      "category": "STORYOPT_INTENT_SEMANTICS",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Negations and duration phrases were conflated with content exclusions or optional preferences.",
+      "impact": "Correct user requirements were rejected or silently changed.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/intent.py",
+        "algorithms/src/storyopt/contracts.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Parse no subtitles, no repeated scenery, min/max durations, muted source audio with music, and must/focus terms.",
+      "root_cause": "Regex categories were too broad and the intent validator treated mute+music as a conflict.",
+      "proposed_resolution": "Added structured no-subtitle/no-duplicate/range semantics, separated must and focus, and allowed mute+music.",
+      "final_acceptance_criteria": "Intent output preserves negations, bounds, focus and unsupported clarifications without false LLM claims.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/intent.py",
+        "algorithms/src/storyopt/contracts.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_INTENT_SEMANTICS"
+    },
+    {
+      "id": "STORYOPT-MUSIC-AUTH-01",
+      "title": "Music authorization trusted manifest booleans and used unsafe relative paths",
+      "severity": "P1",
+      "category": "STORYOPT_MUSIC_AUTHORIZATION",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Music contract lacked current file hash, actual audio stream, scope, export use and revocation identity.",
+      "impact": "Unlicensed or replaced music could enter planning and rendering.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/storyopt/pipeline.py",
+        "algorithms/src/storyopt/contracts.py",
+        ".tools/phase-07/live/storyopt-music-manifest.json"
+      ],
+      "reproduction": "Replace a music file, withdraw an entry, use an out-of-scope path, or remove its audio stream.",
+      "root_cause": "Music manifest validation did not bind file bytes, stream identity, MediaAsset, authorization version and export use.",
+      "proposed_resolution": "Added v2 music authentication with path containment, SHA-256, FFprobe audio, MediaAsset binding and revalidation.",
+      "final_acceptance_criteria": "Only currently authorized, immutable, audible music reaches the executable plan; revocation changes identity.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyopt/pipeline.py",
+        "algorithms/src/storyopt/contracts.py",
+        ".tools/phase-07/live/storyopt-music-manifest.json"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_MUSIC_AUTHORIZATION"
+    },
+    {
+      "id": "STORYOPT-SEARCH-STATUS-01",
+      "title": "Search exhaustion and duration overshoot were mislabeled as proof or feasible output",
+      "severity": "P1",
+      "category": "STORYOPT_SEARCH_CORRECTNESS",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Beam search allowed a state above the hard upper duration and did not distinguish proof from bounded search failure.",
+      "impact": "A selected timeline could exceed MAX_DURATION; UNKNOWN search results were reported as infeasible or feasible.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Set MAX_DURATION below a selected state and inspect solver_status; disable double-candidate branches.",
+      "root_cause": "State expansion retained upper-bound slack and one multi-view option did not add the second candidate.",
+      "proposed_resolution": "Strict upper-bound expansion, true pair branches, clip budgets and PROVEN_INFEASIBLE/SEARCH_EXHAUSTED/TIMEOUT statuses.",
+      "final_acceptance_criteria": "No selected state exceeds a hard upper bound; non-proof search failures are never called proven infeasible.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_SEARCH_CORRECTNESS"
+    },
+    {
+      "id": "STORYOPT-SUBTITLE-QUANTIZE-01",
+      "title": "Sub-frame ASR intervals made an otherwise valid timeline non-renderable",
+      "severity": "P2",
+      "category": "STORYOPT_SUBTITLE_QUANTIZATION",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "A real short transcript could quantize to an empty frame interval.",
+      "impact": "The complete render plan was rejected instead of preserving a minimal observable subtitle frame.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/render_plan.py",
+        ".tools/phase-07/review/experiment-b-campus-frames/subtitle.jpg"
+      ],
+      "reproduction": "Build a plan from real campus ASR including sub-frame segments.",
+      "root_cause": "Subtitle start/end conversion required positive duration without a minimum-frame rule.",
+      "proposed_resolution": "Short subtitle intervals now expand to one bounded output frame and remain tied to their authorized source text.",
+      "final_acceptance_criteria": "Subtitle quantization stays inside its clip and remains observable in the MP4.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/render_plan.py",
+        ".tools/phase-07/review/experiment-b-campus-frames/subtitle.jpg"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_SUBTITLE_QUANTIZATION"
+    },
+    {
+      "id": "STORYOPT-RENDER-TIMEBASE-01",
+      "title": "FFmpeg xfade rejected mixed video timebases",
+      "severity": "P1",
+      "category": "STORYOPT_RENDER_EXECUTION",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Clip concat/xfade chains exposed 1/1000000 and 1/30 timebases to the same xfade input.",
+      "impact": "Any mixed hard-cut/dissolve chain failed before writing output.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        ".tools/phase-07/review/evidence.json"
+      ],
+      "reproduction": "Render a plan with prior concat followed by xfade.",
+      "root_cause": "Timebase normalization was applied to leaf clips but not intermediate chains.",
+      "proposed_resolution": "Re-normalize fps/timebase after every concat/xfade chain.",
+      "final_acceptance_criteria": "Mixed transitions render successfully and hard output frame counts are exact.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        ".tools/phase-07/review/evidence.json"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORYOPT_RENDER_EXECUTION"
+    },
+    {
+      "id": "STORYOPT-PUBLISH-REENTRANT-01",
+      "title": "Worker authorization heartbeat recursively re-entered source identity checks",
+      "severity": "P1",
+      "category": "WORKER_AUTHORIZATION_REENTRANCY",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "File hashing and FFprobe checkpoints called authorization again and exhausted database connections or waited on locks.",
+      "impact": "Automatic edit and render tasks could deadlock or fail despite valid inputs.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/media/task_service.py",
+        "backend/src/coframe_backend/media/task_artifacts.py",
+        "backend/src/coframe_backend/storyopt/pipeline.py",
+        "backend/src/coframe_backend/storyrender/service.py",
+        "backend/tests/test_phase070_mysql.py"
+      ],
+      "reproduction": "Run long StoryOpt/StoryRender tasks under Worker heartbeat.",
+      "root_cause": "Checkpoint authorization had no reentrancy guard and long transactions mixed file probes with locked dependencies.",
+      "proposed_resolution": "Added guarded authorization, deferral journal cleanup, idempotent atomic journal writes, and separated unlocked read verification from publication locks.",
+      "final_acceptance_criteria": "Worker tasks complete without recursive authorization or lock-wait timeouts.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/media/task_service.py",
+        "backend/src/coframe_backend/media/task_artifacts.py",
+        "backend/src/coframe_backend/storyopt/pipeline.py",
+        "backend/src/coframe_backend/storyrender/service.py",
+        "backend/tests/test_phase070_mysql.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "WORKER_AUTHORIZATION_REENTRANCY"
+    },
+    {
+      "id": "PHASE07-MULTIDEVICE-NATURAL-01",
+      "title": "No independent multi-phone natural matching activity was captured for Phase 07",
+      "severity": "P2",
+      "category": "PHASE07_DATA_SCOPE",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Experiments use public engineering derivatives and controlled variants; they are not independent phone captures.",
+      "impact": "Original multi-phone natural film and synchronization quality remain unverified.",
+      "original_evidence_paths": [
+        "docs/acceptance/phase-07-report.md",
+        ".tools/phase-07/review/evidence.json"
+      ],
+      "reproduction": "No authorized simultaneous multi-phone activity package is available.",
+      "root_cause": "Native device capture was deferred under the owner-approved roadmap scope.",
+      "proposed_resolution": "Run an authorized simultaneous multi-phone travel/campus experiment and independent human review in a later phase.",
+      "final_acceptance_criteria": "At least two genuinely independent devices capture the same activity with current consent and alignment evidence.",
+      "closure_evidence": null,
+      "current_status": "NOT_RUN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "AWAITING_AUTHORIZATION",
+      "owner_deferral_requested": true,
+      "planned_phase": "Phase 12 / Phase 13",
+      "affected_area": "PHASE07_DATA_SCOPE"
+    },
+    {
+      "id": "PHASE07-FORMAL-RENDER-01",
+      "title": "Phase 07 renderer is a core prototype rather than a production render service",
+      "severity": "P2",
+      "category": "PHASE07_RENDER_SCOPE",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "The minimum effects and MP4 path are implemented, but complete product rendering, Media3 parity and advanced effects remain later scope.",
+      "impact": "Final Android editing and product-grade rendering are not yet available.",
+      "original_evidence_paths": [
+        "docs/acceptance/phase-07-report.md",
+        "docs/acceptance/phase-08-next-stage-gate.md"
+      ],
+      "reproduction": "Inspect supported_effects and the Phase 08 gate.",
+      "root_cause": "Phase 07 intentionally implements only minimum core effects.",
+      "proposed_resolution": "Validate full render-api parity, advanced effects, long media and Android playback in later authorized phases.",
+      "final_acceptance_criteria": "Formal render acceptance covers Android, API, long media, cancellation/recovery and effect parity.",
+      "closure_evidence": null,
+      "current_status": "OPEN_PLANNED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "DEFERRED_TO_LATER_PHASE",
+      "owner_deferral_requested": true,
+      "planned_phase": "Phase 09 / Phase 11",
+      "affected_area": "PHASE07_RENDER_SCOPE"
+    },
+    {
+      "id": "PHASE07-MUSIC-READ-LOCK-01",
+      "title": "Music read verification could deadlock against its own Worker authorization checkpoint",
+      "severity": "P1",
+      "category": "WORKER_READ_LOCK_REENTRANCY",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "Published music revalidation hashed and probed the file while the outer render transaction retained authorization locks.",
+      "impact": "A valid automatic render could fail with MySQL lock-wait timeout during source identity verification.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/storyopt/repository.py",
+        "backend/src/coframe_backend/storyrender/service.py",
+        "backend/tests/test_phase070_mysql.py"
+      ],
+      "reproduction": "Run a music-backed AUTO_EDIT through STORY_RENDER with periodic Worker heartbeat authorization.",
+      "root_cause": "Read verification reused lock-acquiring repository paths while file hashing re-entered source identity.",
+      "proposed_resolution": "Propagated lock=False through StoryOpt/EventGraph/Alignment/Analysis read verification; publication keeps lock=True.",
+      "final_acceptance_criteria": "Read/liveness checks acquire no row locks while final publication still locks and revalidates dependencies.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyopt/repository.py",
+        "backend/src/coframe_backend/storyrender/service.py",
+        "backend/tests/test_phase070_mysql.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "WORKER_READ_LOCK_REENTRANCY"
+    },
+    {
+      "id": "PHASE07-EMPTY-AUDIO-FILTER-01",
+      "title": "A plan with no audio tracks generated an unconnected FFmpeg audio output",
+      "severity": "P1",
+      "category": "STORY_RENDER_AUDIO_GRAPH",
+      "discovered_stage": "Phase 06 owner review / Phase 07",
+      "description": "The renderer always emitted an [aout] filter branch even when the command intentionally mapped no audio.",
+      "impact": "Muted-source, no-music plans failed before producing a video.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        ".tools/phase-07/review/effect-controls/effect-controls.json"
+      ],
+      "reproduction": "Render a valid StoryRenderPlan whose audio_tracks tuple is empty.",
+      "root_cause": "Audio filters were built independently of whether any audio track would be mapped.",
+      "proposed_resolution": "Audio filter construction and concat/xfade branches now run only when the plan has audio tracks.",
+      "final_acceptance_criteria": "No-audio plans render a validated silent video; audio plans retain source or silence plus music mixing.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyrender/engine.py",
+        ".tools/phase-07/review/effect-controls/effect-controls.json"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_07_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07",
+      "affected_area": "STORY_RENDER_AUDIO_GRAPH"
+    },
+    {
+      "id": "PHASE071-OWNER-VISUAL-QUALITY-01",
+      "title": "The owner found the Phase 07 films visually fragmented and not yet comparable to manual editing",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "The Phase 07 output was technically valid but used too many short equal-weight shots and weak visible effects.",
+      "impact": "The product did not meet the Phase 07 visual quality acceptance bar.",
+      "original_evidence_paths": [
+        ".tools/phase-07-1/review/owner-review/index.html",
+        ".tools/phase-07-1/review/phase071-evidence.json",
+        "docs/acceptance/phase-07-1-diagnosis.md"
+      ],
+      "reproduction": "Play the four Phase 07 owner-review films and compare them with a continuous edited story.",
+      "root_cause": "Selection optimized event coverage and duration before shot value, minimum practical duration, story beats, effects and musical pacing.",
+      "proposed_resolution": "Added StoryOpt v0.3.2 creative planning, longer style-specific shots, story beats, visible grade/transitions/motion/titles, authored music and final quality checks.",
+      "final_acceptance_criteria": "Owner must watch the four Phase 07.1 films and record a real decision; algorithmic checks cannot close this issue.",
+      "closure_evidence": null,
+      "current_status": "OPEN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "OWNER_VISUAL_REVIEW_PENDING",
+      "owner_deferral_requested": true,
+      "planned_phase": "Phase 07.1 owner review",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-SHORT-CLIP-PACING-01",
+      "title": "StoryOpt selected excessive 0.07-1.2 second crops and produced a collage rather than paced scenes",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "Old travel had 24 clips with a 1.2s median and 29% under 1.2s; old fast had 44% under 1.2s.",
+      "impact": "Rapid near-identical cuts obscured actions and story progression.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/creative.py",
+        "algorithms/src/storyopt/candidates.py",
+        "algorithms/src/storyopt/core.py",
+        ".tools/phase-07-1/review/phase071-evidence.json"
+      ],
+      "reproduction": "Inspect the old RenderPlans and count selected clip durations.",
+      "root_cause": "Candidate windows preferred short start/end variants and selection did not penalize low-information ultra-short crops.",
+      "proposed_resolution": "Raised style-specific practical durations, removed short fill variants, added creative value, continuity and abrupt-cut penalties.",
+      "final_acceptance_criteria": "New outputs have zero ultra-short clips and style-specific medians of 3.15-4.8s.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/creative.py",
+        "algorithms/src/storyopt/candidates.py",
+        "algorithms/src/storyopt/core.py",
+        ".tools/phase-07-1/review/phase071-evidence.json"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-EFFECTIVE-DURATION-01",
+      "title": "Selection budgets counted pre-transition source duration and could fall below the requested minimum",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "A 28s market plan selected 28s of source and only 24.83s of final output after nine dissolves.",
+      "impact": "Search reported failure after selection and explicit transition requests consumed unexpected duration.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Request 28s with dissolves from material whose raw duration is close to the target.",
+      "root_cause": "State scoring and fill loops did not reserve adjacent transition overlaps.",
+      "proposed_resolution": "Selection now evaluates and fills by effective post-transition duration and reserves transition budget.",
+      "final_acceptance_criteria": "The final market output is 27.57s and inside the 26-30s range.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/core.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-STALE-MUSIC-IDENTITY-01",
+      "title": "AutoEdit and StoryOpt could reuse failed tasks after music manifest content changed",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "Parent and child idempotency identities included music IDs but not current file/manifest digest.",
+      "impact": "A corrected authorized music asset could remain hidden behind an old failed task.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/autoedit/service.py",
+        "backend/src/coframe_backend/storyopt/service.py"
+      ],
+      "reproduction": "Change music duration or content while keeping music_id and resubmit AUTO_EDIT.",
+      "root_cause": "Task identity was incomplete.",
+      "proposed_resolution": "AutoEdit and StoryOpt identities now include current music manifest digest and implementation versions.",
+      "final_acceptance_criteria": "Changed music creates a new task; unchanged input still deduplicates.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/autoedit/service.py",
+        "backend/src/coframe_backend/storyopt/service.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-INTENT-MIXED-TRANSITION-01",
+      "title": "A request combining dissolve and hard cuts was parsed as hard-cut-only",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "Campus output initially rendered nine hard cuts despite asking for dissolve and hard-cut combination.",
+      "impact": "The final output did not satisfy an explicit effect request.",
+      "original_evidence_paths": [
+        "algorithms/src/storyopt/intent.py",
+        "tests/test_storyopt.py"
+      ],
+      "reproduction": "Parse 叠化与硬切结合 and inspect transition_preference.",
+      "root_cause": "Hard-cut keyword precedence overrode mixed-transition semantics.",
+      "proposed_resolution": "Mixed wording now maps to MIXED; final campus output contains one dissolve and eight hard cuts.",
+      "final_acceptance_criteria": "Explicit hard-cut-only and dissolve-only requests remain distinct.",
+      "closure_evidence": [
+        "algorithms/src/storyopt/intent.py",
+        "tests/test_storyopt.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-RENDER-RETRY-IDEMPOTENCY-01",
+      "title": "Retrying a failed render attempt collided with its deterministic StoryRenderRun ID",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "A failed quality-diagnostic render and its retry both used the same attempt artifact ID.",
+      "impact": "Valid StoryOpt plans could not be re-rendered after a transient renderer failure.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/storyrender/service.py"
+      ],
+      "reproduction": "Fail a StoryRender task after record creation, then retry the failed task.",
+      "root_cause": "The service inserted a new row instead of restoring the failed same-attempt row.",
+      "proposed_resolution": "Same-attempt failed rows are now locked, identity-checked and reset to RUNNING; conflicting identities are rejected.",
+      "final_acceptance_criteria": "Transient render retries preserve immutable plan/scope identity and can publish.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/storyrender/service.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-QUALITY-AUDIO-FILTER-01",
+      "title": "Quality review passed an audio filter through -vf and failed a valid output",
+      "severity": "P1",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "volumedetect was incorrectly executed as a video filter after successful render.",
+      "impact": "A valid MP4 could not be published after the new quality check.",
+      "original_evidence_paths": [
+        "backend/src/coframe_backend/media/runner.py",
+        "backend/src/coframe_backend/storyrender/engine.py"
+      ],
+      "reproduction": "Run final quality review on an AAC output.",
+      "root_cause": "The diagnostic runner exposed only a video-filter path.",
+      "proposed_resolution": "Added fixed audio/video diagnostic modes; loudness and clipping checks now run with -af when appropriate.",
+      "final_acceptance_criteria": "All four final films publish with loudness review and no video decode errors.",
+      "closure_evidence": [
+        "backend/src/coframe_backend/media/runner.py",
+        "backend/src/coframe_backend/storyrender/engine.py"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "Phase 07.1",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-SUBTITLE-ASR-QUALITY-01",
+      "title": "Local ASR text in the campus prototype contains low-confidence and visibly inaccurate phrases",
+      "severity": "P2",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "Campus captions are marked 待确认 but the visible text still reduces presentation quality.",
+      "impact": "Captioned campus output remains below production editorial quality.",
+      "original_evidence_paths": [
+        ".tools/phase-07-1/review/owner-review/campus/subtitle.jpg",
+        "docs/acceptance/phase-07-1-diagnosis.md"
+      ],
+      "reproduction": "Watch the campus subtitle frame and compare it with speech.",
+      "root_cause": "The local ASR model lacks the accuracy and confidence calibration needed for final captions on this material.",
+      "proposed_resolution": "Keep low-confidence labels and pending confirmation; investigate reviewed ASR or human correction in a later approved scope.",
+      "final_acceptance_criteria": "Reviewed transcription or explicit no-subtitle fallback is available for final presentation.",
+      "closure_evidence": null,
+      "current_status": "OPEN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "OWNER_VISUAL_REVIEW_PENDING",
+      "owner_deferral_requested": true,
+      "planned_phase": "Phase 03 / Phase 11",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "PHASE071-NATURAL-SAME-TRIP-01",
+      "title": "No authorized natural multi-device same-trip source set was available",
+      "severity": "P2",
+      "category": "PHASE071_VISUAL_QUALITY",
+      "discovered_stage": "Phase 07 owner visual review / Phase 07.1",
+      "description": "The travel set is three contiguous windows from one public recording and does not establish independent-device behavior.",
+      "impact": "Natural event understanding and multi-device editing remain unverified.",
+      "original_evidence_paths": [
+        ".tools/phase-07-1/live/preparation.json",
+        "docs/acceptance/phase-07-1-report.md"
+      ],
+      "reproduction": "Inspect the Phase 07.1 input manifest and preparation classification.",
+      "root_cause": "No newly authorized multi-phone event package was supplied.",
+      "proposed_resolution": "Use public same-source windows for engineering validation and record the limitation.",
+      "final_acceptance_criteria": "A genuinely independent multi-phone same-event set is later captured and human reviewed.",
+      "closure_evidence": null,
+      "current_status": "NOT_RUN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_PHASE_071_SCOPE",
+      "owner_deferral_requested": true,
+      "planned_phase": "Phase 12 / Phase 13",
+      "affected_area": "Intelligent editing and final film experience"
+    },
+    {
+      "id": "R001-FREECUT-MUSICGEN-NC-01",
+      "title": "FreeCut's bundled-by-reference MusicGen model is non-commercial",
+      "severity": "P1",
+      "category": "THIRD_PARTY_MODEL_LICENSE",
+      "discovered_stage": "R00.1 upstream and model-license audit",
+      "description": "FreeCut defaults to Xenova/musicgen-small revision 6a8096dabfff72909ef5eae41461408e29ae20fd, whose current Hugging Face model card declares cc-by-nc-4.0.",
+      "impact": "The local MusicGen feature cannot be included in a commercial CoFrame distribution without separate permission or a replacement model.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/upstream-registry.md",
+        "docs/coframe-v2/third-party-compliance.md",
+        "docs/coframe-v2/evidence/browser-capabilities.json"
+      ],
+      "reproduction": "Inspect src/shared/utils/musicgen-models.ts and query https://huggingface.co/api/models/Xenova/musicgen-small for the current license metadata.",
+      "root_cause": "FreeCut enables a CC BY-NC model while its application source is MIT.",
+      "proposed_resolution": "CoFrame release mode now blocks runtime, cache, UI and worker entry points; any future re-enable requires a commercially licensed replacement and separate review.",
+      "final_acceptance_criteria": "A release build contains no CC BY-NC model weights or runtime download path, or written commercial permission is recorded.",
+      "closure_evidence": [
+        "src/config/model-policy.ts",
+        "src/features/editor/services/musicgen-service.ts",
+        "src/shared/utils/local-model-cache.ts",
+        "docs/coframe-v2/evidence/r001-r1-model-isolation.json",
+        "docs/coframe-v2/acceptance/R00.1-R1-compliance-report.md"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "MITIGATED_IN_COFRAME_RELEASE",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1 isolation / future license gate",
+      "affected_area": "Commercial licensing and AI music generation"
+    },
+    {
+      "id": "R001-FREECUT-FINAL-RENDER-PROFILE-01",
+      "title": "FreeCut final-render profile rejects an otherwise playable output",
+      "severity": "P1",
+      "category": "MEDIA_EXPORT_COMPATIBILITY",
+      "discovered_stage": "R00.1 FreeCut upstream regression",
+      "description": "The official lifecycle end-to-end test reaches the final render but fails with RENDER_PROFILE_MISMATCH because the produced evidence does not match the fixed yuv420p/full-range profile expectation.",
+      "impact": "FreeCut's own fixed-profile final render gate is not currently green even though ordinary H.264/AAC exports, including all three R00.1 exports, decode successfully.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.1-test-results.md",
+        "docs/coframe-v2/evidence/export-validation.json"
+      ],
+      "reproduction": "In .tools/freecut-upstream, add .tools/ffmpeg/9.1/bin to PATH and run npm run headless:test:chrome; lifecycle-e2e.mjs fails at finalRender.state with RENDER_PROFILE_MISMATCH.",
+      "root_cause": "Chrome/WebCodecs produced a valid sRGB full-range 8-bit 4:2:0 stream. FFprobe represents that exact sample as yuvj420p/pc, while the v1 profile encoded only the yuv420p string and did not model color range.",
+      "proposed_resolution": "Keep strict H.264/MP4/1080x1920/25fps/AAC and 8-bit 4:2:0 checks, normalize only the exact yuvj420p/pc alias to yuv420p/full, and require an explicit limited or full range.",
+      "final_acceptance_criteria": "The official lifecycle final-render test passes, or the product owner approves and documents a profile contract change with playback regression evidence.",
+      "closure_evidence": [
+        "headless/lib/contract.mjs",
+        "headless/lib/final-render-probe.mjs",
+        "headless/lib/checkpoint-operations.mjs",
+        "headless/final-render-probe.test.mjs",
+        "docs/coframe-v2/acceptance/R00.1-R1-render-analysis.md",
+        "docs/coframe-v2/evidence/r001-r1-color-fidelity.json"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_R1_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1",
+      "affected_area": "Browser rendering and final export contract"
+    },
+    {
+      "id": "R001-FREECUT-CLAP-LICENSE-01",
+      "title": "FreeCut CLAP model license metadata is missing",
+      "severity": "P1",
+      "category": "THIRD_PARTY_MODEL_LICENSE",
+      "discovered_stage": "R00.1 upstream model-license audit",
+      "description": "FreeCut references Xenova/clap-htsat-unfused revision c28f2883575e590e04d3146ff0713c2448d691ba, but the Hugging Face API returns an empty license field.",
+      "impact": "Commercial redistribution and use of the audio classification model are not established.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/third-party-compliance.md",
+        "docs/coframe-v2/upstream-registry.md"
+      ],
+      "reproduction": "Query https://huggingface.co/api/models/Xenova/clap-htsat-unfused and inspect src/features/timeline/utils/filler-audio-confidence.ts.",
+      "root_cause": "The model card does not expose a verifiable license in current metadata.",
+      "proposed_resolution": "CoFrame release mode disables the model and returns an unknown confidence without loading it; re-enable only after authoritative upstream licensing evidence is archived.",
+      "final_acceptance_criteria": "An authoritative license and redistribution decision are recorded, or the model is removed from release builds.",
+      "closure_evidence": [
+        "src/config/model-policy.ts",
+        "src/features/timeline/utils/filler-audio-confidence.ts",
+        "src/shared/utils/local-model-cache.ts",
+        "docs/coframe-v2/evidence/r001-r1-model-isolation.json",
+        "docs/coframe-v2/acceptance/R00.1-R1-compliance-report.md"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "MITIGATED_IN_COFRAME_RELEASE",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1 isolation / future license gate",
+      "affected_area": "Third-party model compliance"
+    },
+    {
+      "id": "R001-FREECUT-LOCALE-TESTS-01",
+      "title": "Two FreeCut unit tests assume English localized output",
+      "severity": "P2",
+      "category": "TEST_PORTABILITY",
+      "discovered_stage": "R00.1 FreeCut upstream regression",
+      "description": "On a zh-CN host, project-upgrade backup names are localized but two tests assert English text, producing 2 failures out of 5,096 tests.",
+      "impact": "The standard test command is not locale-independent and cannot provide a clean cross-machine gate.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.1-test-results.md"
+      ],
+      "reproduction": "In .tools/freecut-upstream on a zh-CN host, run npm run test:run.",
+      "root_cause": "The tests compare literal English strings while the implementation uses i18n.",
+      "proposed_resolution": "Tests now select the intended locale explicitly and assert localized results while covering Chinese, English, mixed names, Unicode, emoji and save/reload.",
+      "final_acceptance_criteria": "The full suite passes under en-US and zh-CN without weakening either assertion.",
+      "closure_evidence": [
+        "src/features/projects/utils/project-helpers.test.ts",
+        "src/features/projects/services/project-upgrade-service.test.ts",
+        "src/infrastructure/storage/workspace-fs/projects.test.ts",
+        "docs/coframe-v2/acceptance/R00.1-R1-test-results.md"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1",
+      "affected_area": "Test reliability"
+    },
+    {
+      "id": "R001-FREECUT-PROJECTS-LOADER-01",
+      "title": "Projects route eager loader ran before WorkspaceGate initialized the root",
+      "severity": "P2",
+      "category": "BROWSER_UI_RELIABILITY",
+      "discovered_stage": "R00.1-R1 real Chrome workbench automation",
+      "description": "Navigating from the landing page to /projects could run the eager route loader before WorkspaceGate established the workspace root, producing a console/page error.",
+      "impact": "The projects page could surface a false recovery error during first workspace activation.",
+      "original_evidence_paths": [
+        ".tools/r00.1-r1/ui-e2e/99-failure.png",
+        "docs/coframe-v2/acceptance/R00.1-R1-report.md"
+      ],
+      "reproduction": "Start at the landing page in a fresh workspace and navigate to /projects before the root exists.",
+      "root_cause": "The eager beforeLoad called project loading without checking getWorkspaceRoot(); root initialization is owned by the mounted WorkspaceGate.",
+      "proposed_resolution": "Skip premature project loading when no workspace root exists; the mounted projects page reloads after gate activation.",
+      "final_acceptance_criteria": "Landing-to-projects navigation has no console/page error and the project list renders after workspace activation.",
+      "closure_evidence": [
+        "src/routes/projects/index.tsx",
+        "docs/coframe-v2/evidence/r001-r1-ui-workbench-e2e.json",
+        "docs/coframe-v2/evidence/r001-r1-ui-03-projects.png"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_R1_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1",
+      "affected_area": "Browser workbench startup"
+    },
+    {
+      "id": "R001-FREECUT-LIFECYCLE-POLL-01",
+      "title": "Lifecycle final-render test used a 16-second polling deadline",
+      "severity": "P2",
+      "category": "TEST_RELIABILITY",
+      "discovered_stage": "R00.1-R1 final Chrome regression",
+      "description": "A valid 1080x1920 high-quality final render remained in rendering after the lifecycle test's 320 x 50 ms poll budget and was asserted as failed.",
+      "impact": "The official Chrome gate could fail on slower WebCodecs paths even while the durable operation continued normally.",
+      "original_evidence_paths": [
+        ".tools/r00.1-r1/logs/final-freecut-headless-chrome.log",
+        "headless/lifecycle-e2e.mjs"
+      ],
+      "reproduction": "Run the high-quality final render on a slow browser/GPU path and observe a running operation after 16 seconds.",
+      "root_cause": "The test deadline was shorter than the valid final-render duration and did not distinguish still-running from failed.",
+      "proposed_resolution": "Poll for up to 120 seconds while still requiring succeeded/failed terminal state and all artifact profile/hash assertions.",
+      "final_acceptance_criteria": "The official Chrome total command passes without weakening final-render profile or artifact verification.",
+      "closure_evidence": [
+        "headless/lifecycle-e2e.mjs",
+        ".tools/r00.1-r1/logs/final-freecut-headless-chrome-final-retry.log"
+      ],
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "WITHIN_R1_SCOPE",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1-R1",
+      "affected_area": "Headless lifecycle regression"
+    },
+    {
+      "id": "R001-FREECUT-VIDEOSAMPLE-GC-WARN-01",
+      "title": "Real UI session emits MediaBunny VideoSample garbage-collection warnings",
+      "severity": "P2",
+      "category": "BROWSER_RESOURCE_LIFECYCLE",
+      "discovered_stage": "R00.1-R1 real Chrome workbench automation",
+      "description": "A real Chrome import/play/split/trim/export session emitted two console errors stating that a VideoSample was garbage collected without close().",
+      "impact": "The current session rendered and exported successfully, but retained GPU/video resources could affect long sessions.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/evidence/r001-r1-ui-workbench-e2e.json",
+        "docs/coframe-v2/acceptance/R00.1-R1-test-results.md"
+      ],
+      "reproduction": "Import a real MP4, drag it to the timeline, play, split, trim, undo/redo and export in Chrome; inspect console warnings.",
+      "root_cause": "Not yet isolated. Explicit close paths exist in preview/render workers, so the exact warning owner requires instrumentation of long sessions.",
+      "proposed_resolution": "Add lifecycle counters around decoded samples and reproduce with longer playback/scrub; fix the owning path or document a verified library false positive.",
+      "final_acceptance_criteria": "Repeated real UI sessions produce zero warnings, or a bounded non-leaking cause with memory evidence is accepted by the owner.",
+      "closure_evidence": null,
+      "current_status": "OPEN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_REVIEW_REQUIRED",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2",
+      "affected_area": "Browser preview and export resource lifecycle"
+    },
+    {
+      "id": "R001-FREECUT-FONT-FALLBACK-01",
+      "title": "One campus export reported FONTS_NOT_APPLIED and did not reproduce",
+      "severity": "P2",
+      "category": "TEXT_RENDER_RELIABILITY",
+      "discovered_stage": "R00.1-R1 real video re-export",
+      "description": "An initial campus R1 export emitted FONTS_NOT_APPLIED; the next identical export had no warning and produced the validated output.",
+      "impact": "A transient font-readiness problem could cause text fallback or missing burned-in text in another run.",
+      "original_evidence_paths": [
+        ".tools/r00.1-r1/logs",
+        "docs/coframe-v2/acceptance/R00.1-R1-test-results.md"
+      ],
+      "reproduction": "Run the campus render repeatedly and inspect export warnings before/after font readiness.",
+      "root_cause": "Not reproduced. Font load timing, worker readiness and fallback were not yet isolated.",
+      "proposed_resolution": "Capture the exact warning context, verify deterministic font readiness before first frame, and repeat campus exports.",
+      "final_acceptance_criteria": "Repeated exports apply the intended fonts without warnings, or the fallback is explicit and owner-approved.",
+      "closure_evidence": null,
+      "current_status": "OPEN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "OWNER_VISUAL_REVIEW_REQUIRED",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2",
+      "affected_area": "Burned-in text and subtitle rendering"
+    },
+    {
+      "id": "R001-MANUAL-UI-CLOSURE-01",
+      "title": "Human workbench interaction and audiovisual acceptance remain unverified",
+      "severity": "P2",
+      "category": "HUMAN_ACCEPTANCE",
+      "discovered_stage": "R00.1 acceptance",
+      "description": "R00.1-R1 automated the real Chrome import/drag/play/scrub/split/trim/undo/redo/volume/save/reload/export loop, but native workspace selection, long-session tactile performance and subjective audio/visual/player compatibility review were not completed by a human.",
+      "impact": "R00.1 cannot be marked PASS solely from engineering automation.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.1-R1-manual-checklist.md",
+        "docs/coframe-v2/acceptance/R00.1-R1-report.md"
+      ],
+      "reproduction": "Open http://127.0.0.1:5173, choose .tools/r00.1/workspace, and complete the checklist.",
+      "root_cause": "A human operator is required for native system picker feel, physical interaction quality, subjective picture/audio judgement and external player compatibility.",
+      "proposed_resolution": "Complete the R00.1-R1 owner checklist against the final R1 builds and return factual results.",
+      "final_acceptance_criteria": "A named human reviewer records each item, exact failures if any, and subjective audio/visual results.",
+      "closure_evidence": null,
+      "current_status": "NOT_RUN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "OWNER_ACTION_REQUIRED",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.1 owner review",
+      "affected_area": "R00.1 formal acceptance"
+    },
+    {
+      "id": "R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01",
+      "title": "Export render worker aborts with WORKER_REQUIRES_MAIN_THREAD:audio-context and silently falls back to main thread",
+      "severity": "P2",
+      "category": "BROWSER_RESOURCE_LIFECYCLE",
+      "discovered_stage": "R00.1 final review re-classification of R00.1-R1 console evidence",
+      "description": "The R00.1-R1 real UI session logged two console errors. The first is the MediaBunny VideoSample GC warning already registered as R001-FREECUT-VIDEOSAMPLE-GC-WARN-01. The second was mis-classified in R00.1-R1 report/test-results as a second GC warning; it is actually '[ExportRenderWorker] Export worker failed ... WORKER_REQUIRES_MAIN_THREAD:audio-context'. Because the worker cannot construct AudioContext off the main thread, the export gave up on the worker and completed on the main thread.",
+      "impact": "Exports in the R00.1-R1 session still produced complete, decodable MP4 files, so this is not a correctness defect in the tested scope. The real impact is that worker-based export cannot be relied on for audio-bearing timelines: the main thread carries the render cost, which reduces UI responsiveness and blocks any future unattended/background export.",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.1-final-review-and-acceptance.md",
+        "docs/coframe-v2/evidence/r001-r1-ui-workbench-e2e.json",
+        "docs/coframe-v2/acceptance/R00.1-R1-test-results.md"
+      ],
+      "reproduction": "In the built CoFrame/FreeCut preview, import an MP4 with audio, add it to the timeline together with a music track, and export MP4; inspect the console for the ExportRenderWorker failure line and confirm the export later completes on the main thread.",
+      "root_cause": "The export worker path requires an AudioContext for audio mixing. AudioContext is not constructible inside a dedicated worker in the tested browser profile, so the worker guards itself with WORKER_REQUIRES_MAIN_THREAD and signals the main thread to take over. No defect in timeline data; it is an architectural constraint of the current export pipeline.",
+      "proposed_resolution": "Either (a) implement audio resampling/mixing with OfflineAudioContext-free DSP inside the worker, or (b) make the main-thread fallback explicit, structured and observable (typed fallback reason recorded in export metadata, no console error), so it is a documented capability rather than an apparent failure. Option (b) is the minimum for R00.2; option (a) belongs with the later export performance work.",
+      "final_acceptance_criteria": "Export of an audio-bearing timeline reports a single structured export mode (worker or main-thread fallback) with a reason code, emits no unclassified console error, and still produces a fully decodable MP4 with bounded A/V duration delta.",
+      "closure_evidence": null,
+      "current_status": "OPEN",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_REVIEW_REQUIRED",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2",
+      "affected_area": "Browser export worker and audio mixing path"
     }
   ],
-  "last_updated_by_stage": "Phase 05 EventGraph entry repair R1 and Phase 06 StoryOpt",
-  "no_p0_statement": "Phase 05 repair and Phase 06 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
+  "last_updated_by_stage": "R00.2.1-R00.2.4 authorized scope execution",
+  "no_p0_statement": "Phase 06 repair and Phase 07 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
   "owner_approval_required_issue_ids": [
     "ALG-DISSOLVE-MOTION-01",
     "ALG-FIREWORKS-FLASH-01",
@@ -2841,6 +3748,8 @@
     "PERF-COKEY-DEVICE-01",
     "PERF-COLD-CACHE-01",
     "PERF-VFR-LONG-01",
+    "PHASE07-FORMAL-RENDER-01",
+    "PHASE07-MULTIDEVICE-NATURAL-01",
     "REL-LINUX-01",
     "REL-MYSQL-OFFLINE-01",
     "REL-POWER-LOSS-01",
@@ -2854,7 +3763,14 @@
     "STORYOPT-OPTIMALITY-01",
     "STORYOPT-USER-STUDY-01",
     "TEST-MYSQL-MODULE-ISOLATION-01",
-    "TEST-SKIP-ACCESS-01"
+    "TEST-SKIP-ACCESS-01",
+    "R001-FREECUT-MUSICGEN-NC-01",
+    "R001-FREECUT-FINAL-RENDER-PROFILE-01",
+    "R001-FREECUT-CLAP-LICENSE-01",
+    "R001-FREECUT-LOCALE-TESTS-01",
+    "R001-MANUAL-UI-CLOSURE-01",
+    "R001-FREECUT-VIDEOSAMPLE-GC-WARN-01",
+    "R001-FREECUT-FONT-FALLBACK-01"
   ],
   "owner_authorization_record": {
     "coshot_cokey_coquality_audio_sense_worker": "IMPLEMENTED_PHASE_03_6_OWNER_REVIEW_REQUIRED",
@@ -2886,16 +3802,34 @@
     "phase_05_status": "PASS_WITH_APPROVED_SCOPE",
     "phase_06_authorization": "APPROVED",
     "phase_05_patch_version": "coframe.eventgraph/v0.1.1",
-    "phase_06_status": "OWNER_REVIEW_REQUIRED",
-    "phase_07_authorization": "NOT_GRANTED"
+    "phase_06_status": "PASS_WITH_APPROVED_SCOPE",
+    "phase_07_authorization": "APPROVED",
+    "phase_07_status": "OWNER_REVIEW_REQUIRED",
+    "phase_08_authorization": "NOT_GRANTED",
+    "phase_07_minimum_render_scope": "APPROVED_MINIMUM_EFFECTS",
+    "phase_07_natural_multidevice": "NOT_RUN",
+    "phase_07_1_authorization": "APPROVED",
+    "phase_07_1_status": "OWNER_REVIEW_REQUIRED",
+    "phase_07_owner_visual_acceptance": "PENDING_REVIEW",
+    "r00_1_r1_authorization": "APPROVED_FOR_TARGETED_FIXES",
+    "r00_1_r1_engineering_result": "PASS_WITH_RECORDED_NONBLOCKING_DIAGNOSTICS",
+    "r00_1_r1_owner_acceptance": "COMPLETED_BY_OWNER",
+    "r00_2_authorization": "APPROVED",
+    "r01_authorization": "NOT_GRANTED",
+    "r00_1_status": "PASS_WITH_APPROVED_SCOPE",
+    "r00_1_owner_manual_acceptance": "COMPLETED_BY_OWNER",
+    "r00_1_closure_basis": "Owner conditional authorization after R00.1 final review; engineering review found 0 blocking issues",
+    "r00_2_authorized_scope": "R00.2.1 source-level fusion audit; R00.2.2 unified timeline contract; R00.2.3 edit command control layer; R00.2.4 first six real editing tools plus real MP4 export. R00.2.5 and later NOT authorized.",
+    "r00_2_stage_status": "IN_PROGRESS_NOT_PASS",
+    "r00_2_authorization_received_at": "2026-12-09",
+    "r00_2_authorization_source": "Owner written instruction: CoFrame 2.0 R00.1 final review and R00.2 formal start"
   },
-  "phase": "Phase 06 StoryOpt owner review",
+  "phase": "R00.2 authorized scope: fusion audit, unified timeline contract, edit command layer, first six real editing tools",
   "registry_role": "CANONICAL_MACHINE_READABLE_DEFECT_AND_DEBT_REGISTER_STARTING_WITH_FINAL_01",
   "schema_version": "coframe.unified-deferred-issues/v1",
   "severity_summary": {
-    "P0": 0,
-    "P1": 50,
-    "P2": 49,
+    "P1": 71,
+    "P2": 61,
     "P3": 10
   },
   "status_legend": {
@@ -2908,13 +3842,13 @@
     "RESOLVED_SCOPE_DETAIL": "Documentation detail corrected without changing historical evidence."
   },
   "status_summary": {
-    "CLOSED": 61,
+    "CLOSED": 87,
     "COVERED_BY_OTHER_EVIDENCE": 1,
     "DEFERRED_NOT_CLOSED": 25,
-    "NOT_RUN": 3,
-    "OPEN": 14,
-    "OPEN_PLANNED": 4,
+    "NOT_RUN": 6,
+    "OPEN": 19,
+    "OPEN_PLANNED": 3,
     "RESOLVED_SCOPE_DETAIL": 1
   },
-  "updated_at": "2026-12-07"
+  "updated_at": "2026-12-09"
 }

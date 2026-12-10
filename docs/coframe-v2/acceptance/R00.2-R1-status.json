@@ -1,0 +1,194 @@
+{
+  "schema_version": "coframe.r002-r1-status/v1",
+  "generated_at_utc": "2026-12-10T02:18:58Z",
+  "project": "同幕 CoFrame 2.0",
+  "authorized_scope": "R00.2-R1 自主剪辑控制层可靠性定向修复",
+  "stage_status_unchanged": {
+    "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+    "R00_2_AUTHORIZATION": "APPROVED",
+    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS",
+    "R00_2_5_AUTHORIZATION": "NOT_GRANTED",
+    "R01_AUTHORIZATION": "NOT_GRANTED",
+    "PHASE_08_AUTHORIZATION": "NOT_GRANTED"
+  },
+  "git_operations_performed": {
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "clean": false,
+    "stash": false,
+    "note": "workbench/ 仍为未跟踪状态；FreeCut 上游工作树含此前阶段遗留改动，本轮未触碰"
+  },
+  "tasks": {
+    "R1.1_idempotency_content_fingerprint": "DONE",
+    "R1.2_authoritative_edit_state_hash": "DONE",
+    "R1.3_corrupted_sidecar_fail_closed": "DONE",
+    "R1.4_commit_and_recovery": "DONE",
+    "R1.5_fault_injection_and_recovery_tests": "DONE",
+    "R1.6_real_render_change_verification": "DONE",
+    "R1.7_non_blocking_defect_triage": "DONE"
+  },
+  "gates": {
+    "IDEMPOTENCY_FINGERPRINT_STATUS": "PASS",
+    "IDEMPOTENCY_RESULT_CONTRACT_STATUS": "PASS",
+    "CROSS_PROCESS_IDEMPOTENCY_STATUS": "PASS",
+    "AUTHORITATIVE_EDIT_STATE_HASH_STATUS": "PASS",
+    "CORRUPTED_SIDECAR_FAIL_CLOSED_STATUS": "PASS",
+    "PROJECT_WRITE_CONCURRENCY_STATUS": "PASS_WITH_BOUNDARY",
+    "MANUAL_EDIT_CONFLICT_PROTECTION_STATUS": "PASS_WITH_BOUNDARY",
+    "TRANSACTION_RECOVERY_STATUS": "PASS",
+    "CRASH_INJECTION_STATUS": "PASS_WITH_SCOPE",
+    "SIX_EDIT_OPERATIONS_REGRESSION_STATUS": "PASS",
+    "REAL_RENDER_CHANGE_VERIFICATION_STATUS": "PASS",
+    "MODEL_COMPLIANCE_STATUS": "PASS",
+    "SECURITY_STATUS": "NOT_EVALUATED_THIS_ROUND",
+    "R00_2_R1_ENGINEERING_STATUS": "PENDING_MANUAL",
+    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS"
+  },
+  "gate_notes": {
+    "PROJECT_WRITE_CONCURRENCY_STATUS": "CoFrame 命令进程之间的互斥已用真实独立子进程验证；FreeCut 浏览器编辑器不取锁，不在本门禁覆盖范围内。",
+    "MANUAL_EDIT_CONFLICT_PROTECTION_STATUS": "提交前带外检测已实测拒绝并保留手动编辑；这是检测并拒绝，不是互斥；浏览器未保存编辑不在保护范围。",
+    "CRASH_INJECTION_STATUS": "使用真实 process.exit(137) 与真实文件写入，不是真实断电测试。",
+    "SECURITY_STATUS": "本轮未执行新增安全扫描；SEC-PROJECT-AUTH-01 仍为 Phase 08 延期。",
+    "R00_2_R1_ENGINEERING_STATUS": "工程完成，等待负责人人工验收；Agent 不得自封 PASS。"
+  },
+  "test_results": [
+    {
+      "command": "cd workbench && npm test",
+      "result": "PASS",
+      "tests": 119,
+      "passed": 119,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/logs-workbench-tests.txt"
+    },
+    {
+      "command": "node --test <each workbench test file>",
+      "result": "PASS",
+      "tests": 119,
+      "passed": 119,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/logs-workbench-per-file.txt"
+    },
+    {
+      "command": "npx vitest run src/infrastructure/storage/workspace-fs/projects.test.ts src/config/model-policy.test.ts src/test/model-enforcement.test.ts src/features/timeline/stores/actions/item-actions.linked-items.test.ts src/features/timeline/stores/actions/transition-actions.linked-audio.test.ts src/features/timeline/stores/timeline-persistence.test.ts",
+      "result": "PASS",
+      "test_files": 6,
+      "tests": 80,
+      "passed": 80,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/logs-freecut-targeted-tests.log"
+    },
+    {
+      "command": "node scripts/r00_1/verify_model_isolation.mjs",
+      "result": "PASS",
+      "production_files": 605,
+      "forbidden_weight_count": 0,
+      "external_model_request_count": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/logs-model-isolation.txt"
+    },
+    {
+      "command": "node scripts/r00_2_r1/render_change_verification.mjs",
+      "result": "PASS",
+      "assertions": 22,
+      "assertions_passed": 22,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/evidence/render-change-verification.json"
+    },
+    {
+      "command": "node scripts/r00_2_r1/export_render_path_probe.mjs",
+      "result": "RECORDED",
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/evidence/export-render-path.json"
+    }
+  ],
+  "render_change_verification": {
+    "commands_applied": 5,
+    "revision_range": "0 -> 5",
+    "removed_frame_range": { "start_frame": 90, "end_frame_exclusive": 180, "frames": 90 },
+    "differing_frames_before_vs_after": 90,
+    "differing_frame_range": { "first": 90, "last": 179, "contiguous": true },
+    "head_psnr_db": "inf",
+    "full_psnr_db": 18.959851,
+    "audio_mean_delta_db": -30.0,
+    "black_start_before_seconds": 6,
+    "black_start_after_seconds": 3,
+    "manual_continuation": {
+      "items_before_split": 3,
+      "items_after_split": 6,
+      "saved_items_on_disk": 6,
+      "items_after_reopen": 6,
+      "frames_differing_after_vs_manual": 0
+    },
+    "artifacts": [
+      {
+        "role": "before",
+        "file": ".tools/r00.2-r1/artifacts/r1-before.mp4",
+        "bytes": 3097391,
+        "sha256": "0b944a3dfaaeb0757d914e8d7a6465f3701f891fb67ed0ec8d46de8f83e22b4b"
+      },
+      {
+        "role": "after-commands",
+        "file": ".tools/r00.2-r1/artifacts/r1-after-commands.mp4",
+        "bytes": 2009572,
+        "sha256": "0005a0409d90b7373b51a313b1f0729a6cc4dbf3d8375de6a05bb479e8171e00"
+      },
+      {
+        "role": "after-manual",
+        "file": ".tools/r00.2-r1/artifacts/r1-after-manual.mp4",
+        "bytes": 2009653,
+        "sha256": "2a981c30d659c05dd4b8f8c3b6194169815c281217b890c712aebbb1551e144a"
+      },
+      {
+        "role": "render-path-probe",
+        "file": ".tools/r00.2-r1/artifacts/r1-renderpath-probe.mp4",
+        "bytes": 2009572,
+        "sha256": "48563a008199fc220996747df4ed0a304926b797c6507b188e5c9ffd81227c73"
+      }
+    ]
+  },
+  "export_render_path": {
+    "observed_render_path": "main-thread",
+    "fallback_reason": "WORKER_REQUIRES_MAIN_THREAD:audio-context",
+    "worker_scope_offline_audio_context": "undefined",
+    "main_thread_offline_audio_context": "function",
+    "export_seconds": 4.632,
+    "upstream_modified": false,
+    "note": "renderPath/fallbackReason 未写入导出元数据；本轮仅显式记录，性能修复保持正式延期。"
+  },
+  "p1_triage": {
+    "registry": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "registry_total": 142,
+    "p1_total": 71,
+    "p1_by_status": {
+      "CLOSED": 64,
+      "DEFERRED_NOT_CLOSED": 5,
+      "OPEN_PLANNED": 1,
+      "OPEN": 1
+    },
+    "affects_this_round": 0,
+    "detail": "docs/coframe-v2/acceptance/R00.2-R1-p1-classification.md"
+  },
+  "known_limitations": [
+    "浏览器编辑器不遵守项目锁；AI 与人工并发是检测并拒绝，不是互斥。",
+    "保护范围为已保存到磁盘的编辑；浏览器未保存编辑不在范围内。",
+    "故障注入为真实进程终止，非真实断电测试。",
+    "导出实际走主线程（WORKER_REQUIRES_MAIN_THREAD:audio-context），性能修复延期。",
+    "v1 侧车历史无内容指纹，一律 fail closed，需负责人决定处置。",
+    "幂等账本 append-only 且无上限，本轮未实现清理策略。",
+    "权威指纹排除 project.name/description（明确契约）。",
+    "网络文件系统/云同步盘上的锁语义未验证。",
+    "本轮手动续编仅验证分割一种人工操作。",
+    "未重跑全部 5107 项测试（按要求仅定向回归）。"
+  ],
+  "documents": [
+    "docs/coframe-v2/acceptance/R00.2-R1-acceptance.md",
+    "docs/coframe-v2/acceptance/R00.2-R1-idempotency-design.md",
+    "docs/coframe-v2/acceptance/R00.2-R1-edit-state-hash-design.md",
+    "docs/coframe-v2/acceptance/R00.2-R1-commit-recovery-architecture.md",
+    "docs/coframe-v2/acceptance/R00.2-R1-p1-classification.md"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": "coframe.r002-status/v1",
+  "phase": "R00.2",
+  "updated_at": "2026-12-09",
+  "authorization": {
+    "r00_2_authorization": "APPROVED",
+    "authorized_scope": [
+      "R00.2.1 source-level fusion audit",
+      "R00.2.2 unified timeline contract CoFrameTimeline/v1",
+      "R00.2.3 structured edit command control layer EditCommand/v1",
+      "R00.2.4 first six real editing tools plus real MP4 export"
+    ],
+    "not_authorized": [
+      "R00.2.5 and later sub-stages",
+      "R01",
+      "Phase 08"
+    ],
+    "received_at": "2026-12-09",
+    "source": "Owner written instruction: CoFrame 2.0 R00.1 final review and R00.2 formal start",
+    "r01_authorization": "NOT_GRANTED",
+    "phase_08_authorization": "NOT_GRANTED",
+    "r00_2_5_authorization": "NOT_GRANTED"
+  },
+  "stage_status": "IN_PROGRESS_NOT_PASS",
+  "sub_tasks": {
+    "R00.2.1": {
+      "status": "DONE",
+      "deliverable": "docs/coframe-v2/r002.1-fusion-matrix.md",
+      "summary": "Source-level audit of FreeCut 5ceeeb38, MakeMyClip a64efe20 and OpenCut Classic cf5e79e9; fusion matrix by CoFrame capability; four upstream traps identified plus one additional linked-pair desync risk."
+    },
+    "R00.2.2": {
+      "status": "DONE",
+      "deliverables": [
+        "docs/adr/014-freecut-single-source-of-truth-and-timeline-contract.md",
+        "workbench/src/time.mjs",
+        "workbench/src/timeline-v1.mjs"
+      ],
+      "tests": "10 time tests + 6 timeline projection tests",
+      "summary": "Single authoritative writable timeline is FreeCut; CoFrameTimeline/v1 is a read-only projection in microseconds with rational frame rates; 29.97 and 23.976 verified drift-free over one hour and aligned with OpenCut Classic MediaTime constants."
+    },
+    "R00.2.3": {
+      "status": "DONE",
+      "deliverables": [
+        "docs/coframe-v2/edit-command-protocol.md",
+        "workbench/src/command-schema.mjs",
+        "workbench/src/state-store.mjs",
+        "workbench/src/executor.mjs"
+      ],
+      "tests": "8 command contract tests + 5 state sidecar tests",
+      "summary": "EditCommand/v1 with commandId, projectId, expectedRevision, operationType, params, source, idempotencyKey, structured result and inverse; revision sidecar with out-of-band change detection; verify-before-commit with atomic write."
+    },
+    "R00.2.4": {
+      "status": "DONE",
+      "deliverables": [
+        "workbench/src/op-plans.mjs",
+        "workbench/src/workspace.mjs",
+        "workbench/src/freecut-bridge.mjs",
+        "workbench/bin/coframe-edit.mjs",
+        "workbench/README.md",
+        "scripts/r00_2/run_demo_commands.mjs",
+        "scripts/r00_2/ui_observation.mjs",
+        "scripts/r00_2/validate_exports.ps1"
+      ],
+      "tools": [
+        "addClip",
+        "moveClip",
+        "splitClip",
+        "trimClip",
+        "removeClip",
+        "setVolume"
+      ],
+      "summary": "All six operations verified against the real FreeCut action layer through window.freecut.editProject; commands visible in the real editor, manually continuable, undoable/redoable and persistent across reload."
+    }
+  },
+  "engineering_result": "PASS",
+  "engineering_scope_note": "PASS covers only the R00.2 authorized scope. It is not a stage PASS.",
+  "owner_manual_acceptance": "PENDING",
+  "owner_manual_acceptance_checklist": "docs/coframe-v2/acceptance/R00.2-manual-checklist.md",
+  "test_report": "docs/coframe-v2/acceptance/R00.2-test-results.md",
+  "evidence": {
+    "logs": ".tools/r00.2/logs/",
+    "evidence": ".tools/r00.2/evidence/",
+    "artifacts": [
+      {
+        "path": ".tools/r00.2/artifacts/r002-command-demo-1080p.mp4",
+        "bytes": 4968953,
+        "sha256": "cb7dcc81ea5f0a5e98ee3d1daf5b17244af6337020078fda57aa490503192fc3",
+        "validation": "PASS",
+        "note": "Pure command output, revision 9"
+      },
+      {
+        "path": ".tools/r00.2/artifacts/r002-ui-continued-1080p.mp4",
+        "bytes": 4968911,
+        "sha256": "5cebc203d18148a8d46c6616f2873989138b44465ab6004e1bcb42f8ed3420b9",
+        "validation": "PASS",
+        "note": "Command output plus manual continuation in the real editor"
+      }
+    ]
+  },
+  "targeted_verification": {
+    "workbench_tests": "30/30 PASS (29 unit + 1 integration)",
+    "freecut_targeted_tests": "80/80 PASS (6 files)",
+    "model_isolation": "PASS (605 files, 0 restricted weights, 0 external requests)",
+    "ui_observation": "PASS (7 -> 10 -> 7 -> 10 -> 10 items, persisted, 0 console errors)",
+    "export_validation": "2/2 PASS (10 checks each, A/V delta 8 ms, full decode clean)",
+    "freecut_full_suite": "NOT_RUN (owner instructed not to rerun all 5107 tests)"
+  },
+  "deferred_not_closed": [
+    "Long-duration and large-scale timeline performance testing",
+    "Real non-integer frame rate project export (29.97 / 23.976)",
+    "Multi-writer concurrent edits on one project",
+    "addText / addTransition / setTransform / batch transaction",
+    "Subjective quality comparison against professional CapCut output",
+    "Devices and players beyond the tested Chrome profile",
+    "Export worker main-thread fallback (R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01)"
+  ],
+  "blocking_issues_found": 0,
+  "next_authorized_task": "None. R00.2.5, R01 and Phase 08 require explicit owner authorization.",
+  "boundary_statement": "This file records engineering completion of the R00.2 authorized scope. It does NOT declare R00.2 stage PASS, does NOT grant R00.2.5/R01/Phase 08, and does NOT replace owner manual acceptance."
+}

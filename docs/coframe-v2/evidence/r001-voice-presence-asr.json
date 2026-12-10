@@ -1,0 +1,19 @@
+{
+  "schema_version": "coframe.r001-voice-presence/v1",
+  "source": ".tools/phase-07-1/input/umgc-commencement.mp4",
+  "sample_window_seconds": 6,
+  "decoded_audio_seconds": 4.8,
+  "engine": "whisper.cpp 1.9.5",
+  "model": "ggml-tiny-q5_1.bin",
+  "model_sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+  "detected_language": "en",
+  "language_probability": 0.988507,
+  "raw_text": "We are in Tokyo, Japan, at New Song of the Hotel.",
+  "classification": "VOICE_PRESENCE_ENGINEERING_SIGNAL_ONLY",
+  "correctness": "NOT_EVALUATED",
+  "limitations": [
+    "The tiny model may hallucinate or misrecognize the event/location.",
+    "The 4.8-second decoded window is evidence of speech-like audio, not a transcript-accuracy result.",
+    "The final project-owned music bed is separate from the source audio; listener review is still required."
+  ]
+}

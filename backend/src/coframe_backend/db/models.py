@@ -22,6 +22,7 @@ from sqlalchemy.dialects.mysql import DATETIME
 from sqlalchemy.orm import Mapped, mapped_column
 from uuid6 import uuid7
 
+from coframe_backend.db.auto_edit_models import AutoEditRun
 from coframe_backend.db.base import Base, utc_now_naive
 from coframe_backend.db.eventgraph_models import (
     EventGraphAssessment,
@@ -33,6 +34,7 @@ from coframe_backend.db.eventgraph_models import (
     EventGraphNode,
     EventGraphRun,
 )
+from coframe_backend.db.story_render_models import StoryRenderRun
 from coframe_backend.db.storyopt_models import (
     StoryOptDependency,
     StoryOptRun,
@@ -49,6 +51,7 @@ __all__ = [
     "AnalysisFeatureVersion",
     "AnalysisGrant",
     "AnalysisRun",
+    "AutoEditRun",
     "EventGraphAssessment",
     "EventGraphEdge",
     "EventGraphEdgeEvidence",
@@ -64,6 +67,7 @@ __all__ = [
     "StoryOptDependency",
     "StoryOptRun",
     "StoryOptTimelineClip",
+    "StoryRenderRun",
 ]
 
 MYSQL_DATETIME_6 = DateTime().with_variant(DATETIME(fsp=6), "mysql")

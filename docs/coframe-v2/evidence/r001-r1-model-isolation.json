@@ -1,0 +1,48 @@
+{
+  "schema_version": "coframe.r001-r1-model-isolation/v1",
+  "generated_at_utc": "2026-12-09T12:25:47.146Z",
+  "mode": "coframe",
+  "scripts": {
+    "dev": "vp dev --host --mode coframe",
+    "build": "vp build --mode coframe",
+    "preview": "vp preview --host --strictPort --port 4174 --mode coframe"
+  },
+  "policy": {
+    "hasMusicGenNonCommercialBlock": true,
+    "hasClapUnverifiedBlock": true,
+    "hasLfmReviewBlock": true,
+    "guards": {
+      "musicgenService": true,
+      "clapScoring": true,
+      "lfmWorker": true,
+      "supertonic": true,
+      "moss": true
+    }
+  },
+  "productionAssets": {
+    "totalFiles": 605,
+    "weightFileCount": 3,
+    "forbiddenWeightCount": 0,
+    "forbiddenWeights": [],
+    "allowedBundledWeights": [
+      {
+        "relativePath": "assets/anime4k_cnn_2x_m_3d-BJzT2Fvb.onnx",
+        "byteSize": 12860
+      },
+      {
+        "relativePath": "assets/anime4k_cnn_2x_m_an-DqA4m2kZ.onnx",
+        "byteSize": 12860
+      },
+      {
+        "relativePath": "assets/anime4k_cnn_2x_m_rl-Bh4igmAU.onnx",
+        "byteSize": 12860
+      }
+    ]
+  },
+  "browserStartup": {
+    "previewUrl": "http://127.0.0.1:4174/",
+    "externalModelRequestCount": 0,
+    "externalModelRequests": []
+  },
+  "result": "PASS"
+}

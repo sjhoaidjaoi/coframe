@@ -18,6 +18,7 @@ from coframe_backend.alignment.api import router as alignment_router
 from coframe_backend.analysis.api import router as analysis_router
 from coframe_backend.api.health import router as health_router
 from coframe_backend.api.system import router as system_router
+from coframe_backend.autoedit.api import router as auto_edit_router
 from coframe_backend.config import Settings, get_settings
 from coframe_backend.errors import AppError, error_payload
 from coframe_backend.eventgraph.api import router as eventgraph_router
@@ -27,6 +28,7 @@ from coframe_backend.media.render_api import router as render_router
 from coframe_backend.media.task_api import router as task_router
 from coframe_backend.middleware import RequestContextMiddleware, request_id_context
 from coframe_backend.storyopt.api import router as storyopt_router
+from coframe_backend.storyrender.api import router as story_render_router
 
 logger = logging.getLogger("coframe.app")
 
@@ -105,9 +107,11 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     app.include_router(render_router)
     app.include_router(task_router)
     app.include_router(analysis_router)
+    app.include_router(auto_edit_router)
     app.include_router(alignment_router)
     app.include_router(eventgraph_router)
     app.include_router(storyopt_router)
+    app.include_router(story_render_router)
     return app
 
 

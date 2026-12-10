@@ -19,6 +19,7 @@ from eventgraph.contracts import (
     EventCandidate,
     EventCandidateV2,
     EventEdge,
+    EventFrameSample,
     EventGraphConfig,
     EventGraphMetrics,
     EventGraphResultV2,
@@ -80,9 +81,7 @@ def _cosine(left: Sequence[float], right: Sequence[float]) -> float | None:
     right_norm = math.sqrt(sum(value * value for value in right))
     if left_norm <= 1e-12 or right_norm <= 1e-12:
         return None
-    value = sum(a * b for a, b in zip(left, right, strict=True)) / (
-        left_norm * right_norm
-    )
+    value = sum(a * b for a, b in zip(left, right, strict=True)) / (left_norm * right_norm)
     if not math.isfinite(value):
         return None
     return max(0.0, min(1.0, value))
@@ -224,8 +223,7 @@ def extract_event_candidates(
                 {
                     signal.frame_index
                     for signal in shot.signals
-                    if start_us <= signal.time_us < end_us
-                    and signal.frame_index is not None
+                    if start_us <= signal.time_us < end_us and signal.frame_index is not None
                 }
             )
         )
@@ -253,8 +251,7 @@ def extract_event_candidates(
             shot.alignment_support_start_us is not None
             and shot.alignment_support_end_us is not None
             and (
-                start_us < shot.alignment_support_start_us
-                or end_us > shot.alignment_support_end_us
+                start_us < shot.alignment_support_start_us or end_us > shot.alignment_support_end_us
             )
         ):
             reasons.append("ALIGNMENT_OUTSIDE_VALID_SOURCE_SUPPORT")
@@ -271,34 +268,16 @@ def extract_event_candidates(
                 mapped_end_us=mapped_end,
                 alignment_component_id=shot.alignment_component_id,
                 alignment_status=shot.alignment_status,
-                quality_score=(
-                    local_quality
-                    if local_quality is not None
-                    else shot.quality_score
-                ),
+                quality_score=(local_quality if local_quality is not None else shot.quality_score),
                 quality_risks=quality_risks or shot.quality_risks,
                 visual_embedding=embedding,
                 visual_hash=shot.visual_hash,
-                scene_labels=(
-                    scene_labels
-                    if shot.evidence_windows
-                    else shot.scene_labels
-                ),
+                scene_labels=(scene_labels if shot.evidence_windows else shot.scene_labels),
                 activity_labels=(
-                    activity_labels
-                    if shot.evidence_windows
-                    else shot.activity_labels
+                    activity_labels if shot.evidence_windows else shot.activity_labels
                 ),
-                audio_tokens=(
-                    audio_tokens
-                    if shot.evidence_windows
-                    else shot.audio_tokens
-                ),
-                speech_tokens=(
-                    speech_tokens
-                    if shot.evidence_windows
-                    else shot.speech_tokens
-                ),
+                audio_tokens=(audio_tokens if shot.evidence_windows else shot.audio_tokens),
+                speech_tokens=(speech_tokens if shot.evidence_windows else shot.speech_tokens),
                 authorized_subject_tags=shot.authorized_subject_tags,
                 keyframe_ids=keyframe_ids,
                 frame_indexes=frame_indexes,
@@ -316,15 +295,8 @@ def _temporal_evidence(
     right: EventCandidate,
     config: EventGraphConfig,
 ) -> tuple[float | None, str, str]:
-    if (
-        (
-            left.source_sha256 == right.source_sha256
-            and left.end_us <= right.start_us
-        )
-        or (
-            left.source_sha256 == right.source_sha256
-            and right.end_us <= left.start_us
-        )
+    if (left.source_sha256 == right.source_sha256 and left.end_us <= right.start_us) or (
+        left.source_sha256 == right.source_sha256 and right.end_us <= left.start_us
     ):
         gap = max(
             left.start_us - right.end_us,
@@ -388,8 +360,7 @@ def _hard_constraint_status(
     rows = [
         constraint
         for constraint in constraints
-        if {constraint.source_shot_id, constraint.target_shot_id}
-        == {left_shot, right_shot}
+        if {constraint.source_shot_id, constraint.target_shot_id} == {left_shot, right_shot}
         and constraint.relation in {"SAME_EVENT", "DIFFERENT_EVENT"}
     ]
     if not rows:
@@ -407,9 +378,7 @@ def _hard_constraint_status(
     same = {row.relation for row in rows}
     if same == {"SAME_EVENT", "DIFFERENT_EVENT"}:
         return "UNKNOWN", evidence, ("USER_CONSTRAINT_CONTRADICTION",)
-    status: AssessmentStatus = (
-        "SAME_EVENT" if same == {"SAME_EVENT"} else "DIFFERENT_EVENT"
-    )
+    status: AssessmentStatus = "SAME_EVENT" if same == {"SAME_EVENT"} else "DIFFERENT_EVENT"
     return status, evidence, (f"USER_DECLARED_{status}",)
 
 
@@ -602,9 +571,7 @@ def assess_candidates(
             )
         )
 
-    subjects = _jaccard(
-        left.authorized_subject_tags, right.authorized_subject_tags
-    )
+    subjects = _jaccard(left.authorized_subject_tags, right.authorized_subject_tags)
     if subjects is not None:
         component_scores["SUBJECT"] = subjects
         component_weights["SUBJECT"] = 0.05
@@ -664,10 +631,10 @@ def assess_candidates(
 
     total_weight = sum(component_weights.values())
     if total_weight > 0:
-        score = sum(
-            component_scores[key] * component_weights[key]
-            for key in component_scores
-        ) / total_weight
+        score = (
+            sum(component_scores[key] * component_weights[key] for key in component_scores)
+            / total_weight
+        )
     else:
         score = 0.0
     score = max(0.0, min(1.0, score * (0.80 + 0.20 * quality)))
@@ -716,9 +683,7 @@ def assess_candidates(
         target_candidate_id=right.candidate_id,
         status=status,
         score_raw=score,
-        evidence=tuple(
-            sorted(evidence, key=lambda row: (row.kind, row.evidence_id))
-        ),
+        evidence=tuple(sorted(evidence, key=lambda row: (row.kind, row.evidence_id))),
         support_groups=support_groups,
         reasons=tuple(sorted(set(reasons))),
     )
@@ -810,9 +775,7 @@ def _constraint_conflicts(
                 for right in by_shot[constraint.target_shot_id]:
                     cannot[left].add(right)
                     cannot[right].add(left)
-    dsu = _DisjointSet(
-        candidate.candidate_id for candidate in candidates
-    )
+    dsu = _DisjointSet(candidate.candidate_id for candidate in candidates)
     conflict_refs: dict[frozenset[str], set[str]] = defaultdict(set)
     for constraint in must:
         for left in by_shot[constraint.source_shot_id]:
@@ -922,27 +885,16 @@ def _cluster_associations(
             for key, row in associations.items()
             if row.status == "SAME_EVENT" and candidate.candidate_id in key
         ]
-        for (left_key, left_row), (right_key, right_row) in combinations(
-            neighbors, 2
-        ):
-            left_other = (
-                left_key[1]
-                if left_key[0] == candidate.candidate_id
-                else left_key[0]
-            )
-            right_other = (
-                right_key[1]
-                if right_key[0] == candidate.candidate_id
-                else right_key[0]
-            )
+        for (left_key, left_row), (right_key, right_row) in combinations(neighbors, 2):
+            left_other = left_key[1] if left_key[0] == candidate.candidate_id else left_key[0]
+            right_other = right_key[1] if right_key[0] == candidate.candidate_id else right_key[0]
             cross = associations.get(_pair_key(left_other, right_other))
             incompatible = right_other in cannot[left_other] or (
                 cross is not None and cross.status == "DIFFERENT_EVENT"
             )
             if (
                 incompatible
-                and abs(left_row.score_raw - right_row.score_raw)
-                <= config.merge_ambiguity_margin
+                and abs(left_row.score_raw - right_row.score_raw) <= config.merge_ambiguity_margin
             ):
                 ambiguous_links.update((left_key, right_key))
     dsu = _DisjointSet(row.candidate_id for row in candidates)
@@ -972,21 +924,14 @@ def _cluster_associations(
             | None
         ) = None
         group_items = sorted(groups.items())
-        for (left_root, left_members), (right_root, right_members) in combinations(
-            group_items, 2
-        ):
-            if any(
-                right in cannot[left]
-                for left in left_members
-                for right in right_members
-            ):
+        for (left_root, left_members), (right_root, right_members) in combinations(group_items, 2):
+            if any(right in cannot[left] for left in left_members for right in right_members):
                 continue
             links = [
                 associations[key]
                 for left in left_members
                 for right in right_members
-                if (key := _pair_key(left, right)) in associations
-                and key not in ambiguous_links
+                if (key := _pair_key(left, right)) in associations and key not in ambiguous_links
             ]
             if any(row.status == "DIFFERENT_EVENT" for row in links):
                 continue
@@ -1000,9 +945,7 @@ def _cluster_associations(
             weakest = min(row.score_raw for row in same_links)
             if weakest < config.cluster_pair_floor:
                 continue
-            merged_members = [
-                by_id[item] for item in [*left_members, *right_members]
-            ]
+            merged_members = [by_id[item] for item in [*left_members, *right_members]]
             if not _candidate_time_compatible(merged_members, config):
                 continue
             average_link = sum(row.score_raw for row in same_links) / len(same_links)
@@ -1019,10 +962,7 @@ def _cluster_associations(
         if best is None:
             break
         dsu.union(best[3], best[4])
-    return [
-        sorted(members)
-        for _root, members in sorted(roots().items())
-    ]
+    return [sorted(members) for _root, members in sorted(roots().items())]
 
 
 def _event_time(
@@ -1034,9 +974,7 @@ def _event_time(
     tuple[str, ...],
 ]:
     mapped = [
-        row
-        for row in members
-        if row.mapped_start_us is not None and row.mapped_end_us is not None
+        row for row in members if row.mapped_start_us is not None and row.mapped_end_us is not None
     ]
     if len(mapped) != len(members):
         return None, None, "UNKNOWN", ("PARTIAL_CANDIDATES_LACK_MAPPED_TIME",)
@@ -1062,22 +1000,14 @@ def _event_importance(
     viewpoints = {row.source_sha256 for row in members}
     viewpoint_coverage = min(1.0, len(viewpoints) / max(1, len(members)))
     duration = sum(row.end_us - row.start_us for row in members)
-    total_span = max(row.end_us for row in members) - min(
-        row.start_us for row in members
-    )
+    total_span = max(row.end_us for row in members) - min(row.start_us for row in members)
     time_coverage = min(1.0, duration / max(1, total_span))
     quality = sum(
-        row.quality_score if row.quality_score is not None else 0.45
-        for row in members
+        row.quality_score if row.quality_score is not None else 0.45 for row in members
     ) / len(members)
-    label_count = max(
-        len(set(row.activity_labels) | set(row.scene_labels))
-        for row in members
-    )
+    label_count = max(len(set(row.activity_labels) | set(row.scene_labels)) for row in members)
     information = min(1.0, label_count / 8 + min(1.0, len(members) / 6) * 0.25)
-    audio_value = sum(bool(row.audio_tokens or row.speech_tokens) for row in members) / len(
-        members
-    )
+    audio_value = sum(bool(row.audio_tokens or row.speech_tokens) for row in members) / len(members)
     duplicate_count = sum(row.candidate_id in duplicate_candidate_ids for row in members)
     novelty = 1.0 - duplicate_count / len(members)
     linked = [
@@ -1088,10 +1018,7 @@ def _event_importance(
     reliability = (
         sum(row.score_raw for row in linked) / len(linked)
         if linked
-        else max(
-            row.quality_score if row.quality_score is not None else 0.45
-            for row in members
-        )
+        else max(row.quality_score if row.quality_score is not None else 0.45 for row in members)
     )
     creative = (
         config.importance_semantic_weight * information
@@ -1146,11 +1073,7 @@ def _duplicate_groups(
         if len(members) < 2:
             continue
         member_set = set(members)
-        group_kinds = [
-            kind
-            for pair, kind in kinds.items()
-            if pair <= member_set
-        ]
+        group_kinds = [kind for pair, kind in kinds.items() if pair <= member_set]
         priority = [
             "EXACT_FILE",
             "SAME_SOURCE_OVERLAP",
@@ -1163,13 +1086,16 @@ def _duplicate_groups(
                 {
                     evidence.evidence_id: evidence
                     for left, right in combinations(sorted(members), 2)
-                    for evidence in associations.get(_pair_key(left, right), EventAssociation(
-                        source_candidate_id=left,
-                        target_candidate_id=right,
-                        status="UNKNOWN",
-                        score_raw=0,
-                        support_groups=0,
-                    )).evidence
+                    for evidence in associations.get(
+                        _pair_key(left, right),
+                        EventAssociation(
+                            source_candidate_id=left,
+                            target_candidate_id=right,
+                            status="UNKNOWN",
+                            score_raw=0,
+                            support_groups=0,
+                        ),
+                    ).evidence
                     if evidence.kind in {"VISUAL", "SOURCE_IDENTITY"}
                 }.values(),
                 key=lambda row: row.evidence_id,
@@ -1190,9 +1116,7 @@ def _duplicate_groups(
             )
         )
     covered_pairs = {
-        frozenset(pair)
-        for group in result
-        for pair in combinations(group.candidate_ids, 2)
+        frozenset(pair) for group in result for pair in combinations(group.candidate_ids, 2)
     }
     for pair, kind in sorted(kinds.items(), key=lambda item: sorted(item[0])):
         if pair in covered_pairs:
@@ -1238,9 +1162,7 @@ def _duplicate_groups(
 
 
 def _event_title(members: Sequence[EventCandidate], event_id: str) -> str:
-    activities = Counter(
-        label for row in members for label in row.activity_labels
-    )
+    activities = Counter(label for row in members for label in row.activity_labels)
     scenes = Counter(label for row in members for label in row.scene_labels)
     if activities:
         return activities.most_common(1)[0][0][:200]
@@ -1257,9 +1179,7 @@ def _candidate_v2_rows(
 ) -> tuple[EventCandidateV2, ...]:
     shot_by_id = {row.shot_id: row for row in shots}
     event_by_candidate = {
-        candidate_id: event.event_id
-        for event in events
-        for candidate_id in event.candidate_ids
+        candidate_id: event.event_id for event in events for candidate_id in event.candidate_ids
     }
     events_by_id = {event.event_id: event for event in events}
     duplicate_by_candidate: dict[str, DuplicateGroup] = {}
@@ -1275,11 +1195,7 @@ def _candidate_v2_rows(
         event = events_by_id.get(event_id or "")
         source_hashes = (
             {
-                next(
-                    row.source_sha256
-                    for row in candidates
-                    if row.candidate_id == member_id
-                )
+                next(row.source_sha256 for row in candidates if row.candidate_id == member_id)
                 for member_id in event.candidate_ids
             }
             if event is not None
@@ -1287,32 +1203,20 @@ def _candidate_v2_rows(
         )
         if candidate.alignment_status != "EXACT_SYNC":
             mapping_status = (
-                "OFFSET_ONLY"
-                if candidate.alignment_status == "OFFSET_ONLY"
-                else "UNKNOWN"
+                "OFFSET_ONLY" if candidate.alignment_status == "OFFSET_ONLY" else "UNKNOWN"
             )
         else:
             support_start = shot.alignment_support_start_us
             support_end = shot.alignment_support_end_us
-            if (
-                support_start is None
-                or support_end is None
-            ):
+            if support_start is None or support_end is None:
                 mapping_status = (
                     "SUPPORTED"
-                    if candidate.mapped_start_us is not None
-                    and candidate.mapped_end_us is not None
+                    if candidate.mapped_start_us is not None and candidate.mapped_end_us is not None
                     else "UNKNOWN"
                 )
-            elif (
-                candidate.mapped_start_us is None
-                or candidate.mapped_end_us is None
-            ):
+            elif candidate.mapped_start_us is None or candidate.mapped_end_us is None:
                 mapping_status = "UNKNOWN"
-            elif (
-                candidate.start_us >= support_start
-                and candidate.end_us <= support_end
-            ):
+            elif candidate.start_us >= support_start and candidate.end_us <= support_end:
                 mapping_status = "SUPPORTED"
             elif _overlap_us(
                 candidate.start_us,
@@ -1324,8 +1228,8 @@ def _candidate_v2_rows(
             else:
                 mapping_status = "OUTSIDE_SUPPORT"
         duplicate = duplicate_by_candidate.get(candidate.candidate_id)
-        _audio, _speech, _scene, _activity, _keys, _quality, _risks, local_refs = (
-            _local_evidence(shot, candidate.start_us, candidate.end_us)
+        _audio, _speech, _scene, _activity, _keys, _quality, _risks, local_refs = _local_evidence(
+            shot, candidate.start_us, candidate.end_us
         )
         rows.append(
             EventCandidateV2(
@@ -1336,6 +1240,28 @@ def _candidate_v2_rows(
                 event_id=event_id,
                 source_start_us=candidate.start_us,
                 source_end_us=candidate.end_us,
+                source_video_stream_index=shot.video_stream_index,
+                local_evidence_windows=tuple(
+                    window
+                    for window in shot.evidence_windows
+                    if _overlap_us(
+                        candidate.start_us,
+                        candidate.end_us,
+                        window.start_us,
+                        window.end_us,
+                    )
+                    > 0
+                ),
+                local_frame_samples=tuple(
+                    EventFrameSample(
+                        frame_index=signal.frame_index,
+                        time_us=signal.time_us,
+                        keyframe_id=signal.keyframe_id,
+                    )
+                    for signal in shot.signals
+                    if signal.frame_index is not None
+                    and candidate.start_us <= signal.time_us < candidate.end_us
+                ),
                 reference_time_component_id=candidate.alignment_component_id,
                 reference_start_us=candidate.mapped_start_us,
                 reference_end_us=candidate.mapped_end_us,
@@ -1415,9 +1341,7 @@ def _event_edges(
         if relation == "BEFORE":
             ordered_edges.append(edge)
     # Detect and downgrade any impossible ordering cycle without inventing a DAG.
-    hashes = {
-        event.event_id: event for event in events
-    }
+    hashes = {event.event_id: event for event in events}
     outgoing: dict[str, list[EventEdge]] = defaultdict(list)
     for edge in ordered_edges:
         outgoing[edge.source_node_id].append(edge)
@@ -1441,9 +1365,11 @@ def _event_edges(
 
     for event in sorted(hashes.values(), key=lambda row: row.event_id):
         visit(f"node:EVENT:{event.event_id}")
-    return edges, tuple(sorted(set(warnings))), [
-        edge for edge in edges if edge.edge_id not in removed
-    ]
+    return (
+        edges,
+        tuple(sorted(set(warnings))),
+        [edge for edge in edges if edge.edge_id not in removed],
+    )
 
 
 def build_event_graph(
@@ -1541,12 +1467,9 @@ def build_event_graph(
                 assessed_pairs=len(associations),
                 events=0,
                 edges=0,
-                unknown_assessments=sum(
-                    row.status == "UNKNOWN" for row in associations.values()
-                ),
+                unknown_assessments=sum(row.status == "UNKNOWN" for row in associations.values()),
                 possible_assessments=sum(
-                    row.status == "POSSIBLY_SAME_EVENT"
-                    for row in associations.values()
+                    row.status == "POSSIBLY_SAME_EVENT" for row in associations.values()
                 ),
                 duplicate_groups=0,
                 elapsed_ms=(time.perf_counter() - started) * 1000,
@@ -1565,9 +1488,7 @@ def build_event_graph(
     )
     duplicates = _duplicate_groups(candidates, associations, resolved)
     duplicate_candidate_ids = {
-        candidate_id
-        for group in duplicates
-        for candidate_id in group.candidate_ids
+        candidate_id for group in duplicates for candidate_id in group.candidate_ids
     }
     by_id = {row.candidate_id: row for row in candidates}
     events: list[EventRecord] = []
@@ -1583,11 +1504,7 @@ def build_event_graph(
         for item in members:
             event_by_candidate[item] = event_id
         start, end, time_status, time_reasons = _event_time(candidate_members)
-        context_start = (
-            max(0, start - resolved.context_padding_us)
-            if start is not None
-            else None
-        )
+        context_start = max(0, start - resolved.context_padding_us) if start is not None else None
         context_end = end + resolved.context_padding_us if end is not None else None
         key_candidates: list[str] = []
         for viewpoint in sorted({row.viewpoint_id for row in candidate_members}):
@@ -1635,11 +1552,7 @@ def build_event_graph(
                 sorted(
                     set(
                         time_reasons
-                        + tuple(
-                            reason
-                            for row in candidate_members
-                            for reason in row.reasons
-                        )
+                        + tuple(reason for row in candidate_members for reason in row.reasons)
                     )
                 )
             ),
@@ -1692,11 +1605,9 @@ def build_event_graph(
                     and target_record.core_end_ref_us is not None
                 ):
                     correct = (
-                        source_record.core_end_ref_us
-                        <= target_record.core_start_ref_us
+                        source_record.core_end_ref_us <= target_record.core_start_ref_us
                         if relation == "BEFORE"
-                        else target_record.core_end_ref_us
-                        <= source_record.core_start_ref_us
+                        else target_record.core_end_ref_us <= source_record.core_start_ref_us
                     )
                     if not correct:
                         late_conflicts.append(
@@ -1787,9 +1698,7 @@ def build_event_graph(
             for left_id, right_id in combinations(event.shot_ids, 2):
                 left_node, right_node = f"node:SHOT:{left_id}", f"node:SHOT:{right_id}"
                 duplicate = any(
-                    {left_id, right_id} <= {
-                        by_id[item].shot_id for item in group.candidate_ids
-                    }
+                    {left_id, right_id} <= {by_id[item].shot_id for item in group.candidate_ids}
                     and group.independent_view_count < 2
                     for group in duplicates
                 )
@@ -1830,12 +1739,8 @@ def build_event_graph(
     unassigned = tuple(
         row.candidate_id for row in candidates if row.candidate_id not in connected_assessment
     )
-    unknown_count = sum(
-        row.status == "UNKNOWN" for row in associations.values()
-    )
-    possible_count = sum(
-        row.status == "POSSIBLY_SAME_EVENT" for row in associations.values()
-    )
+    unknown_count = sum(row.status == "UNKNOWN" for row in associations.values())
+    possible_count = sum(row.status == "POSSIBLY_SAME_EVENT" for row in associations.values())
     warnings = list(order_warnings)
     if unknown_count:
         warnings.append("UNKNOWN_RELATIONS_PRESERVED")
@@ -1933,14 +1838,10 @@ class EventGraph:
                         }
                     )
                 ),
-                "recomputed_shot_ids": tuple(
-                    sorted(shot.shot_id for shot in shots)
-                ),
+                "recomputed_shot_ids": tuple(sorted(shot.shot_id for shot in shots)),
                 "copied_shot_ids": (),
                 "execution_strategy": "FULL_REBUILD_SAFE_FALLBACK",
-                "metrics": rebuilt.metrics.model_copy(
-                    update={"elapsed_ms": elapsed_ms}
-                ),
+                "metrics": rebuilt.metrics.model_copy(update={"elapsed_ms": elapsed_ms}),
             }
         )
 
@@ -1970,17 +1871,10 @@ class EventGraph:
             if dirty_shots & set(event.shot_ids):
                 dirty_shots.update(event.shot_ids)
         for constraint in constraints:
-            if (
-                constraint.source_shot_id in dirty_shots
-                or constraint.target_shot_id in dirty_shots
-            ):
-                dirty_shots.update(
-                    (constraint.source_shot_id, constraint.target_shot_id)
-                )
+            if constraint.source_shot_id in dirty_shots or constraint.target_shot_id in dirty_shots:
+                dirty_shots.update((constraint.source_shot_id, constraint.target_shot_id))
         dirty_candidates = {
-            row.candidate_id
-            for row in all_candidates
-            if row.shot_id in dirty_shots
+            row.candidate_id for row in all_candidates if row.shot_id in dirty_shots
         }
         # Include direct candidate neighbors whose interpretation can change.
         changed_neighborhood = True
@@ -1991,9 +1885,7 @@ class EventGraph:
                 for right in all_candidates:
                     if right.shot_id == left.shot_id or right.candidate_id in dirty_candidates:
                         continue
-                    assessment = assess_candidates(
-                        left, right, self.config, constraints
-                    )
+                    assessment = assess_candidates(left, right, self.config, constraints)
                     if assessment.status in {
                         "SAME_EVENT",
                         "POSSIBLY_SAME_EVENT",
@@ -2002,61 +1894,41 @@ class EventGraph:
                         dirty_candidates.add(right.candidate_id)
                         dirty_shots.add(right.shot_id)
                         changed_neighborhood = True
-        sub_shots = [
-            shot for shot in ordered_shots if shot.shot_id in dirty_shots
-        ]
+        sub_shots = [shot for shot in ordered_shots if shot.shot_id in dirty_shots]
         sub_constraints = [
             constraint
             for constraint in constraints
-            if constraint.source_shot_id in dirty_shots
-            and constraint.target_shot_id in dirty_shots
+            if constraint.source_shot_id in dirty_shots and constraint.target_shot_id in dirty_shots
         ]
         rebuilt = build_event_graph(sub_shots, sub_constraints, self.config)
         affected_prior_events = {
-            event.event_id
-            for event in prior.events
-            if dirty_shots & set(event.shot_ids)
+            event.event_id for event in prior.events if dirty_shots & set(event.shot_ids)
         }
         copied_events = [
-            event
-            for event in prior.events
-            if event.event_id not in affected_prior_events
+            event for event in prior.events if event.event_id not in affected_prior_events
         ]
         events = [*copied_events, *rebuilt.events]
         copied_event_ids = {event.event_id for event in copied_events}
         copied_prior_nodes = [
             node
             for node in prior.nodes
-            if (
-                node.node_type == "EVENT"
-                and node.event_id in copied_event_ids
-            )
-            or (
-                node.node_type == "SHOT"
-                and node.target_id not in dirty_shots
-            )
+            if (node.node_type == "EVENT" and node.event_id in copied_event_ids)
+            or (node.node_type == "SHOT" and node.target_id not in dirty_shots)
         ]
-        node_map = {
-            node.node_id: node
-            for node in [*copied_prior_nodes, *rebuilt.nodes]
-        }
+        node_map = {node.node_id: node for node in [*copied_prior_nodes, *rebuilt.nodes]}
         copied_prior_edges = [
             edge
             for edge in prior.edges
-            if edge.relation
-            in {"PART_OF", "ALTERNATIVE_VIEW", "NEAR_DUPLICATE", "SAME_EVENT"}
+            if edge.relation in {"PART_OF", "ALTERNATIVE_VIEW", "NEAR_DUPLICATE", "SAME_EVENT"}
             and edge.source_node_id in node_map
             and edge.target_node_id in node_map
         ]
         order_edges, order_warnings, order_edges = _event_edges(events)
         edge_map = {
-            edge.edge_id: edge
-            for edge in [*copied_prior_edges, *rebuilt.edges, *order_edges]
+            edge.edge_id: edge for edge in [*copied_prior_edges, *rebuilt.edges, *order_edges]
         }
         copied_candidate_ids = {
-            candidate_id
-            for event in copied_events
-            for candidate_id in event.candidate_ids
+            candidate_id for event in copied_events for candidate_id in event.candidate_ids
         }
         copied_assessments = [
             row
@@ -2074,13 +1946,10 @@ class EventGraph:
         duplicate_map = {
             row.group_id: row
             for row in [*prior.duplicates, *rebuilt.duplicates]
-            if set(row.candidate_ids) <= copied_candidate_ids
-            or row in rebuilt.duplicates
+            if set(row.candidate_ids) <= copied_candidate_ids or row in rebuilt.duplicates
         }
         recomputed_shots = tuple(sorted(dirty_shots))
-        copied_shots = tuple(
-            sorted(set(by_shot) - set(recomputed_shots))
-        )
+        copied_shots = tuple(sorted(set(by_shot) - set(recomputed_shots)))
         input_digest = _digest(
             {
                 "shots": [row.model_dump(mode="json") for row in ordered_shots],
@@ -2138,12 +2007,9 @@ class EventGraph:
                 assessed_pairs=len(assessment_map),
                 events=len(events),
                 edges=len(edge_map),
-                unknown_assessments=sum(
-                    row.status == "UNKNOWN" for row in assessment_map.values()
-                ),
+                unknown_assessments=sum(row.status == "UNKNOWN" for row in assessment_map.values()),
                 possible_assessments=sum(
-                    row.status == "POSSIBLY_SAME_EVENT"
-                    for row in assessment_map.values()
+                    row.status == "POSSIBLY_SAME_EVENT" for row in assessment_map.values()
                 ),
                 duplicate_groups=len(duplicate_map),
                 elapsed_ms=(time.perf_counter() - started) * 1000,

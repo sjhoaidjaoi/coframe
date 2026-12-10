@@ -394,6 +394,37 @@ class MediaToolRunner:
             output_limit_bytes=self.settings.media_max_tool_output_bytes,
         )
 
+    def quality_diagnostic(
+        self,
+        path: Path,
+        media_filter: str,
+        *,
+        audio: bool = False,
+    ) -> ToolExecution:
+        """Run a fixed engineering diagnostic filter against one local output."""
+
+        return _run_process(
+            "quality_diagnostic",
+            [
+                str(self.ffmpeg),
+                "-hide_banner",
+                "-nostdin",
+                "-v",
+                "info",
+                "-protocol_whitelist",
+                "file",
+                "-i",
+                str(path),
+                "-af" if audio else "-vf",
+                media_filter,
+                "-f",
+                "null",
+                "NUL",
+            ],
+            timeout_seconds=self.settings.media_decode_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )
+
     def encode_derivative(
         self, source: Path, output: Path, options: list[str], threads: int, limit: int
     ) -> ToolExecution:
@@ -508,6 +539,89 @@ class MediaToolRunner:
         )
         return _run_process(
             "render_edit",
+            command,
+            timeout_seconds=self.settings.media_render_timeout_seconds,
+            output_limit_bytes=self.settings.media_max_tool_output_bytes,
+        )
+
+    def render_story_edit(
+        self,
+        sources: list[Path],
+        looped_sources: set[int],
+        output: Path,
+        filter_complex: str,
+        *,
+        threads: int,
+        quality: int,
+        fps: str,
+        audio: bool,
+        limit: int,
+    ) -> ToolExecution:
+        """Render a validated StoryRenderPlan with bounded input protocols."""
+
+        command = [
+            str(self.ffmpeg),
+            "-hide_banner",
+            "-nostdin",
+            "-n",
+            "-v",
+            "error",
+            "-xerror",
+            "-protocol_whitelist",
+            "file",
+            "-filter_threads",
+            str(threads),
+            "-filter_complex_threads",
+            str(threads),
+        ]
+        for index, source in enumerate(sources):
+            if index in looped_sources:
+                command.extend(["-stream_loop", "-1"])
+            command.extend(["-threads", str(threads), "-i", str(source)])
+        command.extend(["-filter_complex", filter_complex, "-map", "[vout]"])
+        if audio:
+            command.extend(["-map", "[aout]"])
+        command.extend(
+            [
+                "-map_metadata",
+                "-1",
+                "-map_chapters",
+                "-1",
+                "-c:v",
+                "libx264",
+                "-preset",
+                "medium",
+                "-crf",
+                str(quality),
+                "-profile:v",
+                "high",
+                "-pix_fmt",
+                "yuv420p",
+                "-fps_mode",
+                "cfr",
+                "-r",
+                fps,
+            ]
+        )
+        if audio:
+            command.extend(["-c:a", "aac", "-ar", "48000", "-ac", "2"])
+        else:
+            command.append("-an")
+        command.extend(
+            [
+                "-movflags",
+                "+faststart",
+                "-f",
+                "mp4",
+                "-threads",
+                str(threads),
+                "-fs",
+                str(limit),
+                str(output),
+            ]
+        )
+        return _run_process(
+            "render_story_edit",
             command,
             timeout_seconds=self.settings.media_render_timeout_seconds,
             output_limit_bytes=self.settings.media_max_tool_output_bytes,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import stat
 from pathlib import Path
 from typing import cast
 from uuid import UUID
@@ -25,6 +26,8 @@ from coframe_backend.db.models import (
 from coframe_backend.db.session import create_session_factory
 from coframe_backend.media.control import operation
 from coframe_backend.media.errors import MediaError
+from coframe_backend.media.runner import MediaToolRunner
+from coframe_backend.media.storage import sha256_file
 from coframe_backend.media.task_queue import Lease
 from coframe_backend.storyopt.service import STORYOPT_SCHEMA, StoryOptService
 from coframe_contracts.storyopt import StoryOptTaskInput
@@ -35,6 +38,7 @@ from storyopt import (
     SourceSubtitle,
     StoryOptInput,
     build_clip_candidates,
+    build_story_render_plan,
     enrich_subtitles,
     event_planning_records,
     optimize_story,
@@ -64,6 +68,14 @@ class StoryOptPipeline:
             control.checkpoint()
             control.set_stage(TaskStage.STORY_OPT)
             scope_id = self.service._scope_id(session)
+            session.rollback()
+            music = self._music(
+                session,
+                scope_id,
+                input_value.requested_music_ids,
+                lock=False,
+                probe_files=True,
+            )
             graph_run, graph = self.service._graph(
                 session,
                 input_value.graph_run_id,
@@ -92,18 +104,16 @@ class StoryOptPipeline:
                 graph_run,
             )
             clip_candidates = enrich_subtitles(clip_candidates, subtitles)
-            music = self._music(input_value.requested_music_ids)
             story_input = StoryOptInput(
                 graph_run_id=graph_run.id,
                 graph_token=graph.graph_token,
                 graph_schema_version=graph.schema_version,
+                media_scope=self.settings.resolved_media_scope_code,
                 intent=intent,
                 events=event_planning_records(graph.events),
                 candidates=clip_candidates,
                 music_assets=music,
-                authorization_snapshot=tuple(
-                    self._authorization_refs(graph_run)
-                ),
+                authorization_snapshot=tuple(self._authorization_refs(graph_run)),
                 config=self.service.config,
                 budget_ms=self.service.config.max_runtime_ms,
             )
@@ -114,12 +124,40 @@ class StoryOptPipeline:
                     "graph_digest": graph_digest.hex(),
                     "prompt": input_value.prompt,
                     "requested_music_ids": input_value.requested_music_ids,
+                    "music_identity": [
+                        {
+                            "music_id": row.music_id,
+                            "asset_id": str(row.asset_id),
+                            "file_sha256": row.file_sha256,
+                            "authorization_ref": row.authorization_ref,
+                            "authorization_version": row.authorization_version,
+                        }
+                        for row in music
+                    ],
+                    "subtitle_identity": {
+                        str(asset_id): [row.model_dump(mode="json") for row in rows]
+                        for asset_id, rows in subtitles.items()
+                    },
                     "config": self.service.config.sha256,
                     "algorithm": graph.algorithm_version,
                 }
             )
             session.rollback()
             result = optimize_story(story_input)
+            with self.sessions() as music_check:
+                current_music = self._music(
+                    music_check,
+                    scope_id,
+                    input_value.requested_music_ids,
+                    lock=False,
+                    probe_files=True,
+                )
+            if current_music != music:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_CHANGED_DURING_COMPUTE",
+                    message="StoryOpt music authorization changed before publication",
+                    status_code=409,
+                )
             control.set_stage(TaskStage.STORY_OPT_PUBLICATION)
             control.fence(session, publishing=True)
 
@@ -148,7 +186,16 @@ class StoryOptPipeline:
                 locked_graph_run,
                 subtitles,
             )
-            if self._music(input_value.requested_music_ids) != music:
+            if (
+                self._music(
+                    session,
+                    scope_id,
+                    input_value.requested_music_ids,
+                    lock=True,
+                    probe_files=False,
+                )
+                != music
+            ):
                 raise MediaError(
                     code="STORYOPT_MUSIC_CHANGED_DURING_COMPUTE",
                     message="StoryOpt music authorization changed before publication",
@@ -168,6 +215,7 @@ class StoryOptPipeline:
                 scope_id,
                 graph_run,
                 result,
+                story_input,
                 input_digest,
             )
             control.complete(session, run_id)
@@ -207,9 +255,7 @@ class StoryOptPipeline:
         metadata = {
             row.asset_id: row
             for row in session.scalars(
-                select(MediaMetadata).where(
-                    MediaMetadata.asset_id.in_(asset_ids)
-                )
+                select(MediaMetadata).where(MediaMetadata.asset_id.in_(asset_ids))
             )
         }
         if set(assets) != asset_ids:
@@ -233,13 +279,21 @@ class StoryOptPipeline:
                         metadata.get(row.asset_id) is not None
                         and metadata[row.asset_id].audio_stream_count > 0
                     ),
-                    "audio_stream_index": self._audio_stream_index(
-                        metadata.get(row.asset_id)
+                    "source_video_stream_index": (
+                        self._selected_video_stream_index(metadata[row.asset_id])
+                        if metadata.get(row.asset_id) is not None
+                        else row.source_video_stream_index
                     ),
+                    "audio_stream_index": self._audio_stream_index(metadata.get(row.asset_id)),
                 }
             )
             for row in candidates
         )
+
+    @staticmethod
+    def _selected_video_stream_index(metadata: MediaMetadata) -> int:
+        value = metadata.metadata_json.get("selected_video_stream_index", 0)
+        return int(value) if isinstance(value, (int, str)) else 0
 
     @staticmethod
     def _audio_stream_index(metadata: MediaMetadata | None) -> int | None:
@@ -264,9 +318,7 @@ class StoryOptPipeline:
         assert isinstance(session, Session)
         repository = AnalysisRepository(session, scope_id, self.access)
         raw_identity = graph_run.result_json.get("dependency_identity", {})
-        dependency_identity = (
-            raw_identity if isinstance(raw_identity, dict) else {}
-        )
+        dependency_identity = raw_identity if isinstance(raw_identity, dict) else {}
         raw_bundles = dependency_identity.get("feature_bundles", [])
         if not isinstance(raw_bundles, list):
             return {}
@@ -280,8 +332,7 @@ class StoryOptPipeline:
                 (
                     module
                     for module in bundle.module_identities
-                    if module.module == "COSENSE_ASR"
-                    and module.publication_state == "PUBLISHED"
+                    if module.module == "COSENSE_ASR" and module.publication_state == "PUBLISHED"
                 ),
                 None,
             )
@@ -289,8 +340,7 @@ class StoryOptPipeline:
                 continue
             authorization_ref = next(
                 (
-                    f"{grant.get('grant_id')}:{grant.get('purpose')}:"
-                    f"{grant.get('version')}"
+                    f"{grant.get('grant_id')}:{grant.get('purpose')}:{grant.get('version')}"
                     for grant in asr.authorization_snapshot
                     if grant.get("grant_id")
                 ),
@@ -326,20 +376,38 @@ class StoryOptPipeline:
 
     def _music(
         self,
+        session: object,
+        scope_id: UUID,
         requested_ids: list[str],
+        *,
+        lock: bool,
+        probe_files: bool,
     ) -> tuple[MusicAsset, ...]:
+        from sqlalchemy.orm import Session
+
+        assert isinstance(session, Session)
         path = self.settings.storyopt_music_manifest
         if path is None or not requested_ids:
             return ()
+        manifest_path = Path(path).resolve(strict=True)
+        if (
+            not manifest_path.is_file()
+            or manifest_path.stat().st_size > self.settings.media_max_plan_bytes
+        ):
+            raise MediaError(
+                code="STORYOPT_MUSIC_MANIFEST_INVALID",
+                message="StoryOpt music manifest is not a bounded local file",
+                status_code=409,
+            )
         try:
-            document = json.loads(Path(path).read_text(encoding="utf-8"))
+            document = json.loads(manifest_path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError) as exc:
             raise MediaError(
                 code="STORYOPT_MUSIC_MANIFEST_INVALID",
                 message="StoryOpt music manifest is unavailable or malformed",
                 status_code=409,
             ) from exc
-        if document.get("schema_version") != "coframe.storyopt-music-manifest/v1":
+        if document.get("schema_version") != "coframe.storyopt-music-manifest/v2":
             raise MediaError(
                 code="STORYOPT_MUSIC_MANIFEST_INVALID",
                 message="StoryOpt music manifest schema is unsupported",
@@ -351,23 +419,177 @@ class StoryOptPipeline:
                 message="StoryOpt music assets must be a list",
             )
         requested = set(requested_ids)
-        try:
-            return tuple(
-                sorted(
-                    (
-                        MusicAsset.model_validate(row)
-                        for row in rows
-                        if isinstance(row, dict)
-                        and str(row.get("music_id")) in requested
-                    ),
-                    key=lambda row: row.music_id,
-                )
-            )
-        except ValueError as exc:
+        requested_rows = [
+            row for row in rows if isinstance(row, dict) and str(row.get("music_id")) in requested
+        ]
+        if {str(row.get("music_id")) for row in requested_rows} != requested:
             raise MediaError(
-                code="STORYOPT_MUSIC_MANIFEST_INVALID",
-                message="StoryOpt music authorization fields are invalid",
-            ) from exc
+                code="STORYOPT_MUSIC_NOT_AUTHORIZED",
+                message="A requested music asset is not present in the current manifest",
+                status_code=403,
+            )
+        runner = MediaToolRunner(self.settings)
+        verified: list[MusicAsset] = []
+        for row in requested_rows:
+            try:
+                relative = Path(str(row["file_path"]))
+            except KeyError as exc:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_MANIFEST_INVALID",
+                    message="StoryOpt music asset has no local file reference",
+                ) from exc
+            if relative.is_absolute() or ".." in relative.parts:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_PATH_UNSAFE",
+                    message="StoryOpt music path is outside the controlled library",
+                    status_code=403,
+                )
+            music_path = (manifest_path.parent / relative).resolve(strict=True)
+            if not music_path.is_relative_to(manifest_path.parent):
+                raise MediaError(
+                    code="STORYOPT_MUSIC_PATH_UNSAFE",
+                    message="StoryOpt music path escaped the controlled library",
+                    status_code=403,
+                )
+            for component in (music_path, *music_path.parents):
+                if component == manifest_path.parent:
+                    break
+                if component.exists() or component.is_symlink():
+                    attributes = getattr(component.lstat(), "st_file_attributes", 0)
+                    if component.is_symlink() or attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+                        raise MediaError(
+                            code="STORYOPT_MUSIC_PATH_UNSAFE",
+                            message="StoryOpt music path contains a link or reparse point",
+                            status_code=403,
+                        )
+            if (
+                not music_path.is_file()
+                or music_path.stat().st_size <= 0
+                or music_path.stat().st_size > self.settings.media_max_file_bytes
+            ):
+                raise MediaError(
+                    code="STORYOPT_MUSIC_INTEGRITY_FAILED",
+                    message="StoryOpt music file is unavailable or exceeds limits",
+                )
+            if probe_files:
+                digest = sha256_file(music_path)
+                execution = runner.probe_metadata(music_path)
+                if (
+                    execution.exit_code != 0
+                    or execution.timed_out
+                    or execution.stdout_truncated
+                ):
+                    raise MediaError(
+                        code="STORYOPT_MUSIC_PROBE_FAILED",
+                        message="StoryOpt music file could not be probed",
+                    )
+                try:
+                    probe = json.loads(execution.stdout)
+                    streams = probe["streams"]
+                    format_info = probe["format"]
+                except (KeyError, TypeError, json.JSONDecodeError) as exc:
+                    raise MediaError(
+                        code="STORYOPT_MUSIC_PROBE_FAILED",
+                        message="StoryOpt music probe output is malformed",
+                    ) from exc
+                audio_streams = [
+                    stream
+                    for stream in streams
+                    if isinstance(stream, dict)
+                    and stream.get("codec_type") == "audio"
+                ]
+                if not audio_streams:
+                    raise MediaError(
+                        code="STORYOPT_MUSIC_HAS_NO_AUDIO",
+                        message="StoryOpt music file has no audio stream",
+                    )
+                try:
+                    duration_us = round(float(format_info["duration"]) * 1_000_000)
+                    audio_index = int(audio_streams[0]["index"])
+                except (KeyError, TypeError, ValueError, OverflowError) as exc:
+                    raise MediaError(
+                        code="STORYOPT_MUSIC_PROBE_FAILED",
+                        message="StoryOpt music duration or stream identity is invalid",
+                    ) from exc
+                candidate_row = {
+                    **row,
+                    "duration_us": duration_us,
+                    "audio_stream_index": audio_index,
+                }
+            else:
+                digest = str(row.get("file_sha256"))
+                candidate_row = dict(row)
+            candidate_row.pop("file_path", None)
+            candidate_row["asset_id"] = UUID(str(candidate_row["asset_id"]))
+            candidate_row["mood"] = tuple(candidate_row.get("mood", ()))
+            candidate_row["beat_positions_us"] = tuple(
+                candidate_row.get("beat_positions_us", ())
+            )
+            if candidate_row.get("media_scope") != self.settings.resolved_media_scope_code:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_SCOPE_MISMATCH",
+                    message="StoryOpt music asset belongs to another media scope",
+                    status_code=403,
+                )
+            try:
+                asset = MusicAsset.model_validate(candidate_row)
+            except ValueError as exc:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_MANIFEST_INVALID",
+                    message="StoryOpt music authorization fields are invalid",
+                ) from exc
+            if asset.file_sha256 != digest:
+                raise MediaError(
+                    code="STORYOPT_MUSIC_INTEGRITY_FAILED",
+                    message="StoryOpt music digest does not match the manifest",
+                    status_code=409,
+                )
+            if (
+                not asset.internal_use_authorized
+                or not asset.derivative_authorized
+                or not asset.export_authorized
+                or asset.withdrawn
+            ):
+                raise MediaError(
+                    code="STORYOPT_MUSIC_NOT_AUTHORIZED",
+                    message="StoryOpt music does not authorize derivative use and export",
+                    status_code=403,
+                )
+            if not self._music_asset_exists(
+                session,
+                scope_id,
+                asset.asset_id,
+                asset.file_sha256,
+                lock=lock,
+            ):
+                raise MediaError(
+                    code="STORYOPT_MUSIC_MEDIA_ASSET_MISSING",
+                    message="StoryOpt music media asset is missing or differs",
+                    status_code=403,
+                )
+            verified.append(asset)
+        return tuple(sorted(verified, key=lambda row: row.music_id))
+
+    @staticmethod
+    def _music_asset_exists(
+        session: object,
+        scope_id: UUID,
+        asset_id: UUID,
+        sha256: str,
+        *,
+        lock: bool,
+    ) -> bool:
+        from sqlalchemy.orm import Session
+
+        assert isinstance(session, Session)
+        asset = session.get(MediaAsset, asset_id, with_for_update=lock)
+        return bool(
+            asset is not None
+            and asset.scope_id == scope_id
+            and asset.status == "READY"
+            and asset.validation_status == "FULLY_VALIDATED"
+            and asset.sha256.hex() == sha256
+        )
 
     def _publish(
         self,
@@ -376,6 +598,7 @@ class StoryOptPipeline:
         scope_id: UUID,
         graph_run: EventGraphRun,
         result: object,
+        story_input: StoryOptInput,
         input_digest: bytes,
     ) -> UUID:
         from sqlalchemy.orm import Session
@@ -387,6 +610,19 @@ class StoryOptPipeline:
         run_id = uuid7()
         now = utc_now_naive()
         payload = result.model_dump(mode="json")
+        if result.timeline is not None:
+            try:
+                render_plan = build_story_render_plan(
+                    result.timeline,
+                    story_input,
+                    media_scope=self.settings.resolved_media_scope_code,
+                )
+                payload["render_plan"] = render_plan.model_dump(mode="json")
+                payload["render_plan_capability"] = "SUPPORTED"
+            except ValueError as exc:
+                payload["render_plan"] = None
+                payload["render_plan_capability"] = "UNSUPPORTED"
+                payload["render_plan_error"] = str(exc)
         payload["dependency_identity"] = {
             "graph_run_id": str(graph_run.id),
             "graph_input_digest": graph_run.input_digest.hex(),
@@ -436,9 +672,7 @@ class StoryOptPipeline:
                 },
             )
         )
-        dependency_identity = graph_run.result_json.get(
-            "dependency_identity", {}
-        )
+        dependency_identity = graph_run.result_json.get("dependency_identity", {})
         if isinstance(dependency_identity, dict):
             bundles = dependency_identity.get("feature_bundles", [])
             if isinstance(bundles, list):
@@ -464,28 +698,33 @@ class StoryOptPipeline:
                     run_id=run_id,
                     dependency_type="INTENT",
                     dependency_id="creation-intent",
-                    dependency_digest=bytes.fromhex(
-                        result.timeline.intent_digest
-                    ),
+                    dependency_digest=bytes.fromhex(result.timeline.intent_digest),
                     payload_json={
                         "intent_digest": result.timeline.intent_digest,
                     },
                 )
             )
+            music_by_asset = {str(row.asset_id): row for row in story_input.music_assets}
             for music_asset_id in {
                 str(row.asset_id)
                 for row in result.timeline.audio_tracks
                 if row.kind == "MUSIC" and row.asset_id is not None
             }:
+                music = music_by_asset[music_asset_id]
                 session.add(
                     StoryOptDependency(
                         run_id=run_id,
                         dependency_type="MUSIC",
                         dependency_id=music_asset_id,
-                        dependency_digest=self.service.digest(
-                            {"asset_id": music_asset_id}
-                        ),
-                        payload_json={"asset_id": music_asset_id},
+                        dependency_digest=bytes.fromhex(music.file_sha256),
+                        payload_json={
+                            "asset_id": music_asset_id,
+                            "music_id": music.music_id,
+                            "file_sha256": music.file_sha256,
+                            "authorization_ref": music.authorization_ref,
+                            "authorization_version": music.authorization_version,
+                            "license_id": music.license_id,
+                        },
                     )
                 )
             for clip in result.timeline.clips:

@@ -1,0 +1,37 @@
+{
+  "schema_version": "coframe.r001-r1-lint-audit/v1",
+  "generated_at_utc": "2026-12-09T12:31:00Z",
+  "command": "npm run lint",
+  "exit_code": 0,
+  "errors": 0,
+  "warnings": 443,
+  "baseline": {
+    "path": ".tools/r00.1-r1/logs/freecut-lint-r2.log",
+    "warnings": 443
+  },
+  "comparison": {
+    "added_warning_keys": [],
+    "removed_warning_keys": [],
+    "added_count": 0,
+    "removed_count": 0
+  },
+  "rule_counts": {
+    "react(refs)": 269,
+    "react(set-state-in-effect)": 121,
+    "react(immutability)": 25,
+    "react(preserve-manual-memoization)": 14,
+    "react(purity)": 6,
+    "react(globals)": 5,
+    "react(incompatible-library)": 2,
+    "eslint(no-unused-vars)": 1
+  },
+  "classification": {
+    "upstream_existing": 443,
+    "coframe_new": 0,
+    "runtime_or_render_stability": 426,
+    "type_safety_or_maintenance": 17,
+    "pure_format_or_low_risk": 0
+  },
+  "disposition": "No bulk upstream refactor. All 443 are upstream-existing and non-blocking for R00.1-R1; runtime-sensitive rules remain recorded for module-specific regression.",
+  "log_path": ".tools/r00.1-r1/logs/final-freecut-lint-final.log"
+}

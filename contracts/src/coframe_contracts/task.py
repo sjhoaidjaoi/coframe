@@ -8,10 +8,12 @@ from uuid import UUID
 from pydantic import Field, field_validator, model_validator
 
 from coframe_contracts.alignment import AlignmentInput
+from coframe_contracts.auto_edit import AutoEditTaskInput
 from coframe_contracts.derivative import DerivativeProfile
 from coframe_contracts.edit import EditPlan
 from coframe_contracts.eventgraph import EventGraphInput
 from coframe_contracts.media import ContractModel
+from coframe_contracts.story_render import StoryRenderTaskInput
 from coframe_contracts.storyopt import StoryOptTaskInput
 
 TASK_SCHEMA: Literal["coframe.media-task/v1"] = "coframe.media-task/v1"
@@ -43,6 +45,8 @@ class TaskStage(StrEnum):
     EVENT_GRAPH_PUBLICATION = "EVENT_GRAPH_PUBLICATION"
     STORY_OPT = "STORY_OPT"
     STORY_OPT_PUBLICATION = "STORY_OPT_PUBLICATION"
+    STORY_RENDER = "STORY_RENDER"
+    AUTO_EDIT = "AUTO_EDIT"
     FEATURE_VALIDATION = "FEATURE_VALIDATION"
     ANALYSIS_PUBLICATION = "ANALYSIS_PUBLICATION"
     OUTPUT_VALIDATION = "OUTPUT_VALIDATION"
@@ -156,7 +160,9 @@ TaskInput = Annotated[
     | AnalysisInput
     | AlignmentInput
     | EventGraphInput
-    | StoryOptTaskInput,
+    | StoryOptTaskInput
+    | StoryRenderTaskInput
+    | AutoEditTaskInput,
     Field(discriminator="task_type"),
 ]
 

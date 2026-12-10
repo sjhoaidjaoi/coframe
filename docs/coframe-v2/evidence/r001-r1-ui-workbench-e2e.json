@@ -1,0 +1,677 @@
+{
+  "schema_version": "coframe.r001-r1-ui-e2e/v1",
+  "url": "http://127.0.0.1:5173/",
+  "startedAt": "2026-12-09T12:28:20.026Z",
+  "stages": [
+    {
+      "name": "01-landing",
+      "url": "http://127.0.0.1:5173/",
+      "title": "FreeCut",
+      "text": "FreeCut\n测试版\n编辑视频。在你的浏览器中。\n\n专业视频编辑，零安装。在你的浏览器中创作精彩内容。\n\n⚠️ 免责声明：这非常处于测试阶段，可能存在问题。希望你仍能享受这段体验。\n\n开始使用\n最新变化\nDocs\nJoin Discord\n在 GitHub 上点星\n2,399\n功能丰富的编辑能力\n\n完整的视频编辑套件，就在你的浏览器中。\n\n时间线编辑\n\n支持视频、音频、文本和形状的多轨编辑\n\n关键帧编辑器\n\n在曲线或摄影表视图中精确调整运动\n\n语义场景搜索\n\n根据画面内容搜索并找到合适的时刻\n\n在网页上导出\n\n用你的浏览器在本地渲染你的视频。\n\n音频均衡与混音\n\n使用可视化均衡器调整片段和轨道音频\n\n自定义键盘快捷键\n\n查看、重设、导入和导出编辑快捷键\n\n动效工作区\n\n使用精确时间控制和可复用缓动创建分层动画\n\n色彩分级\n\n使用色轮、曲线、示波器和调整图层进行调色\n\n查看实际效果\n\n观看 FreeCut 编辑功能的快速演示。\n\n在 YouTube 上观看演示\n常见问题\n\n关于 FreeCut 你需要知道的一切。\n\nFreeCut 真的免费吗？\n我需要安装什么吗？\n我的视频存储在哪里？\n支持哪些浏览器？\n支持哪些导出格式？\n未来改进\n特别鸣谢\n准备好开始编辑了吗？\n\n立即开始，几秒钟内创建你的第一个项目。\n\n开始编辑\nDocs\nJoin Discord\n在 GitHub 上点星\n2,399\nMIT 许可证 © 2026 FreeCut"
+    },
+    {
+      "name": "02-workspace-gate",
+      "url": "http://127.0.0.1:5173/projects",
+      "title": "FreeCut",
+      "text": "FreeCut\n选择你的工作区文件夹\n\nFreeCut 将你的所有项目、媒体和缓存作为普通文件存储在你控制的文件夹中。选择磁盘上的任意文件夹——你的项目将存放在那里。\n\n选择文件夹\n工作区指南\n\n提示：选择 Dropbox、iCloud 或 Google Drive 中的文件夹，可在多个设备间同步项目。你可以稍后移动它。"
+    },
+    {
+      "name": "03-projects",
+      "url": "http://127.0.0.1:5173/projects",
+      "title": "FreeCut",
+      "text": "FreeCut\nEN\nDocs\nDiscord\nGitHub\ncoframe-r001-r1-ui\n导入项目\n新建项目\n欢迎使用 FreeCut\n\n创建你的第一个视频项目开始吧。选择分辨率和帧率，然后开始编辑！\n\n创建第一个项目\n导入已有项目"
+    },
+    {
+      "name": "04-new-project",
+      "url": "http://127.0.0.1:5173/projects/new",
+      "title": "FreeCut",
+      "text": "FreeCut\nDiscord\n项目详情\n项目名称 *\n描述\n帧率\n30 fps (Standard)\n24 fps (Film)\n25 fps (PAL)\n30 fps (Standard)\n50 fps (PAL High)\n60 fps (Smooth)\n分辨率\n\nYOUTUBE\n\nYouTube 1080p\n\n1920×1080•16:9\n\nVERTICAL\n\nShorts / TikTok / Reels\n\n1080×1920•9:16\n\nINSTAGRAM\n\nInstagram Square\n\n1080×1080•1:1\n\nINSTAGRAM\n\nInstagram Portrait\n\n1080×1350•4:5\n\nTWITTER/X\n\nTwitter/X\n\n1200×675•16:9\n\nLINKEDIN\n\nLinkedIn\n\n1200×627•400:209\n\n自定义\n\n自定义尺寸\n\n输入尺寸\n\n取消\n创建项目"
+    },
+    {
+      "name": "05-editor",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 0s | 0 个片段 | 0 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n\n暂无媒体\n\n将文件拖到此处，或点击导入添加媒体。\n\n导入媒体\nMP4\nWebM\nMOV\nAVI\nMKV\nMP3\nWAV\nOGG\nM4A\nAAC\nJPG\nJPEG\nPNG\nGIF\nWebP\nSVG\nJSON\nLOTTIE\n\n时间线上还没有内容\n\n导入媒体，将片段拖到时间线，然后按空格键预览。\n\n00:00:00\n/\n00:09:29\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:00.00\n帧率\n30 fps\n总帧数\n0 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n0 个剪辑\nA1\n0 个剪辑\n\n将媒体拖到这里开始编辑\n\n把片段拖到轨道上，然后按空格键预览。\n\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "06-media-imported",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 0s | 0 个片段 | 0 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n\n时间线上还没有内容\n\n导入媒体，将片段拖到时间线，然后按空格键预览。\n\n00:00:00\n/\n00:09:29\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:00.00\n帧率\n30 fps\n总帧数\n0 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n0 个剪辑\nA1\n0 个剪辑\n\n将媒体拖到这里开始编辑\n\n把片段拖到轨道上，然后按空格键预览。\n\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "07-timeline-drop",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 2 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:02:06\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n1 个剪辑\nA1\n1 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n00:00:02:06\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "08-playback-paused",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 2 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:01:15\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n1 个剪辑\nA1\n1 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "09-scrubbed",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 2 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:19\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n1 个剪辑\nA1\n1 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "10-split",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:19\n/\n00:10:05\n自动\n属性\n-\nlegacy-travel-b.mp4\n视频\n音频\n效果\n动画\n变换\n位置\nX\npx\nY\npx\n尺寸\nW\npx\nH\npx\n旋转\n0°\n锚点\nX\npx\nY\npx\n翻转\n水平\n垂直\n播放\n速度\n1.00x\n淡入\n0.0s\n淡出\n0.0s\n裁剪\n裁剪左侧\n0\n裁剪右侧\n0\n裁剪顶部\n0\n裁剪底部\n0\n柔和度\n0\n合成\n不透明度\n100%\n混合\nNormal\n圆角\npx\n边角定位\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "11-trimmed",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n-\nlegacy-travel-b.mp4\n视频\n音频\n效果\n动画\n变换\n位置\nX\npx\nY\npx\n尺寸\nW\npx\nH\npx\n旋转\n0°\n锚点\nX\npx\nY\npx\n翻转\n水平\n垂直\n播放\n速度\n1.00x\n淡入\n0.0s\n淡出\n0.0s\n裁剪\n裁剪左侧\n0\n裁剪右侧\n0\n裁剪顶部\n0\n裁剪底部\n0\n柔和度\n0\n合成\n不透明度\n100%\n混合\nNormal\n圆角\npx\n边角定位\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "12-undo-redo",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n-\nlegacy-travel-b.mp4\n视频\n音频\n效果\n动画\n变换\n位置\nX\npx\nY\npx\n尺寸\nW\npx\nH\npx\n旋转\n0°\n锚点\nX\npx\nY\npx\n翻转\n水平\n垂直\n播放\n速度\n1.00x\n淡入\n0.0s\n淡出\n0.0s\n裁剪\n裁剪左侧\n0\n裁剪右侧\n0\n裁剪顶部\n0\n裁剪底部\n0\n柔和度\n0\n合成\n不透明度\n100%\n混合\nNormal\n圆角\npx\n边角定位\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "13-volume-adjusted",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:04:27\n/\n00:10:05\n自动\n属性\n-\nlegacy-travel-b.mp4\n视频\n音频\n效果\n动画\n变换\n位置\nX\npx\nY\npx\n尺寸\nW\npx\nH\npx\n旋转\n0°\n锚点\nX\npx\nY\npx\n翻转\n水平\n垂直\n播放\n速度\n1.00x\n淡入\n0.0s\n淡出\n0.0s\n裁剪\n裁剪左侧\n0\n裁剪右侧\n0\n裁剪顶部\n0\n裁剪底部\n0\n柔和度\n0\n合成\n不透明度\n100%\n混合\nNormal\n圆角\npx\n边角定位\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n00:00:04:27\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "14-saved",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n-\nlegacy-travel-b.mp4\n视频\n音频\n效果\n动画\n变换\n位置\nX\npx\nY\npx\n尺寸\nW\npx\nH\npx\n旋转\n0°\n锚点\nX\npx\nY\npx\n翻转\n水平\n垂直\n播放\n速度\n1.00x\n淡入\n0.0s\n淡出\n0.0s\n裁剪\n裁剪左侧\n0\n裁剪右侧\n0\n裁剪顶部\n0\n裁剪底部\n0\n柔和度\n0\n合成\n不透明度\n100%\n混合\nNormal\n圆角\npx\n边角定位\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle\n项目已保存"
+    },
+    {
+      "name": "15-reloaded",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle"
+    },
+    {
+      "name": "16-export-settings",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle\n导出\n\n配置导出选项。\n\n导出类型\n视频\n音频\n导出范围\n入点\n00:00:00:00\n出点\n00:00:10:06\n时长\n10s\n导出预检\nWorker 路径\n导出范围已就绪 — 将导出 306 帧（10.2 秒）。\n支持视频编解码器 — H.264 可在此浏览器中编码为 MP4。\n预设\n最高质量\n推荐\n平衡\n小文件\n格式\nMP4\n编解码器\nH.264\n画质\n中\n分辨率\n与项目相同 (1920×1080)\nRate control\nAuto (source-aware)\nTarget bitrate\nMbps\nSmart copy when possible\n\nRequires one full source clip with no additional layers.\n\n3.00 Mbps VBR\nEstimated 4.27 MB\n字幕\n烧录\n\n没有可嵌入的转录字幕。\n\n取消\n添加到队列\n导出视频\n关闭"
+    },
+    {
+      "name": "17-export-complete",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "title": "FreeCut",
+      "text": "R00.1-R1 UI E2E\n1920x1080 | 30 fps | 10s | 4 个片段 | 1 个媒体 | 缺失 0 个\n剪辑\n调色\nMotion\nEN\n保存\n导出\n媒体\n导入\n媒体\n场景\n全部\n日期\n视频\n1\n0:08\nlegacy-travel-b.mp4\n00:07:18\n/\n00:10:05\n自动\n属性\n画布\nW\npx\nH\npx\n交换\n重置\n背景\n#000000\n时长\n时长\n00:10.06\n帧率\n30 fps\n总帧数\n306 fr\n标记\n\n暂无标记\n\n按 M 在播放头处添加标记\n\n时间轴\n[\n]\nMain\nV1\n2 个剪辑\nA1\n2 个剪辑\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\nlegacy-travel-b.mp4\n1.00x\n电平表\nMASTER\n-50\n-40\n-30\n-20\n-15\n-10\n-5\n0\nL\nR\nIdle\n导出完成\n\n您的文件已就绪。\n\n0:00\n/\n0:10\n视频已准备好下载。\n大小\n2.39 MB\n用时\n1s\n关闭\n下载"
+    }
+  ],
+  "states": [
+    {
+      "name": "timeline-dropped",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 652,
+      "times": [
+        "00:02:06",
+        "00:10:05",
+        "00:00:02:06"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "playback-before",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 652,
+      "times": [
+        "00:02:06",
+        "00:10:05",
+        "00:00:02:06"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "playback-running",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 802,
+      "times": [
+        "00:01:15",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "playback-paused",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 802,
+      "times": [
+        "00:01:15",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "scrubbed",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1415,
+      "times": [
+        "00:07:19",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1415,
+      "times": [
+        "00:07:19",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 810.71875,
+          "width": 256.65625,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 913.359375,
+          "width": 256.65625,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "trimmed",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1412,
+      "times": [
+        "00:07:18",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "147",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 490,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "213",
+          "durationFrames": "93",
+          "selected": false,
+          "x": 1362,
+          "y": 810.71875,
+          "width": 310,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "147",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 490,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "213",
+          "durationFrames": "93",
+          "selected": false,
+          "x": 1362,
+          "y": 913.359375,
+          "width": 310,
+          "height": 98
+        }
+      ],
+      "trimBeforeWidth": 543.328125,
+      "trimAfterWidth": 490
+    },
+    {
+      "name": "undo-trim",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1412,
+      "times": [
+        "00:07:18",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 810.71875,
+          "width": 256.65625,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 913.359375,
+          "width": 256.65625,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "undo-split",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1415,
+      "times": [
+        "00:07:18",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 800,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "240",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 800,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "redo-split",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1412,
+      "times": [
+        "00:07:18",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 810.71875,
+          "width": 256.65625,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 913.359375,
+          "width": 256.65625,
+          "height": 98
+        }
+      ]
+    },
+    {
+      "name": "volume-adjusted",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1412,
+      "times": [
+        "00:04:27",
+        "00:10:05",
+        "00:00:04:27"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 810.71875,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 810.71875,
+          "width": 256.65625,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": true,
+          "x": 872,
+          "y": 913.359375,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 913.359375,
+          "width": 256.65625,
+          "height": 98
+        }
+      ],
+      "volumeLineYBefore": 50,
+      "volumeLineYAfter": 31
+    },
+    {
+      "name": "reloaded-and-restored",
+      "url": "http://127.0.0.1:5173/editor/JTO7b2Q1",
+      "playheadX": 1412,
+      "times": [
+        "00:07:18",
+        "00:10:05"
+      ],
+      "items": [
+        {
+          "id": "e413a432-10d8-4a17-af67-c69042c8468f",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": false,
+          "x": 872,
+          "y": 810.71875,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "f8cb526f-1142-4b07-b434-c5ce46d250f1",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 810.71875,
+          "width": 256.65625,
+          "height": 98
+        },
+        {
+          "id": "1b015eb4-bd4c-432b-841c-03775f48c4dd",
+          "startFrame": "66",
+          "durationFrames": "163",
+          "selected": false,
+          "x": 872,
+          "y": 913.359375,
+          "width": 543.328125,
+          "height": 98
+        },
+        {
+          "id": "a351cb5a-13d3-4a33-b555-2a670c99b938",
+          "startFrame": "229",
+          "durationFrames": "77",
+          "selected": false,
+          "x": 1415.328125,
+          "y": 913.359375,
+          "width": 256.65625,
+          "height": 98
+        }
+      ],
+      "editorUrl": "http://127.0.0.1:5173/editor/JTO7b2Q1"
+    }
+  ],
+  "consoleErrors": [
+    "A VideoSample was garbage collected without first being closed. For proper resource management, make sure to call close() on all your VideoSamples as soon as you're done using them.",
+    "[ExportRenderWorker] Export worker failed {requestId: export-1796819340439-q4ru36, error: WORKER_REQUIRES_MAIN_THREAD:audio-context, stack: Error: WORKER_REQUIRES_MAIN_THREAD:audio-context\n …t-render.worker.ts?worker_file&type=module:83:10)}"
+  ],
+  "pageErrors": [],
+  "modelRequests": [
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_an.onnx?import&url",
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_3d.onnx?import&url",
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_rl.onnx?import&url",
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_an.onnx?import&url",
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_3d.onnx?import&url",
+    "http://127.0.0.1:5173/src/infrastructure/upscale/models/anime4k_cnn_2x_m_rl.onnx?import&url"
+  ],
+  "screenshots": [
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\01-landing.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\02-workspace-gate.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\03-projects.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\04-new-project.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\05-editor.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\06-media-imported.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\07-timeline-drop.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\08-playback-paused.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\09-scrubbed.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\10-split.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\11-trimmed.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\12-undo-redo.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\13-volume-adjusted.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\14-saved.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\15-reloaded.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\16-export-settings.png",
+    "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\17-export-complete.png"
+  ],
+  "dragGeometry": {
+    "sourceBox": {
+      "x": 60,
+      "y": 247,
+      "width": 89.328125,
+      "height": 89.328125
+    },
+    "targetBox": {
+      "x": 652,
+      "y": 809.71875,
+      "width": 1000,
+      "height": 100
+    }
+  },
+  "uiExport": {
+    "text": "导出完成\n\n您的文件已就绪。\n\n0:00\n/\n0:10\n视频已准备好下载。\n大小\n2.39 MB\n用时\n1s\n关闭\n下载",
+    "download": {
+      "suggestedFilename": "export-1796819342156.mp4",
+      "path": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\ui-e2e\\ui-workbench-export.mp4",
+      "byteSize": 2510131
+    }
+  },
+  "diagnostics": {
+    "automationHarnessLimitedPageErrors": [],
+    "unexpectedPageErrors": [],
+    "knownRuntimeWarnings": [
+      "A VideoSample was garbage collected without first being closed. For proper resource management, make sure to call close() on all your VideoSamples as soon as you're done using them.",
+      "[ExportRenderWorker] Export worker failed {requestId: export-1796819340439-q4ru36, error: WORKER_REQUIRES_MAIN_THREAD:audio-context, stack: Error: WORKER_REQUIRES_MAIN_THREAD:audio-context\n …t-render.worker.ts?worker_file&type=module:83:10)}"
+    ],
+    "unexpectedConsoleErrors": []
+  },
+  "finishedAt": "2026-12-09T12:29:02.531Z",
+  "result": "PASS",
+  "failure": null
+}

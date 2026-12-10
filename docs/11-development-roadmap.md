@@ -1,5 +1,27 @@
 # Phase 00—14 研发路线 V1.1
 
+> **当前 Agent 状态入口：** [docs/agent/ROADMAP.md](agent/ROADMAP.md) 与
+> [CURRENT_STATE.md](agent/CURRENT_STATE.md)。本文件保留旧 Phase 00–14 的完整顺序和合同；
+> R00.1-R1 转型路线与旧 Phase 编号的正式映射尚未获得负责人确认。
+
+> **2026-12-08 Phase 07.1 状态覆盖。** 负责人实际观看 Phase 07 后认为成片仍
+> 像短片段拼贴，产品质量暂不通过。Phase 07.1 已完成 StoryOpt `v0.3.2`、
+> 故事节拍、价值/连续性/低价值惩罚、风格节奏、真实叠化、动态推拉、标题、
+> 项目自有音乐、统一响度和质量报告，并实际生成四部新版 MP4。当前为
+> `PHASE_07_1_STATUS=OWNER_REVIEW_REQUIRED`、
+> `PHASE_07_OWNER_VISUAL_ACCEPTANCE=PENDING_REVIEW`；Phase 08 未获授权。
+> 见 [Phase 07.1 报告](acceptance/phase-07-1-report.md)与
+> [状态](acceptance/phase-07-1-status.json)。
+
+> **2026-12-08 Phase 07 状态覆盖。** Phase 06 条件授权后的必要正确性、授权、
+> 时间线完整性和搜索状态修复已完成，StoryOpt 发布 `v0.2` 并更新为
+> `PASS_WITH_APPROVED_SCOPE`。Phase 07 已完成真实分析、对齐、事件图、
+> StoryOpt、MySQL/Worker、可执行 RenderPlan、基础转场/滤镜/音乐/字幕、
+> H.264/AAC MP4 与本机 API/UI 闭环，当前为 `OWNER_REVIEW_REQUIRED`；
+> Phase 08 未获授权。见 [Phase 07 报告](acceptance/phase-07-report.md)、
+> [状态](acceptance/phase-07-status.json)与
+> [Phase 08 门禁](acceptance/phase-08-next-stage-gate.md)。
+
 > **2026-12-07 Phase 03.6 进展。** Phase 03.5 已按负责人批准范围通过；CoSense 结构化 ASR、进程资源和授权入场修复完成。CoShot、CoQuality、CoKey、CoAudio、CoSense 已接入正式 Worker、MySQL 8.x、派生对象、缓存、API、原子发布和基础撤回。Phase 03.6 当前为 `OWNER_REVIEW_REQUIRED`，Phase 03.7 未获授权。 [阶段状态](acceptance/phase-03-6-status.json) · [工程报告](acceptance/phase-03-6-report.md) · [Phase 03.7 门禁](acceptance/phase-03-7-next-stage-gate.md)
 
 2026-12-03 Phase 02.4 与 Phase 02 整体正式通过，Phase 03.0 已由负责人正式验收。负责人随后仅授权 Phase 03.1.0 数据集与评测准备；当前状态为 `PARTIAL`，Phase 03.1.1 未启动。
@@ -169,21 +191,45 @@ Phase 03.0 的调研、总体设计、架构补充和限用途只读可行性已
 2026-12-07 执行状态：EventGraph v0.1.1 入场修复通过后，StoryOpt v0.1 已完成
 规则意图、候选 v2、事件覆盖/多视角/重复处理、结构化时间线、独立验证、
 TaskService/Worker、MySQL `0010_phase060`、API、15 个受控场景、基线与消融，
-以及真实三素材 720p 硬切源音频预览。当前为 `OWNER_REVIEW_REQUIRED`；
-用户研究、自然叙事质量、Android 产品页和正式效果渲染仍属后续阶段。
+以及真实三素材 720p 硬切源音频预览。负责人审查后，必要修复于 2026-12-08
+完成并发布 `coframe.storyopt/v0.2`；当前为 `PASS_WITH_APPROVED_SCOPE`。
+用户研究、自然叙事质量和 Android 产品页仍属后续阶段。
 
 ### Phase 07：核心产品闭环原型
 
 | 项 | 内容 |
 | --- | --- |
 | 目标 | 串联媒体→特征→对齐→事件→意图→叙事→MP4 |
-| 前置 | Phase 06 PASS |
-| 范围 | 命令行或最小 API 编排、任务监控、可复现实验脚手架、将可等价表达的时间线投影为 Phase 02 硬切计划并真实导出 |
+| 前置 | Phase 06 PASS_WITH_APPROVED_SCOPE |
+| 范围 | MySQL/Worker 自动编排、任务监控、可执行 RenderPlan、横竖 720p、基础转场/滤镜/音乐/字幕、真实 MP4 和最小本机 API/UI |
 | 禁止 | 完整用户/会员/社交；宣称竞赛产品完成 |
 | 交付 | 一条真实活动端到端脚本/最小服务、输入清单、输出 MP4、日志/指标 |
 | 自动化测试 | 集成测试、重跑复现、任务中断恢复、硬切等价性、无法执行的轨道/效果诊断、输出校验 |
 | 手动验收 | 使用真实多手机素材生成按意图变化的成片 |
 | 通过 | 全链路真实运行，不用预置结果；失败路径可诊断 |
+
+2026-12-08 执行状态：已完成公开工程衍生件的五组真实自动成片、同素材不同意图
+对比、真实叠化帧、竖屏字幕、音乐混音和四种色彩控制，真实 MySQL
+`0011_phase070`、Worker、API/UI、取消、服务实例重建、重复请求、授权撤回和
+完整 MP4 校验通过。当前为 `OWNER_REVIEW_REQUIRED`；自然独立多手机和人工
+质量验收仍未完成，Phase 08 未获授权。
+
+### Phase 07.1：高质量智能剪辑专项
+
+负责人真实观看后确认 Phase 07 工程质量未转化为可接受的观看质量。Phase 07.1
+在不重建 MySQL、TaskService、FeatureBundle、CoAlign 或 EventGraph 的前提下：
+
+- 将旧旅游 24 个短片段改为 10 个中位 3.2 秒片段；
+- 新增故事结构、内容价值、连续性、低价值和突兀切换评价；
+- 同素材 28 秒轻快/舒缓版本分别为 8 个硬切片段和 6 个长镜头/5 叠化；
+- 实际输出暖/冷调色、片头/章节/收尾、数字推拉和真实叠化；
+- 使用项目自有 117/72 BPM 音乐和轻量节拍分析；
+- 新增黑场、冻结、极短镜头、响度和输出完整性质量报告；
+- 修复音乐/算法/渲染身份复用、有效时长、mixed intent 和失败 Render 恢复；
+- 生成公开来源成片、同源音频控制、联系人页面和公共 ZIP。
+
+当前仍需负责人真实观看。自然同一活动多手机数据、人工参考成片和 ASR 人工校正
+尚未完成。
 
 ### Phase 08：用户与多人协同系统
 

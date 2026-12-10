@@ -19,9 +19,7 @@ class StoryOptTaskInput(ContractModel):
 
 
 class StoryOptRunStatus(ContractModel):
-    schema_version: Literal["coframe.storyopt-run-status/v1"] = (
-        "coframe.storyopt-run-status/v1"
-    )
+    schema_version: Literal["coframe.storyopt-run-status/v1"] = "coframe.storyopt-run-status/v1"
     run_id: UUID
     scope_id: UUID
     task_id: UUID | None
@@ -42,9 +40,7 @@ class StoryOptRunStatus(ContractModel):
 
 
 class StoryOptRunDetail(ContractModel):
-    schema_version: Literal["coframe.storyopt-run-detail/v1"] = (
-        "coframe.storyopt-run-detail/v1"
-    )
+    schema_version: Literal["coframe.storyopt-run-detail/v1"] = "coframe.storyopt-run-detail/v1"
     run: StoryOptRunStatus
     result: dict[str, object]
     authorization_snapshot: list[dict[str, object]]

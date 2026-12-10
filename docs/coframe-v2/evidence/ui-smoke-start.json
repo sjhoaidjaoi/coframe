@@ -1,0 +1,26 @@
+{
+  "schema_version": "coframe.r001-ui-smoke/v1",
+  "url": "http://127.0.0.1:4173/",
+  "action": "start",
+  "httpStatus": 200,
+  "wallTimeMs": 6435.96,
+  "navigation": {
+    "domContentLoadedMs": 626.7949999570847,
+    "loadMs": 655.2249999642372,
+    "transferSize": 879,
+    "decodedBodySize": 1408
+  },
+  "visible": {
+    "title": "FreeCut",
+    "headings": [
+      "选择你的工作区文件夹"
+    ],
+    "buttons": [
+      "选择文件夹"
+    ],
+    "bodyText": "FreeCut 选择你的工作区文件夹 FreeCut 将你的所有项目、媒体和缓存作为普通文件存储在你控制的文件夹中。选择磁盘上的任意文件夹——你的项目将存放在那里。 选择文件夹 工作区指南 提示：选择 Dropbox、iCloud 或 Google Drive 中的文件夹，可在多个设备间同步项目。你可以稍后移动它。"
+  },
+  "screenshot": "docs/coframe-v2/evidence/freecut-workspace-gate.png",
+  "consoleErrors": [],
+  "pageErrors": []
+}

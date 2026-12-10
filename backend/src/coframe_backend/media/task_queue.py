@@ -61,6 +61,15 @@ class Lease:
     source_identity: tuple[str, ...]
 
 
+class TaskDeferred(Exception):
+    """Release coordination task execution until submitted children finish."""
+
+    def __init__(self, stage: TaskStage, reason: str) -> None:
+        super().__init__(reason)
+        self.stage = stage
+        self.reason = reason
+
+
 def _now(session: Session) -> datetime:
     return cast(datetime, session.scalar(text("SELECT UTC_TIMESTAMP(6)")))
 
@@ -390,6 +399,51 @@ class TaskQueue:
                 row.cancel_requested = True
                 _record(session, row, now)
             return self._status(row)
+
+    def retry_failed(self, task_id: UUID) -> TaskStatus:
+        """Explicitly requeue a terminal failed task without changing its input."""
+
+        with self.sessions.begin() as session:
+            row = self._row(session, task_id, lock=True)
+            if row.state != TaskState.FAILED:
+                raise MediaError(
+                    code="TASK_RETRY_NOT_ALLOWED",
+                    message="Only failed tasks can be explicitly retried",
+                    status_code=409,
+                )
+            now = _now(session)
+            row.state = TaskState.QUEUED
+            row.stage = TaskStage.WAITING
+            row.progress = None
+            row.attempt = 0
+            row.max_retries = min(4, row.max_retries + 1)
+            row.worker_id = None
+            row.lease_expires_at = None
+            row.cancel_requested = False
+            row.result_id = None
+            row.error_code = None
+            row.error_message = None
+            row.available_at = now
+            row.completed_at = None
+            _record(session, row, now)
+            return self._status(row)
+
+    def defer(self, lease: Lease, stage: TaskStage, reason: str) -> None:
+        """Release a lease without consuming a retry or publishing a result."""
+
+        with self.sessions.begin() as session:
+            row, now = self.owned(session, lease)
+            _transition(row, TaskState.RETRY_WAIT)
+            # Coordination yields are not failed attempts. Reusing the attempt
+            # number keeps the retry budget reserved for actual operation errors.
+            row.attempt = max(0, row.attempt - 1)
+            row.worker_id = None
+            row.lease_expires_at = None
+            row.available_at = now + timedelta(seconds=min(2.0, self.settings.worker_poll_interval))
+            row.stage = stage
+            row.error_code = "AUTO_EDIT_WAITING"
+            row.error_message = reason[:160]
+            _record(session, row, now)
 
     def get(self, task_id: UUID) -> TaskStatus:
         with self.sessions() as session:

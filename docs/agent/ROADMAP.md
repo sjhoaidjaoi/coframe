@@ -1,0 +1,94 @@
+# CoFrame 研发路线与门禁
+
+更新日期：2026-12-09
+
+## 1. 路线来源
+
+- 旧产品路线：`docs/11-development-roadmap.md` 的 Phase 00–14。
+- 当前转型路线：`docs/coframe-v2/roadmap.md` 的 R00.1/R00.2/R01。
+
+两条路线均保留。当前没有负责人批准的正式映射，R00（已到 R00.2.4）是否替代、插入或前置旧 Phase 08 仍为 `UNVERIFIED`。Agent 不得自行合并阶段编号。
+
+## 2. 旧 Phase 00–14 顺序
+
+| 阶段 | 目标 | 当前状态/门禁 |
+| --- | --- | --- |
+| 00 | 需求冻结与工程设计 | 负责人正式 `PASS` |
+| 01 | 工程基础与 MySQL | 负责人正式 `PASS` |
+| 02 | 媒体基础处理引擎 | Phase 02 整体正式 `PASS` |
+| 03 | 素材特征分析 | 03.0 `PASS`；03.1–03.7 分组件有范围性结论；总体状态存在历史冲突，见下 |
+| 04 | CoAlign | 后续状态文件记录 `PASS_WITH_APPROVED_SCOPE` |
+| 05 | EventGraph | 后续状态文件记录 `PASS_WITH_APPROVED_SCOPE` |
+| 06 | StoryOpt | 后续状态文件记录 `PASS_WITH_APPROVED_SCOPE` |
+| 07 | 核心闭环原型 | `OWNER_REVIEW_REQUIRED`，视觉验收未通过 |
+| 07.1 | 高质量智能剪辑专项 | `OWNER_REVIEW_REQUIRED`，等待负责人新版观看 |
+| 08 | 用户与多人协同 | `PHASE_08_AUTHORIZATION=NOT_GRANTED` |
+| 09 | Android 产品化 | 未获授权 |
+| 10 | DeltaEdit | 未获授权 |
+| 11 | 成片渲染与分享 | 未获授权 |
+| 12 | 性能与可靠性 | 未获授权 |
+| 13 | 算法实验与用户验证 | 未获授权 |
+| 14 | 开源发布与竞赛打磨 | 未获授权 |
+
+## 3. Phase 03 状态冲突
+
+`docs/acceptance/phase-03-overall-status.json`（2026-12-07）记录：
+
+```text
+PHASE_03_STATUS=OWNER_REVIEW_REQUIRED
+PHASE_03_7_STATUS=OWNER_REVIEW_REQUIRED
+```
+
+后续 Phase 03.2–04 的日期状态文件又记录 Phase 03 或子阶段 `PASS_WITH_APPROVED_SCOPE`。在负责人未给出统一覆盖说明前：
+
+- 不得把 Phase 03 总体自行改成正式 PASS；
+- 必须按具体子阶段状态和遗留缺陷处理；
+- 冲突记录在 `CURRENT_STATE.md` 和 `VALIDATION.md`。
+
+## 4. 当前 R00 路线状态
+
+```text
+R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
+R00_1_OWNER_MANUAL_ACCEPTANCE=COMPLETED_BY_OWNER
+R00_2_AUTHORIZATION=APPROVED
+R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_1=DONE
+R00_2_2=DONE
+R00_2_3=DONE
+R00_2_4=DONE（工程范围，待人工验收）
+R00_2_5_AUTHORIZATION=NOT_GRANTED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+```
+
+R00.1（已收口）：
+
+- FreeCut 固定、部署、构建和真实导出；
+- 渲染 profile、locale、模型隔离和浏览器 loader 修复；
+- 完整 unit、Node、Chrome、lint、构建和边界检查；
+- 真实 Chrome 工作台自动化和四份 MP4 验证；
+- 负责人审核材料与 ZIP；
+- 负责人完成人工操作与成片观看，最终复核 11 项 0 阻断。
+- 7 项延期保留，不视为关闭。
+
+R00.2 授权范围（阶段未 PASS）：
+
+- R00.2.1 融合审计：FreeCut 唯一底座，不引入第二套编辑器；
+- R00.2.2 `CoFrameTimeline/v1` 只读投影 + ADR-014；
+- R00.2.3 `EditCommand/v1` + revision 侧车 + verify-before-commit；
+- R00.2.4 六种真实工具 + 真实 MP4 导出 + 真实 UI 续剪验证。
+- 待负责人按 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md` 确认。
+
+## 5. R00.2.5 / R01 疑似范围
+
+R00.2.5 讨论文本/转场/变换/批量事务、质量预检、侧车 reconcile 与导出 fallback 显式化。R01 才讨论 FreeCut 与旧 CoFrame 的最低可运行融合。
+
+两者均未授权。详见 `docs/coframe-v2/roadmap.md`。
+
+## 6. 阶段依赖
+
+- 不允许跳过阶段或拿 DONE 任务自动推断阶段 PASS。
+- 旧路线 Phase 08 的启动仍受 `docs/acceptance/phase-08-next-stage-gate.md` 约束。
+- R00.1 人工门禁已完成；当前人工门禁见 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md`。
+- 任何路线合并、编号调整或阶段替代都需要负责人书面决定和新 ADR。
+

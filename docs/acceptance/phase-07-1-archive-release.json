@@ -1,0 +1,288 @@
+{
+  "schema_version": "coframe.phase07.1-archive-release/v1",
+  "archive": ".tools/phase-07-1/Phase-07.1-Quality-Review.zip",
+  "sha256": "c94e6c7576163194d8ee3e70e38e85b65497626fe255b442d16a82e071f1f630",
+  "members": 57,
+  "status": "OWNER_REVIEW_REQUIRED",
+  "owner_visual_acceptance": "PENDING_REVIEW",
+  "phase08_authorization": "NOT_GRANTED",
+  "verification": {
+    "schema_version": "coframe.phase071-verification/v1",
+    "junit": [
+      {
+        "raw": ".tools/phase-07-1/evidence/full-nonmysql-final.junit.xml",
+        "raw_sha256": "9c3038a5722f62b96a185293729fc0185ac568407da28f307e6b50393f228f58",
+        "redacted": "docs/acceptance/evidence/phase-07-1/full-nonmysql.junit.redacted.xml",
+        "redacted_sha256": "da99feaa9eeba8a3e9f132be1d699784ccbf314ca0bc02cca6fed4f7d94d2b1a",
+        "counts": {
+          "tests": 671,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        }
+      },
+      {
+        "raw": ".tools/phase-07-1/evidence/phase070-mysql-v032-final.junit.xml",
+        "raw_sha256": "fd79fe7682668379e632125aa14bc3eb7f17d6fe2581fa58c5e36f70a0a6943b",
+        "redacted": "docs/acceptance/evidence/phase-07-1/mysql-worker-api.junit.redacted.xml",
+        "redacted_sha256": "6d61dd7c4ab8ecb1982c5a5b621bbe9dacd316047bd423bd90d44d294e2895c2",
+        "counts": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "experiments_sha256": "f555b495bc4230bccd72b3278543002e698fbe90a8735faf7878c702d7a353f6",
+    "audio_control_sha256": "dc4684f9c64e8baad38fa324dc7fb359d94cc8138f88c1289ba71f19ad9d37f3",
+    "music_analysis_sha256": "1e47f9aa8252e93144e169d8b36870b2c2f6c656c08044d0aa704f1504cff053",
+    "checks": {
+      "ruff": "PASS",
+      "mypy": "PASS_240_SOURCE_FILES",
+      "alembic": "0011_phase070_NO_DRIFT",
+      "full_nonmysql": "670_PASSED_1_SKIPPED",
+      "mysql": "1_PASSED"
+    },
+    "public_media_policy": {
+      "mp4_included": false,
+      "source_media_included": false,
+      "screenshots_included": false,
+      "private_transcripts_included": false,
+      "music_binary_included": false,
+      "font_binary_included": false,
+      "model_weights_included": false,
+      "junit_redacted": true
+    }
+  },
+  "manifest": {
+    "README.md": {
+      "bytes": 14744,
+      "sha256": "0199f9a90b07bb1ec9e82970662330d8b44c008fd3a33aab7d0d778dc2f31377"
+    },
+    "AGENTS.md": {
+      "bytes": 21609,
+      "sha256": "456fb3a9303cbaa9db52a1c3d979ed23509df5054c38de3309527d902cf9727e"
+    },
+    "pyproject.toml": {
+      "bytes": 3078,
+      "sha256": "67b7df51d4da0cfac3c0d93344db0a284df342c0f1d8d5736dd245fb8218f676"
+    },
+    "algorithms/src/storyopt/__init__.py": {
+      "bytes": 2011,
+      "sha256": "b374613ff02db7d4c1315e1c455d14cf3ced9a34554dc0a051c6c71677859bff"
+    },
+    "algorithms/src/storyopt/baselines.py": {
+      "bytes": 6413,
+      "sha256": "42e3d82441a0be591936a704525d7711e6e3ff36dc58fd919c3abe4169b5d832"
+    },
+    "algorithms/src/storyopt/candidates.py": {
+      "bytes": 12895,
+      "sha256": "2fb4211af018a61287cfe0b63a4c87e7cd0030284cf79d8d1d91a277b9f4cfb6"
+    },
+    "algorithms/src/storyopt/contracts.py": {
+      "bytes": 29799,
+      "sha256": "00d56bb8b5019a930312a6827baa7597ba488749d8f322a4981f2f180e24f458"
+    },
+    "algorithms/src/storyopt/core.py": {
+      "bytes": 48404,
+      "sha256": "b2a4d0bd66334afb5ae411fcb10cef1ada9444a591d2158679f66079ea153912"
+    },
+    "algorithms/src/storyopt/creative.py": {
+      "bytes": 14494,
+      "sha256": "44b8049b6c2b82f0e323823b4a5a58761651e29233b581fdc36c0d9992448f39"
+    },
+    "algorithms/src/storyopt/evaluation.py": {
+      "bytes": 5541,
+      "sha256": "4def9b62debb3b926fd23fcf4679e291b79d9c8114a42d020506770be70c26f4"
+    },
+    "algorithms/src/storyopt/intent.py": {
+      "bytes": 15769,
+      "sha256": "c83212d9ded7cd142444cc052b99c9dac5e5b167b8b0a941abf654ea13ab7d06"
+    },
+    "algorithms/src/storyopt/music.py": {
+      "bytes": 4458,
+      "sha256": "8b2044794ea7933ebe43a026662065d4fb30bd962519c1db3018f2fbb8aea034"
+    },
+    "algorithms/src/storyopt/render_plan.py": {
+      "bytes": 12038,
+      "sha256": "d0eb36c53a27cdf467ba5f4d2378a90c489a9a7759cc5c39e54d3cb902cefe10"
+    },
+    "algorithms/src/storyopt/validation.py": {
+      "bytes": 27400,
+      "sha256": "0fac0d1cd8cc8d3865067a3f91bdceb450b9f7ba41557de471f1d80f7f18b35e"
+    },
+    "backend/src/coframe_backend/autoedit/service.py": {
+      "bytes": 13032,
+      "sha256": "14ddf1e7cae00923a1ce2503a296b7a54c1efee14c5012b5a2df5176af0ff193"
+    },
+    "backend/src/coframe_backend/autoedit/pipeline.py": {
+      "bytes": 17876,
+      "sha256": "3440ec25a580dfbde895de363cb555ece716b8bbd07879bd95f00dbd760804dc"
+    },
+    "backend/src/coframe_backend/media/runner.py": {
+      "bytes": 19712,
+      "sha256": "5311a2fb285514a6288207781114296bf08ce0fee1698b6d8cf0e250cdc4b213"
+    },
+    "backend/src/coframe_backend/media/task_service.py": {
+      "bytes": 26620,
+      "sha256": "26169fc4e1f84ad55d6f7951a754f4000faf6dddd3744ea0669798edd57198a2"
+    },
+    "backend/src/coframe_backend/storyopt/service.py": {
+      "bytes": 6470,
+      "sha256": "194696e6ea9a2619499b96ed42fc3b3a4503c8b90aac1ad554a173c6cd10acc9"
+    },
+    "backend/src/coframe_backend/storyrender/engine.py": {
+      "bytes": 32314,
+      "sha256": "8b9cdb7aedf13f431f209cd2a4c22b8d0b90fa297688dee8a206368ba0b833ca"
+    },
+    "backend/src/coframe_backend/storyrender/service.py": {
+      "bytes": 19210,
+      "sha256": "6a4e06b1cd6c698bc0588dd0565fdd84a9dfea5d293d2b23ace1d843ef6ad411"
+    },
+    "backend/tests/test_phase070_mysql.py": {
+      "bytes": 13666,
+      "sha256": "1f2c16f26b663a0fabe036ebac73d6b6fdcc9aa69fa839323eff6344f42e1402"
+    },
+    "backend/tests/test_storyopt_contracts.py": {
+      "bytes": 3122,
+      "sha256": "18bce4d38df54b19a2137483c008cfe60b56dd50cbf4769c178a5c81889994f8"
+    },
+    "contracts/src/coframe_contracts/story_render.py": {
+      "bytes": 9330,
+      "sha256": "cc013cee7c1e0092ff7b53fdfe4f199e44025121a7b8685304ad6408ec729d70"
+    },
+    "contracts/src/coframe_contracts/storyopt.py": {
+      "bytes": 1433,
+      "sha256": "db57b4f349dcd4159e6c2f28dde4f126be5ee45a0f56371664751827a7e9c96b"
+    },
+    "docs/03-requirements.md": {
+      "bytes": 24213,
+      "sha256": "d276cbc4fe7900a2bde4eada7f39a341da43a46b0f0829ee7e417815b9fa4205"
+    },
+    "docs/05-database-design.md": {
+      "bytes": 36059,
+      "sha256": "919eb4792bc55c845567cf8fb976d1be109366210ae5f0a2d722960b63deb8ab"
+    },
+    "docs/06-data-contracts.md": {
+      "bytes": 27146,
+      "sha256": "0e24800e9d2f15a12ae8217e0aecc7d15a49631d02f4f2f908ef50e6b01d78c9"
+    },
+    "docs/07-media-pipeline.md": {
+      "bytes": 16503,
+      "sha256": "299d580fb9ce9ca3cb7f943023afd374bf70f23ff77537bb7339ce2570d45819"
+    },
+    "docs/11-development-roadmap.md": {
+      "bytes": 27483,
+      "sha256": "1b06c1c8e4faa6a790145d5e8d1b3a517a4bc1d12e9efd80d3b13179de013d8d"
+    },
+    "docs/14-requirements-traceability.md": {
+      "bytes": 33760,
+      "sha256": "5946ea8711cb0314132db5fe5da0370f0cb2da54fdfc55a0cc3032a3ce317322"
+    },
+    "docs/adr/013-phase-07-1-story-and-quality.md": {
+      "bytes": 1838,
+      "sha256": "70f457ad311cc7e9153f8a62a7e618118a511469fe1fa2cae55041360d5acfc1"
+    },
+    "docs/acceptance/phase-07-1-algorithm-design.md": {
+      "bytes": 3825,
+      "sha256": "3a21d917cbf397dad08f49faa9a473d75fdbbe958bb48db76e5e846a36c9ffa2"
+    },
+    "docs/acceptance/phase-03-1-2-4-deferred-issues.json": {
+      "bytes": 230128,
+      "sha256": "d12747657e9b389bae588f891c0d940bdb70a72916453a284775f1ed290dd4bc"
+    },
+    "docs/acceptance/phase-07-1-diagnosis.md": {
+      "bytes": 4857,
+      "sha256": "5e7fea5fc0633b5574cdab27f925fd4933410804146d6e353731866c5a74c2d8"
+    },
+    "docs/acceptance/phase-07-1-report.md": {
+      "bytes": 8505,
+      "sha256": "e8f4c974324480313a931961426b42ed6ae530b3cef5ba904c725d8fac1b6dd6"
+    },
+    "docs/acceptance/phase-07-1-status.json": {
+      "bytes": 5780,
+      "sha256": "ace0f5ec23abf8b69c3ac3706e798d46bb3cc3f587fb7af9e5475344be2b70c6"
+    },
+    "docs/acceptance/phase-08-next-stage-gate.md": {
+      "bytes": 2405,
+      "sha256": "29c355b79768409fffb4c963cc880fce468167c23433399663158b3f0e8d8209"
+    },
+    "scripts/generate_phase071_music.py": {
+      "bytes": 9783,
+      "sha256": "fa85cf2451fe7ffa7724893158f9b3a0e6c646baaeffa7792e0b542df06a9c73"
+    },
+    "scripts/prepare_phase071_experiment.py": {
+      "bytes": 14942,
+      "sha256": "fc0e971934260628f3a9d38f3ee1a9794dc5429f54d998053363658418ed6f24"
+    },
+    "scripts/run_phase071_experiment.py": {
+      "bytes": 5105,
+      "sha256": "40281a18adf8d14612e417fcb6d819f89e85bb87a84987e1714522db5001b15d"
+    },
+    "scripts/export_phase071_evidence.py": {
+      "bytes": 20294,
+      "sha256": "c53c9548dfada684724159c648349b81fd332568dfe7334f68a5aafea9eaa0b1"
+    },
+    "scripts/render_phase071_audio_control.py": {
+      "bytes": 5245,
+      "sha256": "ea4586307285c7266c9f6b1f440f5d3573d1e127c229c54a08b3eb27de78ad6d"
+    },
+    "scripts/update_phase071_defect_register.py": {
+      "bytes": 11824,
+      "sha256": "715065c0603ab1dbe08fa89f646a07400629c13bab5380db7c7c8f1017876a62"
+    },
+    "tests/test_storyopt.py": {
+      "bytes": 26850,
+      "sha256": "30599292e0a8268c22a929218373cd558dc4b487513c2d93ddde8c7c391af947"
+    },
+    "docs/acceptance/evidence/phase-07-1/audio-control.json": {
+      "bytes": 2346,
+      "sha256": "dc4684f9c64e8baad38fa324dc7fb359d94cc8138f88c1289ba71f19ad9d37f3"
+    },
+    "docs/acceptance/evidence/phase-07-1/experiments.json": {
+      "bytes": 309293,
+      "sha256": "f555b495bc4230bccd72b3278543002e698fbe90a8735faf7878c702d7a353f6"
+    },
+    "docs/acceptance/evidence/phase-07-1/font-license.txt": {
+      "bytes": 4301,
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    "docs/acceptance/evidence/phase-07-1/full-nonmysql.junit.redacted.xml": {
+      "bytes": 85728,
+      "sha256": "da99feaa9eeba8a3e9f132be1d699784ccbf314ca0bc02cca6fed4f7d94d2b1a"
+    },
+    "docs/acceptance/evidence/phase-07-1/music-analysis.json": {
+      "bytes": 4942,
+      "sha256": "1e47f9aa8252e93144e169d8b36870b2c2f6c656c08044d0aa704f1504cff053"
+    },
+    "docs/acceptance/evidence/phase-07-1/mysql-worker-api.junit.redacted.xml": {
+      "bytes": 400,
+      "sha256": "6d61dd7c4ab8ecb1982c5a5b621bbe9dacd316047bd423bd90d44d294e2895c2"
+    },
+    "docs/acceptance/evidence/phase-07-1/public-review-summary.html": {
+      "bytes": 1339,
+      "sha256": "f217aa82bdd3f9a4fad6554413620e48f5df79ebd1b6ebc3b019da3ef79b6090"
+    },
+    "docs/acceptance/evidence/phase-07-1/runtime-music-manifest.json": {
+      "bytes": 4020,
+      "sha256": "35e33a780aea1715ca67c8a0b06c754787b24e72717c6eb1025a1bee06ce87c6"
+    },
+    "docs/acceptance/evidence/phase-07-1/source-license-manifest.json": {
+      "bytes": 5448,
+      "sha256": "f5f4e4349501bb72c66d0d9c9518fc1aa6ce288e838b5320690bf127ff86cf42"
+    },
+    "docs/acceptance/evidence/phase-07-1/source-media-authorization.json": {
+      "bytes": 6831,
+      "sha256": "309572363f0f5849834a62a0e29b82b24e597ae457d2f691032bffc4d4c2936e"
+    },
+    "docs/acceptance/evidence/phase-07-1/verification.json": {
+      "bytes": 1847,
+      "sha256": "732d9c0b891e50beb7f43bcfb90ea81cb0b096d7d5501a4c38a0c5bb045e613e"
+    },
+    "SHA256SUMS": {
+      "bytes": 6038,
+      "sha256": "a9e62e96076113d6820218a4a3896c1bd2e212a2b9a932cba2677704dea75ef5"
+    }
+  }
+}

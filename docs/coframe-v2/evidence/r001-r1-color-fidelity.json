@@ -1,0 +1,548 @@
+{
+  "schema_version": "coframe.r001-r1-color-fidelity/v1",
+  "generated_at_utc": "2026-12-09T11:47:30.127Z",
+  "oldVersusR1": [
+    {
+      "name": "travel-old-vs-r1",
+      "ssim": 1,
+      "psnrDb": "inf",
+      "leftFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\travel-old-vs-r1-left.png",
+      "rightFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\travel-old-vs-r1-right.png"
+    },
+    {
+      "name": "campus-old-vs-r1",
+      "ssim": 1,
+      "psnrDb": "inf",
+      "leftFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\campus-old-vs-r1-left.png",
+      "rightFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\campus-old-vs-r1-right.png"
+    },
+    {
+      "name": "vertical-old-vs-r1",
+      "ssim": 1,
+      "psnrDb": "inf",
+      "leftFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\vertical-old-vs-r1-left.png",
+      "rightFrame": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\r00.1-r1\\color-compare\\vertical-old-vs-r1-right.png"
+    }
+  ],
+  "previewVersusR1": [
+    {
+      "name": "travel-preview-vs-r1",
+      "ssim": 0.982658,
+      "psnrDb": 44.278984
+    },
+    {
+      "name": "campus-preview-vs-r1",
+      "ssim": 0.988467,
+      "psnrDb": 46.604808
+    },
+    {
+      "name": "vertical-preview-vs-r1",
+      "ssim": 0.995527,
+      "psnrDb": 50.138576
+    }
+  ],
+  "colorCharts": [
+    {
+      "name": "limited-source-vs-r1",
+      "source": ".tools/r00.1-r1/color-sources/color-chart-limited.mp4",
+      "rendered": ".tools/r00.1-r1/color-sources/color-chart-limited-rendered.mp4",
+      "sourceProbe": {
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709"
+      },
+      "renderedProbe": {
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuv420p",
+        "color_range": "tv",
+        "color_space": "bt709"
+      },
+      "patches": [
+        {
+          "label": "black",
+          "sourceRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "shadow-16",
+          "sourceRgb": {
+            "r": 13,
+            "g": 15,
+            "b": 15
+          },
+          "renderedRgb": {
+            "r": 13,
+            "g": 15,
+            "b": 15
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "mid-gray",
+          "sourceRgb": {
+            "r": 124,
+            "g": 126,
+            "b": 126
+          },
+          "renderedRgb": {
+            "r": 124,
+            "g": 126,
+            "b": 126
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "highlight-192",
+          "sourceRgb": {
+            "r": 188,
+            "g": 190,
+            "b": 190
+          },
+          "renderedRgb": {
+            "r": 188,
+            "g": 190,
+            "b": 190
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "highlight-240",
+          "sourceRgb": {
+            "r": 236,
+            "g": 238,
+            "b": 238
+          },
+          "renderedRgb": {
+            "r": 236,
+            "g": 238,
+            "b": 238
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "white",
+          "sourceRgb": {
+            "r": 253,
+            "g": 255,
+            "b": 255
+          },
+          "renderedRgb": {
+            "r": 253,
+            "g": 255,
+            "b": 255
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "red",
+          "sourceRgb": {
+            "r": 251,
+            "g": 0,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 251,
+            "g": 0,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "green",
+          "sourceRgb": {
+            "r": 0,
+            "g": 251,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 251,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "blue",
+          "sourceRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 251
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 251
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "yellow",
+          "sourceRgb": {
+            "r": 251,
+            "g": 251,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 251,
+            "g": 251,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "cyan",
+          "sourceRgb": {
+            "r": 0,
+            "g": 252,
+            "b": 251
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 252,
+            "b": 251
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "magenta",
+          "sourceRgb": {
+            "r": 253,
+            "g": 0,
+            "b": 251
+          },
+          "renderedRgb": {
+            "r": 253,
+            "g": 0,
+            "b": 251
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        }
+      ],
+      "maxAbsChannelDelta": 0,
+      "meanAbsChannelDelta": 0
+    },
+    {
+      "name": "full-source-vs-r1",
+      "source": ".tools/r00.1-r1/color-sources/color-chart-full.mp4",
+      "rendered": ".tools/r00.1-r1/color-sources/color-chart-full-rendered.mp4",
+      "sourceProbe": {
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuvj420p",
+        "color_range": "pc",
+        "color_space": "bt709"
+      },
+      "renderedProbe": {
+        "width": 1920,
+        "height": 1080,
+        "pix_fmt": "yuvj420p",
+        "color_range": "pc",
+        "color_space": "bt709"
+      },
+      "patches": [
+        {
+          "label": "black",
+          "sourceRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "shadow-16",
+          "sourceRgb": {
+            "r": 14,
+            "g": 16,
+            "b": 14
+          },
+          "renderedRgb": {
+            "r": 14,
+            "g": 16,
+            "b": 14
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "mid-gray",
+          "sourceRgb": {
+            "r": 126,
+            "g": 128,
+            "b": 126
+          },
+          "renderedRgb": {
+            "r": 126,
+            "g": 128,
+            "b": 126
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "highlight-192",
+          "sourceRgb": {
+            "r": 190,
+            "g": 192,
+            "b": 190
+          },
+          "renderedRgb": {
+            "r": 190,
+            "g": 192,
+            "b": 190
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "highlight-240",
+          "sourceRgb": {
+            "r": 237,
+            "g": 239,
+            "b": 237
+          },
+          "renderedRgb": {
+            "r": 237,
+            "g": 239,
+            "b": 237
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "white",
+          "sourceRgb": {
+            "r": 253,
+            "g": 255,
+            "b": 253
+          },
+          "renderedRgb": {
+            "r": 253,
+            "g": 255,
+            "b": 253
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "red",
+          "sourceRgb": {
+            "r": 252,
+            "g": 0,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 252,
+            "g": 0,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "green",
+          "sourceRgb": {
+            "r": 0,
+            "g": 253,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 253,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "blue",
+          "sourceRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 251
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 0,
+            "b": 251
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "yellow",
+          "sourceRgb": {
+            "r": 252,
+            "g": 252,
+            "b": 0
+          },
+          "renderedRgb": {
+            "r": 252,
+            "g": 252,
+            "b": 0
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "cyan",
+          "sourceRgb": {
+            "r": 0,
+            "g": 253,
+            "b": 253
+          },
+          "renderedRgb": {
+            "r": 0,
+            "g": 253,
+            "b": 253
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        },
+        {
+          "label": "magenta",
+          "sourceRgb": {
+            "r": 253,
+            "g": 0,
+            "b": 251
+          },
+          "renderedRgb": {
+            "r": 253,
+            "g": 0,
+            "b": 251
+          },
+          "delta": [
+            0,
+            0,
+            0
+          ],
+          "maxAbsDelta": 0
+        }
+      ],
+      "maxAbsChannelDelta": 0,
+      "meanAbsChannelDelta": 0
+    }
+  ]
+}

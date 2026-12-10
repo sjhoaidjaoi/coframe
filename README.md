@@ -4,6 +4,10 @@
 
 同幕 CoFrame 是面向多人共同经历的跨设备影像理解、事件重建、个性化叙事与非破坏式协同创作系统。它把不同成员用手机拍摄的碎片化照片和视频，组织为具有时间、事件、视角和来源关系的统一结构，再将用户创作意图转化为可编辑、可验证并由 FFmpeg 渲染为 MP4 的影片时间线。
 
+> **当前 Agent 入口：** 新会话或交接必须先读取 [AGENTS.md](AGENTS.md) 和
+> [docs/agent/CURRENT_STATE.md](docs/agent/CURRENT_STATE.md)。README 下方阶段摘要属于产品历史，
+> 当前实际阶段为 R00.1-R1 `OWNER_REVIEW_REQUIRED`；R00.2、R01 和 Phase 08 均未授权。
+
 ## 项目定位
 
 CoFrame 重点服务朋友结伴旅行、大学校园活动、短途出游和朋友聚会。核心理念是“让共同经历成为共同创作”。
@@ -55,13 +59,15 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 
 ## 当前阶段
 
-2026-12-07，Phase 05 入场修复后的 EventGraph `v0.1.1` 已记录为
-`PASS_WITH_APPROVED_SCOPE`。Phase 06 StoryOpt `v0.1` 已完成真实公开工程
-素材的结构化时间线、MySQL/Worker/API 闭环和 720p 实际预览，当前为
-`OWNER_REVIEW_REQUIRED`，Phase 07 未获授权。
-[Phase 06 报告](docs/acceptance/phase-06-report.md) ·
-[状态](docs/acceptance/phase-06-status.json) ·
-[下一阶段门禁](docs/acceptance/phase-07-next-stage-gate.md)
+2026-12-08，负责人实际观看 Phase 07 后认为成片仍像短片段拼贴，视觉质量未通过。
+Phase 07.1 已完成 StoryOpt `coframe.storyopt/v0.3.2` 与 Render `v2.1`：
+故事节拍、内容价值、风格节奏、真实叠化、动态推拉、标题、项目自有音乐、
+统一响度和成片质量检查已进入真实闭环，并生成四部新版 MP4。
+当前为 `PHASE_07_1_STATUS=OWNER_REVIEW_REQUIRED`，
+`PHASE_07_OWNER_VISUAL_ACCEPTANCE=PENDING_REVIEW`，Phase 08 未获授权。
+[Phase 07.1 报告](docs/acceptance/phase-07-1-report.md) ·
+[状态](docs/acceptance/phase-07-1-status.json) ·
+[下一阶段门禁](docs/acceptance/phase-08-next-stage-gate.md)
 
 2026-12-03，Phase 02.4 与 Phase 02 整体正式 `PASS`。负责人通过六部成片播放检查并批准原生设备格式覆盖范围调整。[Phase 02 整体验收](docs/acceptance/phase-02-final-report.md) · [负责人正式签收](docs/acceptance/phase-02-4-owner-signoff.md)
 
@@ -82,6 +88,15 @@ Phase 00 完成需求、赛事、研究、架构、算法、评测与风险基�
 - Phase 03.1.0 已建立逐文件许可政策、合法公开与授权真实素材清单、25 段可控合成视频、人工标注模板/辅助页、来源组防泄漏划分和冻结评测配置。真实人工边界标注、100 个真实硬切等数量目标仍为 `PARTIAL`，不得宣称镜头检测算法完成。
 - Phase 03.3 已实现 CoQuality 技术画质与疑似无效区间，并在 17 个授权来源、38,059 帧上生成 2,936 个窗口及 536 个新版本质量关键帧。自然人工准确率、低端设备和 Worker 持久化仍未完成。
 - Phase 06 已实现 StoryOpt 意图、事件驱动候选选择、重复/多视角约束、目标时长失败解释、音乐/字幕/滤镜/转场计划、结构化时间线验证及硬切源音频预览适配。完整效果渲染、Android 产品页和真实用户研究仍属后续阶段。[Phase 06 报告](docs/acceptance/phase-06-report.md)
+- Phase 07 已实现 `AUTO_EDIT`/`STORY_RENDER` Worker 编排、MySQL
+  `0011_phase070`、`StoryRenderPlan/v1`、横竖 720p、硬切/叠化/淡黑、
+  基础滤镜、授权音乐混音/ducking、ASR 字幕、完整 MP4 验证及本机 API/UI。
+  旅游、校园、同素材双意图和效果控制均实际渲染；自然多手机、真实用户研究、
+  Android Media3 和生产级渲染仍未完成。[Phase 07 报告](docs/acceptance/phase-07-report.md)
+- Phase 07.1 将旧旅游 24 个短片段改为 10 个中位 3.2 秒的故事镜头，新增
+  9 个真实叠化、暖/冷调色、片头/章节/结尾、数字推拉、117/72 BPM 项目自有音乐、
+  最终响度归一和质量报告；轻快/舒缓同素材版分别为 8/6 镜头。负责人视觉复验
+  仍为 `PENDING_REVIEW`。[Phase 07.1 报告](docs/acceptance/phase-07-1-report.md)
 
 自检状态见 [Phase 02.1 验收报告](docs/acceptance/phase-02-1-report.md)。
 
@@ -103,6 +118,9 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 
 ## 文档导航
 
+- [跨 Agent 强制接手入口](AGENTS.md)
+- [当前 Agent 状态](docs/agent/CURRENT_STATE.md)
+- [当前跨 Agent 交接](docs/agent/HANDOFF.md)
 - [跨平台项目交接说明](PROJECT-HANDOFF.md)
 - [项目章程](docs/00-project-charter.md)
 - [赛事研究](docs/01-competition-research.md)
@@ -142,6 +160,8 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 - [ADR-009 派生媒体时间与色彩](docs/adr/009-derivative-time-and-colour.md)
 - [ADR-010 单次 filtergraph 渲染](docs/adr/010-phase-023-single-pass-render.md)
 - [ADR-011 MySQL 媒体任务队列](docs/adr/011-phase-024-mysql-task-queue.md)
+- [ADR-012 Phase 07 自动剪辑与可执行渲染](docs/adr/012-phase-07-auto-edit-and-executable-render.md)
+- [ADR-013 Phase 07.1 故事级剪辑与质量门](docs/adr/013-phase-07-1-story-and-quality.md)
 - [Phase 02.4 验收报告](docs/acceptance/phase-02-4-report.md)
 - [Phase 02 整体候选验收报告](docs/acceptance/phase-02-final-report.md)
 - [Phase 02.4 公开测试素材报告](docs/acceptance/phase-02-4-public-test-media.md)
@@ -161,7 +181,8 @@ MySQL 初始化脚本会隐藏读取管理密码，并在被忽略的 `.env`/`.e
 ## 尚未实现
 
 本项目当前仍不是完整商业产品。媒体导入、特征、CoAlign、EventGraph、StoryOpt、
-任务与基础 MP4 预览已在分阶段范围通过或待负责人审查；正式音乐/字幕/滤镜/
-复杂转场渲染、多人协作、Android 完整创作流程和正式用户实验仍属后续阶段。
+任务、基础效果和端到端自动 MP4 原型已在分阶段范围通过或待负责人审查；
+高级效果、多轨编辑、多人协作、Android 完整创作流程、生产级渲染和正式用户
+实验仍属后续阶段。
 `PLANNED` 表示已规划，`NOT_IMPLEMENTED` 表示当前不存在。最终许可证和公开仓库
 策略仍由负责人决定。

@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="CoFrame local media tasks")
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("submit").add_argument("file", type=Path)
-    for name in ("show", "events", "cancel", "result"):
+    for name in ("show", "events", "cancel", "retry", "result"):
         command = sub.add_parser(name)
         command.add_argument("task_id", type=UUID)
         if name == "events":
@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
             result = queue.get(args.task_id).model_dump(mode="json")
         elif args.command == "cancel":
             result = queue.cancel(args.task_id).model_dump(mode="json")
+        elif args.command == "retry":
+            result = queue.retry_failed(args.task_id).model_dump(mode="json")
         else:
             result = service.result(args.task_id).model_dump(mode="json")
         print(json.dumps({"schema_version": TASK_SCHEMA, "result": result}, ensure_ascii=False))

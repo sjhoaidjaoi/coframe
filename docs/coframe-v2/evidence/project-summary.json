@@ -1,0 +1,401 @@
+{
+  "schema_version": "coframe.r001-project-summary/v1",
+  "projects": [
+    {
+      "id": "r001-campus",
+      "name": "R00.1 A Campus Vlog",
+      "metadata": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      },
+      "schema_version": 15,
+      "tracks": [
+        {
+          "id": "track-0a40583c-ce7f-4341-94c5-fcf48c709636",
+          "name": "V3",
+          "kind": "video",
+          "order": -2
+        },
+        {
+          "id": "track-df6a3421-3040-4286-ad4f-e772b2dcb6f6",
+          "name": "V2",
+          "kind": "video",
+          "order": -1
+        },
+        {
+          "id": "track-1",
+          "name": "V1",
+          "kind": "video",
+          "order": 0
+        },
+        {
+          "id": "track-2",
+          "name": "A1",
+          "kind": "audio",
+          "order": 1
+        }
+      ],
+      "items": [
+        {
+          "id": "0d194eb0-e132-4665-889e-04649536f3d0",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 0,
+          "duration_frames": 60,
+          "media_id": "campus-apsan",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 75,
+          "volume_db": 0
+        },
+        {
+          "id": "b9f48dbe-88c5-4b54-8832-15a5093d6cfa",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 0,
+          "duration_frames": 60,
+          "media_id": "campus-apsan",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 60,
+          "volume_db": 0
+        },
+        {
+          "id": "e843b394-cd93-4bdb-93a6-92e13ef87210",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 60,
+          "duration_frames": 120,
+          "media_id": "campus-umgc",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 15,
+          "source_end_frames": 135,
+          "volume_db": 0
+        },
+        {
+          "id": "c4300e0c-affb-4c02-b16d-54c9a58f4bb8",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 60,
+          "duration_frames": 120,
+          "media_id": "campus-umgc",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1801,
+          "volume_db": 0
+        },
+        {
+          "id": "5d9ac6a1-bbd6-409a-9a1e-2a869ca2ce47",
+          "type": "text",
+          "track_id": "track-df6a3421-3040-4286-ad4f-e772b2dcb6f6",
+          "from_frame": 15,
+          "duration_frames": 90,
+          "media_id": null,
+          "text": "校园活动记录",
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": null,
+          "source_end_frames": null,
+          "volume_db": null
+        },
+        {
+          "id": "r001-campus-subtitle",
+          "type": "subtitle",
+          "track_id": "track-0a40583c-ce7f-4341-94c5-fcf48c709636",
+          "from_frame": 0,
+          "duration_frames": 180,
+          "media_id": null,
+          "text": null,
+          "subtitle_source": "subtitle-import",
+          "cue_count": 3,
+          "source_start_frames": null,
+          "source_end_frames": null,
+          "volume_db": null
+        }
+      ],
+      "transitions": {
+        "id": "8fcc8e88-9d90-44ed-be18-42da175e5f04",
+        "type": "crossfade",
+        "presentation": "dissolve",
+        "left_clip_id": "0d194eb0-e132-4665-889e-04649536f3d0",
+        "right_clip_id": "e843b394-cd93-4bdb-93a6-92e13ef87210",
+        "duration_frames": 30
+      },
+      "keyframe_groups": 0
+    },
+    {
+      "id": "r001-travel",
+      "name": "R00.1 B Travel Montage",
+      "metadata": {
+        "width": 1920,
+        "height": 1080,
+        "fps": 30
+      },
+      "schema_version": 15,
+      "tracks": [
+        {
+          "id": "track-6c706e24-1f91-4a57-809b-bb13a48b58f6",
+          "name": "V2",
+          "kind": "video",
+          "order": -1
+        },
+        {
+          "id": "track-1",
+          "name": "V1",
+          "kind": "video",
+          "order": 0
+        },
+        {
+          "id": "track-2",
+          "name": "A1",
+          "kind": "audio",
+          "order": 1
+        },
+        {
+          "id": "track-cdfc1768-a64a-4e28-89da-ddac396981b2",
+          "name": "A2",
+          "kind": "audio",
+          "order": 2
+        }
+      ],
+      "items": [
+        {
+          "id": "ef1c54d6-c2e2-4ecf-a6ac-d67a0c93608a",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 0,
+          "duration_frames": 90,
+          "media_id": "hoian-arrival",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 15,
+          "source_end_frames": 105,
+          "volume_db": 0
+        },
+        {
+          "id": "4d94a62f-f49d-4c54-a947-aacb4db9317c",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 0,
+          "duration_frames": 90,
+          "media_id": "hoian-arrival",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1200,
+          "volume_db": 0
+        },
+        {
+          "id": "89487a7b-28c5-4fce-90d9-fa01406a712c",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 90,
+          "duration_frames": 90,
+          "media_id": "hoian-walk",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 15,
+          "source_end_frames": 105,
+          "volume_db": 0
+        },
+        {
+          "id": "b6c8530b-ca7a-433d-9be9-3ef518a7715b",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 90,
+          "duration_frames": 90,
+          "media_id": "hoian-walk",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1200,
+          "volume_db": 0
+        },
+        {
+          "id": "619bc381-c7b3-4b9b-9552-da5e884af088",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 180,
+          "duration_frames": 90,
+          "media_id": "hoian-food",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 15,
+          "source_end_frames": 105,
+          "volume_db": 0
+        },
+        {
+          "id": "2b5d23b0-b152-4701-8c54-14daf993417f",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 180,
+          "duration_frames": 90,
+          "media_id": "hoian-food",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1201,
+          "volume_db": 0
+        },
+        {
+          "id": "ec9f53a1-4ada-4eba-b8be-f4f0f2820465",
+          "type": "text",
+          "track_id": "track-6c706e24-1f91-4a57-809b-bb13a48b58f6",
+          "from_frame": 0,
+          "duration_frames": 75,
+          "media_id": null,
+          "text": "同幕·旅行",
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": null,
+          "source_end_frames": null,
+          "volume_db": null
+        },
+        {
+          "id": "333fcb09-6163-4728-8d4c-d59388a66ddf",
+          "type": "audio",
+          "track_id": "track-cdfc1768-a64a-4e28-89da-ddac396981b2",
+          "from_frame": 0,
+          "duration_frames": 270,
+          "media_id": "music-light-audio",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1020,
+          "volume_db": 0
+        }
+      ],
+      "transitions": [
+        {
+          "id": "dba402e0-017f-483d-913a-3b166ba66f12",
+          "type": "crossfade",
+          "presentation": "dissolve",
+          "left_clip_id": "ef1c54d6-c2e2-4ecf-a6ac-d67a0c93608a",
+          "right_clip_id": "89487a7b-28c5-4fce-90d9-fa01406a712c",
+          "duration_frames": 30
+        },
+        {
+          "id": "61e56689-2ec1-4604-a471-d28775171a82",
+          "type": "crossfade",
+          "presentation": "dissolve",
+          "left_clip_id": "89487a7b-28c5-4fce-90d9-fa01406a712c",
+          "right_clip_id": "619bc381-c7b3-4b9b-9552-da5e884af088",
+          "duration_frames": 30
+        }
+      ],
+      "keyframe_groups": 1
+    },
+    {
+      "id": "r001-audio",
+      "name": "R00.1 C Voice and Music",
+      "metadata": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 30
+      },
+      "schema_version": 15,
+      "tracks": [
+        {
+          "id": "track-61873330-125e-4e8b-bdb8-9c58a01f91e7",
+          "name": "V2",
+          "kind": "video",
+          "order": -1
+        },
+        {
+          "id": "track-1",
+          "name": "V1",
+          "kind": "video",
+          "order": 0
+        },
+        {
+          "id": "track-2",
+          "name": "A1",
+          "kind": "audio",
+          "order": 1
+        },
+        {
+          "id": "track-bd6806b1-449a-434d-a302-4f1f39b86984",
+          "name": "A2",
+          "kind": "audio",
+          "order": 2
+        }
+      ],
+      "items": [
+        {
+          "id": "ae68ceef-815f-4b2d-b4c8-590b21ed81ef",
+          "type": "video",
+          "track_id": "track-1",
+          "from_frame": 0,
+          "duration_frames": 180,
+          "media_id": "campus-umgc",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1801,
+          "volume_db": 0
+        },
+        {
+          "id": "e8346b72-67b8-48a5-858f-122553c30450",
+          "type": "audio",
+          "track_id": "track-2",
+          "from_frame": 0,
+          "duration_frames": 180,
+          "media_id": "campus-umgc",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1801,
+          "volume_db": 0
+        },
+        {
+          "id": "05b16cf5-3ae3-4a66-9834-2ec4ee2849ef",
+          "type": "audio",
+          "track_id": "track-bd6806b1-449a-434d-a302-4f1f39b86984",
+          "from_frame": 0,
+          "duration_frames": 180,
+          "media_id": "music-light-audio",
+          "text": null,
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": 0,
+          "source_end_frames": 1020,
+          "volume_db": -18
+        },
+        {
+          "id": "49cbd781-d0a0-4426-a250-ee6f159fef73",
+          "type": "text",
+          "track_id": "track-61873330-125e-4e8b-bdb8-9c58a01f91e7",
+          "from_frame": 0,
+          "duration_frames": 90,
+          "media_id": null,
+          "text": "声音与现场",
+          "subtitle_source": null,
+          "cue_count": null,
+          "source_start_frames": null,
+          "source_end_frames": null,
+          "volume_db": null
+        }
+      ],
+      "transitions": null,
+      "keyframe_groups": 0
+    }
+  ]
+}

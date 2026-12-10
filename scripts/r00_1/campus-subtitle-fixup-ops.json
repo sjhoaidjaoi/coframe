@@ -1,0 +1,14 @@
+[
+  {
+    "callerId": "subtitle_as_engine_fixture",
+    "op": "updateItem",
+    "id": "r001-campus-subtitle",
+    "updates": {
+      "source": {
+        "type": "transcript",
+        "mediaId": "campus-umgc",
+        "clipId": "e843b394-cd93-4bdb-93a6-92e13ef87210"
+      }
+    }
+  }
+]

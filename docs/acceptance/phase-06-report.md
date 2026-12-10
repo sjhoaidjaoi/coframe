@@ -2,10 +2,16 @@
 
 2026-12-07，Asia/Shanghai
 
+> **2026-12-08 状态覆盖：** 负责人条件授权后的必要入场修复已完成，StoryOpt
+> 发布 `coframe.storyopt/v0.2`，原 v0.1 与公共归档保持。负责人实际指出的
+> 硬约束、时间线身份、转场、多视角、裁剪证据、意图、音乐授权和搜索状态
+> 反例均已关闭，Phase 06 更新为 `PASS_WITH_APPROVED_SCOPE`，并据此执行
+> Phase 07。详见 [必要入场修复 R2](phase-06-entry-repair-r2.md)。
+
 ```text
 PHASE_05_STATUS=PASS_WITH_APPROVED_SCOPE
-PHASE_06_STATUS=OWNER_REVIEW_REQUIRED
-PHASE_07_AUTHORIZATION=NOT_GRANTED
+PHASE_06_STATUS=PASS_WITH_APPROVED_SCOPE
+PHASE_07_AUTHORIZATION=APPROVED
 ```
 
 ## 1. Phase 05 入场修复
@@ -173,8 +179,8 @@ EventGraph、CoAlign、FeatureBundle、特征版本和授权。
 
 ## 10. 结论
 
-Phase 06 已达到负责人工程审查条件，状态为
-`OWNER_REVIEW_REQUIRED`。Phase 07 为 `NOT_GRANTED`，不得自动启动。
+Phase 06 原审查状态为 `OWNER_REVIEW_REQUIRED`。负责人条件授权后的必要修复
+已完成，当前状态为 `PASS_WITH_APPROVED_SCOPE`，Phase 07 已按授权执行。
 
 集中公共审查包位于
 `.tools/phase-06-storyopt/Phase-06-StoryOpt-review.zip`，最终 SHA-256 以同目录

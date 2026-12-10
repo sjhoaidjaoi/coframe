@@ -1,0 +1,153 @@
+{
+  "accepted_licenses": [
+    "CC0",
+    "CC BY 3.0",
+    "CC BY 4.0",
+    "Public domain"
+  ],
+  "assets": [
+    {
+      "asset_id": "pub-commons-bangkok-night-market",
+      "attribution": "SETHLUI.com, 10 Things to Eat at Rot Fai Night Market in Bangkok, CC BY 3.0",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-beach-volleyball",
+      "attribution": "Alexis Jazz, Beach volleyball in slow motion, CC BY 4.0",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-fish-market",
+      "attribution": "Shaai Sattar, Fish Market Tour - Maldives, CC BY 3.0",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-golf-swing",
+      "attribution": "Nesnad, Golf swing practice, CC BY 4.0",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-hoian-market",
+      "attribution": "Poiana11, HoiAnMarket, CC0",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-maasai-market",
+      "attribution": "The Magic Of Traveling, The Maasai Market in Nairobi, CC BY 3.0",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-taipei-night-market",
+      "attribution": "SETHLUI.com, 10 Things To Eat At Taipei's Raohe Street Night Market, CC BY 3.0",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-commons-tirana-traffic",
+      "attribution": "Lan G., Tirana traffic lights, CC BY 4.0",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-usarmy-apsan-campus",
+      "attribution": "U.S. Army video by Pfc. Donghyun Ko; public domain",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+      "rights_status": "ACCEPTED"
+    },
+    {
+      "asset_id": "pub-usnavy-umgc-commencement",
+      "attribution": "U.S. Navy AFN-T by Senior Airman Alana Walker; public domain",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Copyright_tags#Public_domain",
+      "rights_status": "ACCEPTED"
+    }
+  ],
+  "generated_at_utc": "2026-12-04T10:17:49.302754+00:00",
+  "media_redistribution_in_acceptance_zip": false,
+  "schema_version": "coframe.phase03115-license-manifest/v1",
+  "synthetic_derivatives": [
+    {
+      "asset_id": "syn03115-hard-cut-mixed",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-golf-swing",
+        "pub-commons-beach-volleyball",
+        "pub-commons-maasai-market",
+        "pub-commons-fish-market"
+      ]
+    },
+    {
+      "asset_id": "syn03115-similar-scene-cut",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-bangkok-night-market",
+        "pub-commons-bangkok-night-market",
+        "pub-commons-fish-market",
+        "pub-commons-fish-market"
+      ]
+    },
+    {
+      "asset_id": "syn03115-low-contrast-cut",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-tirana-traffic",
+        "pub-commons-hoian-market",
+        "pub-commons-tirana-traffic",
+        "pub-commons-hoian-market"
+      ]
+    },
+    {
+      "asset_id": "syn03115-flash-negative",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-beach-volleyball"
+      ]
+    },
+    {
+      "asset_id": "syn03115-occlusion-negative",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-bangkok-night-market"
+      ]
+    },
+    {
+      "asset_id": "syn03115-fade-negative",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-commons-golf-swing",
+        "pub-commons-beach-volleyball"
+      ]
+    },
+    {
+      "asset_id": "syn03115-dissolve-negative",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-usarmy-apsan-campus",
+        "pub-commons-hoian-market"
+      ]
+    },
+    {
+      "asset_id": "syn03115-wipe-negative",
+      "construction": "FFmpeg-derived validation-only edit; source licenses retained",
+      "source_assets": [
+        "pub-usnavy-umgc-commencement",
+        "pub-commons-maasai-market"
+      ]
+    }
+  ]
+}

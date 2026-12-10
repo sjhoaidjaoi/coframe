@@ -18,9 +18,7 @@ class BaselineSelection:
 
 def _authorized_rows(story_input: StoryOptInput) -> list[ClipCandidate]:
     excluded = tuple(term.casefold() for term in story_input.intent.exclude_terms)
-    excluded_events = {
-        event.event_id for event in story_input.events if event.excluded
-    }
+    excluded_events = {event.event_id for event in story_input.events if event.excluded}
     return [
         row
         for row in story_input.candidates
@@ -28,9 +26,7 @@ def _authorized_rows(story_input: StoryOptInput) -> list[ClipCandidate]:
         and row.authorization_refs
         and row.event_id not in excluded_events
         and not any(
-            term
-            in " ".join((row.event_title, *row.labels)).casefold()
-            for term in excluded
+            term in " ".join((row.event_title, *row.labels)).casefold() for term in excluded
         )
     ]
 
@@ -63,10 +59,7 @@ def _take_until(
 
 def run_baselines(story_input: StoryOptInput) -> tuple[BaselineSelection, ...]:
     rows = _authorized_rows(story_input)
-    upper = (
-        story_input.intent.duration_range[1]
-        or sum(row.duration_us for row in rows)
-    )
+    upper = story_input.intent.duration_range[1] or sum(row.duration_us for row in rows)
     original = sorted(
         rows,
         key=lambda row: (
@@ -112,11 +105,7 @@ def run_baselines(story_input: StoryOptInput) -> tuple[BaselineSelection, ...]:
     no_coverage = sorted(
         rows,
         key=lambda row: (
-            -(
-                0.55 * row.relevance
-                + 0.30 * (row.quality or 0.0)
-                + 0.15 * row.event_importance
-            ),
+            -(0.55 * row.relevance + 0.30 * (row.quality or 0.0) + 0.15 * row.event_importance),
             row.candidate_id,
         ),
     )
@@ -160,16 +149,15 @@ def remove_ablation(
         "duplicate_penalty": config.duplicate_penalty,
         "viewpoint": config.viewpoint_weight,
         "rhythm": config.rhythm_weight,
+        "content_value": config.content_value_weight,
+        "continuity": config.continuity_weight,
+        "music_sync": config.music_sync_weight,
     }
     if component not in weights:
         raise ValueError("Unknown StoryOpt ablation")
     if component == "duplicate_penalty":
         return story_input.model_copy(
-            update={
-                "config": config.model_copy(
-                    update={"duplicate_penalty": 0.0}
-                )
-            }
+            update={"config": config.model_copy(update={"duplicate_penalty": 0.0})}
         )
     keys = (
         "relevance_weight",
@@ -178,18 +166,16 @@ def remove_ablation(
         "diversity_weight",
         "viewpoint_weight",
         "rhythm_weight",
+        "content_value_weight",
+        "continuity_weight",
+        "music_sync_weight",
     )
     target_key = f"{component}_weight"
     remaining = 1.0 - getattr(config, target_key)
     if remaining <= 1e-9:
         raise ValueError("Cannot remove the only objective component")
     update: dict[str, float] = {
-        key: (
-            0.0
-            if key == target_key
-            else getattr(config, key) / remaining
-        )
-        for key in keys
+        key: (0.0 if key == target_key else getattr(config, key) / remaining) for key in keys
     }
     normalized = sum(
         update[key]
@@ -200,13 +186,14 @@ def remove_ablation(
             "diversity_weight",
             "viewpoint_weight",
             "rhythm_weight",
+            "content_value_weight",
+            "continuity_weight",
+            "music_sync_weight",
         )
     )
     if abs(normalized - 1.0) > 1e-6:
         raise ValueError("Ablation failed to normalize objective weights")
-    return story_input.model_copy(
-        update={"config": config.model_copy(update=update)}
-    )
+    return story_input.model_copy(update={"config": config.model_copy(update=update)})
 
 
 __all__ = ["BaselineSelection", "remove_ablation", "run_baselines"]

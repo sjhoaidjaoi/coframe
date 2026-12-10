@@ -1,0 +1,62 @@
+{
+  "schema_version": "coframe.r001-browser-capabilities/v1",
+  "browser": {
+    "name": "Google Chrome",
+    "version": "158.0.8127.108",
+    "channel": "chrome",
+    "headless": true
+  },
+  "capabilities": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "language": "zh-CN",
+    "secureContext": true,
+    "crossOriginIsolated": true,
+    "webgpu": {
+      "available": true,
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "device": "",
+        "description": ""
+      },
+      "isFallbackAdapter": null
+    },
+    "webcodecs": {
+      "videoEncoder": true,
+      "videoDecoder": true,
+      "encodedCodecs": {
+        "avc": {
+          "supported": true,
+          "encoded": true,
+          "chunks": 1
+        },
+        "hevc": {
+          "supported": true,
+          "encoded": true,
+          "chunks": 1
+        },
+        "vp9": {
+          "supported": true,
+          "encoded": true,
+          "chunks": 1
+        },
+        "av1": {
+          "supported": true,
+          "encoded": true,
+          "chunks": 1
+        }
+      }
+    },
+    "fileSystemAccess": {
+      "showDirectoryPicker": true,
+      "showOpenFilePicker": true
+    },
+    "opfs": {
+      "api": true,
+      "writeReadDelete": true
+    },
+    "worker": true,
+    "offscreenCanvas": true,
+    "indexedDb": true
+  }
+}

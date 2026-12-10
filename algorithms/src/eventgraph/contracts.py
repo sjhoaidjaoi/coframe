@@ -49,9 +49,7 @@ NodeKind = Literal["EVENT", "SHOT", "VIEWPOINT", "SCENE", "AUTHORIZED_SUBJECT"]
 
 
 class EventGraphConfig(Contract):
-    schema_version: Literal["coframe.eventgraph-config/v1"] = (
-        "coframe.eventgraph-config/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-config/v1"] = "coframe.eventgraph-config/v1"
     max_shots: int = Field(default=500, ge=1, le=500)
     max_candidates: int = Field(default=1_000, ge=1, le=5_000)
     max_candidate_pairs: int = Field(default=50_000, ge=1, le=200_000)
@@ -150,6 +148,17 @@ class EventEvidenceWindow(Contract):
         return self
 
 
+class EventFrameSample(Contract):
+    """A verified source frame retained by a candidate crop."""
+
+    schema_version: Literal["coframe.eventgraph-frame-sample/v1"] = (
+        "coframe.eventgraph-frame-sample/v1"
+    )
+    frame_index: int = Field(ge=0)
+    time_us: int = Field(ge=0)
+    keyframe_id: str | None = Field(default=None, max_length=200)
+
+
 class EventShot(Contract):
     schema_version: Literal["coframe.eventgraph-shot/v1"] = "coframe.eventgraph-shot/v1"
     shot_id: str = Field(min_length=1, max_length=200)
@@ -158,6 +167,7 @@ class EventShot(Contract):
     viewpoint_id: str = Field(min_length=1, max_length=200)
     device_id: str | None = Field(default=None, max_length=200)
     source_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    video_stream_index: int = Field(default=0, ge=0, le=31)
     start_us: int = Field(ge=0)
     end_us: int = Field(gt=0)
     mapped_start_us: int | None = None
@@ -177,12 +187,15 @@ class EventShot(Contract):
     signals: tuple[EventSignal, ...] = ()
     evidence_windows: tuple[EventEvidenceWindow, ...] = ()
     derived_from_asset_id: str | None = Field(default=None, max_length=200)
-    derivation_kind: Literal[
-        "TRANSCODE",
-        "CROP",
-        "REENCODE",
-        "COPY",
-    ] | None = None
+    derivation_kind: (
+        Literal[
+            "TRANSCODE",
+            "CROP",
+            "REENCODE",
+            "COPY",
+        ]
+        | None
+    ) = None
     derived_time_offset_us: int | None = None
     alignment_support_start_us: int | None = None
     alignment_support_end_us: int | None = None
@@ -213,16 +226,11 @@ class EventShot(Contract):
             for left, right in zip(self.signals, self.signals[1:], strict=False)
         ):
             raise ValueError("Event signal times must be strictly ordered")
-        if (self.alignment_support_start_us is None) != (
-            self.alignment_support_end_us is None
-        ):
+        if (self.alignment_support_start_us is None) != (self.alignment_support_end_us is None):
             raise ValueError("Alignment support range must provide both ends")
-        if (
-            self.alignment_support_start_us is not None
-            and (
-                self.alignment_support_end_us is None
-                or self.alignment_support_end_us <= self.alignment_support_start_us
-            )
+        if self.alignment_support_start_us is not None and (
+            self.alignment_support_end_us is None
+            or self.alignment_support_end_us <= self.alignment_support_start_us
         ):
             raise ValueError("Alignment support range must be nonempty")
         if self.derivation_kind is not None and not self.derived_from_asset_id:
@@ -231,9 +239,7 @@ class EventShot(Contract):
 
 
 class EventUserConstraint(Contract):
-    schema_version: Literal["coframe.eventgraph-constraint/v1"] = (
-        "coframe.eventgraph-constraint/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-constraint/v1"] = "coframe.eventgraph-constraint/v1"
     source_shot_id: str
     target_shot_id: str
     relation: Literal["SAME_EVENT", "DIFFERENT_EVENT", "BEFORE", "AFTER"]
@@ -248,9 +254,7 @@ class EventUserConstraint(Contract):
 
 
 class EventCandidate(Contract):
-    schema_version: Literal["coframe.eventgraph-candidate/v1"] = (
-        "coframe.eventgraph-candidate/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-candidate/v1"] = "coframe.eventgraph-candidate/v1"
     candidate_id: str = Field(pattern=r"^[0-9a-f]{64}$")
     shot_id: str
     asset_id: str
@@ -274,12 +278,15 @@ class EventCandidate(Contract):
     keyframe_ids: tuple[str, ...] = ()
     frame_indexes: tuple[int, ...] = ()
     derived_from_asset_id: str | None = Field(default=None, max_length=200)
-    derivation_kind: Literal[
-        "TRANSCODE",
-        "CROP",
-        "REENCODE",
-        "COPY",
-    ] | None = None
+    derivation_kind: (
+        Literal[
+            "TRANSCODE",
+            "CROP",
+            "REENCODE",
+            "COPY",
+        ]
+        | None
+    ) = None
     derived_time_offset_us: int | None = None
     reasons: tuple[str, ...] = ()
 
@@ -287,12 +294,13 @@ class EventCandidate(Contract):
 class EventCandidateV2(EventCandidate):
     """StoryOpt-ready candidate with traceable local evidence and support."""
 
-    schema_version: Literal["coframe.eventgraph-candidate/v2"] = (
-        "coframe.eventgraph-candidate/v2"  # type: ignore[assignment]
-    )
+    schema_version: Literal["coframe.eventgraph-candidate/v2"] = "coframe.eventgraph-candidate/v2"  # type: ignore[assignment]
     event_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
     source_start_us: int = Field(ge=0)
     source_end_us: int = Field(gt=0)
+    source_video_stream_index: int = Field(default=0, ge=0, le=31)
+    local_evidence_windows: tuple[EventEvidenceWindow, ...] = ()
+    local_frame_samples: tuple[EventFrameSample, ...] = ()
     reference_time_component_id: str | None = Field(default=None, max_length=64)
     reference_start_us: int | None = None
     reference_end_us: int | None = None
@@ -307,12 +315,15 @@ class EventCandidateV2(EventCandidate):
         "UNKNOWN",
     ]
     duplicate_group_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{64}$")
-    duplicate_kind: Literal[
-        "EXACT_FILE",
-        "SAME_SOURCE_OVERLAP",
-        "TRANSCODE_OR_CROP",
-        "VISUAL_NEAR_DUPLICATE",
-    ] | None = None
+    duplicate_kind: (
+        Literal[
+            "EXACT_FILE",
+            "SAME_SOURCE_OVERLAP",
+            "TRANSCODE_OR_CROP",
+            "VISUAL_NEAR_DUPLICATE",
+        ]
+        | None
+    ) = None
     independent_view_evidence: bool = False
     related_candidate_ids: tuple[str, ...] = ()
     upstream_feature_identity: tuple[str, ...] = ()
@@ -325,11 +336,20 @@ class EventCandidateV2(EventCandidate):
             raise ValueError("StoryOpt source intervals must be nonempty")
         if self.source_start_us != self.start_us or self.source_end_us != self.end_us:
             raise ValueError("Legacy and v2 source intervals must agree")
+        if any(
+            window.end_us <= self.source_start_us or window.start_us >= self.source_end_us
+            for window in self.local_evidence_windows
+        ):
+            raise ValueError("Candidate-local evidence must overlap the source interval")
+        if any(
+            not self.source_start_us <= row.time_us < self.source_end_us
+            for row in self.local_frame_samples
+        ):
+            raise ValueError("Candidate-local frame samples must be inside the source interval")
         if (self.reference_start_us is None) != (self.reference_end_us is None):
             raise ValueError("Reference interval must provide both ends")
         if self.reference_start_us is not None and (
-            self.reference_end_us is None
-            or self.reference_end_us <= self.reference_start_us
+            self.reference_end_us is None or self.reference_end_us <= self.reference_start_us
         ):
             raise ValueError("Reference interval must be nonempty")
         if self.mapping_status == "SUPPORTED" and (
@@ -351,9 +371,7 @@ class EvidenceItem(Contract):
 
 
 class EventAssociation(Contract):
-    schema_version: Literal["coframe.eventgraph-assessment/v1"] = (
-        "coframe.eventgraph-assessment/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-assessment/v1"] = "coframe.eventgraph-assessment/v1"
     source_candidate_id: str
     target_candidate_id: str
     status: AssessmentStatus
@@ -448,9 +466,7 @@ class EventGraphMetrics(Contract):
 
 
 class EventGraphResult(Contract):
-    schema_version: Literal["coframe.eventgraph-result/v1"] = (
-        "coframe.eventgraph-result/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-result/v1"] = "coframe.eventgraph-result/v1"
     algorithm_version: Literal["coframe.eventgraph/v0.1"] = "coframe.eventgraph/v0.1"
     status: Literal[
         "OK",
@@ -477,12 +493,8 @@ class EventGraphResult(Contract):
 class EventGraphResultV2(EventGraphResult):
     """Additive candidate contract while EventGraphResult/v1 remains readable."""
 
-    schema_version: Literal["coframe.eventgraph-result/v2"] = (
-        "coframe.eventgraph-result/v2"  # type: ignore[assignment]
-    )
-    algorithm_version: Literal["coframe.eventgraph/v0.1.1"] = (
-        "coframe.eventgraph/v0.1.1"  # type: ignore[assignment]
-    )
+    schema_version: Literal["coframe.eventgraph-result/v2"] = "coframe.eventgraph-result/v2"  # type: ignore[assignment]
+    algorithm_version: Literal["coframe.eventgraph/v0.1.1"] = "coframe.eventgraph/v0.1.1"  # type: ignore[assignment]
     candidates: tuple[EventCandidateV2, ...] = ()
     execution_strategy: Literal[
         "FULL_BUILD",
@@ -499,6 +511,7 @@ __all__ = [
     "EventCandidateV2",
     "EventEdge",
     "EventEvidenceWindow",
+    "EventFrameSample",
     "EventGraphConfig",
     "EventGraphMetrics",
     "EventGraphResult",

@@ -1,0 +1,174 @@
+{
+  "schema_version": "coframe.media-authorization/v1",
+  "dataset_id": "phase071-quality-enhancement",
+  "assets": [
+    {
+      "id": "legacy-travel-a",
+      "path": "legacy-travel-a.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-legacy-public",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07-legacy-travel-a",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Phase 07 owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "legacy-travel-b",
+      "path": "legacy-travel-b.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-legacy-public",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07-legacy-travel-b",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Phase 07 owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "legacy-campus-c",
+      "path": "legacy-campus-c.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-legacy-public",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07-legacy-campus-c",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Phase 07 owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "hoian-market-arrival",
+      "path": "hoian-market-arrival.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase071-public-hoian",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "commons-hoian-market",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Poiana11 HoiAnMarket CC0; phase03115 license manifest"
+      }
+    },
+    {
+      "id": "hoian-market-walk",
+      "path": "hoian-market-walk.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase071-public-hoian",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "commons-hoian-market",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Poiana11 HoiAnMarket CC0; phase03115 license manifest"
+      }
+    },
+    {
+      "id": "hoian-market-food",
+      "path": "hoian-market-food.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase071-public-hoian",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "commons-hoian-market",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Poiana11 HoiAnMarket CC0; phase03115 license manifest"
+      }
+    },
+    {
+      "id": "apsan-campus",
+      "path": "apsan-campus.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase071-public-apsan",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "usarmy-global-apsan-campus",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "U.S. Army Pfc. Donghyun Ko public domain"
+      }
+    },
+    {
+      "id": "umgc-commencement",
+      "path": "umgc-commencement.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase071-public-umgc",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "usnavy-umgc-commencement",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "U.S. Navy AFN-T Senior Airman Alana Walker public domain"
+      }
+    },
+    {
+      "id": "music-light-v2",
+      "path": "music/music-light-v2.mp4",
+      "sample_class": "SYNTHETIC",
+      "device_id": "phase071-project-owned",
+      "original_status": "KNOWN_DERIVED",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Project-owned deterministic music composition"
+      }
+    },
+    {
+      "id": "music-calm-v2",
+      "path": "music/music-calm-v2.mp4",
+      "sample_class": "SYNTHETIC",
+      "device_id": "phase071-project-owned",
+      "original_status": "KNOWN_DERIVED",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "NOT_APPLICABLE",
+        "public_display": "GRANTED",
+        "public_dataset_distribution": "GRANTED",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Project-owned deterministic music composition"
+      }
+    }
+  ]
+}

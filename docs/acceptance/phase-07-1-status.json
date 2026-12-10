@@ -1,0 +1,179 @@
+{
+  "schema_version": "coframe.phase07.1-status/v1",
+  "date": "2026-12-08",
+  "PHASE_07_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_07_1_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_07_OWNER_VISUAL_ACCEPTANCE": "PENDING_REVIEW",
+  "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+  "storyopt_algorithm_version": "coframe.storyopt/v0.3.2",
+  "storyopt_config_schema": "coframe.storyopt-config/v3",
+  "story_timeline_schema": "coframe.story-timeline/v3",
+  "story_render_engine_version": "coframe.story-render/v2.1",
+  "quality_review_schema": "coframe.story-render-quality/v1",
+  "database_migration": "0011_phase070_UNCHANGED",
+  "full_nonmysql": {
+    "tests": 671,
+    "passed": 670,
+    "skipped": 1,
+    "failed": 0,
+    "deselected_mysql": 41
+  },
+  "targeted_storyopt": {
+    "passed": 31,
+    "failed": 0
+  },
+  "mysql_worker_api": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "elapsed_seconds": 68.91
+  },
+  "static_checks": {
+    "ruff": "PASS",
+    "mypy_strict": "PASS_240_SOURCE_FILES",
+    "alembic_test": "0011_phase070_NO_DRIFT",
+    "alembic_development": "0011_phase070_NO_DRIFT"
+  },
+  "owner_visual_feedback": {
+    "classification": "REAL_HUMAN_FEEDBACK",
+    "phase07_visual_acceptance": "NOT_PASSED",
+    "summary": "Phase 07 films felt like disconnected short clips with weak transitions, filters and effects.",
+    "phase07_1_review": "PENDING_REVIEW"
+  },
+  "experiments": {
+    "market_travel": {
+      "run_id": "01a2554f-da90-70ee-96c7-a8a167cd1230",
+      "render_run_id": "fd320017-ac7f-510c-abf3-319daef2f998",
+      "duration_us": 27566667,
+      "frames": 827,
+      "clip_count": 10,
+      "median_clip_us": 3200000,
+      "ultra_short_ratio": 0.0,
+      "transition_counts": {
+        "DISSOLVE": 9
+      },
+      "filter_counts": {
+        "WARM": 10
+      },
+      "motion_count": 2,
+      "text_overlay_count": 4,
+      "quality": "PASS",
+      "sha256": "3076675f0c79cf4fe3e29c069ab6e772db098ab0b020c577fdc31b8971bf3e12"
+    },
+    "market_fast": {
+      "run_id": "01a25551-426e-76c7-a40d-c893156480a7",
+      "render_run_id": "59d6d227-782c-518e-9d04-dae734658c2f",
+      "duration_us": 29133333,
+      "frames": 874,
+      "clip_count": 8,
+      "median_clip_us": 3150000,
+      "ultra_short_ratio": 0.0,
+      "transition_counts": {
+        "HARD_CUT": 7
+      },
+      "filter_counts": {
+        "WARM": 8
+      },
+      "quality": "PASS",
+      "sha256": "553fbc4b403fbe36512a7a31bab970ff1982428254cd5c4bd7da30daf004e1eb"
+    },
+    "market_calm": {
+      "run_id": "01a25563-06b5-7282-9d4e-332cfb5fa852",
+      "render_run_id": "561f1c60-ba96-54ef-9db2-ad7c9bb81235",
+      "duration_us": 28000000,
+      "frames": 840,
+      "clip_count": 6,
+      "median_clip_us": 4800000,
+      "ultra_short_ratio": 0.0,
+      "transition_counts": {
+        "DISSOLVE": 5
+      },
+      "filter_counts": {
+        "COOL": 6
+      },
+      "quality": "PASS",
+      "sha256": "deb7cd988ed43e40427f3566a933ed4bb7b5572641fa6c20789bdc73e90e6a2e"
+    },
+    "campus": {
+      "run_id": "01a25564-4050-7cad-9beb-7d2f38ec359a",
+      "render_run_id": "7b237387-115a-54d5-93da-a81254148405",
+      "duration_us": 40366667,
+      "frames": 1211,
+      "clip_count": 10,
+      "median_clip_us": 3933333,
+      "ultra_short_ratio": 0.0,
+      "transition_counts": {
+        "HARD_CUT": 8,
+        "DISSOLVE": 1
+      },
+      "filter_counts": {
+        "COOL": 10
+      },
+      "subtitle_count": 13,
+      "quality": "PASS",
+      "sha256": "69e462544b4fffcd6baafa8d421af6cb986c6be02a7ebd72d94f20a14ff8893a"
+    }
+  },
+  "old_phase07_baseline": {
+    "travel_clip_count": 24,
+    "travel_median_clip_us": 1200000,
+    "travel_ultra_short_ratio": 0.2916666667,
+    "fast_clip_count": 16,
+    "fast_ultra_short_ratio": 0.4375,
+    "calm_clip_count": 22,
+    "calm_ultra_short_ratio": 0.3181818182
+  },
+  "same_material_legacy_attempt": {
+    "run_id": "01a25548-9466-745c-b36a-eb7148ae645f",
+    "status": "INFEASIBLE",
+    "reason": "Original 28s request lacks enough source duration for 1.5s practical clips plus dissolve reserve without duplicate or frozen content."
+  },
+  "music": {
+    "light": {
+      "music_id": "music-light-v2",
+      "estimated_bpm": 117.188,
+      "beat_confidence": 0.947224
+    },
+    "calm": {
+      "music_id": "music-calm-v2",
+      "estimated_bpm": 72.115,
+      "beat_confidence": 0.937009
+    },
+    "license": "PROJECT_OWNED_COMPOSITION_V1",
+    "source_note": "Travel source audio is silent; original-only control is -91 dB and final mixed program is about -18 dBFS RMS."
+  },
+  "audio_control": {
+    "mixed_rms_dbfs": -17.979,
+    "original_only_rms_dbfs": -240.0,
+    "difference_rms_dbfs": -17.979,
+    "pcm_not_identical": true,
+    "evidence": ".tools/phase-07-1/review/phase071-audio-control.json"
+  },
+  "defect_register": {
+    "issues": 132,
+    "p0": 0,
+    "p1": 68,
+    "p2": 54,
+    "p3": 10,
+    "closed": 81,
+    "all_nonclosed": 51
+  },
+  "local_owner_review": {
+    "path": ".tools/phase-07-1/review/owner-review/index.html",
+    "evidence": ".tools/phase-07-1/review/phase071-evidence.json",
+    "feedback_form": "LOCAL_BROWSER_STORAGE_NO_AUTOMATIC_APPROVAL",
+    "external_review_authorized_for_new_outputs": true,
+    "mp4_in_public_archive": false
+  },
+  "public_archive": {
+    "path": ".tools/phase-07-1/Phase-07.1-Quality-Review.zip",
+    "sha256_manifest": ".tools/phase-07-1/Phase-07.1-Quality-Review.zip.sha256",
+    "release_manifest": "docs/acceptance/phase-07-1-archive-release.json"
+  },
+  "natural_multidevice_same_trip": "NOT_RUN",
+  "subjective_quality": "PENDING_REVIEW",
+  "asr_quality": "PARTIAL_LOW_CONFIDENCE_TEXT_VISIBLE",
+  "production_render": "NOT_IMPLEMENTED_PHASE_09_11",
+  "ffmpeg_distribution_audit": "OPEN",
+  "next_gate": "docs/acceptance/phase-08-next-stage-gate.md"
+}

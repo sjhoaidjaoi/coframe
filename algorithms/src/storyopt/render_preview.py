@@ -26,21 +26,15 @@ def to_hard_cut_preview_plan(
     if len(timeline.clips) > 100:
         raise ValueError("StoryTimeline exceeds the Phase 02 preview clip limit")
     profile: Literal["PORTRAIT_720", "LANDSCAPE_720"] = (
-        "PORTRAIT_720"
-        if timeline.aspect_ratio == "PORTRAIT"
-        else "LANDSCAPE_720"
+        "PORTRAIT_720" if timeline.aspect_ratio == "PORTRAIT" else "LANDSCAPE_720"
     )
     dimensions = (720, 1280) if profile == "PORTRAIT_720" else (1280, 720)
     clips = [
         ClipSpecification(
             clip_id=f"story-{index:03d}",
             asset_id=clip.asset_id,
-            video_stream_index=0,
-            audio_stream_index=(
-                clip.audio_stream_index
-                if clip.original_audio_enabled
-                else None
-            ),
+            video_stream_index=clip.video_stream_index,
+            audio_stream_index=(clip.audio_stream_index if clip.original_audio_enabled else None),
             source_range=SourceTimeRange(
                 start_us=clip.source_start_us,
                 end_us=clip.source_end_us,
@@ -51,9 +45,7 @@ def to_hard_cut_preview_plan(
         )
         for index, clip in enumerate(timeline.clips)
     ]
-    requested_total = sum(
-        clip.source_range.duration_us for clip in clips
-    )
+    requested_total = sum(clip.source_range.duration_us for clip in clips)
     plan = EditPlan(
         plan_id=UUID(hex=timeline.timeline_id[:32]),
         plan_version=1,

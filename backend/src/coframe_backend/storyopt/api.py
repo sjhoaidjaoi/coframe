@@ -66,7 +66,7 @@ def _repository(request: Request) -> tuple[StoryOptRepository, Session]:
             message="StoryOpt media scope is unavailable",
             status_code=404,
         )
-    return StoryOptRepository(session, scope_id, service.access), session
+    return StoryOptRepository(session, scope_id, service.access, service.settings), session
 
 
 @router.post("/tasks", response_model=TaskStatus, status_code=202)

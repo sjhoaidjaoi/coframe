@@ -20,8 +20,7 @@ class StoryOptRun(Base):
     __tablename__ = "storyopt_runs"
     __table_args__ = (
         CheckConstraint(
-            "status IN ('FEASIBLE','INFEASIBLE','UNKNOWN','INVALID',"
-            "'FAILED','WITHDRAWN')",
+            "status IN ('FEASIBLE','INFEASIBLE','UNKNOWN','INVALID','FAILED','WITHDRAWN')",
             name="storyopt_run_status",
         ),
         Index("ix_storyopt_runs_scope_created", "scope_id", "created_at"),
@@ -46,9 +45,7 @@ class StoryOptRun(Base):
     input_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
     status: Mapped[str] = mapped_column(String(24), nullable=False)
     result_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
-    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(
-        JSON, nullable=False
-    )
+    authorization_snapshot: Mapped[list[dict[str, object]]] = mapped_column(JSON, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         MYSQL_DATETIME_6, nullable=False, default=utc_now_naive
     )
@@ -63,15 +60,9 @@ class StoryOptDependency(Base):
         ForeignKey("storyopt_runs.id", ondelete="CASCADE"),
         primary_key=True,
     )
-    dependency_type: Mapped[str] = mapped_column(
-        String(32), primary_key=True
-    )
-    dependency_id: Mapped[str] = mapped_column(
-        String(240), primary_key=True
-    )
-    dependency_digest: Mapped[bytes] = mapped_column(
-        SHA256Binary(), nullable=False
-    )
+    dependency_type: Mapped[str] = mapped_column(String(32), primary_key=True)
+    dependency_id: Mapped[str] = mapped_column(String(240), primary_key=True)
+    dependency_digest: Mapped[bytes] = mapped_column(SHA256Binary(), nullable=False)
     payload_json: Mapped[dict[str, object]] = mapped_column(JSON, nullable=False)
 
 

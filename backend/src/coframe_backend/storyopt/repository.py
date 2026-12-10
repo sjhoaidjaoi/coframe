@@ -7,10 +7,11 @@ from datetime import UTC
 from typing import Any, cast
 from uuid import UUID
 
-from sqlalchemy import select
+from sqlalchemy import Engine, select
 from sqlalchemy.orm import Session
 
 from coframe_backend.analysis.grants import AnalysisAccessService
+from coframe_backend.config import Settings
 from coframe_backend.db.models import (
     StoryOptDependency,
     StoryOptRun,
@@ -27,12 +28,14 @@ class StoryOptRepository:
         session: Session,
         scope_id: UUID,
         access: AnalysisAccessService,
+        settings: Settings,
     ) -> None:
         self.session = session
         self.scope_id = scope_id
         self.access = access
+        self.settings = settings
 
-    def _run(self, run_id: UUID) -> StoryOptRun:
+    def _run(self, run_id: UUID, *, lock: bool = True) -> StoryOptRun:
         run = self.session.scalar(
             select(StoryOptRun).where(
                 StoryOptRun.id == run_id,
@@ -50,15 +53,86 @@ class StoryOptRepository:
             self.session,
             self.scope_id,
             self.access,
-        )._run(run.graph_run_id)
-        list(
-            self.session.scalars(
-                select(StoryOptDependency)
-                .where(StoryOptDependency.run_id == run.id)
-                .with_for_update()
-            )
-        )
+        )._run(run.graph_run_id, lock=lock)
+        dependency_query = select(StoryOptDependency).where(StoryOptDependency.run_id == run.id)
+        if lock:
+            dependency_query = dependency_query.with_for_update()
+        dependencies = list(self.session.scalars(dependency_query))
+        self._verify_music_dependencies(run, dependencies, lock=lock)
         return run
+
+    def _verify_music_dependencies(
+        self,
+        run: StoryOptRun,
+        dependencies: list[StoryOptDependency],
+        *,
+        lock: bool,
+    ) -> None:
+        rows = [row for row in dependencies if row.dependency_type == "MUSIC"]
+        if not rows:
+            return
+        music_ids = sorted(
+            {
+                str(row.payload_json.get("music_id"))
+                for row in rows
+                if row.payload_json.get("music_id")
+            }
+        )
+        if len(music_ids) != len(rows):
+            raise MediaError(
+                code="STORYOPT_MUSIC_DEPENDENCY_INVALID",
+                message="StoryOpt music dependency identity is incomplete",
+                status_code=409,
+            )
+        from coframe_backend.storyopt.pipeline import StoryOptPipeline
+
+        engine = cast(Engine, self.session.get_bind())
+        current = StoryOptPipeline(self.settings, engine)._music(
+            self.session,
+            self.scope_id,
+            music_ids,
+            lock=lock,
+            probe_files=True,
+        )
+        expected = {
+            str(row.payload_json.get("music_id")): (
+                str(row.payload_json.get("asset_id")),
+                str(row.payload_json.get("file_sha256")),
+                str(row.payload_json.get("authorization_ref")),
+                int(str(row.payload_json.get("authorization_version", 0))),
+            )
+            for row in rows
+        }
+        actual = {
+            row.music_id: (
+                str(row.asset_id),
+                row.file_sha256,
+                row.authorization_ref,
+                row.authorization_version,
+            )
+            for row in current
+        }
+        if actual != expected:
+            raise MediaError(
+                code="STORYOPT_MUSIC_AUTHORIZATION_CHANGED",
+                message="StoryOpt music authorization changed after publication",
+                status_code=404,
+            )
+        timeline = run.result_json.get("timeline")
+        if isinstance(timeline, dict):
+            audio_tracks = timeline.get("audio_tracks", [])
+            expected_asset_ids = {item[0] for item in expected.values()}
+            if isinstance(audio_tracks, list) and any(
+                isinstance(row, dict)
+                and row.get("kind") == "MUSIC"
+                and str(row.get("asset_id")) not in expected_asset_ids
+                for row in audio_tracks
+            ):
+                raise MediaError(
+                    code="STORYOPT_MUSIC_DEPENDENCY_INVALID",
+                    message="StoryOpt timeline references music without a dependency",
+                    status_code=409,
+                )
 
     def detail(self, run_id: UUID) -> StoryOptRunDetail:
         run = self._run(run_id)
@@ -84,9 +158,7 @@ class StoryOptRepository:
                 input_digest=run.input_digest.hex(),
                 created_at=run.created_at.replace(tzinfo=UTC),
                 completed_at=(
-                    run.completed_at.replace(tzinfo=UTC)
-                    if run.completed_at is not None
-                    else None
+                    run.completed_at.replace(tzinfo=UTC) if run.completed_at is not None else None
                 ),
             ),
             result=dict(run.result_json),
@@ -120,9 +192,7 @@ class StoryOptRepository:
             "run_id": str(run.id),
             "objective": run.result_json.get("objective"),
             "constraints": run.result_json.get("constraints", []),
-            "unselected_candidates": run.result_json.get(
-                "unselected_candidates", []
-            ),
+            "unselected_candidates": run.result_json.get("unselected_candidates", []),
             "warnings": run.result_json.get("warnings", []),
         }
 
@@ -136,15 +206,9 @@ class StoryOptRepository:
             "schema_version": "coframe.storyopt-unmet/v1",
             "run_id": str(run.id),
             "status": run.status,
-            "unmet": [
-                row for row in constraints if not bool(row.get("satisfied"))
-            ],
-            "infeasibility_reasons": run.result_json.get(
-                "infeasibility_reasons", []
-            ),
-            "adjustment_suggestions": run.result_json.get(
-                "adjustment_suggestions", []
-            ),
+            "unmet": [row for row in constraints if not bool(row.get("satisfied"))],
+            "infeasibility_reasons": run.result_json.get("infeasibility_reasons", []),
+            "adjustment_suggestions": run.result_json.get("adjustment_suggestions", []),
         }
 
     def clips(self, run_id: UUID) -> list[dict[str, object]]:
@@ -242,7 +306,7 @@ input {html.escape(run.input_digest.hex())}</p></header><main>
 <section><h2>Hard constraints</h2><table><thead><tr><th>ID</th>
 <th>Satisfied</th><th>Detail</th></tr></thead><tbody>{constraint_rows}</tbody></table></section>
 <section><h2>Unselected candidates and reasons</h2>
-<ul>{unselected_rows or '<li>None</li>'}</ul></section>
+<ul>{unselected_rows or "<li>None</li>"}</ul></section>
 <section><h2>Warnings</h2><pre>{html.escape(json_text(warnings))}</pre></section>
 <section><p>This page renders persisted algorithm output only. Unsupported filters,
 music, subtitles and overlaps are shown by their declared phase status and are not

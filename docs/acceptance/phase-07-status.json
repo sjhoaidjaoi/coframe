@@ -1,0 +1,119 @@
+{
+  "schema_version": "coframe.phase07-status/v1",
+  "date": "2026-12-08",
+  "PHASE_06_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_07_AUTHORIZATION": "APPROVED",
+  "PHASE_07_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_07_1_STATUS": "OWNER_REVIEW_REQUIRED",
+  "PHASE_07_OWNER_VISUAL_ACCEPTANCE": "PENDING_REVIEW",
+  "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+  "storyopt_algorithm_version": "coframe.storyopt/v0.2",
+  "storyopt_config_sha256": "955ce864b79fcf0096a4c38fe48a3179a47036aed04d807b2ff1e228bf541283",
+  "eventgraph_result_schema": "coframe.eventgraph-result/v2",
+  "story_timeline_schema": "coframe.story-timeline/v1",
+  "story_render_plan_schema": "coframe.story-render-plan/v1",
+  "auto_edit_status_schema": "coframe.auto-edit-status/v1",
+  "render_engine_version": "coframe.story-render/v1",
+  "database_migration": "0011_phase070",
+  "worker_mysql_api": "PASS_WITH_TESTED_SCOPE",
+  "full_nonmysql": {
+    "tests": 665,
+    "passed": 664,
+    "skipped": 1,
+    "failed": 0,
+    "deselected_mysql": 41
+  },
+  "mysql_worker_api": {
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "scope": [
+      "PHASE_06_STORYOPT_HISTORY",
+      "PHASE_07_AUTO_EDIT_RENDER_TIMING_MUSIC_WITHDRAWAL_API_CANCEL"
+    ]
+  },
+  "static_checks": {
+    "ruff": "PASS",
+    "mypy_strict": "PASS_238_SOURCE_FILES",
+    "alembic_head_test": "0011_phase070",
+    "alembic_head_development": "0011_phase070",
+    "alembic_check_test": "PASS_NO_SCHEMA_DRIFT",
+    "alembic_check_development": "PASS_NO_SCHEMA_DRIFT"
+  },
+  "real_engineering_experiments": {
+    "count": 5,
+    "all_fully_decoded": true,
+    "evidence": "docs/acceptance/evidence/phase-07/experiments.json",
+    "travel_landscape": {
+      "duration_us": 26100000,
+      "frames": 783,
+      "width": 1280,
+      "height": 720,
+      "sha256": "f2e089dc3f98d94e81e63f136f5af3959a1f5dddcbd2fbfa4f139f286a014845"
+    },
+    "campus_portrait": {
+      "duration_us": 44700000,
+      "frames": 1341,
+      "width": 720,
+      "height": 1280,
+      "sha256": "600749c7432eb7de568d1e305f6e771c7f4d44b540ab55302343683dd9928d8c"
+    },
+    "same_input_intent_comparison": {
+      "fast_duration_us": 21300000,
+      "calm_duration_us": 26066667,
+      "different_output": true
+    }
+  },
+  "controlled_effect_evidence": {
+    "status": "PASS_ENGINEERING_CONTROLS",
+    "visual_presets": [
+      "NATURAL",
+      "WARM",
+      "COOL",
+      "MONO"
+    ],
+    "mono_rgb_channels_equal": true,
+    "music_mix_pcm_changed": true,
+    "music_mix_difference_rms_dbfs": -35.449,
+    "evidence": "docs/acceptance/evidence/phase-07/effect-controls.json",
+    "media_in_public_archive": false
+  },
+  "authorization": {
+    "source_withdrawal_recheck": "PASS_TESTED_SCOPE",
+    "music_withdrawal_blocks_published_content": "PASS",
+    "logical_invalidation_vs_physical_deletion": "DOCUMENTED",
+    "font_license": "OFL-1.1",
+    "font_sha256": "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6ee8b6680d0365b74b"
+  },
+  "defect_register": {
+    "path": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+    "issues": 123,
+    "p0": 0,
+    "p1": 61,
+    "p2": 52,
+    "p3": 10,
+    "closed": 75,
+    "all_nonclosed": 48
+  },
+  "public_archive": {
+    "path": ".tools/phase-07-auto-edit/Phase-07-Auto-Edit-review.zip",
+    "sha256_manifest": ".tools/phase-07-auto-edit/Phase-07-Auto-Edit-review.zip.sha256",
+    "release_manifest": "docs/acceptance/phase-07-archive-release.json",
+    "contains_mp4": false,
+    "contains_private_media": false,
+    "contains_model_weights": false,
+    "contains_secrets": false
+  },
+  "local_review_media": {
+    "path": ".tools/phase-07/review",
+    "included_in_public_archive": false,
+    "redistribution": "REQUIRES_SEPARATE_MEDIA_LICENSE_DECISION"
+  },
+  "natural_multi_device_validation": "NOT_RUN",
+  "subjective_narrative_quality": "NOT_RUN",
+  "user_satisfaction": "NOT_RUN",
+  "android_media3_playback": "NOT_RUN",
+  "formal_ffmpeg_redistribution_audit": "OPEN",
+  "production_render_service": "NOT_IMPLEMENTED_PHASE_09_11",
+  "next_gate": "docs/acceptance/phase-08-next-stage-gate.md"
+}

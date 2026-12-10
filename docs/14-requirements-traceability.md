@@ -67,10 +67,10 @@ Phase 01 工程基础、Phase 02.0 媒体工具链及 Phase 02.1 导入/探测�
 
 | 需求 ID | 优先级 / 阶段 | 来源 | 设计文档 | 测试编号 | 验收与状态 |
 | --- | --- | --- | --- | --- | --- |
-| REQ-INTENT-001, REQ-INTENT-002 | Must / 06 | S1,S2 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-INTENT-001 | 规则结构化意图/版本通过；OWNER_REVIEW_REQUIRED |
-| REQ-INTENT-003, REQ-INTENT-004, REQ-INTENT-005 | Must/Should / 06 | S1,S4 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-INTENT-002 | 澄清/冲突/模型不可用时规则降级通过；OWNER_REVIEW_REQUIRED |
-| REQ-STORY-001, REQ-STORY-002, REQ-STORY-003 | Must / 06 | S1,S3 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-STORY-001 | 候选/启发式目标/硬约束通过；OWNER_REVIEW_REQUIRED |
-| REQ-STORY-004, REQ-STORY-005, REQ-STORY-006, REQ-STORY-007 | Must / 06 | S1,S3,S5 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-STORY-002 | 有界选择/失败报告/结构化时间线/独立验证通过；OWNER_REVIEW_REQUIRED |
+| REQ-INTENT-001, REQ-INTENT-002 | Must / 06 | S1,S2 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-INTENT-001 | 规则结构化意图/版本通过；PASS_WITH_APPROVED_SCOPE |
+| REQ-INTENT-003, REQ-INTENT-004, REQ-INTENT-005 | Must/Should / 06 | S1,S4 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-INTENT-002 | 澄清/冲突/无模型规则降级通过；授权模型直接路径 NOT_RUN |
+| REQ-STORY-001, REQ-STORY-002, REQ-STORY-003 | Must / 06 | S1,S3 | [StoryOpt 算法](algorithms/phase-06/algorithm-design.md) | TEST-STORY-001 | 候选/启发式目标/硬约束通过；PASS_WITH_APPROVED_SCOPE |
+| REQ-STORY-004, REQ-STORY-005, REQ-STORY-006, REQ-STORY-007 | Must / 06 | S1,S3,S5 | [StoryOpt 实现](algorithms/phase-06/implementation.md) | TEST-STORY-002 | 有界选择/失败报告/结构化时间线/独立验证通过；PASS_WITH_APPROVED_SCOPE |
 | REQ-STORY-008, REQ-STORY-009, REQ-STORY-010 | Should/Must / 06 | S1,S2 | [评测协议](algorithms/phase-06/evaluation-protocol.md) | TEST-STORY-003 | 基线/消融/诊断通过；LLM 直接基线与固定片段编辑仍 PARTIAL |
 
 ## 7. DeltaEdit 与渲染
@@ -285,3 +285,59 @@ Phase 03.0 的验收仍为调研、设计与只读可行性。 [架构差距及�
 | REQ-PERF-001 | 数据规模、媒体字节、运行时资源评测字段和冷/热运行协议 | `NOT_RUN`：本子阶段不实现检测器，无算法性能结果 |
 
 验收候选证据见 [Phase 03.1.0 报告](acceptance/phase-03-1-0-report.md)、[许可报告](acceptance/phase-03-1-0-license-report.md)、[数据规格](algorithms/phase-03/shot-dataset-specification.md)及[评测协议](algorithms/phase-03/shot-evaluation-protocol.md)。正式状态仍待负责人验收，Phase 03.1.1 不得自动开始。
+
+## Phase 06 入场修复与 Phase 07 自动成片
+
+2026-12-08，负责人条件授权后的 StoryOpt 修复发布
+`coframe.storyopt/v0.2`，Phase 06 更新为 `PASS_WITH_APPROVED_SCOPE`。
+Phase 07 当前为 `OWNER_REVIEW_REQUIRED`，Phase 08 未获授权。
+
+| 既有需求 | Phase 07 实际证据 | 当前状态 |
+| --- | --- | --- |
+| REQ-INTENT-001—005、REQ-STORY-001—008 | 硬约束统一验证、独立时间线校验、局部裁剪证据、硬切优先、音乐/字幕授权、规则意图反例和真实双意图成片 | `PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-STORY-009 | 入选/未入选原因和真实 RenderPlan 可查看；固定片段编辑仍属 Phase 10 | `PARTIAL` |
+| REQ-STORY-010 | 事件图、顺序、质量、均匀和固定模板对照保留；授权 LLM 直接基线仍 `NOT_RUN` | `PARTIAL` |
+| REQ-RENDER-001 | 真实自动链路已渲染基础转场、滤镜、音乐、ducking、ASR 字幕和 MP4 | `PARTIAL_OWNER_REVIEW_REQUIRED` |
+| REQ-RENDER-002 | 真实输出横屏 1280×720 和竖屏 720×1280 | `PARTIAL_OWNER_REVIEW_REQUIRED` |
+| REQ-RENDER-003 | H.264 `yuv420p`、AAC 48 kHz stereo；仅 720p 横竖档，1080p/480p 未实现 | `PARTIAL` |
+| REQ-RENDER-004—006 | MySQL 父/子任务、阶段耗时、取消、重试状态、服务实例重建、完整 FFprobe/音视频解码/帧数/采样数/SHA-256 | `PARTIAL_OWNER_REVIEW_REQUIRED`；真实进程强杀恢复未测 |
+| REQ-RENDER-007—008 | Android 保存/分享和 Media3 准确预览未实现 | `NOT_IMPLEMENTED` |
+| REQ-ASSET-006—008、REQ-PRIVACY-003 | 当前 scope 的素材、音乐、ASR、字体和视频依赖在提交、发布、读取时重验；音乐撤回阻断成片读取；正式 Project 权限与物理删除策略仍属 Phase 08 | `PARTIAL` |
+| REQ-ENG-003、REQ-PERF-001 | 真实实验冻结输入/输出摘要；记录渲染和阶段耗时；未做多成员规模压力与低端设备认证 | `PARTIAL` |
+
+全局测试：664 passed、1 skipped、0 failed（非 MySQL）；2 passed（Phase
+06/07 真实 MySQL/Worker/API）。集中证据见
+[Phase 07 报告](acceptance/phase-07-report.md)和
+[效果对照](acceptance/evidence/phase-07/effect-controls.json)。
+
+自然独立多手机、真实用户叙事质量、Android Media3 和生产级渲染不得因本阶段
+工程闭环而标为已完成。
+
+## Phase 07.1 高质量智能剪辑
+
+负责人实际观看 Phase 07 后未确认创作差异、音乐、转场、滤镜、混音和整体观看
+价值，产品质量保持未通过。Phase 07.1 当前为
+`OWNER_REVIEW_REQUIRED`，负责人视觉验收为 `PENDING_REVIEW`。
+
+| 既有需求 | Phase 07.1 实际证据 | 当前状态 |
+| --- | --- | --- |
+| REQ-STORY-001—008 | StoryOpt `v0.3.2`、故事节拍、内容价值、连续性、低价值/突兀切换惩罚、有效时长搜索；旧 24 片段变为新版 10 片段 | `PARTIAL_OWNER_VISUAL_REVIEW_REQUIRED` |
+| REQ-STORY-009—010 | 选择原因、故事计划、同素材 fast/calm 时间线和 RenderPlan 可复查；人工参考成片仍无 | `PARTIAL` |
+| REQ-RENDER-001 | 真实输出叠化、淡黑、增强调色、推拉、标题、音乐混音和字幕 | `PARTIAL_OWNER_REVIEW_REQUIRED` |
+| REQ-RENDER-002—003 | 横屏 1280×720、竖屏 720×1280；仍是 720p 范围 | `PARTIAL` |
+| REQ-RENDER-004—006 | Worker 身份、发布、取消/恢复、完整解码、黑场/冻结/响度检查 | `PARTIAL_OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-001—004 | 明确叠化/淡黑/混合转场和风格解析 | `PASS_WITH_APPROVED_SCOPE_PHASE_06`，混合转场复测通过 |
+| REQ-MEDIA-006—009 | 项目自有音乐 BPM/节拍/能量；本地 ASR 仍含低可信错误 | `PARTIAL` |
+| REQ-PRIVACY-003—005 | 音乐、算法、渲染版本进入任务身份；公共包脱敏 | `PARTIAL` |
+| REQ-PERF-001—004 | 记录完整阶段/渲染耗时；未做低端设备和并发认证 | `PARTIAL` |
+
+最终实际证据：
+
+- 市场旅行 10 片段、27.566667 秒、9 叠化、0 极短片段；
+- 轻快 8 片段、29.133333 秒、7 硬切；
+- 舒缓 6 片段、28 秒、5 叠化；
+- 校园 10 片段、40.366667 秒、8 硬切+1 叠化、13 字幕；
+- 四部质量检查 `PASS`，完整音视频验证通过。
+
+非关闭项包括负责人真实观看结论、ASR 文字质量、自然独立多手机、人工参考成片、
+Android Media3 和正式发行许可。

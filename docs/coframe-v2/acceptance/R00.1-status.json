@@ -1,0 +1,113 @@
+{
+  "schema_version": "coframe.r001-status/v1",
+  "date": "2026-12-09",
+  "R00_1_STATUS": "OWNER_REVIEW_REQUIRED",
+  "R00_1_ENGINEERING_RESULT": "PASS_WITH_RECORDED_UPSTREAM_DEFECTS",
+  "R00_1_OWNER_MANUAL_ACCEPTANCE": "PENDING",
+  "R00_2_AUTHORIZATION": "NOT_GRANTED",
+  "R01_AUTHORIZATION": "NOT_GRANTED",
+  "legacy_baseline": {
+    "branch": "main",
+    "head": "3666415631fa69bd3626950915fa22d86ab11859",
+    "tracked_modifications_preserved": 46,
+    "untracked_entries_observed_at_final_audit": 40,
+    "pre_existing_source_or_archived_history_overwritten_by_r001": false,
+    "canonical_defect_register_updated": true,
+    "history_rewritten": false
+  },
+  "freecut": {
+    "repository": "https://github.com/walterlow/freecut.git",
+    "commit": "5ceeeb388eef5423640b7db157706274bf1b8165",
+    "license": "MIT",
+    "node_requirement": "22+",
+    "npm_requirement": "11+",
+    "dev_url": "http://127.0.0.1:5173",
+    "preview_url": "http://127.0.0.1:4173",
+    "production_build": "PASS",
+    "webgpu": "PASS_NVIDIA_BLACKWELL",
+    "webcodecs_avc_hevc_vp9_av1": "PASS",
+    "opfs": "PASS",
+    "file_system_access": "API_PRESENT"
+  },
+  "legacy_checks": {
+    "targeted_pytest": "59_PASSED",
+    "ruff": "PASS",
+    "docs": "PASS",
+    "alembic_test": "0011_phase070_HEAD",
+    "mysql80_service": "RUNNING"
+  },
+  "freecut_checks": {
+    "npm_ci": "PASS",
+    "build": "PASS",
+    "lint": "EXIT_0_WITH_443_WARNINGS",
+    "unit": {
+      "passed": 5095,
+      "failed": 1,
+      "failure": "LOCALIZED_PROJECT_BACKUP_NAME_EXPECTS_ENGLISH"
+    },
+    "headless_node": {
+      "passed": 108,
+      "failed": 0
+    },
+    "headless_chrome_read_render_edit_media": "PASS",
+    "headless_lifecycle_final_render": "FAIL_RENDER_PROFILE_MISMATCH"
+  },
+  "projects": [
+    "r001-campus",
+    "r001-travel",
+    "r001-audio",
+    "r001-smoke"
+  ],
+  "artifacts": [
+    {
+      "path": ".tools/r00.1/artifacts/r001-travel-1080p.mp4",
+      "resolution": "1920x1080",
+      "duration_seconds": 9.002667,
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "ac26c3a2658418c0454ffdd66301241f7c354fbb80abbf463107e9e18e393608"
+    },
+    {
+      "path": ".tools/r00.1/artifacts/r001-campus-1080p.mp4",
+      "resolution": "1920x1080",
+      "duration_seconds": 6.016,
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "8a715f4cf32f62d1c935bdcba4deb15274fdd9a412ac5927ac7b3df8a4b63737"
+    },
+    {
+      "path": ".tools/r00.1/artifacts/r001-voice-music-1080x1920.mp4",
+      "resolution": "1080x1920",
+      "duration_seconds": 6.016,
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "647a087d6044f1caefd3b9c608c5dd64804b3f8db2ca91adb40655750f92b90e"
+    }
+  ],
+  "copyright_review": {
+    "freecut_code": "MIT_ACCEPTED_WITH_NOTICE",
+    "npm_missing_license_declarations": 0,
+    "musicgen_default_model": "BLOCKED_CC_BY_NC_4_0",
+    "clap_model": "UNVERIFIED_LICENSE",
+    "lfm_model": "POLICY_REVIEW_REQUIRED",
+    "supertonic_and_moss": "UNVERIFIED",
+    "ffmpeg_distribution": "OPEN_GPL_V3"
+  },
+  "known_defects": [
+    "R001-FREECUT-MUSICGEN-NC-01",
+    "R001-FREECUT-FINAL-RENDER-PROFILE-01",
+    "R001-FREECUT-CLAP-LICENSE-01",
+    "R001-FREECUT-LOCALE-TESTS-01",
+    "R001-MANUAL-UI-CLOSURE-01"
+  ],
+  "human_acceptance_pending": [
+    "workspace picker",
+    "mouse drag",
+    "playback and scrubbing",
+    "undo and redo",
+    "subjective visual quality",
+    "subjective audio quality",
+    "av sync judgement"
+  ],
+  "next_gate": "docs/coframe-v2/acceptance/R00.1-manual-checklist.md"
+}

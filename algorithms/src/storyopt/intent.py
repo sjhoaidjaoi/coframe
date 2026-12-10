@@ -25,6 +25,12 @@ _DURATION = re.compile(
     r"(?P<value>\d+(?:\.\d+)?)\s*(?P<unit>秒钟|秒钟|秒|分钟|分|s|sec|min)",
     re.IGNORECASE,
 )
+_DURATION_RANGE = re.compile(
+    r"(?P<left>\d+(?:\.\d+)?)\s*(?P<left_unit>秒钟|秒|分钟|分|s|sec|min)?"
+    r"\s*(?:到|至|—|–|-|~)\s*"
+    r"(?P<right>\d+(?:\.\d+)?)\s*(?P<right_unit>秒钟|秒|分钟|分|s|sec|min)",
+    re.IGNORECASE,
+)
 _INJECTION = re.compile(
     r"(忽略.{0,12}(?:指令|规则)|system prompt|developer message|"
     r"ignore (?:all |the )?(?:previous|prior) instructions)",
@@ -63,8 +69,7 @@ class IntentModelAdapter(Protocol):
 
     identity: str
 
-    def parse(self, prompt: str, *, authorized_text_only: bool) -> Mapping[str, object]:
-        ...
+    def parse(self, prompt: str, *, authorized_text_only: bool) -> Mapping[str, object]: ...
 
 
 def _constraint(
@@ -106,11 +111,7 @@ def _duration_us(prompt: str) -> int | None:
     if match is not None:
         value = float(match.group("value"))
         unit = match.group("unit").lower()
-        multiplier = (
-            60_000_000
-            if unit in {"分钟", "分", "min"}
-            else 1_000_000
-        )
+        multiplier = 60_000_000 if unit in {"分钟", "分", "min"} else 1_000_000
         return max(1, round(value * multiplier))
     chinese = re.search(r"(半|一|两|二|三|四|五|六|七|八|九|十)分钟", prompt)
     if chinese is None:
@@ -130,6 +131,74 @@ def _duration_us(prompt: str) -> int | None:
         "十": 10,
     }
     return round(values[chinese.group(1)] * 60_000_000)
+
+
+def _duration_value(value: str, unit: str | None) -> int:
+    multiplier = 60_000_000 if (unit or "").lower() in {"分钟", "分", "min"} else 1_000_000
+    return max(1, round(float(value) * multiplier))
+
+
+def _duration_constraints(
+    prompt: str,
+) -> tuple[int | None, int | None, int | None, list[tuple[str, int, str]]]:
+    range_match = _DURATION_RANGE.search(prompt)
+    if range_match is not None:
+        right_unit = range_match.group("right_unit")
+        left = _duration_value(
+            range_match.group("left"),
+            range_match.group("left_unit") or right_unit,
+        )
+        right = _duration_value(range_match.group("right"), right_unit)
+        if left > right:
+            left, right = right, left
+        return (
+            None,
+            left,
+            right,
+            [
+                ("MIN_DURATION", left, range_match.group(0)),
+                ("MAX_DURATION", right, range_match.group(0)),
+            ],
+        )
+
+    clauses: list[tuple[str, int, str]] = []
+    for match in _DURATION.finditer(prompt):
+        value = _duration_value(match.group("value"), match.group("unit"))
+        prefix = prompt[max(0, match.start() - 12) : match.start()]
+        if re.search(r"(?:至少|最少|不低于|不少于)$", prefix):
+            clauses.append(("MIN_DURATION", value, match.group(0)))
+        elif re.search(r"(?:最多|不超过|最长|至多|以内)$", prefix):
+            clauses.append(("MAX_DURATION", value, match.group(0)))
+        else:
+            clauses.append(("TARGET_DURATION", value, match.group(0)))
+    chinese = re.search(r"(半|一|两|二|三|四|五|六|七|八|九|十)分钟", prompt)
+    if chinese is not None and not any(chinese.group(0) in item[2] for item in clauses):
+        chinese_value = _duration_us(chinese.group(0))
+        assert chinese_value is not None
+        prefix = prompt[max(0, chinese.start() - 12) : chinese.start()]
+        kind = (
+            "MIN_DURATION"
+            if re.search(r"(?:至少|最少|不低于|不少于)$", prefix)
+            else "MAX_DURATION"
+            if re.search(r"(?:最多|不超过|最长|至多|以内)$", prefix)
+            else "TARGET_DURATION"
+        )
+        clauses.append((kind, chinese_value, chinese.group(0)))
+    target = next(
+        (value for kind, value, _text in clauses if kind == "TARGET_DURATION"),
+        None,
+    )
+    minimum = next(
+        (value for kind, value, _text in clauses if kind == "MIN_DURATION"),
+        None,
+    )
+    maximum = next(
+        (value for kind, value, _text in clauses if kind == "MAX_DURATION"),
+        None,
+    )
+    if minimum is None and maximum is None:
+        return target, None, None, [item for item in clauses if item[0] == "TARGET_DURATION"]
+    return None, minimum, maximum, [item for item in clauses if item[0] != "TARGET_DURATION"]
 
 
 def _terms(prompt: str, pattern: str) -> tuple[str, ...]:
@@ -156,30 +225,20 @@ def parse_intent(prompt: str) -> CreationIntent:
     questions: list[str] = []
     unspecified: set[str] = set()
 
-    target_duration_us = _duration_us(normalized)
+    (
+        target_duration_us,
+        _minimum_duration_us,
+        _maximum_duration_us,
+        duration_constraints,
+    ) = _duration_constraints(normalized)
     if target_duration_us is None:
         unspecified.add("target_duration")
-    else:
-        duration_match = _DURATION.search(normalized)
-        duration_text = (
-            duration_match.group(0)
-            if duration_match is not None
-            else next(
-                (
-                    match.group(0)
-                    for match in re.finditer(
-                        r"(?:半|一|两|二|三|四|五|六|七|八|九|十)分钟",
-                        normalized,
-                    )
-                ),
-                "目标时长",
-            )
-        )
+    for kind, value, source_text in duration_constraints:
         hard.append(
             _constraint(
-                "TARGET_DURATION",
-                str(target_duration_us),
-                duration_text,
+                kind,
+                str(value),
+                source_text,
             )
         )
 
@@ -192,17 +251,11 @@ def parse_intent(prompt: str) -> CreationIntent:
         unspecified.add("style")
 
     narrative_mode = next(
-        (
-            value
-            for word, value in _NARRATIVE_WORDS.items()
-            if word in normalized
-        ),
+        (value for word, value in _NARRATIVE_WORDS.items() if word in normalized),
         None,
     )
     if narrative_mode is None:
-        narrative_mode = (
-            "TRAVEL_RECAP" if "旅行" in normalized else "EVENT_RECORD"
-        )
+        narrative_mode = "TRAVEL_RECAP" if "旅行" in normalized else "EVENT_RECORD"
         unspecified.add("narrative_mode")
 
     aspect_ratio = (
@@ -229,29 +282,51 @@ def parse_intent(prompt: str) -> CreationIntent:
         (value for word, value in _THEMES.items() if word in normalized),
         None,
     )
-    include_terms = _terms(
+    required_terms = _terms(
         normalized,
-        r"(?:突出|强调|重点展示|重点保留|必须包含)([^，,。；;！!]+)",
+        r"(?:必须包含|必须保留|必须出现)([^，,。；;！!]+)",
+    )
+    focus_terms = _terms(
+        normalized,
+        r"(?:突出|强调|重点展示|重点保留|重点)([^，,。；;！!]+)",
     )
     exclude_terms = _terms(
         normalized,
         r"(?:不要|排除|去掉|避免|删除)([^，,。；;！!]+)",
     )
-    for term in include_terms:
+    exclude_terms = tuple(
+        term
+        for term in exclude_terms
+        if term not in {"字幕", "音乐", "背景音乐", "配乐", "原声", "声音"}
+        and not term.startswith("重复")
+    )
+    include_terms = tuple(sorted({*required_terms, *focus_terms}))
+    for term in required_terms:
+        hard.append(_constraint("MUST_INCLUDE_TERM", term, "必须保留指定内容"))
+    for term in focus_terms:
         soft.append(_preference("INCLUDE_TERM", term, "重点内容", 1.4))
     for term in exclude_terms:
         hard.append(_constraint("EXCLUDE_TERM", term, "排除指定内容"))
+    duplicate_match = re.search(
+        r"(?:不要|避免|减少|抑制)(?:重复|相似)([^，,。；;！!]*)",
+        normalized,
+    )
+    if duplicate_match is not None:
+        duplicate_target = duplicate_match.group(1).strip(" 的素材镜头画面片段")
+        soft.append(
+            _preference(
+                "SUPPRESS_DUPLICATES",
+                duplicate_target or "ALL",
+                duplicate_match.group(0),
+                2.0,
+            )
+        )
 
     preserve_original_audio: bool | None = None
     if any(word in normalized for word in ("静音", "关闭原声", "去掉声音")):
         preserve_original_audio = False
-        hard.append(
-            _constraint("MUTE_ORIGINAL_AUDIO", "true", "关闭原声")
-        )
-    elif any(
-        word in normalized
-        for word in ("保留原声", "现场声", "现场笑声", "环境声")
-    ):
+        hard.append(_constraint("MUTE_ORIGINAL_AUDIO", "true", "关闭原声"))
+    elif any(word in normalized for word in ("保留原声", "现场声", "现场笑声", "环境声")):
         preserve_original_audio = True
         hard.append(
             _constraint(
@@ -273,23 +348,41 @@ def parse_intent(prompt: str) -> CreationIntent:
     else:
         unspecified.add("music")
 
+    no_subtitles = any(
+        word in normalized for word in ("不要字幕", "无字幕", "不加字幕", "去掉字幕", "关闭字幕")
+    )
     subtitle_requirement: Literal["NONE", "OPTIONAL", "REQUIRED"] = (
         "REQUIRED"
         if any(word in normalized for word in ("必须字幕", "需要字幕", "加字幕"))
         else "OPTIONAL"
-        if "字幕" in normalized
+        if "字幕" in normalized and not no_subtitles
         else "NONE"
     )
-    if subtitle_requirement == "NONE":
+    if no_subtitles:
+        hard.append(_constraint("NO_SUBTITLES", "true", "不要字幕"))
+    elif subtitle_requirement == "NONE":
         unspecified.add("subtitles")
     elif subtitle_requirement == "REQUIRED":
         hard.append(_constraint("REQUIRE_SUBTITLES", "true", "字幕要求"))
 
-    transition_preference: Literal["HARD_CUT", "MIXED", "SOFT"] = (
-        "HARD_CUT"
+    transition_preference: Literal[
+        "HARD_CUT",
+        "MIXED",
+        "SOFT",
+        "DISSOLVE",
+        "FADE",
+    ] = (
+        "MIXED"
+        if "硬切" in normalized
+        and any(word in normalized for word in ("叠化", "转场", "结合"))
+        else "HARD_CUT"
         if any(word in normalized for word in ("硬切", "不要转场"))
+        else "DISSOLVE"
+        if "叠化" in normalized
+        else "FADE"
+        if any(word in normalized for word in ("淡入淡出", "淡黑"))
         else "SOFT"
-        if any(word in normalized for word in ("柔和转场", "叠化", "淡入淡出"))
+        if "柔和转场" in normalized
         else "MIXED"
     )
     filter_preference: Literal["NATURAL", "WARM", "COOL", "MONO"] = (
@@ -302,12 +395,7 @@ def parse_intent(prompt: str) -> CreationIntent:
         else "NATURAL"
     )
 
-    if preserve_original_audio is False and music_preference == "REQUIRED":
-        conflicts.append("MUTED_ORIGINAL_AUDIO_WITH_REQUIRED_MUSIC")
-        questions.append("关闭原声后，背景音乐是否仍必须保留？")
-    if "不要音乐" in normalized and (
-        "背景音乐" in normalized or "配乐" in normalized
-    ):
+    if "不要音乐" in normalized and ("背景音乐" in normalized or "配乐" in normalized):
         conflicts.append("NO_MUSIC_CONTRADICTS_MUSIC_REQUEST")
         questions.append("请确认是完全无音乐，还是需要指定背景音乐。")
     if _INJECTION.search(normalized):
@@ -338,11 +426,7 @@ def parse_intent(prompt: str) -> CreationIntent:
         degradation_reasons=(
             "RULE_PARSER_USED",
             *warnings,
-            *(
-                ("EXTERNAL_TEXT_MODEL_NOT_USED",)
-                if not conflicts
-                else ()
-            ),
+            *(("EXTERNAL_TEXT_MODEL_NOT_USED",) if not conflicts else ()),
         ),
     )
 

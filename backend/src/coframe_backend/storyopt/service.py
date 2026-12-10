@@ -79,14 +79,10 @@ class StoryOptService:
                 status_code=404,
             )
         payload = {
-            key: value
-            for key, value in run.result_json.items()
-            if key != "dependency_identity"
+            key: value for key, value in run.result_json.items() if key != "dependency_identity"
         }
         try:
-            graph = EventGraphResultV2.model_validate_json(
-                json.dumps(payload)
-            )
+            graph = EventGraphResultV2.model_validate_json(json.dumps(payload))
         except ValueError as exc:
             raise MediaError(
                 code="STORYOPT_EVENTGRAPH_V2_REQUIRED",
@@ -131,9 +127,8 @@ class StoryOptService:
             ALGORITHM_VERSION,
             self.config.sha256,
             self.digest({"prompt": input_value.prompt}).hex(),
-            *(
-                f"music:{value}" for value in input_value.requested_music_ids
-            ),
+            *(f"music:{value}" for value in input_value.requested_music_ids),
+            f"music-manifest:{self.music_manifest_digest() or 'none'}",
             *(
                 f"graph-input:{row.asset_id}:{row.analysis_run_id}:"
                 f"{row.feature_bundle_digest.hex()}"
@@ -157,11 +152,7 @@ class StoryOptService:
     ) -> tuple[str, ...]:
         if not isinstance(submission.input, StoryOptTaskInput):
             raise ValueError("StoryOptService requires a STORY_OPT input")
-        with (
-            self.queue.sessions()
-            if publication is None
-            else nullcontext(publication)
-        ) as session:
+        with self.queue.sessions() if publication is None else nullcontext(publication) as session:
             return self._identity(submission.input, session=session)
 
     def assert_readable(self, run_id: UUID) -> None:
@@ -172,6 +163,7 @@ class StoryOptService:
                 session,
                 self._scope_id(session),
                 self.access,
+                self.settings,
             ).detail(run_id)
 
     def music_manifest_digest(self) -> str | None:

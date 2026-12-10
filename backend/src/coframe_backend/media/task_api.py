@@ -92,6 +92,11 @@ def cancel(request: Request, task_id: UUID) -> TaskStatus:
     return _service(request).queue.cancel(task_id)
 
 
+@router.post("/{task_id}/retry", response_model=TaskStatus)
+def retry(request: Request, task_id: UUID) -> TaskStatus:
+    return _service(request).queue.retry_failed(task_id)
+
+
 @router.get("/{task_id}/result", response_model=TaskStatus)
 def result(request: Request, task_id: UUID) -> TaskStatus:
     return _service(request).result(task_id)

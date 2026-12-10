@@ -23,9 +23,7 @@ BaselineName = Literal[
 
 
 class BaselineResult(Contract):
-    schema_version: Literal["coframe.eventgraph-baseline/v1"] = (
-        "coframe.eventgraph-baseline/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-baseline/v1"] = "coframe.eventgraph-baseline/v1"
     name: BaselineName
     clusters: tuple[tuple[str, ...], ...]
     pair_scores: dict[str, float] = Field(default_factory=dict)
@@ -161,9 +159,7 @@ def fixed_weight_baseline(
 ) -> BaselineResult:
     config = EventGraphConfig()
     candidates = [
-        candidate
-        for shot in shots
-        for candidate in extract_event_candidates(shot, config)
+        candidate for shot in shots for candidate in extract_event_candidates(shot, config)
     ]
     linked: set[tuple[str, str]] = set()
     scores: dict[str, float] = {}
@@ -195,9 +191,7 @@ def unconstrained_baseline(
 ) -> BaselineResult:
     config = EventGraphConfig()
     candidates = [
-        candidate
-        for shot in shots
-        for candidate in extract_event_candidates(shot, config)
+        candidate for shot in shots for candidate in extract_event_candidates(shot, config)
     ]
     linked: set[tuple[str, str]] = set()
     scores: dict[str, float] = {}

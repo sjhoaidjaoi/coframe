@@ -97,6 +97,12 @@ class Settings(BaseSettings):
     storyopt_enabled: bool = False
     storyopt_api_enabled: bool = False
     storyopt_music_manifest: Path | None = None
+    story_render_enabled: bool = False
+    story_render_api_enabled: bool = False
+    auto_edit_enabled: bool = False
+    auto_edit_api_enabled: bool = False
+    story_render_font: Path | None = None
+    story_render_font_license: str = ""
     analysis_max_artifact_bytes: int = Field(
         default=64 * 1024**2,
         ge=1024,
@@ -139,6 +145,7 @@ class Settings(BaseSettings):
         "media_task_inbox",
         "analysis_authorization_manifest",
         "storyopt_music_manifest",
+        "story_render_font",
         mode="before",
     )
     @classmethod

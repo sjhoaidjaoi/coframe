@@ -19,6 +19,8 @@ from coframe_backend.alignment.pipeline import AlignmentPipeline
 from coframe_backend.alignment.service import AlignmentService
 from coframe_backend.analysis.pipeline import AnalysisPipeline
 from coframe_backend.analysis.service import AnalysisService
+from coframe_backend.autoedit.pipeline import AutoEditPipeline
+from coframe_backend.autoedit.service import AutoEditService
 from coframe_backend.config import PROJECT_ROOT, Settings
 from coframe_backend.db.models import MediaAsset, MediaScope, MediaTask, RenderRun
 from coframe_backend.eventgraph.pipeline import EventGraphPipeline
@@ -41,12 +43,15 @@ from coframe_backend.media.task_artifacts import (
     recover_attempts,
     scope_prefix,
 )
-from coframe_backend.media.task_queue import Lease, TaskQueue
+from coframe_backend.media.task_queue import Lease, TaskDeferred, TaskQueue
 from coframe_backend.media.validation import MediaValidation
 from coframe_backend.storyopt.pipeline import StoryOptPipeline
 from coframe_backend.storyopt.service import StoryOptService
+from coframe_backend.storyrender.service import StoryRenderService
 from coframe_contracts.alignment import AlignmentInput
+from coframe_contracts.auto_edit import AutoEditTaskInput
 from coframe_contracts.eventgraph import EventGraphInput
+from coframe_contracts.story_render import StoryRenderTaskInput
 from coframe_contracts.storyopt import StoryOptTaskInput
 from coframe_contracts.task import (
     AnalysisInput,
@@ -76,6 +81,9 @@ RETRYABLE = frozenset(
         "RENDER_DATABASE_FAILED",
         "RENDER_DATABASE_COMMIT_FAILED",
         "RENDER_STORAGE_FAILED",
+        "STORY_RENDER_FAILED",
+        "STORY_RENDER_STORAGE_LIMIT",
+        "AUTO_EDIT_STORAGE_TEMPORARY_FAILURE",
         "STORAGE_COMMIT_FAILED",
         "MEDIA_DATABASE_COMMIT_FAILED",
         "ANALYSIS_MODEL_TEMPORARY_FAILURE",
@@ -207,6 +215,13 @@ class TaskService:
                 submission,
                 publication=publication,
             )
+        if isinstance(spec, StoryRenderTaskInput):
+            return StoryRenderService(
+                self.settings,
+                self.engine,
+            ).source_identity(submission)
+        if isinstance(spec, AutoEditTaskInput):
+            return AutoEditService(self.settings, self.engine).source_identity(submission)
         resolver = MediaSourceResolver(self.settings, storage)
         with self.queue.sessions() if publication is None else nullcontext(publication) as session:
             if isinstance(spec, RenderInput):
@@ -263,6 +278,12 @@ class TaskService:
             return AnalysisService(self.settings, self.engine).submit(submission)
         if isinstance(submission.input, EventGraphInput):
             return EventGraphService(self.settings, self.engine).submit(submission)
+        if isinstance(submission.input, StoryOptTaskInput):
+            return StoryOptService(self.settings, self.engine).submit(submission)
+        if isinstance(submission.input, StoryRenderTaskInput):
+            return StoryRenderService(self.settings, self.engine).submit(submission)
+        if isinstance(submission.input, AutoEditTaskInput):
+            return AutoEditService(self.settings, self.engine).submit(submission)
         return self.queue.submit(submission, self._identity(submission, verify=True))
 
     def result(self, task_id: UUID) -> TaskStatus:
@@ -295,9 +316,15 @@ class TaskService:
             return result
         if isinstance(spec, StoryOptTaskInput):
             assert result.result_id is not None
-            StoryOptService(self.settings, self.engine).assert_readable(
-                result.result_id
-            )
+            StoryOptService(self.settings, self.engine).assert_readable(result.result_id)
+            return result
+        if isinstance(spec, StoryRenderTaskInput):
+            assert result.result_id is not None
+            StoryRenderService(self.settings, self.engine).get(result.result_id)
+            return result
+        if isinstance(spec, AutoEditTaskInput):
+            assert result.result_id is not None
+            AutoEditService(self.settings, self.engine).get(result.result_id)
             return result
         if isinstance(spec, (ThumbnailInput, ProxyInput)):
             DerivativeService(self.settings, self.engine).lookup(spec.asset_id, result.result_id)
@@ -321,6 +348,14 @@ class TaskService:
             return EventGraphPipeline(self.settings, self.engine).run(lease)
         if isinstance(spec, StoryOptTaskInput):
             return StoryOptPipeline(self.settings, self.engine).run(lease)
+        if isinstance(spec, StoryRenderTaskInput):
+            render = StoryRenderService(
+                self.settings,
+                self.engine,
+            ).create(spec.storyopt_run_id)
+            return UUID(render["render_id"])
+        if isinstance(spec, AutoEditTaskInput):
+            return AutoEditPipeline(self.settings, self.engine).run(lease)
         if isinstance(spec, ImportInput):
             service = MediaImportService(self.settings, self.engine)
             return service.import_one(self._import_request(spec)).asset.id
@@ -362,12 +397,28 @@ class TaskService:
                     publication=publication,
                 )
             elif isinstance(lease.submission.input, EventGraphInput):
-                current_identity = EventGraphService(
-                    self.settings, self.engine
+                current_identity = EventGraphService(self.settings, self.engine).source_identity(
+                    lease.submission,
+                    publication=publication,
+                )
+            elif isinstance(lease.submission.input, StoryRenderTaskInput):
+                current_identity = StoryRenderService(
+                    self.settings,
+                    self.engine,
+                ).source_identity(lease.submission)
+            elif isinstance(lease.submission.input, StoryOptTaskInput):
+                current_identity = StoryOptService(
+                    self.settings,
+                    self.engine,
                 ).source_identity(
                     lease.submission,
                     publication=publication,
                 )
+            elif isinstance(lease.submission.input, AutoEditTaskInput):
+                current_identity = AutoEditService(
+                    self.settings,
+                    self.engine,
+                ).source_identity(lease.submission)
             else:
                 current_identity = self._identity(
                     lease.submission,
@@ -412,6 +463,19 @@ class TaskService:
                     control.fence(session, publishing=False)
                     control.complete(session, result_id)
             succeeded = True
+        except TaskDeferred as deferred:
+            try:
+                journal.finish()
+            except OSError as error:
+                logger.warning(
+                    "task_deferral_journal_cleanup_failed",
+                    extra={"error_type": type(error).__name__},
+                )
+            self.queue.defer(
+                lease,
+                deferred.stage,
+                deferred.reason,
+            )
         except (MediaError, SQLAlchemyError, OSError) as error:
             if isinstance(error, MediaError):
                 code = error.code
@@ -430,6 +494,21 @@ class TaskService:
                 except MediaError as exc:
                     if exc.code != "TASK_LEASE_LOST":
                         raise
+        except (TypeError, ValueError, RuntimeError) as error:
+            logger.error(
+                "task_internal_error",
+                extra={
+                    "task_id": str(lease.task_id),
+                    "error_code": "TASK_INTERNAL_ERROR",
+                    "error_type": type(error).__name__,
+                },
+                exc_info=error,
+            )
+            self.queue.fail(
+                lease,
+                "TASK_INTERNAL_ERROR",
+                retryable=False,
+            )
         finally:
             operation.reset(token)
             if succeeded:
@@ -473,6 +552,16 @@ class AttemptControl:
         self.stage = TaskStage.SOURCE_VALIDATION
         self.expected_us: int | None = None
         self.publication_row: MediaTask | None = None
+        self._authorizing = False
+
+    def _authorize(self, publication: Session | None) -> None:
+        if self._authorizing:
+            return
+        self._authorizing = True
+        try:
+            self.authorize(publication)
+        finally:
+            self._authorizing = False
 
     def checkpoint(self, *, encoded_us: int | None = None) -> None:
         now = time.monotonic()
@@ -489,7 +578,7 @@ class AttemptControl:
         if self.expected_us and encoded_us is not None:
             progress = min(95, max(0, 95 * encoded_us // self.expected_us))
         self.queue.renew(self.lease, self.stage, progress)
-        self.authorize(None)
+        self._authorize(None)
         self.heartbeat()
         self.next_poll = now + 0.75
 
@@ -500,14 +589,14 @@ class AttemptControl:
 
     def fence(self, session: Session, *, publishing: bool) -> None:
         self.set_stage(TaskStage.FILE_PUBLICATION if publishing else self.stage)
-        self.authorize(session)
+        self._authorize(session)
         self.publication_row, _now = self.queue.owned(session, self.lease)
 
     def complete(self, session: Session, result_id: UUID) -> None:
         assert self.publication_row is not None
         self.checkpoint()
         verify_storage_owner()
-        self.authorize(session)
+        self._authorize(session)
         self.queue.mark_persistence(session, self.publication_row)
         self.queue.succeed(session, self.publication_row, result_id)
 

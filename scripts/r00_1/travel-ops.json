@@ -1,0 +1,137 @@
+[
+  {
+    "callerId": "arrival",
+    "op": "addClip",
+    "mediaId": "hoian-arrival",
+    "from": 0,
+    "durationInFrames": 90
+  },
+  {
+    "callerId": "walk",
+    "op": "addClip",
+    "mediaId": "hoian-walk",
+    "from": 90,
+    "durationInFrames": 90
+  },
+  {
+    "callerId": "food",
+    "op": "addClip",
+    "mediaId": "hoian-food",
+    "from": 180,
+    "durationInFrames": 90
+  },
+  {
+    "callerId": "arrival_handles",
+    "op": "updateItem",
+    "id": {
+      "$ref": "arrival#/detail/created/0/id"
+    },
+    "updates": {
+      "sourceStart": 15,
+      "sourceEnd": 105
+    }
+  },
+  {
+    "callerId": "walk_handles",
+    "op": "updateItem",
+    "id": {
+      "$ref": "walk#/detail/created/0/id"
+    },
+    "updates": {
+      "sourceStart": 15,
+      "sourceEnd": 105
+    }
+  },
+  {
+    "callerId": "food_handles",
+    "op": "updateItem",
+    "id": {
+      "$ref": "food#/detail/created/0/id"
+    },
+    "updates": {
+      "sourceStart": 15,
+      "sourceEnd": 105
+    }
+  },
+  {
+    "callerId": "arrival_walk_transition",
+    "op": "addTransition",
+    "leftClipId": {
+      "$ref": "arrival#/detail/created/0/id"
+    },
+    "rightClipId": {
+      "$ref": "walk#/detail/created/0/id"
+    },
+    "type": "crossfade",
+    "durationInFrames": 30,
+    "presentation": "dissolve"
+  },
+  {
+    "callerId": "walk_food_transition",
+    "op": "addTransition",
+    "leftClipId": {
+      "$ref": "walk#/detail/created/0/id"
+    },
+    "rightClipId": {
+      "$ref": "food#/detail/created/0/id"
+    },
+    "type": "crossfade",
+    "durationInFrames": 30,
+    "presentation": "dissolve"
+  },
+  {
+    "callerId": "title_track",
+    "op": "addTrack",
+    "kind": "video"
+  },
+  {
+    "callerId": "title",
+    "op": "addText",
+    "trackId": {
+      "$ref": "title_track#/detail/trackId"
+    },
+    "text": "同幕·旅行",
+    "from": 0,
+    "durationInFrames": 75,
+    "color": "#fff7e6",
+    "fontSize": 96,
+    "fontWeight": "bold",
+    "textAlign": "center",
+    "verticalAlign": "middle"
+  },
+  {
+    "callerId": "music_track",
+    "op": "addTrack",
+    "kind": "audio"
+  },
+  {
+    "callerId": "music",
+    "op": "addClip",
+    "mediaId": "music-light-audio",
+    "trackId": {
+      "$ref": "music_track#/detail/trackId"
+    },
+    "from": 0,
+    "durationInFrames": 270
+  },
+  {
+    "callerId": "title_opacity_0",
+    "op": "addKeyframe",
+    "itemId": {
+      "$ref": "title#/detail/id"
+    },
+    "property": "opacity",
+    "frame": 0,
+    "value": 0.0
+  },
+  {
+    "callerId": "title_opacity_20",
+    "op": "addKeyframe",
+    "itemId": {
+      "$ref": "title#/detail/id"
+    },
+    "property": "opacity",
+    "frame": 20,
+    "value": 1.0
+  }
+]

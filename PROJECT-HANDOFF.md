@@ -1,5 +1,10 @@
 # 同幕 CoFrame 项目交接说明
 
+> **历史交接快照。** 本文正文保留旧 Phase 06 时期的迁移信息，不再是当前状态入口。
+> 新 Agent 必须从 [AGENTS.md](AGENTS.md) 和
+> [docs/agent/CURRENT_STATE.md](docs/agent/CURRENT_STATE.md) 开始；R00.1-R1 当前状态见
+> [R00.1-R1 状态](docs/coframe-v2/acceptance/R00.1-R1-status.json)。
+
 更新时间：2026-12-08（Asia/Shanghai）
 
 仓库：`<CoFrame 仓库根目录>`

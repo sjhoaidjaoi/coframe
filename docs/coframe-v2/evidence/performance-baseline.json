@@ -1,0 +1,80 @@
+{
+  "schema_version": "coframe.r001-performance-baseline/v1",
+  "measured_on": "2026-12-09",
+  "hardware": {
+    "os": "Microsoft Windows 11 家庭版中文版 10.0.26300 64-bit",
+    "cpu": "AMD Ryzen 9 8945HX",
+    "cores": 16,
+    "logical_processors": 32,
+    "memory_bytes": 16425455616,
+    "computer_model": "LENOVO 83LT",
+    "gpu": [
+      {
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "reported_driver": "32.0.16.1656",
+        "reported_memory_bytes": 4293918720,
+        "nvidia_smi_driver": "616.56",
+        "nvidia_smi_memory_mib": 8151
+      },
+      {
+        "name": "AMD Radeon 610M",
+        "reported_driver": "32.0.21030.34003"
+      }
+    ],
+    "free_disk_c_bytes_at_start": 51281854464
+  },
+  "software": {
+    "chrome": "158.0.8127.108",
+    "edge": "158.0.4370.61",
+    "node": "24.22.2",
+    "npm": "11.19.1",
+    "git": "2.56.0.windows.2",
+    "ffmpeg": "9.1-essentials_build-www.gyan.dev"
+  },
+  "build_and_load": {
+    "npm_ci_seconds": 46,
+    "production_build_internal_seconds": 9.13,
+    "production_build_process_wall_seconds": 19.99,
+    "dev_dom_content_loaded_ms": 388.705,
+    "preview_dom_content_loaded_ms_range": [
+      626.795,
+      903.815
+    ],
+    "preview_load_ms_range": [
+      655.225,
+      938.605
+    ],
+    "server_node_working_set_bytes_range": [
+      52375552,
+      52658176
+    ],
+    "ui_console_errors": 0,
+    "ui_page_errors": 0
+  },
+  "media_import_observed_wall_seconds_range": [
+    2.5,
+    3.0
+  ],
+  "export_wall_seconds": {
+    "travel_1080p_9s": 26.2872,
+    "campus_1080p_6s": 9.182,
+    "vertical_1080x1920_6s": 8.673
+  },
+  "automated_media_checks": {
+    "exports": 3,
+    "full_decode_pass": 3,
+    "max_av_duration_delta_ms": 16,
+    "audio_non_silent": 3
+  },
+  "not_run": [
+    "browser FPS",
+    "editor JS heap during a long timeline session",
+    "playhead scrub latency percentiles",
+    "preview frame-drop count",
+    "cold-cache first import",
+    "concurrent exports",
+    "long-form project performance",
+    "manual audiovisual responsiveness"
+  ],
+  "qualification": "Single-run observations on one Windows laptop. They are a baseline, not a stable benchmark or cross-device performance certification."
+}

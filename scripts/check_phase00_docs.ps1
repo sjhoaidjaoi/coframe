@@ -94,6 +94,13 @@ $markdownFiles = if ($Mode -eq "Current") {
 }
 $linkPattern = [regex]'\[[^\]]+\]\(([^)]+)\)'
 foreach ($file in $markdownFiles) {
+    $relativeSource = Get-RelativePathCompat -BasePath $repoRoot -TargetPath $file.FullName
+    # Archived handoffs are immutable snapshots. Their links were written
+    # relative to the original location and must not be rewritten or treated
+    # as current navigation.
+    if ($relativeSource -match '^docs[\\/]agent[\\/]history[\\/]') {
+        continue
+    }
     $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
     foreach ($match in $linkPattern.Matches($content)) {
         $target = $match.Groups[1].Value.Trim()
@@ -107,7 +114,6 @@ foreach ($file in $markdownFiles) {
         }
         $resolvedTarget = [System.IO.Path]::GetFullPath((Join-Path $file.DirectoryName $targetWithoutAnchor))
         if (-not (Test-Path -LiteralPath $resolvedTarget)) {
-            $relativeSource = Get-RelativePathCompat -BasePath $repoRoot -TargetPath $file.FullName
             $failures.Add("BROKEN_LINK: $relativeSource -> $target")
         }
     }
@@ -203,8 +209,9 @@ foreach ($anchor in $semanticAnchors) {
 $placeholderPattern = [regex]'(?i)\b(TODO|TBD|FIXME|XXX)\b'
 foreach ($file in $markdownFiles) {
     $content = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
-    if ($placeholderPattern.IsMatch($content)) {
-        $relativeSource = Get-RelativePathCompat -BasePath $repoRoot -TargetPath $file.FullName
+    $relativeSource = Get-RelativePathCompat -BasePath $repoRoot -TargetPath $file.FullName
+    # TASKS.md intentionally publishes TODO as one of the allowed task states.
+    if ($placeholderPattern.IsMatch($content) -and $relativeSource -notmatch '^docs[\\/]agent[\\/]TASKS\.md$') {
         $failures.Add("UNDECLARED_PLACEHOLDER: $relativeSource")
     }
 }

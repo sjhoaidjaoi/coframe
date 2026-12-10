@@ -41,9 +41,7 @@ def _metric_for_selection(
             method=selection.name,
             status="INFEASIBLE",
             hard_constraint_satisfaction=0.0,
-            target_duration_error_us=abs(
-                story_input.intent.target_duration_us or 0
-            ),
+            target_duration_error_us=abs(story_input.intent.target_duration_us or 0),
             important_event_coverage=0.0,
             redundancy_ratio=0.0,
             available_material_usage=0.0,
@@ -57,21 +55,11 @@ def _metric_for_selection(
 
     validation = validate_timeline(timeline, story_input)
     important = {
-        row.event_id
-        for row in story_input.events
-        if row.must_include or row.importance >= 0.70
+        row.event_id for row in story_input.events if row.must_include or row.importance >= 0.70
     }
-    selected_events = {
-        row.event_id for row in selected if row.event_id is not None
-    }
-    important_coverage = (
-        len(important & selected_events) / len(important)
-        if important
-        else 1.0
-    )
-    selected_sources = {
-        (row.source_sha256, row.shot_id) for row in selected
-    }
+    selected_events = {row.event_id for row in selected if row.event_id is not None}
+    important_coverage = len(important & selected_events) / len(important) if important else 1.0
+    selected_sources = {(row.source_sha256, row.shot_id) for row in selected}
     available_sources = {
         (row.source_sha256, row.shot_id)
         for row in story_input.candidates
@@ -102,25 +90,17 @@ def _metric_for_selection(
         status="VALID" if validation.status == "VALID" else "INVALID",
         hard_constraint_satisfaction=hard_satisfaction,
         target_duration_error_us=(
-            abs(
-                timeline.total_duration_us
-                - story_input.intent.target_duration_us
-            )
+            abs(timeline.total_duration_us - story_input.intent.target_duration_us)
             if story_input.intent.target_duration_us is not None
             else 0
         ),
         important_event_coverage=important_coverage,
         redundancy_ratio=duplicate_count / max(1, len(selected)),
-        available_material_usage=len(selected_sources)
-        / max(1, len(available_sources)),
+        available_material_usage=len(selected_sources) / max(1, len(available_sources)),
         timeline_legal=validation.status == "VALID",
         soft_objective_score=None,
         elapsed_ms=elapsed_ms,
-        failure_reason=(
-            None
-            if validation.status == "VALID"
-            else ",".join(validation.issues[:8])
-        ),
+        failure_reason=(None if validation.status == "VALID" else ",".join(validation.issues[:8])),
     )
 
 
@@ -135,23 +115,18 @@ def evaluate_storyopt(story_input: StoryOptInput) -> StoryEngineeringMetric:
                 else "INVALID"
             ),
             hard_constraint_satisfaction=0.0,
-            target_duration_error_us=abs(
-                story_input.intent.target_duration_us or 0
-            ),
+            target_duration_error_us=abs(story_input.intent.target_duration_us or 0),
             important_event_coverage=0.0,
             redundancy_ratio=0.0,
             available_material_usage=0.0,
             timeline_legal=False,
             soft_objective_score=None,
             elapsed_ms=result.elapsed_ms,
-            failure_reason=",".join(result.infeasibility_reasons)
-            or result.status,
+            failure_reason=",".join(result.infeasibility_reasons) or result.status,
         )
     selection = BaselineSelection(
         name="STORYOPT",
-        candidate_ids=tuple(
-            row.candidate_id for row in result.timeline.clips
-        ),
+        candidate_ids=tuple(row.candidate_id for row in result.timeline.clips),
         duration_us=result.timeline.total_duration_us,
     )
     metric = _metric_for_selection(
@@ -162,9 +137,7 @@ def evaluate_storyopt(story_input: StoryOptInput) -> StoryEngineeringMetric:
     return replace(
         metric,
         method="STORYOPT",
-        soft_objective_score=(
-            result.objective.total if result.objective is not None else None
-        ),
+        soft_objective_score=(result.objective.total if result.objective is not None else None),
     )
 
 
@@ -172,10 +145,7 @@ def evaluate_baselines(
     story_input: StoryOptInput,
     baselines: tuple[BaselineSelection, ...],
 ) -> tuple[StoryEngineeringMetric, ...]:
-    return tuple(
-        _metric_for_selection(story_input, baseline, 0.0)
-        for baseline in baselines
-    )
+    return tuple(_metric_for_selection(story_input, baseline, 0.0) for baseline in baselines)
 
 
 __all__ = [

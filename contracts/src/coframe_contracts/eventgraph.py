@@ -42,9 +42,7 @@ class EventGraphInput(ContractModel):
 
 
 class EventGraphRunStatus(ContractModel):
-    schema_version: Literal["coframe.eventgraph-run-status/v1"] = (
-        "coframe.eventgraph-run-status/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-run-status/v1"] = "coframe.eventgraph-run-status/v1"
     run_id: UUID
     scope_id: UUID
     task_id: UUID | None
@@ -66,9 +64,7 @@ class EventGraphRunStatus(ContractModel):
 
 
 class EventGraphRunDetail(ContractModel):
-    schema_version: Literal["coframe.eventgraph-run-detail/v1"] = (
-        "coframe.eventgraph-run-detail/v1"
-    )
+    schema_version: Literal["coframe.eventgraph-run-detail/v1"] = "coframe.eventgraph-run-detail/v1"
     run: EventGraphRunStatus
     result: dict[str, object]
     authorization_snapshot: list[dict[str, object]]

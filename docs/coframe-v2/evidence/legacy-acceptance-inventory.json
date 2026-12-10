@@ -1,0 +1,4774 @@
+{
+  "schema_version": "coframe.r001-legacy-acceptance-inventory/v1",
+  "status_files": 36,
+  "report_files": 88,
+  "statuses": [
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_record",
+      "value": "@{coshot_cokey_coquality_audio_sense_worker=IMPLEMENTED_PHASE_03_6_OWNER_REVIEW_REQUIRED; device_and_long_duration=DEFERRED_TO_PHASE_12; formal_blind_evaluation=DEFERRED_TO_PHASE_13; human_ground_truth=DEFERRED_TO_PHASE_13; phase_03_1_status=PASS_WITH_APPROVED_SCOPE; phase_03_2_authorization=APPROVED; phase_03_2_status=PASS_WITH_APPROVED_SCOPE; phase_03_3_authorization=APPROVED; phase_03_3_status=PASS_WITH_APPROVED_SCOPE; phase_03_4_authorization=APPROVED; phase_03_4_status=PASS_WITH_APPROVED_SCOPE; phase_03_5_authorization=APPROVED; phase_03_5_status=PASS_WITH_APPROVED_SCOPE; phase_03_6_authorization=APPROVED; phase_03_6_status=PASS_WITH_APPROVED_SCOPE; phase_03_7_authorization=APPROVED; project_permissions=DEFERRED_TO_PHASE_08; received_at=2026-12-07; source=Owner Phase 03.5 written conditional authorization; phase_03_7_status=PASS_WITH_APPROVED_SCOPE; phase_04_authorization=APPROVED; phase_03_overall_status=OWNER_REVIEW_REQUIRED; phase_03_status=PASS_WITH_APPROVED_SCOPE; phase_04_status=OWNER_REVIEW_REQUIRED; phase_04_status_final=PASS_WITH_APPROVED_SCOPE; phase_05_authorization=APPROVED; phase_05_status=PASS_WITH_APPROVED_SCOPE; phase_06_authorization=APPROVED; phase_05_patch_version=coframe.eventgraph/v0.1.1; phase_06_status=PASS_WITH_APPROVED_SCOPE; phase_07_authorization=APPROVED; phase_07_status=OWNER_REVIEW_REQUIRED; phase_08_authorization=NOT_GRANTED; phase_07_minimum_render_scope=APPROVED_MINIMUM_EFFECTS; phase_07_natural_multidevice=NOT_RUN; phase_07_1_authorization=APPROVED; phase_07_1_status=OWNER_REVIEW_REQUIRED; phase_07_owner_visual_acceptance=PENDING_REVIEW}"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "status_legend",
+      "value": "@{CLOSED=A reproduced defect or environment failure has a real fix and regression evidence, or the observed product impact was ruled out.; COVERED_BY_OTHER_EVIDENCE=The exact environment skip exists, but the behavior passed in an alternate authorized environment.; DEFERRED_NOT_CLOSED=Owner-approved deferral. Known incompleteness remains and must be reopened.; NOT_RUN=Required or relevant verification has not been executed.; OPEN=Known and not fixed or not fully verified.; OPEN_PLANNED=An explicitly planned future component that is a current product limitation.; RESOLVED_SCOPE_DETAIL=Documentation detail corrected without changing historical evidence.}"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=81; COVERED_BY_OTHER_EVIDENCE=1; DEFERRED_NOT_CLOSED=25; NOT_RUN=6; OPEN=20; OPEN_PLANNED=3; RESOLVED_SCOPE_DETAIL=1}"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_1_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_2_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_2_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_3_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_3_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_4_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_4_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_5_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_5_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_6_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_6_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_7_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_7_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_04_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_overall_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_03_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_04_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_04_status_final",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_05_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_05_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_06_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_06_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_07_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_07_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_08_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_07_1_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_07_1_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "phase_07_owner_visual_acceptance",
+      "value": "PENDING_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A named human reviewer records each item, exact failures if any, and subjective audio/visual results."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "OWNER_ACTION_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The full suite passes under en-US and zh-CN without weakening either assertion."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "An authoritative license and redistribution decision are recorded, or the model is removed from release builds."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "REQUIRED_FOR_RELEASE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The official lifecycle final-render test passes, or the product owner approves and documents a profile contract change with playback regression evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A release build contains no CC BY-NC model weights or runtime download path, or written commercial permission is recorded."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "REQUIRED_FOR_COMMERCIAL_RELEASE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A genuinely independent multi-phone same-event set is later captured and human reviewed."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Reviewed transcription or explicit no-subtitle fallback is available for final presentation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "OWNER_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "All four final films publish with loudness review and no video decode errors."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Transient render retries preserve immutable plan/scope identity and can publish."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Explicit hard-cut-only and dissolve-only requests remain distinct."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Changed music creates a new task; unchanged input still deduplicates."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The final market output is 27.57s and inside the 26-30s range."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "New outputs have zero ultra-short clips and style-specific medians of 3.15-4.8s."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_071_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Owner must watch the four Phase 07.1 films and record a real decision; algorithmic checks cannot close this issue."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "OWNER_VISUAL_REVIEW_PENDING"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No-audio plans render a validated silent video; audio plans retain source or silence plus music mixing."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Read/liveness checks acquire no row locks while final publication still locks and revalidates dependencies."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Formal render acceptance covers Android, API, long media, cancellation/recovery and effect parity."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN_PLANNED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "DEFERRED_TO_LATER_PHASE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "At least two genuinely independent devices capture the same activity with current consent and alignment evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_AUTHORIZATION"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Worker tasks complete without recursive authorization or lock-wait timeouts."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Mixed transitions render successfully and hard output frame counts are exact."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Subtitle quantization stays inside its clip and remains observable in the MP4."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No selected state exceeds a hard upper bound; non-proof search failures are never called proven infeasible."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Only currently authorized, immutable, audible music reaches the executable plan; revocation changes identity."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Intent output preserves negations, bounds, focus and unsupported clarifications without false LLM claims."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every crop carries only overlapping evidence, keyframes, quality and frame samples; unsupported exact mapping degrades."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Transition kind/evidence is reproduced in the executable plan and validation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Forged timelines fail with explicit validation issues."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Each constraint has SATISFIED/UNSATISFIED/UNKNOWN/UNSUPPORTED with actual timeline evidence; no string matching."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Quality/runtime envelope is frozen and optimality claims match solver proof."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "DEFERRED_OPTIMIZATION"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Music license, beat/mood metadata and render use are traceable and revocation-aware."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Android can submit, inspect and preview a validated StoryOpt timeline."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN_PLANNED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "DEFERRED_TO_PHASE_09"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Rendered output and Media3 semantics match planned transitions/audio/subtitles/filters."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_07_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Preregistered protocol, consent, survey, retention and reproducible analysis."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_AUTHORIZATION"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Independent users, frozen prompts, blinded outputs, preference and correction evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_AUTHORIZATION"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Any aligned, feature, prior or authorization change prevents commit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No valid prediction cannot score full F1; ARI may be negative; missing predictions count as errors."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "All candidates expose source interval, event, support, evidence, duplicate, feature and authorization identity."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Segment evidence comes only from overlapping windows; missing local evidence remains UNKNOWN."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Only fully supported exact source intervals map; all other states remain nonexact with support metadata."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Incremental entry output equals a direct rebuild for events, nodes, edges and assessments; strategy is explicit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No duplicate group of three lacks all required pair relations; independent source count is truthful."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Disjoint same-source intervals have no duplicate group and do not add or lose source identity."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_06_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "All MySQL tests pass in one process repeatedly without manual database cleanup."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "PLANNED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Android can browse events, viewpoints, evidence, unknowns and corrections."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "DEFERRED_TO_PHASE_09"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every relevant event shows authorized representative views or an explicit unavailable state."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_DATA_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Human relation/boundary truth, inter-annotator agreement and held-out evaluation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Frozen natural dataset, event labels, time ground truth and independent evaluation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Partial 0008/0009 downgrade can resume and all module MySQL tests recreate schema from base."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_05_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Stale bundle, revoked grant, invalid feature, source change or lease loss aborts before commit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every accepted edge belongs to a final component; residual is from its final model; unresolved edges are SUSPENDED."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Reordered points retain the correct time pairs; weak/static repeats do not pass exact gates."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Only assets with an exact path are EXACT_SYNC; all others remain OFFSET_ONLY with reason."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Identifiable low-reliability errors reject in every position; equal-weight conflicts produce no exact component."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Positive/negative drift, 30/300/900-second spans, nonzero origins and multi-asset point maps pass."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Requires independent natural multi-device ground truth."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Requires independent natural multi-device ground truth."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_PHASE_13_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Referenced tests pass and limitations remain explicit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Referenced tests pass and limitations remain explicit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Referenced tests pass and limitations remain explicit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_04_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Both concurrent Worker tasks complete successfully without pool exhaustion or a database-error failure."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Clean databases downgrade through 0007; duplicate history blocks downgrade before any 0007 mutation; history groups recreate the complete chain."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Two concurrent tasks produce identical feature-version IDs for every module and both runs remain readable."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Corrupt/missing/revoked objects are rejected; positive real fingerprints can be consumed with exact entries and trusted ranges."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Temporary failures are recomputed after recovery while deterministic no-audio/partial evidence is reusable."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "All result reads verify current publication and manifest state in the read transaction; version lists omit unavailable runs."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every new derived version fails readability after any required upstream grant is revoked; dependency closure invalidates dependents."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_7_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A and B have independent references; revoking A leaves B readable; physical bytes remain governed by all committed references."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Keep the affected encoder unreachable, upgrade to a verified fixed release and exercise the production multimedia security regression before release."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Ship only the digest-pinned v1.9.5 source build in the active engineering configuration and rerun the licensed ASR suite and hash rejection."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_5_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Use transactional feature identity and the existing worker leases, and verify cache versioning, separately authorized ASR and withdrawal propagation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Compare mapped segment endpoints against independently annotated timed speech, including negative origins, short phrases, windows and gaps."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Freeze held-out independent Mandarin and code-switched examples to measure CER and failure modes, with separate script-normalization policies."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Evaluate independently captured same-event and similar unrelated scenes with documented relations and report errors and confidence bounds."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AWAITING_SCOPE_REVIEW"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Require independent supported votes, verified PCM mapping, signed density and separately preserve the original R4 tests."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "WITHIN_PHASE_03_5_ENGINEERING_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Each admitted track has source-page evidence covering audio, any separately credited music, attribution obligations and redistribution status."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED_FOR_INTERNAL_ENGINEERING"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Measure a single stream, concurrent tasks, long audio and release behavior on recorded physical lower-end hardware with bounded publication buffers."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Idempotent cancellable tasks, immutable audio versions, bounded objects, current authorization recheck and withdrawal tests pass."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_03_6"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Evaluate on a rights-cleared set with documented same-event multi-device capture, real clock offsets, motion, reverberation and differing microphones."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Density sampling is distributed over the second; identical content with known offset yields the correct main vote peak; controlled offset error remains bounded."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Coverage is reported by interval kind, uncovered reason and selection disposition without silently dropping intervals."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Boundary uncertainty is exposed only at local edge windows; long-shot interiors are not globally marked."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Each edge uses its own PTS interval, failed/nonconsecutive frames do not bridge, and constant-velocity VFR produces zero synthetic acceleration."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every selected keyframe records final interval IDs, final risk reasons, disposition and selection score; black-screen hard risk is rejected and motion remains retained with explicit review evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_ENTRY_REPAIR"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN_PLANNED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Worker/MySQL/API/Android use the same quality and keyframe version with withdrawal tests."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_03_6"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Bounded streaming behavior is recorded on real hardware with typed resource failure."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Distinguish ambiguous static scenes from confirmed freeze without auto-deleting normal material."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Report per-group precision, recall, interval IoU, abstention and the Hoian/Maasai cases."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Grouped human metrics, uncertainty intervals, failures and source-level comparisons are reproducible."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Formula, pseudocode and complexity match the frozen v0.1.1 source."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Every tested identity or time contradiction fails before output."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Invalid shots consume zero budget; valid shots receive coverage first; zero-budget and all-invalid cases are explicit."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "CoKey runs through TaskService, is idempotent, cancellable and publishes immutable versioned keyframes after authorization recheck."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_03_6"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Record wall time, CPU, working/private/commit memory, candidate peak and failures."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Quality components are evaluated on labeled real and controlled cases and map to stable source intervals."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "AUTHORIZED_AND_IMPLEMENTED_PHASE_03_3"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Replay the frozen method and strongest baseline on independent groups with a defensible coverage target and uncertainty interval."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Grouped human metrics, uncertainty intervals and failure analysis are reproducible."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The known case and an independent flash-heavy set avoid unsupported hard boundaries without hiding recall failures."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No-boundary false alarms are counted, undefined P/R/F1 remain null, and macro values exclude groups without positive references."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Frame index, PTS, stream, rational time base, first PTS, source time and relative time mismatches fail closed."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Wrong version, source or either config hash is rejected; correct current identity passes and decision IDs are checked."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A verified human seal feeds train and validation separately, preserving VFR and exclusive EOF; only valid negative windows contribute to FPPM; source-group and required candidate/final metrics have regression evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_GT02_SCORING_ADAPTER_AND_TARGETED_REGRESSION"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Both app runtime graphs use the fixed Android release. The original advisory clears on the same database snapshot, and the debug build, unit tests and lint pass."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "An altered queue cannot close even with a renewed digest, and rewritten payloads plus a rewritten internal manifest fail trusted external verification."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Exact hard and gradual corrections, double omissions and dual uncertainty work, while source-identity mismatches, conflicts, duplicate roles and unresolved cases prevent sealing."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "OPEN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Complete dependency inventory and vulnerability report exists with owner-approved handling for every high/critical finding."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_RELEASE_LIMITATION_PHASE_12_14"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "readiness_substatus",
+      "value": "PYTHON_HISTORICAL_OSV_PASS; ANDROID_DEBUG_AND_RELEASE_RUNTIME_OSV_PASS_POST_FIX; FFMPEG_ADVISORY_REVIEW_PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No public artifact contains a local username or private absolute path; no evidence meaning is changed."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "PUBLIC_ARCHIVE_APPROVAL_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "RESOLVED_SCOPE_DETAIL"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Full transitive Mypy passes or every remaining exclusion is explicitly documented."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Successful rerun exists and every initial failure is attributable to fixture link creation."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Main and locked B3 outcomes are both reported without hiding the collection skip."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "COVERED_BY_OTHER_EVIDENCE"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The test identity passes in the same DEVICE evidence environment."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "AGENTS/roadmap point to the latest final status and do not present Phase 03.1.1 as unstarted."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "DOCUMENTATION_UPDATE_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Independent readback verifies current hashes, every required evidence member exists, redaction passes and historical archives remain byte-identical."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "ARCHIVE_APPROVED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "readiness_substatus",
+      "value": "R7-R2 CREATED AND INDEPENDENTLY VERIFIED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Cross-user and cross-project access is denied; revocation immediately blocks new reads, processing, previews and renders; tests cover IDOR and races."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_08"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A real authorized video is submitted through the existing TaskService, processed by CoShot, persisted, queried, cancelled/retried and delivered with version/hash evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_03_6"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Independent wipe cases report endpoint error and retain the existing interval gate."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Frozen independent low-contrast tests meet the hard-cut threshold and report all false positives and abstentions."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The known case and an independent hard set meet the original gradual interval gate with recorded failures."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Counterexample regressions pass and corrected hard/gradual metrics are generated from byte-identical algorithm decision files."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "At least 12 isolated blind source groups are present; if natural-only interpretation applies, at least 12 are natural real. Labels are frozen and untouched by development."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "readiness_substatus",
+      "value": "GT02_SEVEN_CANDIDATES_PUBLIC_METADATA_PRESCREENED; ZERO_ADMITTED; AUTHORIZATIONS_PENDING"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Frozen blind data, independent human labels, source-group separation, natural hard-cut/gradual metrics and failure analysis are available and reproducible."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_13"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "readiness_substatus",
+      "value": "GT02_NONBLIND_16_SOURCE_AND_INDEX_PASS; ANNOTATOR_A_VIEWER_LIVE; REAL_HUMAN_GT_NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No monotonic leak, stuck lease or unrecovered task; resource use remains within documented bounds."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Worker stops claiming safely, does not lose tasks, resumes within the documented bound and leaves no duplicate artifacts."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "After reboot, task and file state are consistent, leases recover and no duplicate visible output appears."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "No orphan child, duplicate publication or unrecoverable task after forced Linux Worker termination."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "All display frames process with exact PTS identity, stable memory and recorded performance."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Three cold and three warm runs are recorded with physical disk I/O and no unrelated-data cleanup."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Complete processing succeeds, GPU compute usage is absent and outputs match the CPU baseline."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "The complete product runs under recorded physical RAM with peak commit, paging, failures and recovery evidence."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Complete-frame count, wall time, CPU, memory and failures are recorded on a real lower-end device and compared with this baseline."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Chinese, spaces, uppercase and underscores work end-to-end without collisions, traversal or security regressions; existing frozen catalogs remain readable."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_03_6"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "DEFERRED_NOT_CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "On a recorded ordinary physical PC, the full supported task starts, processes all frames, reports peak working/private/commit memory, rejects under-budget launches without partial publication, and establishes a defensible minimum configuration."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "APPROVED_DEFERRED_PHASE_12"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Hostile Host, cross-origin POST, unauthorized asset, oversized body, malformed semantic records and shutdown resource release are covered in an ordinary Windows loopback run."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "A continuation candidate increments candidate FP while final boundary metrics remain unchanged in the reverse test."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "CFR and VFR cases, threshold boundaries, conflicting candidates, exact EOF and different time bases pass; affected existing decisions are re-scored without new inference."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "COMPLETE+UNCERTAIN and COMPLETE+CERTAIN remain distinct; IN_PROGRESS+PROBABLE persists; illegal UNCERTAIN boundary records are rejected."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Formal comparison accepts only COMPLETE observations; draft items remain IN_PROGRESS and cannot be selected as formal reference."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "current_status",
+      "value": "CLOSED"
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "final_acceptance_criteria",
+      "value": "Formal comparison rejects missing, partial, unwatched and digest-mismatched declarations; no-cut assets complete only through an explicit complete-observation declaration."
+    },
+    {
+      "file": "phase-03-1-2-4-deferred-issues.json",
+      "key": "owner_authorization_status",
+      "value": "NOT_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "phase_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "device_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "phase_status_final",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "device_status_final",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "RECOMMENDED_TEST_TARGET_NOT_CERTIFIED"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "ENVIRONMENT_FAILURE"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "smoke_status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "FAIL"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS_WITH_WARM_CACHE_RETENTION"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "system_physical_disk_counter_status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-device-inventory.json",
+      "key": "health_status",
+      "value": "Healthy"
+    },
+    {
+      "file": "phase-03-1-2-4-device-protection-manifest.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "phase_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "phase_03_1_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "gt_01_status",
+      "value": "READY_FOR_HUMAN_ANNOTATION"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "human_ground_truth_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "final_01_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "candidate_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "candidate_status_is_approved",
+      "value": "False"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "automatic_status_upgrade_performed",
+      "value": "False"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "status_lines",
+      "value": "@{PHASE_03_1_2_4_FINAL_STATUS=OWNER_REVIEW_REQUIRED; PHASE_03_1_2_4_STATUS=PARTIAL; NEXT_PHASE_AUTHORIZATION=NOT_GRANTED}"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "PHASE_03_1_2_4_FINAL_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "PHASE_03_1_2_4_STATUS",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "NEXT_PHASE_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "phase_03_2_authorization_status",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "status",
+      "value": "CLOSED_WITH_REGRESSION"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "ground_truth_status",
+      "value": "AI_ASSISTED_PROVISIONAL"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "formal_acceptance_gate_blockers",
+      "value": "EVAL-HUMAN-GT-01 EVAL-BLIND-COUNT-01"
+    },
+    {
+      "file": "phase-03-1-2-4-final-status.json",
+      "key": "unconditional_phase_03_2_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "phase_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "performance_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-performance-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "phase_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "reliability_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-comparison.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "engineering_status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "owner_authorization",
+      "value": "@{coshot_worker_integration=DEFER_TO_PHASE_03_6; human_ground_truth_and_blind_evaluation=DEFER_TO_PHASE_13; limited_engineering_acceptance=APPROVED; low_end_long_duration_and_cross_platform=DEFER_TO_PHASE_12; phase_03_2_authorization=NOT_GRANTED_READY_FOR_OWNER_APPROVAL; project_membership_and_authorization_revocation=DEFER_TO_PHASE_08; received_at=2026-12-06; source=Owner Phase 03.1 final engineering acceptance instruction}"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "phase_03_2_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "phase_status",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "consolidated_unique_status",
+      "value": "146_PASS_1_SKIP_0_FAIL"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "limited_engineering_acceptance",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "phase_03_2_authorization",
+      "value": "NOT_GRANTED_READY_FOR_OWNER_APPROVAL"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "project_membership_and_authorization_revocation",
+      "value": "DEFER_TO_PHASE_08"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "natural_metric_status",
+      "value": "NOT_APPLICABLE_NO_COMPLETE_HUMAN_LABELS"
+    },
+    {
+      "file": "phase-03-1-final-engineering-status.json",
+      "key": "visual_review_status",
+      "value": "AI_ASSISTED_ENGINEERING_CHECK_NOT_GROUND_TRUTH"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "status",
+      "value": "READY_FOR_HUMAN_ANNOTATION"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "human_ground_truth_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "owner_authorization_still_required_for_blind",
+      "value": "True"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "status",
+      "value": "NOT_MET"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "hard_cut_f1_acceptance_threshold",
+      "value": "0.8"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "gradual_interval_f1_acceptance_threshold",
+      "value": "0.6"
+    },
+    {
+      "file": "phase-03-1-gt-01-dataset-plan.json",
+      "key": "gradual_interval_iou_acceptance_threshold",
+      "value": "0.5"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "preserved_status",
+      "value": "@{PHASE_03_1_GT_01_R1_STATUS=OWNER_REVIEW_REQUIRED; HUMAN_GROUND_TRUTH=NOT_RUN; BLIND_TEST_ACCESS=NOT_GRANTED; PHASE_03_1_STATUS=PARTIAL; PHASE_03_2_AUTHORIZATION=NOT_GRANTED}"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "docs/acceptance/phase-03-1-gt-01-r1-report.md",
+      "value": "ab942bf8e47928f576d13bbda52947ddd7f49687c40e40b7882bb1e45b151dc4"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "docs/acceptance/phase-03-1-gt-01-annotation-guide.md",
+      "value": "d1edb102e9e9095c63c56513107e2a6d6c409b5de1bb41c17ccecde6f406ee83"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "03639e15b9c7cf3bcd7bfc25f64573262372e8f0df6059d2a0cf7d3950c5cdb2"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "BLOCKED"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "BLOCKED"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "asset_level_completion_status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "record_status_and_annotator_certainty_separated",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "PHASE_03_1_GT_01_R1_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "PHASE_03_1_STATUS",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-validation.json",
+      "key": "PHASE_03_2_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-gt-01-tool-validation.json",
+      "key": "status",
+      "value": "READY_FOR_HUMAN_ANNOTATION"
+    },
+    {
+      "file": "phase-03-1-gt-01-tool-validation.json",
+      "key": "human_ground_truth_status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-gt-01-tool-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-tool-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-01-tool-validation.json",
+      "key": "record_level_complete_status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "readiness_status",
+      "value": "CANDIDATE_LOCAL_CHECKS_AND_SCORING_TESTED_WAITING_FOR_CUSTODIAN_AND_REAL_GT"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "PASS_ORIGINAL_EVIDENCE_RECONCILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "FORMAL_NOT_RUN"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "adapter_status",
+      "value": "PASS_TARGETED_SYNTHETIC_AND_AUTHORIZED_NONBLIND_FIXTURES"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "page_http_status",
+      "value": "200"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "asset_list_http_status",
+      "value": "200"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "authorized_media_range_http_status",
+      "value": "206"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "exact_frame_http_status",
+      "value": "200"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "preview_http_status",
+      "value": "200"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "out_of_scope_sentinel_http_status",
+      "value": "404"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "health_recheck_http_status",
+      "value": "200"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_LOCAL_INSPECTION_COMPLETE_FOR_DOWNLOADED_VERSIONS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "FETCH_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "ISOLATED_INSPECTION_PASS"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "DOWNLOAD_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "DOWNLOAD_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "DOWNLOAD_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "DOWNLOAD_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "DOWNLOAD_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "status",
+      "value": "FETCH_FAILED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "phase_03_1_status",
+      "value": "PARTIAL"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "phase_03_2_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "candidate_download_authorization",
+      "value": "APPROVED_SCOPED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "natural_group_standard_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "blind_dedup_admin_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "blind_freeze_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-validation.json",
+      "key": "blind_inference_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-2-status.json",
+      "key": "phase_03_2_status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-2-status.json",
+      "key": "phase_03_3_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-2-status.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=18; COVERED_BY_OTHER_EVIDENCE=2; DEFERRED_NOT_CLOSED=23; NOT_RUN=1; OPEN=1; RESOLVED_SCOPE_DETAIL=1}"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "PHASE_03_2_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "PHASE_03_3_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "PHASE_03_3_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "PHASE_03_4_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "PHASE_03_4_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "visual_review_status",
+      "value": "AI_ASSISTED_ENGINEERING_CHECK_NOT_GROUND_TRUTH"
+    },
+    {
+      "file": "phase-03-3-status.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=27; COVERED_BY_OTHER_EVIDENCE=2; DEFERRED_NOT_CLOSED=30; NOT_RUN=1; OPEN=2; RESOLVED_SCOPE_DETAIL=1}"
+    },
+    {
+      "file": "phase-03-4-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "PHASE_03_3_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "PHASE_03_4_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "PHASE_03_4_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "PHASE_03_5_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=27; COVERED_BY_OTHER_EVIDENCE=2; DEFERRED_NOT_CLOSED=30; NOT_RUN=1; OPEN=2; RESOLVED_SCOPE_DETAIL=1}"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "status",
+      "value": "NOT_RUN"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-4-status.json",
+      "key": "failed_packaging_archives_excluded_from_acceptance",
+      "value": ".tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r1.zip .tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r2.zip .tools/phase-03-4-coaudio/phase-03-4-coaudio-public-r3.zip"
+    },
+    {
+      "file": "phase-03-5-archive-release.json",
+      "key": "status",
+      "value": "VERIFIED"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_4_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_5_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_5_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_6_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_6_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "PHASE_03_7_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "authorization",
+      "value": "@{phase_03_4_r4_reviewed_by_owner=True; basis=Owner written conditional authorization for Phase 03.6 after the necessary CoSense entry repair; phase_03_6_entry_repair=ASR structured output, bounded process resources, scrubbed child environment, and service-owned authorization were implemented and tested; entry_repair_verification=.tools/phase-03-4-coaudio/entry-v011-recheck-verification.json; record=docs/acceptance/phase-03-5-next-stage-gate.md}"
+    },
+    {
+      "file": "phase-03-5-status.json",
+      "key": "status",
+      "value": "INCOMPLETE"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "status",
+      "value": "VERIFIED"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=135201; sha256=090e0634d1685af87ab34b87b6ec72523cc67f7147ddfc59ad69cfd6a537f806}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-5-report.md",
+      "value": "@{bytes=6648; sha256=96bf76d3941ed574d12eed0051fcd188d7fd3a1de7f1e3132201e7636d1316c7}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-5-status.json",
+      "value": "@{bytes=4353; sha256=eba5dd64102cc7249e277f216f754f0c6696733412a60eaecce467707211e0ca}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-architecture.md",
+      "value": "@{bytes=4568; sha256=b0a1829bc6b0ade1a11888d25ecd04ea4e314b4a4c8b3f95afe5a64ef8b1bce4}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-next-stage-gate.md",
+      "value": "@{bytes=1232; sha256=fd573e87d96a37e194d6a4fb8893497ca9d4d261f4b162a477cbd68da483bf70}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-report.md",
+      "value": "@{bytes=6866; sha256=4348da918a5ee2d2e86842573dfd60008aeb8843ea016df044263c96f99cfd14}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-status.json",
+      "value": "@{bytes=3397; sha256=6a0b6c20942ed857e78111e9ed403f986f6942ab8720274a801caa95ecdf0198}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-verification.json",
+      "value": "@{bytes=3368; sha256=05b73d25fb42883eb69ab427188e04b7f1ac64fc3dac0bdbebb72f681a535a0e}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-next-stage-gate.md",
+      "value": "@{bytes=753; sha256=6f104a8bee4b9614e5144c1c590691e181a09f07814494be9ed0c7dc6e68eebd}"
+    },
+    {
+      "file": "phase-03-6-archive-release.json",
+      "key": "scripts/package_phase036_acceptance.py",
+      "value": "@{bytes=9510; sha256=0747081f999db397f469448e34d64a34b2503938ffd7728715f7b82ea2822b6c}"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "PHASE_03_5_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "PHASE_03_6_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "PHASE_03_6_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "PHASE_03_7_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "api_statuses",
+      "value": "@{detail=200; shots=200; keyframes=200; quality=200; audio=200; semantics=200; transcript=200}"
+    },
+    {
+      "file": "phase-03-6-status.json",
+      "key": "server_owned_authorization",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-6-verification.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-6-verification.json",
+      "key": "phase_03_7_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-6-verification.json",
+      "key": "authorization_withdrawal",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-6-entry-repair.md",
+      "value": "@{bytes=5531; sha256=54a7168addfdf5e58f397e4ba973ab1cf896fda4b3469a51924a8857346f2e04}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-report.md",
+      "value": "@{bytes=6605; sha256=620b4803c211ee9e1cd1ebf6152aa79960db2d858652fa795cc4ed8022cfb6fc}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-overall-report.md",
+      "value": "@{bytes=3414; sha256=976ba7c3703cef4a5f58f359adc8a12fab1587ea570d25d096caa7172bb7d1a6}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-status.json",
+      "value": "@{bytes=4765; sha256=8340a668f04987e3b70e37e5dc02bc595c1e0cfa830e9d91b68772c774b81721}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-overall-status.json",
+      "value": "@{bytes=564; sha256=61a02961b5d378fa26443e043a9ec88a21cbc38576c4900c5e67bc0084fd750b}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-verification.json",
+      "value": "@{bytes=3080; sha256=dcecfa6cf5bfba4d8350b6dc9a37eb4c6caedd5886e2a1e3a2861fb8689d6ca0}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-feature-freeze.json",
+      "value": "@{bytes=5179; sha256=55ff3461c137cae9075bd180eb0fac7589b156b1396f1af42c55e6391e6c16a3}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-next-stage-gate.md",
+      "value": "@{bytes=1145; sha256=23c661d1c35aab28240bd076bf6cbb4d4b4d24aeb443f674d8c9d26e8c22db57}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-04-next-stage-gate.md",
+      "value": "@{bytes=1950; sha256=320a71a7d8b11a9a159b15b7ec59500fcecdfa12389a45400b033077452cac78}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=147431; sha256=7287c2958d0da91e99e651cea89634b07150d9a59688adead21ecf1980921b26}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-03-7-failure-history.json",
+      "value": "@{bytes=4046; sha256=d2de21e5e56af570c21ee0648532d0e0c2f2aa68bb29beef3ef5117c10e4bd6b}"
+    },
+    {
+      "file": "phase-03-7-archive-release.json",
+      "key": "scripts/package_phase037_acceptance.py",
+      "value": "@{bytes=8295; sha256=4778010f6ae54f149d70e6741f14c37e8bbb71dce043c37def5a34d1dc191b01}"
+    },
+    {
+      "file": "phase-03-7-feature-freeze.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-7-feature-freeze.json",
+      "key": "phase_03_7_authorization",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-7-feature-freeze.json",
+      "key": "phase_04_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "PHASE_03_6_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "PHASE_03_7_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "PHASE_03_7_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "PHASE_04_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=43; DEFERRED_NOT_CLOSED=25; COVERED_BY_OTHER_EVIDENCE=1; RESOLVED_SCOPE_DETAIL=1; OPEN=6; NOT_RUN=1; OPEN_PLANNED=1}"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "authorization_and_integrity_revalidated",
+      "value": "True"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "status",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "api_statuses",
+      "value": "@{detail=200; feature_bundle=200; audio_fingerprints=200; transcript=200}"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "logical_artifact_authorization",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-7-status.json",
+      "key": "complete_authorization_dependencies",
+      "value": "PASS"
+    },
+    {
+      "file": "phase-03-7-verification.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-03-7-verification.json",
+      "key": "phase_04_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/phase-03-7-entry-repair-r2.md",
+      "value": "@{bytes=1436; sha256=aecbe3d50265254843217137c4a8afb916fcd020faf5132e3a0d5db1571ab9ce}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/phase-04-report.md",
+      "value": "@{bytes=3751; sha256=d4acbbc5b26bb4084eab48736a5495ecb76ec1829a3304ead8c0cde6159cc2e1}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/phase-04-status.json",
+      "value": "@{bytes=1518; sha256=fe2f2542e909632e0139e7b7e36ab099ff1dbae6ca1b62c5762853370325ad4e}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/phase-05-next-stage-gate.md",
+      "value": "@{bytes=891; sha256=e198c6a7dd723e7d57e34379981d5e010ce13daf5222d10578fbd1c0020e25af}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=155958; sha256=f6a686caeca5d9dd415b6b26231d2a6f612dd85670170d9230e400951d24e3df}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-04/source-and-license.json",
+      "value": "@{bytes=1160; sha256=747688699ea76636345fdcbb2d604bf23e59dd66d06c7ed21f7e10ee0cfeaa66}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-04/controlled-results.json",
+      "value": "@{bytes=2262; sha256=c2d234a05fb58209d07b12d40cb227ba147400c232b69ad3adab4c670da012de}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-04/worker-summary.json",
+      "value": "@{bytes=405; sha256=75ac38054ad60b6eb8bae6f7872e9db5c9fa4fdf8954b5d7670e1f305f094e3e}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-04/coalign-diagnostic.svg",
+      "value": "@{bytes=1351; sha256=0d01dae24c3638ff7cd2f022682174c510df953bfc9210773fdef8e3c5e50d10}"
+    },
+    {
+      "file": "phase-04-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-04/coalign-diagnostic.html",
+      "value": "@{bytes=1506; sha256=07200c48f577af09d7e48f23a83246b42078b8345faf52562cc673f45d5419c1}"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "PHASE_03_7_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "PHASE_03_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "PHASE_04_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "PHASE_04_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "PHASE_05_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-04-status.json",
+      "key": "status_summary",
+      "value": "@{CLOSED=53; DEFERRED_NOT_CLOSED=25; COVERED_BY_OTHER_EVIDENCE=1; RESOLVED_SCOPE_DETAIL=1; OPEN=13; NOT_RUN=1; OPEN_PLANNED=1}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "phase06_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=172385; sha256=3cfedefdac8ce92ce2f239880524e3bb7b3dc3ec79b0b2578f44f1b166161400}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-04-entry-repair-r2.md",
+      "value": "@{bytes=3107; sha256=2236f357e99f3f8f617f474cf88b1b9c74661af146b6a5a1c9faa2df55d6d42f}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-04-status.json",
+      "value": "@{bytes=1717; sha256=b81b5da66a556b99b3f49c48f0e469c2fdf398af608d137ffd399212bf8e8a3d}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-05-report.md",
+      "value": "@{bytes=4474; sha256=4e90d3a65b8d92a2d7c81cb40c3eace5f9b68b7f1ca786b5b9a576956ca191af}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-05-status.json",
+      "value": "@{bytes=1107; sha256=b1b503ac3c60ceb7838ea28b1cc837526377ab63b3cf1aae81b62505607419dd}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/phase-06-next-stage-gate.md",
+      "value": "@{bytes=644; sha256=96fea43fd217d41c82ed540bb0b3473bdcefd015cafeeb6995c8f6842c23e5db}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-05/controlled-results.json",
+      "value": "@{bytes=42551; sha256=727a7e0f14f839406131fd71f724580217af7ae99d4135ac0b0e1d71da62b448}"
+    },
+    {
+      "file": "phase-05-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-05/verification.json",
+      "value": "@{bytes=2122; sha256=c408966d733c148c775b861fc46f37ebb32fa72f11bef58a32fa8af2bfc2c701}"
+    },
+    {
+      "file": "phase-05-status.json",
+      "key": "PHASE_04_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-05-status.json",
+      "key": "PHASE_05_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-05-status.json",
+      "key": "PHASE_05_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-05-status.json",
+      "key": "PHASE_06_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "phase07_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=192147; sha256=4420680ddc60a928accc11e5e830b0dc803b2c09cec85bc2001fe43693de2343}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-05-entry-repair-r1.md",
+      "value": "@{bytes=4917; sha256=348088f7d046e825ca4f56c6ae4ef7936baa596243b7f5b0e1020c2719b63cf5}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-05-report.md",
+      "value": "@{bytes=4755; sha256=abdf9dc6312dee156ec5b5e3c53eb3be1b80f3ca9c8563a25e52c5086a1b15d0}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-05-status.json",
+      "value": "@{bytes=1248; sha256=acc928e9304909793288ccb2d87e519c91081afd39c6bbbdf04de58de29fd8a9}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-06-report.md",
+      "value": "@{bytes=6770; sha256=78e4c959f1395e3cabd32dadbb6de0b18aa3a406b1408e483d3e1d0e32f872e5}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-06-status.json",
+      "value": "@{bytes=2367; sha256=bf1150cd10b33dd3d0ef6bca8818f11607e67fa525490cb2e7d450c57b072dc8}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/phase-07-next-stage-gate.md",
+      "value": "@{bytes=659; sha256=f661c289e2f90e2b113c8845a0c9f888d350aba4a90409fb41d0425288d91e74}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/real-timeline.json",
+      "value": "@{bytes=22964; sha256=a99852570818b35ee1e7fa94b54b5652a77155ff6664fd54eca5bb5320f6a013}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/preview-render.json",
+      "value": "@{bytes=2026; sha256=8fd77590f55ab4f4d7ff3c04278d9712fd90abddcfbb3b108a7a71ec2bfe674a}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/storyopt-experiments.json",
+      "value": "@{bytes=238502; sha256=d314d9b3500c837ad7472f5466f70270e0b4f0c6ec2256ab9049a4140bbbb8bf}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/storyopt-diagnostic.html",
+      "value": "@{bytes=5908; sha256=d50caaffe494e6eb1507a18a013088bf7238e58c6ec7ded02bb6ad36c658d0d2}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-05/controlled-results.json",
+      "value": "@{bytes=46162; sha256=bd4b085589665ad60f43e424ae1088d47c069314577982575445a3f8c4429fa8}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/verification.json",
+      "value": "@{bytes=2025; sha256=ed0f6df23976ba13da51ced3badcd53eb477c33c53933cd45b7253c34562343b}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/full-nonmysql.junit.redacted.junit.xml",
+      "value": "@{bytes=83762; sha256=2894586a19f718cf0f69c4c670e109353c7dc46cfd46fd782458699e6b4c422b}"
+    },
+    {
+      "file": "phase-06-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-06/phase05-phase06-mysql.junit.redacted.junit.xml",
+      "value": "@{bytes=522; sha256=7e43b9c0e09dc55c70d8c86b9a5eba67e5a075c5f0b548c4f0ff4e57806ccd1f}"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "PHASE_05_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "PHASE_06_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "PHASE_06_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "PHASE_07_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "status",
+      "value": "FULLY_VALIDATED"
+    },
+    {
+      "file": "phase-06-status.json",
+      "key": "status",
+      "value": "FEASIBLE"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "owner_visual_acceptance",
+      "value": "PENDING_REVIEW"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "phase08_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-07-1-algorithm-design.md",
+      "value": "@{bytes=3825; sha256=3a21d917cbf397dad08f49faa9a473d75fdbbe958bb48db76e5e846a36c9ffa2}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=230128; sha256=d12747657e9b389bae588f891c0d940bdb70a72916453a284775f1ed290dd4bc}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-07-1-diagnosis.md",
+      "value": "@{bytes=4857; sha256=5e7fea5fc0633b5574cdab27f925fd4933410804146d6e353731866c5a74c2d8}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-07-1-report.md",
+      "value": "@{bytes=8505; sha256=e8f4c974324480313a931961426b42ed6ae530b3cef5ba904c725d8fac1b6dd6}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-07-1-status.json",
+      "value": "@{bytes=5780; sha256=ace0f5ec23abf8b69c3ac3706e798d46bb3cc3f587fb7af9e5475344be2b70c6}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/phase-08-next-stage-gate.md",
+      "value": "@{bytes=2405; sha256=29c355b79768409fffb4c963cc880fce468167c23433399663158b3f0e8d8209}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/audio-control.json",
+      "value": "@{bytes=2346; sha256=dc4684f9c64e8baad38fa324dc7fb359d94cc8138f88c1289ba71f19ad9d37f3}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/experiments.json",
+      "value": "@{bytes=309293; sha256=f555b495bc4230bccd72b3278543002e698fbe90a8735faf7878c702d7a353f6}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/font-license.txt",
+      "value": "@{bytes=4301; sha256=6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/full-nonmysql.junit.redacted.xml",
+      "value": "@{bytes=85728; sha256=da99feaa9eeba8a3e9f132be1d699784ccbf314ca0bc02cca6fed4f7d94d2b1a}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/music-analysis.json",
+      "value": "@{bytes=4942; sha256=1e47f9aa8252e93144e169d8b36870b2c2f6c656c08044d0aa704f1504cff053}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/mysql-worker-api.junit.redacted.xml",
+      "value": "@{bytes=400; sha256=6d61dd7c4ab8ecb1982c5a5b621bbe9dacd316047bd423bd90d44d294e2895c2}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/public-review-summary.html",
+      "value": "@{bytes=1339; sha256=f217aa82bdd3f9a4fad6554413620e48f5df79ebd1b6ebc3b019da3ef79b6090}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/runtime-music-manifest.json",
+      "value": "@{bytes=4020; sha256=35e33a780aea1715ca67c8a0b06c754787b24e72717c6eb1025a1bee06ce87c6}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/source-license-manifest.json",
+      "value": "@{bytes=5448; sha256=f5f4e4349501bb72c66d0d9c9518fc1aa6ce288e838b5320690bf127ff86cf42}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/source-media-authorization.json",
+      "value": "@{bytes=6831; sha256=309572363f0f5849834a62a0e29b82b24e597ae457d2f691032bffc4d4c2936e}"
+    },
+    {
+      "file": "phase-07-1-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07-1/verification.json",
+      "value": "@{bytes=1847; sha256=732d9c0b891e50beb7f43bcfb90ea81cb0b096d7d5501a4c38a0c5bb045e613e}"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "PHASE_07_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "PHASE_07_1_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "PHASE_07_OWNER_VISUAL_ACCEPTANCE",
+      "value": "PENDING_REVIEW"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "PHASE_08_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "status",
+      "value": "INFEASIBLE"
+    },
+    {
+      "file": "phase-07-1-status.json",
+      "key": "phase07_visual_acceptance",
+      "value": "NOT_PASSED"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "status",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "phase08_authorization",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-03-1-2-4-deferred-issues.json",
+      "value": "@{bytes=215792; sha256=9e6353ee050f669494c37c702a1238b1fbd7992cf7d50c0cc1f26dc0b33b702c}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-06-entry-repair-r2.md",
+      "value": "@{bytes=5405; sha256=9f0722f41fac0936a52268d0cb1d04c4bf97df177f9a61752e38d6c98a45bee8}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-06-report.md",
+      "value": "@{bytes=7278; sha256=2783bbd8718c8d578169dc9cd194ca11a57d41c981782416820e0ba7bf57229a}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-06-status.json",
+      "value": "@{bytes=2432; sha256=3c689f17beea6ecd0f55553411a002d51f2bb7ac33abbb684c334950eafbcba5}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-07-report.md",
+      "value": "@{bytes=10541; sha256=99877cb8db62e0d7ac1e2ef7cdb8ec1982127d5b8ae4dfa4182b7a6b0bcefdff}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-07-status.json",
+      "value": "@{bytes=3965; sha256=dd577745efe6bb946fa4bdde84a96133ef3ead5e994972ef93f281d30bc61523}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-07-next-stage-gate.md",
+      "value": "@{bytes=662; sha256=dc169d627ac72012927a1190a915c74bf330285740a269641468fe30b8160ef0}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/phase-08-next-stage-gate.md",
+      "value": "@{bytes=2183; sha256=5a065e6180b50e6578a7ea99db71092fc2d735c9bd7dcd2c0cf5d8c9b88f7f80}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/effect-controls.json",
+      "value": "@{bytes=7801; sha256=bf2d8b2dbc753213c871e92ae6077dee6b5028c9351e052ec80cdfc58ff802d1}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/experiments.json",
+      "value": "@{bytes=325177; sha256=8d0ec5b3bf9e9c40bbce5ad25e3adc23905abe12024f2658372b5cea851f3c53}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/font-license.txt",
+      "value": "@{bytes=4301; sha256=6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/full-nonmysql.junit.redacted.xml",
+      "value": "@{bytes=85038; sha256=b143b9c3a794ee2360be25922062435ffafa06d26b0f1f0925131fed33144a30}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/music-authorization.json",
+      "value": "@{bytes=1877; sha256=ba7c7f82089d08437c2462d0dfe223cc9df777688c0b285ec712d491edc4a0ae}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r2.junit.redacted.xml",
+      "value": "@{bytes=7556; sha256=24ee012a0aa740911b385308e1acc394674ed590866537f458410d8358e08cbd}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r3.junit.redacted.xml",
+      "value": "@{bytes=7136; sha256=6c95b3a3d49f6c895d0302675276949511f62eec31d036aeb188b474faedc74b}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r4.junit.redacted.xml",
+      "value": "@{bytes=21213; sha256=12176709258121bd5cb778ca7129d852e4f4ab559b9c135671f723441ecdfc70}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r5.junit.redacted.xml",
+      "value": "@{bytes=10836; sha256=2a3f2087878494ca6c40400042e5aa950f0cac4274443d4c7adcf4bc842db98f}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r6.junit.redacted.xml",
+      "value": "@{bytes=10965; sha256=0622d92a479bcce89482a6210f09a30c27afa79b88e99c451c93d188abf7fa5b}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r7.junit.redacted.xml",
+      "value": "@{bytes=10933; sha256=995c5a7715320ec27aafe1abc701a2e06af092b94721d46f74574ec25d330c4e}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/mysql-retries/phase070-mysql-r8.junit.redacted.xml",
+      "value": "@{bytes=12532; sha256=c0e83e709656d87999db9b5f3166696a6657365b6b1bd919cc7645b8fb02fc3e}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/phase060-phase070-mysql.junit.redacted.xml",
+      "value": "@{bytes=534; sha256=ccb4f8d74a0893b25f6aa834222d25e2e98e96949db7b7bb9f52eea526bde1ae}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/source-license-manifest.json",
+      "value": "@{bytes=5448; sha256=f5f4e4349501bb72c66d0d9c9518fc1aa6ce288e838b5320690bf127ff86cf42}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/source-media-authorization.json",
+      "value": "@{bytes=5313; sha256=1f9c14c16836dcdbba4bfd29372e8f8a24b63b0ee964dcffb76df2e22ab54510}"
+    },
+    {
+      "file": "phase-07-archive-release.json",
+      "key": "docs/acceptance/evidence/phase-07/verification.json",
+      "value": "@{bytes=5757; sha256=4541dca6297327138426fda1558e76ed5407a4819b68aae88fec00cdcfb95fac}"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_06_STATUS",
+      "value": "PASS_WITH_APPROVED_SCOPE"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_07_AUTHORIZATION",
+      "value": "APPROVED"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_07_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_07_1_STATUS",
+      "value": "OWNER_REVIEW_REQUIRED"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_07_OWNER_VISUAL_ACCEPTANCE",
+      "value": "PENDING_REVIEW"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "PHASE_08_AUTHORIZATION",
+      "value": "NOT_GRANTED"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "auto_edit_status_schema",
+      "value": "coframe.auto-edit-status/v1"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "authorization",
+      "value": "@{source_withdrawal_recheck=PASS_TESTED_SCOPE; music_withdrawal_blocks_published_content=PASS; logical_invalidation_vs_physical_deletion=DOCUMENTED; font_license=OFL-1.1; font_sha256=2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6ee8b6680d0365b74b}"
+    },
+    {
+      "file": "phase-07-status.json",
+      "key": "status",
+      "value": "PASS_ENGINEERING_CONTROLS"
+    }
+  ],
+  "reports": [
+    {
+      "file": "phase-00-report.md",
+      "headings": [
+        "# CoFrame Phase 00 验收报告",
+        "## 1. 阶段基本信息",
+        "## 2. Task 00.1—00.12 完成情况"
+      ],
+      "status_tokens": [
+        "BLOCKED"
+      ]
+    },
+    {
+      "file": "phase-00-revision-01-report.md",
+      "headings": [
+        "# CoFrame Phase 00.1 整改与合规复核报告",
+        "## 1. 本次整改背景",
+        "## 2. 实际修改文件列表",
+        "### 新增"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-01-report.md",
+      "headings": [
+        "# CoFrame Phase 01 验收报告",
+        "## 1. Phase 01 实际完成范围",
+        "## 2. Phase 00 收尾修正"
+      ],
+      "status_tokens": [
+        "BLOCKED",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-0-final-review.md",
+      "headings": [
+        "# CoFrame Phase 02.0 最终验收收尾报告",
+        "## 1. 最终建议状态",
+        "## 2. 本轮确认的授权与来源"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-0-real-media-report.md",
+      "headings": [
+        "# CoFrame Phase 02.0 真实素材验收报告",
+        "## 1. 状态",
+        "## 2. 授权、来源和使用边界"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-0-report.md",
+      "headings": [
+        "# CoFrame Phase 02.0 验收报告",
+        "## 1. 建议验收状态"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-1-report.md",
+      "headings": [
+        "# CoFrame Phase 02.1 验收报告",
+        "## 负责人正式归档 · 2026-12-02",
+        "## 2026-12-02 真实素材补充验收"
+      ],
+      "status_tokens": [
+        "BLOCKED",
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-2-report.md",
+      "headings": [
+        "# CoFrame Phase 02.2 验收报告",
+        "## 1. 状态与边界"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-3-report.md",
+      "headings": [
+        "# CoFrame Phase 02.3 验收报告",
+        "## 1. 状态与结论"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-4-final-owner-review.md",
+      "headings": [
+        "# Phase 02.4 最终负责人播放复核",
+        "## 1. 启动两个回环 API",
+        "### 新增自采域，端口 18725"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-02-4-owner-signoff.md",
+      "headings": [
+        "# Phase 02.4 负责人正式验收记录"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-02-4-public-test-media.md",
+      "headings": [
+        "# Phase 02.4 公开测试素材与最终兼容性补验",
+        "## 1. 素材来源与许可"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-02-4-report.md",
+      "headings": [
+        "# CoFrame Phase 02.4 异步媒体任务验收报告",
+        "## 1. Phase 02.3 归档",
+        "## 2. 架构、契约和状态"
+      ],
+      "status_tokens": [
+        "PASS",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-02-final-report.md",
+      "headings": [
+        "# CoFrame Phase 02 整体正式验收",
+        "## 30 项最终验收矩阵"
+      ],
+      "status_tokens": [
+        "PASS",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-0-report.md",
+      "headings": [
+        "# CoFrame Phase 03.0 正式验收报告"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-0-license-policy.md",
+      "headings": [
+        "# Phase 03.1.0 公开素材逐文件许可政策",
+        "## 1. 决定规则",
+        "## 2. 版权白名单"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-0-license-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.0 许可与来源报告",
+        "## 1. 结论摘要"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-0-r1-vfr-frame-accuracy-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.0-R1/R2/R3 VFR 定位、缓存完整性与浏览器竞态修复报告",
+        "## 1. 修复结论"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-0-r4-r7-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.0 R4–R7 修复与验收记录",
+        "## R4 原始素材与帧缓存完整性"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-0-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.0 验收报告",
+        "## 1. 执行摘要",
+        "## 2. 仓库检查"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-1-1-report.md",
+      "headings": [
+        "# Phase 03.1.1.1 验收报告",
+        "## 交付及范围",
+        "## 实际工程证据"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-1-2-report.md",
+      "headings": [
+        "# Phase 03.1.1.2 B1 验收报告",
+        "## 交付",
+        "## 实验结果"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-1-3-report.md",
+      "headings": [
+        "# Phase 03.1.1.3 B2 验收报告",
+        "## 交付",
+        "## 实验与回归"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-1-4-report.md",
+      "headings": [
+        "# Phase 03.1.1.4 B3 PySceneDetect 验收报告",
+        "## 交付",
+        "## 实验结果"
+      ],
+      "status_tokens": [
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-1-5-report.md",
+      "headings": [
+        "# Phase 03.1.1.5 验收报告",
+        "## 历史保护",
+        "## 独立数据"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-1-report.md",
+      "headings": [
+        "# Phase 03.1.2.1 CoShot 阶段验收报告",
+        "## 合成素材复现",
+        "## 单人两轮标注",
+        "## 数据和来源隔离"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-2-report.md",
+      "headings": [
+        "# Phase 03.1.2.2 竞争解释验收报告",
+        "## 前置保护与分批研发",
+        "## 数据与冻结过程"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-3-report.md",
+      "headings": [
+        "# Phase 03.1.2.3 验收报告",
+        "## Collier 专项"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-4-device-compatibility-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 DEVICE-01 兼容性报告"
+      ],
+      "status_tokens": [
+        "FAIL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-4-device-coshot-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 DEVICE-01 CoShot 实测报告",
+        "## 输入与冻结核验"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-4-device-resource-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 DEVICE-01 内存与资源报告",
+        "## 30 分钟完整运行"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-4-final-review.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 FINAL-01 阶段总体验收与风险评审",
+        "## 负责人意见与本轮结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PARTIAL",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-2-4-performance-optimization-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 PERF-01 优化报告",
+        "## 代码变化",
+        "## 对照方法"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-performance-profile.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 PERF-01 性能剖析",
+        "## 基准溯源",
+        "## 优化前热点"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-performance-regression-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 PERF-01 回归报告",
+        "## 发现和修复",
+        "## 命令和检查"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-audit.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 REL-01 现有工程审计",
+        "## 实际执行链",
+        "## 具体缺口"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-design.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 REL-01 可靠性设计",
+        "## 状态机"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-reliability-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 REL-01 验证报告",
+        "## 实际环境",
+        "## 复现命令"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-2-4-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1.2.4 验收报告",
+        "## 证据边界",
+        "## 实现与结果"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-final-engineering-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1 最终工程验收报告",
+        "## 最终状态",
+        "## 实际公开素材抽样"
+      ],
+      "status_tokens": [
+        "PASS",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-1-gt-01-algorithm-risk-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01 困难场景与算法门禁报告",
+        "## 重放范围"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-annotation-guide.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01-R1 人工标注操作指南",
+        "## 1. 已准备的会话",
+        "## 2. 启动命令"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-blind-access-request.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01 盲测访问与评测授权申请",
+        "## 一、需要批准的数据问题"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-gate-audit.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01 人工真值门禁审计",
+        "## 原始要求"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-blind-candidates.md",
+      "headings": [
+        "# GT-01-R1 自然盲测来源候选",
+        "## 七个候选组",
+        "## 授权后的验收顺序"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-final-report.md",
+      "headings": [
+        "# CoFrame GT-01-R1 定向修复与人工标注准备",
+        "## 仲裁与封存",
+        "## 16 个已授权非盲素材的人工流程"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-final-security.md",
+      "headings": [
+        "# GT-01-R1 Android 与 FFmpeg 安全核查",
+        "## Android 修复前依赖图"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-01-r1-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01-R1 人工标注与评测质量门禁修复报告",
+        "## 1. 修复结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-gt-01-security-review.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-01 基础安全审查",
+        "## 结论"
+      ],
+      "status_tokens": [
+        "PARTIAL"
+      ]
+    },
+    {
+      "file": "phase-03-1-gt-02-annotation-progress.md",
+      "headings": [
+        "# GT-02 非盲人工标注实际进度"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-03-1-gt-02-annotation-runbook.md",
+      "headings": [
+        "# GT-02 非盲独立人工标注执行指南",
+        "## 人员与页面交接",
+        "## 精确帧定位"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-02-blind-freeze-access-request.md",
+      "headings": [
+        "# GT-02 盲测冻结与分项访问授权申请",
+        "## 分项书面授权",
+        "## 冻结包验收"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-02-dataset-report.md",
+      "headings": [
+        "# CoFrame Phase 03.1-GT-02 数据集准备报告",
+        "## 候选与数据泄漏检查",
+        "## 非盲标注支持",
+        "## 仲裁与非盲评分准备"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-gt-02-sources-license-dedup.md",
+      "headings": [
+        "# GT-02 自然来源、许可与去重清单",
+        "## 已下载版本与来源分组"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-1-next-stage-gate.md",
+      "headings": [
+        "# CoFrame Phase 03.1 → 下一阶段门禁",
+        "## 路线核查",
+        "### 是否存在 Phase 03.1.2.5"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-2-next-stage-gate.md",
+      "headings": [
+        "# CoFrame Phase 03.2 -> Phase 03.3 门禁",
+        "## 已满足的工程条件"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-03-2-report.md",
+      "headings": [
+        "# CoFrame Phase 03.2 CoKey 最终工程验收报告",
+        "## 状态与授权"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-3-entry-repair-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.3 必要入场修复报告",
+        "## 1. 结论",
+        "## 2. 最终区间与关键帧"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-3-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.3 工程验收报告",
+        "## 1. 范围与结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-4-next-stage-gate.md",
+      "headings": [
+        "# CoFrame Phase 03.3 -> Phase 03.4 门禁（历史）"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-4-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.4 CoAudio 工程验收报告",
+        "## 1. 范围与结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-03-5-coaudio-entry-repair.md",
+      "headings": [
+        "# Phase 03.5 CoAudio 入场修复",
+        "## 实测"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-5-model-review.md",
+      "headings": [
+        "# Phase 03.5 本地模型选型和许可"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-5-next-stage-gate.md",
+      "headings": [
+        "# CoFrame Phase 03.4 -> Phase 03.5 门禁",
+        "## 2026-12-07 条件核验",
+        "## 2026-12-06 历史审查状态"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-5-report.md",
+      "headings": [
+        "# CoFrame Phase 03.5 CoSense 工程验收报告"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-6-architecture.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.6 架构与实现",
+        "## 目标边界",
+        "## 执行流程"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-6-entry-repair.md",
+      "headings": [
+        "# Phase 03.6 必要入场修复报告",
+        "## 1. 物理对象与逻辑授权分离"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-6-next-stage-gate.md",
+      "headings": [
+        "# Phase 03.6 启动门禁（已由负责人条件授权）"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-6-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.6 工程验收报告",
+        "## 入场修复"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-7-entry-repair-r2.md",
+      "headings": [
+        "# Phase 03.7 公共审查后必要入场修复 R2",
+        "## 历史对象授权",
+        "## 单模块撤回",
+        "## 缓存和 FeatureBundle"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-03-7-next-stage-gate.md",
+      "headings": [
+        "# Phase 03.7 启动门禁"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-03-7-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 03.7 多模态素材分析整体验收报告",
+        "## 1. 实际范围"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-03-overall-report.md",
+      "headings": [
+        "# Phase 03 多模态素材分析总体工程验收报告",
+        "## 1. 冻结范围"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-04-entry-repair-r2.md",
+      "headings": [
+        "# Phase 04 CoAlign 入场修复 R2",
+        "## 1. 修复范围",
+        "### 仿射映射",
+        "### 错误边与等级"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-04-next-stage-gate.md",
+      "headings": [
+        "# Phase 04 启动门禁",
+        "## 工程条件审查"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "partial",
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-04-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 04 CoAlign 工程验收报告",
+        "## 1. 入场修复",
+        "## 2. CoAlign 实现"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-05-entry-repair-r1.md",
+      "headings": [
+        "# Phase 05 EventGraph 入场修复 R1",
+        "## 1. 重复识别与同源关系"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-05-next-stage-gate.md",
+      "headings": [
+        "# Phase 05 启动门禁"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-05-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 05 EventGraph 工程报告",
+        "## 1. 实际实现"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-06-entry-repair-r2.md",
+      "headings": [
+        "# Phase 06 StoryOpt 必要入场修复 R2",
+        "## 1. 硬约束与状态语义"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-06-next-stage-gate.md",
+      "headings": [
+        "# Phase 06 历史启动门禁"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-06-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 06 StoryOpt 工程报告",
+        "## 1. Phase 05 入场修复"
+      ],
+      "status_tokens": [
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-07-1-algorithm-design.md",
+      "headings": [
+        "# Phase 07.1 高质量智能剪辑算法与工程设计",
+        "## 1. 版本",
+        "## 2. 创作信号"
+      ],
+      "status_tokens": []
+    },
+    {
+      "file": "phase-07-1-diagnosis.md",
+      "headings": [
+        "# Phase 07.1 原成片质量诊断与改进基线",
+        "## 1. 负责人实际反馈",
+        "## 2. 旧版定量基线"
+      ],
+      "status_tokens": [
+        "PASS"
+      ]
+    },
+    {
+      "file": "phase-07-1-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 07.1 高质量智能剪辑工程报告",
+        "## 1. 结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED"
+      ]
+    },
+    {
+      "file": "phase-07-next-stage-gate.md",
+      "headings": [
+        "# Phase 07 历史启动门禁"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-07-report.md",
+      "headings": [
+        "# 同幕 CoFrame Phase 07 端到端自动成片工程报告",
+        "## 1. 结论"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    },
+    {
+      "file": "phase-08-next-stage-gate.md",
+      "headings": [
+        "# Phase 08 启动门禁",
+        "## 1. 负责人审查条件"
+      ],
+      "status_tokens": [
+        "OWNER_REVIEW_REQUIRED",
+        "PASS_WITH_APPROVED_SCOPE"
+      ]
+    }
+  ]
+}

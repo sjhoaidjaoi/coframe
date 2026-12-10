@@ -1,0 +1,55 @@
+{
+  "schema_version": "coframe.storyopt-music-manifest/v2",
+  "assets": [
+    {
+      "music_id": "music-light",
+      "asset_id": "01a25429-c8d2-7efe-9a98-1e0e481a2372",
+      "duration_us": 60000000,
+      "mood": [
+        "LIGHT",
+        "ENERGETIC",
+        "TRAVEL"
+      ],
+      "tempo_bpm": 120,
+      "beat_positions_us": [],
+      "file_path": "music/music-light.mp4",
+      "file_sha256": "725b7bea489552015814fb513f4c14bfb4f9b4129404aa8f549bed01a86ae35a",
+      "media_scope": "phase07-auto-edit-20261208c",
+      "audio_stream_index": 1,
+      "authorization_ref": "phase07-project-generated:music-light:v1",
+      "authorization_version": 1,
+      "internal_use_authorized": true,
+      "derivative_authorized": true,
+      "export_authorized": true,
+      "withdrawn": false,
+      "license_id": "PROJECT_GENERATED_TEST_TONE_V1",
+      "source_url": null,
+      "attribution": "Generated locally with FFmpeg sine synthesis"
+    },
+    {
+      "music_id": "music-calm",
+      "asset_id": "01a25429-cb99-744b-98d4-d0866fa1857b",
+      "duration_us": 60000000,
+      "mood": [
+        "CALM",
+        "CINEMATIC",
+        "CAMPUS"
+      ],
+      "tempo_bpm": 72,
+      "beat_positions_us": [],
+      "file_path": "music/music-calm.mp4",
+      "file_sha256": "178566341059ff47bf7ea6ecbe70f52439dab7b11efe861834301b8f2690e192",
+      "media_scope": "phase07-auto-edit-20261208c",
+      "audio_stream_index": 1,
+      "authorization_ref": "phase07-project-generated:music-calm:v1",
+      "authorization_version": 1,
+      "internal_use_authorized": true,
+      "derivative_authorized": true,
+      "export_authorized": true,
+      "withdrawn": false,
+      "license_id": "PROJECT_GENERATED_TEST_TONE_V1",
+      "source_url": null,
+      "attribution": "Generated locally with FFmpeg sine synthesis"
+    }
+  ]
+}

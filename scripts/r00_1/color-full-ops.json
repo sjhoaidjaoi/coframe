@@ -1,0 +1,9 @@
+[
+  {
+    "callerId": "chart",
+    "op": "addClip",
+    "mediaId": "color-chart-full",
+    "from": 0,
+    "durationInFrames": 25
+  }
+]

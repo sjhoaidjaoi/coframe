@@ -1,0 +1,54 @@
+[
+  {
+    "callerId": "voice_video",
+    "op": "addClip",
+    "mediaId": "campus-umgc",
+    "from": 0,
+    "durationInFrames": 180
+  },
+  {
+    "callerId": "music_track",
+    "op": "addTrack",
+    "kind": "audio"
+  },
+  {
+    "callerId": "music",
+    "op": "addClip",
+    "mediaId": "music-light-audio",
+    "trackId": {
+      "$ref": "music_track#/detail/trackId"
+    },
+    "from": 0,
+    "durationInFrames": 180
+  },
+  {
+    "callerId": "music_gain",
+    "op": "updateItem",
+    "id": {
+      "$ref": "music#/detail/created/0/id"
+    },
+    "updates": {
+      "volume": -18
+    }
+  },
+  {
+    "callerId": "title_track",
+    "op": "addTrack",
+    "kind": "video"
+  },
+  {
+    "callerId": "title",
+    "op": "addText",
+    "trackId": {
+      "$ref": "title_track#/detail/trackId"
+    },
+    "text": "声音与现场",
+    "from": 0,
+    "durationInFrames": 90,
+    "color": "#ffffff",
+    "fontSize": 80,
+    "fontWeight": "bold",
+    "textAlign": "center",
+    "verticalAlign": "middle"
+  }
+]

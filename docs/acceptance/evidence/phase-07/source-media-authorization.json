@@ -1,0 +1,140 @@
+{
+  "schema_version": "coframe.media-authorization/v1",
+  "dataset_id": "phase07-auto-edit",
+  "assets": [
+    {
+      "id": "travel-a",
+      "path": "travel-a.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:travel-a",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "travel-b",
+      "path": "travel-b.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:travel-b",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "campus-c",
+      "path": "campus-c.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:campus-c",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "music-light",
+      "path": "music-light.mp4",
+      "sample_class": "SYNTHETIC",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Project-generated Phase 07 test tone"
+      }
+    },
+    {
+      "id": "music-calm",
+      "path": "music-calm.mp4",
+      "sample_class": "SYNTHETIC",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Project-generated Phase 07 test tone"
+      }
+    },
+    {
+      "id": "travel-hoian",
+      "path": "travel-hoian.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:travel-hoian",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "campus-apsan-60s",
+      "path": "campus-apsan-60s.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:campus-apsan-60s",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    },
+    {
+      "id": "campus-commencement-60s",
+      "path": "campus-commencement-60s.mp4",
+      "sample_class": "DERIVED",
+      "device_id": "phase07-public-engineering",
+      "original_status": "KNOWN_DERIVED",
+      "derived_from": "phase07:campus-commencement-60s",
+      "authorization": {
+        "internal_use_authorized": true,
+        "photographer_authorization": "GRANTED",
+        "participant_consent": "GRANTED",
+        "public_display": "UNKNOWN",
+        "public_dataset_distribution": "UNKNOWN",
+        "retention_policy": "INTERNAL_30D_AFTER_PROJECT_OR_REVOCATION",
+        "evidence_reference": "Owner-approved public engineering inventory"
+      }
+    }
+  ]
+}

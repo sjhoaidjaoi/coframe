@@ -320,6 +320,37 @@ Phase 11 的导出清单拟固定时间线版本和文档哈希、所用素材�
 {"id":"019b...r01","timeline_version_id":"019b...tv02","status":"RUNNING","profile":{"width":1080,"height":1920,"fps":{"num":30,"den":1},"aspect_ratio":"9:16"},"encoding":{"video":"h264","audio":"aac"},"progress_basis_points":4200}
 ```
 
+### 4.20 Phase 07 自动剪辑与执行契约
+
+已实现的 Phase 07 契约独立于未来完整 `RenderJob` 产品契约：
+
+- `AUTO_EDIT`：最多 10 个素材 ID、创作提示词和可选音乐 ID；
+- `coframe.auto-edit-status/v1`：父运行、阶段、进度、分析/对齐/事件图/
+  StoryOpt/Render task 与 run 身份、错误、阶段耗时；
+- `STORY_RENDER`：已发布 StoryOpt run 身份；
+- `coframe.story-render-plan/v1`：从验证后 `StoryTimeline/v1` 构建的
+  执行计划；
+- `coframe.story-render-status/v1`：计划、输出摘要、完整验证和耗时。
+
+`StoryRenderClip` 绑定 asset/source SHA-256、视频/音频流、源区间、输出微秒、
+输出帧号、原声音量、固定滤镜预设、淡入淡出和授权引用。无变速时源时长必须
+等于输出时长。`StoryRenderTransition` 只允许 `HARD_CUT/DISSOLVE/FADE`，
+硬切重叠为零，非零转场必须有正帧重叠和固定 FFmpeg 过滤器名称。
+
+`StoryRenderAudioTrack` 区分 `ORIGINAL/MUSIC`。音乐必须有真实 asset/source
+SHA-256、流、源范围、输出范围、授权引用、音量、fade 和可选 ducking。
+`StoryRenderSubtitle` 只接受真实授权 ASR 文本、输出时间/帧、待确认状态和固定
+`CLEAN_LOWER_CENTER` 样式。
+
+`StoryRenderPlan.plan_id` 是排除自身后规范化 JSON 的 SHA-256。计划保存
+`timeline_sha256`、媒体 scope、输出 Profile、总帧/时长、量化误差、支持与不支持
+效果。执行器只接受 `unsupported_effects=[]` 的计划；SQUARE 与未实现效果不得
+静默降级。
+
+`AUTO_EDIT` 子任务状态复用 `media_tasks`。父运行在 Child 未完成时进入
+`RETRY_WAIT/AUTO_EDIT_WAITING`，不消耗重试预算。取消和最终读取都重新验证
+当前素材、音乐、ASR、StoryOpt 和 RenderPlan 依赖。
+
 ### 4.20 `ExperimentRun`
 
 字段：`id/name`、`algorithm{name,version}`、`dataset_version`、`configuration_hash`、`code_revision`、`environment`、`random_seed`、`split`、`status`、`metrics[]{name,value,sample_count,aggregation}`、`artifacts[]`。

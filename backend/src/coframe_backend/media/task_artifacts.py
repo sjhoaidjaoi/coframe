@@ -7,9 +7,10 @@ import logging
 import os
 import re
 import stat
+import time
 from collections.abc import Callable
 from pathlib import Path
-from uuid import UUID, uuid5
+from uuid import UUID, uuid4, uuid5
 
 from pydantic import BaseModel, Field, ValidationError
 from sqlalchemy import exists, select
@@ -81,12 +82,22 @@ class AttemptJournal:
         if all(item.key != candidate.key for item in candidates):
             candidates.append(candidate)
         state = JournalState(candidates=candidates)
-        temporary = self.path.with_suffix(".writing")
+        temporary = self.path.with_name(f"{self.path.name}.{uuid4().hex}.writing")
         with temporary.open("x", encoding="utf-8") as handle:
             handle.write(state.model_dump_json())
             handle.flush()
             os.fsync(handle.fileno())
-        temporary.replace(self.path)
+        try:
+            for attempt in range(6):
+                try:
+                    temporary.replace(self.path)
+                    break
+                except PermissionError:
+                    if attempt == 5:
+                        raise
+                    time.sleep(0.02 * (attempt + 1))
+        finally:
+            temporary.unlink(missing_ok=True)
 
     def finish(self) -> None:
         """Remove the completed-attempt journal after its database transaction commits."""

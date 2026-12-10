@@ -514,3 +514,41 @@ source SHA-256、源区间、输出区间和完整 clip JSON。约束源区间�
 授权撤回会将包含该资产依赖的 StoryOpt run、EventGraph run 和 Alignment run
 同步标记为 `WITHDRAWN`。迁移为纯新增表；回滚前必须导出 StoryOpt JSON 和
 时间线片段。
+
+## Phase 07 自动剪辑与 Story Render 持久化
+
+迁移 `0011_phase070` 纯新增两张表，不重写历史行。
+
+### `story_render_runs`
+
+记录从已验证 StoryOpt 结果派生的不可变可执行计划与发布对象：
+
+- scope、可选 STORY_RENDER task、StoryOpt run；
+- plan ID、plan SHA-256 和完整 `StoryRenderPlan/v1` JSON；
+- RUNNING/SUCCEEDED/FAILED/WITHDRAWN 状态；
+- 输出 Profile、授权快照、对象相对 Key、SHA-256、字节数和完整验证 JSON；
+- FFmpeg/量化/总阶段耗时、错误码和 UTC 时间。
+
+MP4 只存在媒体存储的 `exports/`，数据库不保存 BLOB。读取成片时重新验证
+StoryOpt、EventGraph、CoAlign、FeatureBundle、ASR、音乐清单、当前素材授权、
+对象 Key、摘要和字节数。
+
+### `auto_edit_runs`
+
+记录端到端自动成片父运行：
+
+- 原始素材 ID 列表、提示词、音乐请求和输入摘要；
+- ANALYSIS/ALIGNMENT/EVENT_GRAPH/STORY_OPT/RENDER/COMPLETE/FAILED 阶段；
+- 父 task、各分析子 task/run、对齐、事件图、StoryOpt、Render task/run；
+- RUNNING/SUCCEEDED/INFEASIBLE/FAILED/CANCELLED/WITHDRAWN；
+- 进度、错误、各阶段 wall-clock 耗时和总量；
+- UTC 创建、更新和完成时间。
+
+分析、对齐、事件图、StoryOpt 与 Render task 仍由既有 `media_tasks` 管理。
+`auto_edit_runs` 只保存依赖身份和阶段，不复制任务队列。子任务完成时父任务
+继续推进；未完成时释放租约，不占满 Worker。
+
+迁移会短暂获取新建空表的元数据锁。升级前备份，升级后执行 `alembic check`；
+回滚前必须停止 Worker、导出两张表 JSON 并保留成片对象，因为表删除会使发布
+记录与文件失去数据库引用。发布前音乐撤回、素材撤回或计划摘要变化会阻止
+新成片访问。Phase 08 必须把当前本地 scope 关系迁移为正式 Project/成员权限。

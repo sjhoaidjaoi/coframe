@@ -53,7 +53,7 @@ class EventGraphRepository:
         self.scope_id = scope_id
         self.access = access
 
-    def _run(self, run_id: UUID) -> EventGraphRun:
+    def _run(self, run_id: UUID, *, lock: bool = True) -> EventGraphRun:
         run = self.session.scalar(
             select(EventGraphRun).where(
                 EventGraphRun.id == run_id,
@@ -71,11 +71,9 @@ class EventGraphRepository:
             self.session,
             self.scope_id,
             self.access,
-        )._run(run.alignment_run_id)
+        )._run(run.alignment_run_id, lock=lock)
         inputs = list(
-            self.session.scalars(
-                select(EventGraphInput).where(EventGraphInput.run_id == run.id)
-            )
+            self.session.scalars(select(EventGraphInput).where(EventGraphInput.run_id == run.id))
         )
         if len(inputs) < 2:
             raise MediaError(
@@ -85,14 +83,13 @@ class EventGraphRepository:
             )
         analysis = AnalysisRepository(self.session, self.scope_id, self.access)
         for input_row in inputs:
-            analysis._run(input_row.analysis_run_id)
-        list(
-            self.session.scalars(
-                select(EventGraphInputDependency)
-                .where(EventGraphInputDependency.run_id == run.id)
-                .with_for_update()
-            )
+            analysis._run(input_row.analysis_run_id, lock=lock)
+        dependency_query = select(EventGraphInputDependency).where(
+            EventGraphInputDependency.run_id == run.id
         )
+        if lock:
+            dependency_query = dependency_query.with_for_update()
+        list(self.session.scalars(dependency_query))
         for input_row in inputs:
             versions = list(
                 self.session.scalars(
@@ -135,9 +132,7 @@ class EventGraphRepository:
                 input_digest=run.input_digest.hex(),
                 created_at=run.created_at.replace(tzinfo=UTC),
                 completed_at=(
-                    run.completed_at.replace(tzinfo=UTC)
-                    if run.completed_at is not None
-                    else None
+                    run.completed_at.replace(tzinfo=UTC) if run.completed_at is not None else None
                 ),
             ),
             result=dict(run.result_json),
@@ -192,9 +187,7 @@ class EventGraphRepository:
         )
         evidence = list(
             self.session.scalars(
-                select(EventGraphEdgeEvidence).where(
-                    EventGraphEdgeEvidence.run_id == run.id
-                )
+                select(EventGraphEdgeEvidence).where(EventGraphEdgeEvidence.run_id == run.id)
             )
         )
         evidence_by_edge: dict[str, list[dict[str, object]]] = {}
@@ -265,9 +258,7 @@ class EventGraphRepository:
                 .order_by(EventGraphInput.asset_id)
             )
         )
-        analysis_by_asset = {
-            str(row.asset_id): row.analysis_run_id for row in inputs
-        }
+        analysis_by_asset = {str(row.asset_id): row.analysis_run_id for row in inputs}
         analysis = AnalysisRepository(self.session, self.scope_id, self.access)
         thumbnails: dict[str, list[tuple[str, str]]] = {}
         remaining = 16
@@ -385,8 +376,8 @@ code{{overflow-wrap:anywhere}}section{{margin:24px 0}}.meta{{opacity:.8}}
 </style></head><body><header><h1>CoFrame EventGraph diagnostic</h1>
 <p class="meta">Run {html.escape(str(run.id))} · {html.escape(run.algorithm_version)} ·
 status {html.escape(run.status)} · input {html.escape(run.input_digest.hex())}</p></header>
-<main><section><h2>Events</h2><div class="grid">{''.join(cards)}</div></section>
-<section><h2>Duplicate groups</h2><ul>{duplicate_markup or '<li>None</li>'}</ul></section>
+<main><section><h2>Events</h2><div class="grid">{"".join(cards)}</div></section>
+<section><h2>Duplicate groups</h2><ul>{duplicate_markup or "<li>None</li>"}</ul></section>
 <section><h2>Graph relationships</h2><table><thead><tr>
 <th>Relation</th><th>Source</th><th>Target</th><th>Raw score</th><th>Reasons</th>
 </tr></thead><tbody>{edge_rows}</tbody></table></section>

@@ -1,14 +1,14 @@
 {
   "schema_version": "coframe.phase06-status/v1",
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "PHASE_05_STATUS": "PASS_WITH_APPROVED_SCOPE",
   "PHASE_06_AUTHORIZATION": "APPROVED",
-  "PHASE_06_STATUS": "OWNER_REVIEW_REQUIRED",
-  "PHASE_07_AUTHORIZATION": "NOT_GRANTED",
+  "PHASE_06_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "PHASE_07_AUTHORIZATION": "APPROVED",
   "eventgraph_algorithm_version": "coframe.eventgraph/v0.1.1",
   "eventgraph_result_schema": "coframe.eventgraph-result/v2",
-  "storyopt_algorithm_version": "coframe.storyopt/v0.1",
-  "storyopt_config_sha256": "ffb76418bff1ed80766e8314bb5d9bf942c87f28a23c5bb7c959d6dde012e6a0",
+  "storyopt_algorithm_version": "coframe.storyopt/v0.2",
+  "storyopt_config_sha256": "955ce864b79fcf0096a4c38fe48a3179a47036aed04d807b2ff1e228bf541283",
   "storyopt_timeline_schema": "coframe.story-timeline/v1",
   "database_migration": "0010_phase060",
   "worker_mysql_api": "PASS_WITH_TESTED_SCOPE",
@@ -67,5 +67,6 @@
   "user_study": "NOT_RUN",
   "natural_narrative_quality": "NOT_AVAILABLE",
   "full_effect_render": "NOT_IMPLEMENTED_PHASE_07_11",
-  "next_gate": "docs/acceptance/phase-07-next-stage-gate.md"
+  "entry_repair": "docs/acceptance/phase-06-entry-repair-r2.md",
+  "next_gate": "docs/acceptance/phase-08-next-stage-gate.md"
 }

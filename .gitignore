@@ -72,6 +72,9 @@ logs/
 *.pid
 tmp/
 
+# Local agent working memory
+.workbuddy/
+
 # Local review/release artifacts and raw test logs
 /*-review.zip
 /*-acceptance.zip

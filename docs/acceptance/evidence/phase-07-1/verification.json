@@ -1,0 +1,49 @@
+{
+  "schema_version": "coframe.phase071-verification/v1",
+  "junit": [
+    {
+      "raw": ".tools/phase-07-1/evidence/full-nonmysql-final.junit.xml",
+      "raw_sha256": "9c3038a5722f62b96a185293729fc0185ac568407da28f307e6b50393f228f58",
+      "redacted": "docs/acceptance/evidence/phase-07-1/full-nonmysql.junit.redacted.xml",
+      "redacted_sha256": "da99feaa9eeba8a3e9f132be1d699784ccbf314ca0bc02cca6fed4f7d94d2b1a",
+      "counts": {
+        "tests": 671,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      }
+    },
+    {
+      "raw": ".tools/phase-07-1/evidence/phase070-mysql-v032-final.junit.xml",
+      "raw_sha256": "fd79fe7682668379e632125aa14bc3eb7f17d6fe2581fa58c5e36f70a0a6943b",
+      "redacted": "docs/acceptance/evidence/phase-07-1/mysql-worker-api.junit.redacted.xml",
+      "redacted_sha256": "6d61dd7c4ab8ecb1982c5a5b621bbe9dacd316047bd423bd90d44d294e2895c2",
+      "counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "experiments_sha256": "f555b495bc4230bccd72b3278543002e698fbe90a8735faf7878c702d7a353f6",
+  "audio_control_sha256": "dc4684f9c64e8baad38fa324dc7fb359d94cc8138f88c1289ba71f19ad9d37f3",
+  "music_analysis_sha256": "1e47f9aa8252e93144e169d8b36870b2c2f6c656c08044d0aa704f1504cff053",
+  "checks": {
+    "ruff": "PASS",
+    "mypy": "PASS_240_SOURCE_FILES",
+    "alembic": "0011_phase070_NO_DRIFT",
+    "full_nonmysql": "670_PASSED_1_SKIPPED",
+    "mysql": "1_PASSED"
+  },
+  "public_media_policy": {
+    "mp4_included": false,
+    "source_media_included": false,
+    "screenshots_included": false,
+    "private_transcripts_included": false,
+    "music_binary_included": false,
+    "font_binary_included": false,
+    "model_weights_included": false,
+    "junit_redacted": true
+  }
+}

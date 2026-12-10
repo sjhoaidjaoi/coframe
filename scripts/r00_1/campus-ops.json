@@ -1,0 +1,88 @@
+[
+  {
+    "callerId": "campus_a",
+    "op": "addClip",
+    "mediaId": "campus-apsan",
+    "from": 0,
+    "durationInFrames": 120
+  },
+  {
+    "callerId": "campus_split",
+    "op": "split",
+    "id": {
+      "$ref": "campus_a#/detail/created/0/id"
+    },
+    "frame": 60
+  },
+  {
+    "callerId": "remove_campus_tail",
+    "op": "removeItems",
+    "ids": [
+      {
+        "$ref": "campus_split#/detail/rightId"
+      }
+    ],
+    "linked": true
+  },
+  {
+    "callerId": "campus_b",
+    "op": "addClip",
+    "mediaId": "campus-umgc",
+    "from": 60,
+    "durationInFrames": 120
+  },
+  {
+    "callerId": "campus_a_handles",
+    "op": "updateItem",
+    "id": {
+      "$ref": "campus_split#/detail/leftId"
+    },
+    "updates": {
+      "sourceEnd": 75
+    }
+  },
+  {
+    "callerId": "campus_b_handles",
+    "op": "updateItem",
+    "id": {
+      "$ref": "campus_b#/detail/created/0/id"
+    },
+    "updates": {
+      "sourceStart": 15,
+      "sourceEnd": 135
+    }
+  },
+  {
+    "callerId": "campus_transition",
+    "op": "addTransition",
+    "leftClipId": {
+      "$ref": "campus_split#/detail/leftId"
+    },
+    "rightClipId": {
+      "$ref": "campus_b#/detail/created/0/id"
+    },
+    "type": "crossfade",
+    "durationInFrames": 30,
+    "presentation": "dissolve"
+  },
+  {
+    "callerId": "caption_track",
+    "op": "addTrack",
+    "kind": "video"
+  },
+  {
+    "callerId": "caption",
+    "op": "addText",
+    "trackId": {
+      "$ref": "caption_track#/detail/trackId"
+    },
+    "text": "校园活动记录",
+    "from": 15,
+    "durationInFrames": 90,
+    "color": "#ffffff",
+    "fontSize": 72,
+    "fontWeight": "bold",
+    "textAlign": "center",
+    "verticalAlign": "bottom"
+  }
+]

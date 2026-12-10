@@ -1,0 +1,15 @@
+[
+  {
+    "callerId": "restore_srt_source",
+    "op": "updateItem",
+    "id": "r001-campus-subtitle",
+    "updates": {
+      "source": {
+        "type": "subtitle-import",
+        "fileName": "r001-campus.srt",
+        "format": "srt",
+        "importedAt": 1796809300000
+      }
+    }
+  }
+]

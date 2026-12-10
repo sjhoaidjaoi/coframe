@@ -126,24 +126,24 @@
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-INTENT-001 | Must | 06 | 接收自然语言中的主题、时长、主线、人物/主体、事件、节奏、风格、原声、字幕、保留/禁用素材和画幅。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-INTENT-002 | Must | 06 | 输出结构化 `CreationIntent`：硬性约束、柔性偏好、来源引用、优先级和 schema 版本。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-INTENT-003 | Must | 06 | 对缺失且影响合法性的信息提出澄清问题；不得自行发明人物身份或用户意图。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-INTENT-004 | Must | 06 | 检测冲突并返回涉及约束；未解决冲突不得静默生成违反硬约束的结果。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-INTENT-005 | Should | 06 | 意图解析器可替换，记录模型/规则版本、超时、错误和隐私策略；无外部模型时有明确降级。状态：`OWNER_REVIEW_REQUIRED` |
+| REQ-INTENT-001 | Must | 06 | 接收自然语言中的主题、时长、主线、人物/主体、事件、节奏、风格、原声、字幕、保留/禁用素材和画幅。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-INTENT-002 | Must | 06 | 输出结构化 `CreationIntent`：硬性约束、柔性偏好、来源引用、优先级和 schema 版本。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-INTENT-003 | Must | 06 | 对缺失且影响合法性的信息提出澄清问题；不得自行发明人物身份或用户意图。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-INTENT-004 | Must | 06 | 检测冲突并返回涉及约束；未解决冲突不得静默生成违反硬约束的结果。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-INTENT-005 | Should | 06 | 意图解析器可替换，记录模型/规则版本、超时、错误和隐私策略；无外部模型时有明确降级。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06`，授权模型直接路径仍为 `NOT_RUN` |
 
 ## 9. M07 自主叙事剪辑（StoryOpt）
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-STORY-001 | Must | 06 | 从事件图生成带源区间、质量、语义相关、事件覆盖、视角互补、重复和节奏特征的镜头候选。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-STORY-002 | Must | 06 | 以归一化、可解释的分量组成目标函数，保存权重来源和算法配置。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-STORY-003 | Must | 06 | 硬约束包括授权、禁用素材、必须保留、锁定镜头、事件顺序和目标时长容差。状态：`OWNER_REVIEW_REQUIRED`，锁定编辑细节延至 Phase 10 |
-| REQ-STORY-004 | Must | 06 | 选择、叙事顺序和直接相邻剪辑路径分开建模；时长按实际相邻转场计算，大模型不得直接输出最终时间线。状态：`OWNER_REVIEW_REQUIRED`，实现为有界 Beam Search/Dynamic materialization 启发式 |
-| REQ-STORY-005 | Must | 06 | 对不可行任务返回冲突原因；超时降级只可调整柔性偏好，不得静默违反硬约束。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-STORY-006 | Must | 06 | 生成结构化多轨时间线，包括源区间、输出区间、事件、原声、字幕、转场和锁定。状态：`OWNER_REVIEW_REQUIRED`，锁定编辑细节延至 Phase 10 |
-| REQ-STORY-007 | Must | 06 | 独立验证器检查时长、授权、顺序、事件覆盖、重叠、锁定和输出区间连续性，并拒绝无效方案。状态：`OWNER_REVIEW_REQUIRED` |
-| REQ-STORY-008 | Should | 06 | 同一素材在不同主题/节奏/时长意图下可生成明显不同且可解释的候选。状态：`OWNER_REVIEW_REQUIRED`，受控差异不等于用户满意度 |
+| REQ-STORY-001 | Must | 06 | 从事件图生成带源区间、质量、语义相关、事件覆盖、视角互补、重复和节奏特征的镜头候选。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-STORY-002 | Must | 06 | 以归一化、可解释的分量组成目标函数，保存权重来源和算法配置。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-STORY-003 | Must | 06 | 硬约束包括授权、禁用素材、必须保留、锁定镜头、事件顺序和目标时长容差。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06`，锁定编辑细节延至 Phase 10 |
+| REQ-STORY-004 | Must | 06 | 选择、叙事顺序和直接相邻剪辑路径分开建模；时长按实际相邻转场计算，大模型不得直接输出最终时间线。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06`，实现为有界启发式 |
+| REQ-STORY-005 | Must | 06 | 对不可行任务返回冲突原因；超时降级只可调整柔性偏好，不得静默违反硬约束。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-STORY-006 | Must | 06 | 生成结构化多轨时间线，包括源区间、输出区间、事件、原声、字幕、转场和锁定。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06`，锁定编辑细节延至 Phase 10 |
+| REQ-STORY-007 | Must | 06 | 独立验证器检查时长、授权、顺序、事件覆盖、重叠、锁定和输出区间连续性，并拒绝无效方案。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06` |
+| REQ-STORY-008 | Should | 06 | 同一素材在不同主题/节奏/时长意图下可生成明显不同且可解释的候选。状态：`PASS_WITH_APPROVED_SCOPE_PHASE_06`，受控差异不等于用户满意度 |
 | REQ-STORY-009 | Should | 06 | 用户可查看镜头入选理由、证据和未入选原因，并可固定满意片段。状态：`PARTIAL`，诊断页已实现，固定片段延至 Phase 10 |
 | REQ-STORY-010 | Must | 06 | 提供时间顺序、质量排序、贪心、LLM 直接方案、约束优化和事件图约束方法对照。状态：`PARTIAL`，6 个非外部模型基线已运行；LLM 直接方案因无授权模型/密钥明确为 `NOT_RUN` |
 
@@ -167,12 +167,12 @@
 
 | ID | 优先级 | 阶段 | 需求与验收 |
 | --- | --- | --- | --- |
-| REQ-RENDER-001 | Must | 02/11 | Worker 可按 canonical 时间线真实裁剪、拼接、合成音频/字幕/基础转场并输出 MP4。状态：`NOT_IMPLEMENTED` |
-| REQ-RENDER-002 | Must | 11 | 支持横屏 16:9 与竖屏 9:16；裁剪/缩放/填充策略显式且可在预览中核对。状态：`NOT_IMPLEMENTED` |
-| REQ-RENDER-003 | Must | 11 | 至少输出 1080p、720p、480p 可选档位，编码为 H.264、像素格式 yuv420p、AAC 音频。状态：`NOT_IMPLEMENTED` |
-| REQ-RENDER-004 | Must | 11 | 渲染任务持久化进度、输入时间线版本、参数、日志摘要、取消和重试状态。状态：`NOT_IMPLEMENTED` |
-| REQ-RENDER-005 | Must | 11 | 取消后在检查点终止 FFmpeg 子进程并清理暂存文件；服务重启可恢复或重试未完成任务。状态：`NOT_IMPLEMENTED` |
-| REQ-RENDER-006 | Must | 11 | 输出完成后使用 FFprobe 检查容器、流、时长、可解码性和文件哈希；失败文件不得标记成功。状态：`NOT_IMPLEMENTED` |
+| REQ-RENDER-001 | Must | 02/11 | Worker 可按 canonical 时间线真实裁剪、拼接、合成音频/字幕/基础转场并输出 MP4。状态：`PARTIAL`，Phase 07.1 含叠化/调色/推拉/标题/音乐，负责人视觉复验待完成 |
+| REQ-RENDER-002 | Must | 11 | 支持横屏 16:9 与竖屏 9:16；裁剪/缩放/填充策略显式且可在预览中核对。状态：`PARTIAL`，Phase 07 已真实输出横竖 720p |
+| REQ-RENDER-003 | Must | 11 | 至少输出 1080p、720p、480p 可选档位，编码为 H.264、像素格式 yuv420p、AAC 音频。状态：`PARTIAL`，Phase 07 仅 LANDSCAPE_720/PORTRAIT_720 |
+| REQ-RENDER-004 | Must | 11 | 渲染任务持久化进度、输入时间线版本、参数、日志摘要、取消和重试状态。状态：`PARTIAL`，Phase 07.1 已有算法/音乐/渲染身份、失败 Render 幂等恢复和阶段耗时 |
+| REQ-RENDER-005 | Must | 11 | 取消后在检查点终止 FFmpeg 子进程并清理暂存文件；服务重启可恢复或重试未完成任务。状态：`PARTIAL`，Phase 07 已测取消和 TaskService 实例重建，未做真实进程强杀 |
+| REQ-RENDER-006 | Must | 11 | 输出完成后使用 FFprobe 检查容器、流、时长、可解码性和文件哈希；失败文件不得标记成功。状态：`IMPLEMENTED_PHASE_07_1_ENGINEERING`，并含黑场/冻结/响度质量检查 |
 | REQ-RENDER-007 | Must | 11 | Android 可下载、保存和通过系统 Intent 分享成片；分享权限和来源说明可配置。状态：`NOT_IMPLEMENTED` |
 | REQ-RENDER-008 | Should | 11 | 服务端准确预览与 Android 即时近似预览必须标注差异；两者共享同一时间基、源区间和轨道契约。状态：`NOT_IMPLEMENTED` |
 

@@ -1,0 +1,272 @@
+# CoFrame 编辑命令协议 EditCommand/v1
+
+版本：`coframe.edit-command/v1`
+结果契约：`coframe.edit-result/v1`
+状态侧车：`coframe.edit-state/v1`
+实现：`workbench/src/command-schema.mjs`、`workbench/src/executor.mjs`、`workbench/src/op-plans.mjs`
+日期：2026-12-09（R00.2.3）
+
+本协议只定义"如何向权威时间线安全地提出一次编辑"，不定义 AI 如何规划剪辑。任何命令最终都必须落到 FreeCut 的真实动作层（ADR-014），不存在旁路写入。
+
+## 1. 设计目标
+
+| 目标 | 实现手段 |
+| --- | --- |
+| 机器可校验 | 全字段严格校验，先校验后执行，畸形命令永不触达编辑层 |
+| 可重放 | `commandId` + `idempotencyKey` 幂等索引 |
+| 可并发安全 | `expectedRevision` 乐观并发，陈旧命令确定性拒绝 |
+| 可审计 | append-only `oplog.jsonl`，每次尝试都留痕 |
+| 可逆 | 结果携带结构化 `inverse` |
+| 语义无歧义 | trim 用 `edge + change + 正数帧`，绝不用有符号增量 |
+| 失败不变更 | verify-before-commit，拒绝时项目文档字节不变 |
+
+## 2. 命令信封
+
+```json
+{
+  "schemaVersion": "coframe.edit-command/v1",
+  "commandId": "cmd-0001",
+  "projectId": "r002-demo",
+  "expectedRevision": 3,
+  "operationType": "splitClip",
+  "params": { "itemId": "clip-abc", "frame": 45, "linked": true },
+  "source": { "kind": "ai", "actor": "coframe-planner", "tool": "coframe-edit" },
+  "idempotencyKey": "split-clip-abc-at-45",
+  "issuedAt": "2026-12-09T14:00:00.000Z",
+  "reason": "把开场镜头切成两段以插入转场"
+}
+```
+
+### 2.1 字段约束
+
+| 字段 | 类型 | 必填 | 约束 |
+| --- | --- | --- | --- |
+| `schemaVersion` | string | 是 | 必须精确等于 `coframe.edit-command/v1` |
+| `commandId` | string | 是 | `^[A-Za-z0-9._:-]{1,128}$` |
+| `projectId` | string | 是 | 同上，且必须是已存在工程 |
+| `expectedRevision` | integer | 是 | `>= 0`，必须等于当前 revision |
+| `operationType` | string | 是 | 六种之一，否则 `UNSUPPORTED_OPERATION` |
+| `params` | object | 是 | 按 operationType 校验 |
+| `source.kind` | enum | 是 | `human` / `ai` / `system` |
+| `source.actor` | string | 是 | 非空，操作者标识 |
+| `source.tool` | string | 否 | 产生命令的工具名 |
+| `idempotencyKey` | string | 是 | 同上格式；同键同工作→重放，同键异工作→拒绝 |
+| `issuedAt` | ISO-8601 | 否 | 出现时必须可解析 |
+| `reason` | string | 否 | 人类可读意图，写入日志 |
+
+## 3. 六种操作
+
+### 3.1 `addClip` — 新增片段
+
+```json
+{
+  "mediaId": "media-video-01",
+  "startFrame": 0,
+  "trackId": "track-v1",
+  "durationInFrames": 180,
+  "sourceInFrame": 15,
+  "sourceOutFrame": 195
+}
+```
+
+| 字段 | 必填 | 说明 |
+| --- | --- | --- |
+| `mediaId` | 是 | 必须存在于 workspace 媒体库 |
+| `startFrame` | 是 | 整数 `>= 0`，时间线帧 |
+| `trackId` | 否 | 省略时由上游按媒体类型新建/选择轨道 |
+| `durationInFrames` | 否 | `> 0`；**显式给源窗口时省略，由源窗口推导** |
+| `sourceInFrame` / `sourceOutFrame` | 成对 | 必须同时出现且 `out > in`；`in >= 0` |
+
+语义要点：
+
+- 视频素材会自动创建同 `linkedGroupId` 的音频 companion。
+- 结果必须同时通过 `addClip:audio-companion-linked` 与 `addClip:audio-companion-aligned`。后者是本协议对上游静默行为的加固：上游用两次独立 `addItem` 分别落 video 与 audio，两次都会被重叠推挤，可能产生"共享 linkedGroupId 但 `from` 不同"的错位对。
+- 与目标轨已有片段重叠时，上游会静默推挤。CoFrame 检出 `startFrame` 偏离即返回 `TIMELINE_RANGE_INVALID`，并提示"请选择空帧或其他轨道"。
+
+### 3.2 `moveClip` — 移动片段
+
+```json
+{ "itemId": "clip-abc", "startFrame": 210, "trackId": "track-v2", "linked": true }
+```
+
+- `linked` 默认 `true`：对 linked 组内**每个成员**分别下发移动，保证组内 `startFrame` 与 `trackId` 一致。
+- 期望状态校验：每个成员的 `startFrame` 精确等于请求值。
+
+### 3.3 `splitClip` — 分割
+
+```json
+{ "itemId": "clip-abc", "frame": 45, "linked": true }
+```
+
+- `frame` 是**时间线绝对帧**，不是相对量。
+- 校验项：`left-id-returned`、`left-clip-present`、`right-clip-present`、`left-start-preserved`、`right-start-at-frame`、`durations-add-up`、`media-identity-preserved`、`linked-group-split`、`linked-audio-split-at-frame`。
+- 帧落在片段外 → `SPLIT_OUT_OF_RANGE`。
+
+### 3.4 `trimClip` — 修剪
+
+```json
+{ "itemId": "clip-abc", "edge": "start", "change": "shrink", "frames": 10, "linked": true }
+```
+
+这是本协议最刻意的设计：**不使用有符号增量**。上游 `trimItemStart(id, trimAmount)` 是"正值缩短、负值延长"的有符号量，AI 侧极易把方向搞反且错误不可见。协议改成三正交字段：
+
+| 字段 | 取值 |
+| --- | --- |
+| `edge` | `start` / `end` |
+| `change` | `shrink` / `extend` |
+| `frames` | 正整数 `> 0` |
+
+由 `op-plans.mjs` 转成上游有符号量，并在转换后**用真实帧数复核**（`trimClip:not-clamped`）。上游 `clampTrimAmount` 会被源边界与相邻片段夹紧，一旦实际变化量 != 请求量即返回 `TRIM_CLAMPED`，不静默接受。
+
+越界判定：
+
+- `edge:'end' extend` 超出媒体源长度 → `SOURCE_RANGE_OUT_OF_BOUNDS`
+- `edge:'start' extend` 使 `startFrame < 0` → `TIMELINE_RANGE_INVALID`
+
+### 3.5 `removeClip` — 删除
+
+```json
+{ "itemId": "clip-abc", "linked": true }
+```
+
+或
+
+```json
+{ "itemIds": ["clip-a", "clip-b"], "linked": false }
+```
+
+- 二者至少一个；同时给出时合并去重。
+- `linked` 默认 `true`：上游 `removeItems` 在 `linkedSelectionEnabled` 下自动扩展 linked 项，本协议把该扩展显式化并要求结果包含完整 `affected.linkedClipIds`。
+- 校验项：`removeClip:no-dangling-transitions`（不留指向已删片段的转场）、`removeClip:no-new-overlap`。
+
+### 3.6 `setVolume` — 设置音量
+
+```json
+{ "itemId": "clip-audio-01", "volumeDb": -6.5 }
+```
+
+- `volumeDb` 为有限数，范围 `[-60, 12]` dB，否则 `COMMAND_INVALID`。
+- 逆操作记录原值，可直接恢复。
+
+## 4. 结果信封 EditResult/v1
+
+```json
+{
+  "schemaVersion": "coframe.edit-result/v1",
+  "commandId": "cmd-0001",
+  "projectId": "r002-demo",
+  "operationType": "splitClip",
+  "status": "applied",
+  "code": "OK",
+  "message": "",
+  "revisionBefore": 3,
+  "revisionAfter": 4,
+  "idempotentReplay": false,
+  "affected": { "clipIds": ["clip-abc", "clip-new"], "linkedClipIds": ["clip-audio-abc"] },
+  "verification": { "passed": true, "checks": [ { "name": "splitClip:right-start-at-frame", "ok": true, "expected": 45, "actual": 45 } ] },
+  "inverse": { "operations": [ ... ] },
+  "durationMs": 412,
+  "executedAt": "2026-12-09T14:00:00.412Z"
+}
+```
+
+`status` 只允许三种：
+
+| status | 含义 | CLI 退出码 |
+| --- | --- | --- |
+| `applied` | 真实执行并通过全部校验，已提交 | 0 |
+| `idempotent_replay` | 同键同工作重放，未再次改动 | 0 |
+| `rejected` | 任一步拒绝，**未提交** | 2 |
+
+## 5. 错误码
+
+| code | 触发条件 | 是否写盘 |
+| --- | --- | --- |
+| `COMMAND_INVALID` | 信封或参数格式非法 | 否 |
+| `UNSUPPORTED_OPERATION` | operationType 不在六种内 | 否 |
+| `PROJECT_NOT_FOUND` | 工程目录不存在 | 否 |
+| `PROJECT_STATE_UNREADABLE` | project.json 无法解析 | 否 |
+| `MEDIA_NOT_FOUND` | mediaId 不在媒体库 | 否 |
+| `ITEM_NOT_FOUND` | itemId 不在时间线 | 否 |
+| `TRACK_NOT_FOUND` | trackId 不存在 | 否 |
+| `SOURCE_RANGE_OUT_OF_BOUNDS` | 源窗口越界或区间反转 | 否 |
+| `TIMELINE_RANGE_INVALID` | 时间线帧非法、重叠推挤、start 变负 | 否 |
+| `TRIM_CLAMPED` | 上游夹紧导致实际变化量 ≠ 请求量 | 否 |
+| `SPLIT_OUT_OF_RANGE` | 分割帧在片段外 | 否 |
+| `REVISION_CONFLICT` | `expectedRevision` ≠ 当前 revision | 否 |
+| `DUPLICATE_COMMAND` | 同 `idempotencyKey` 但工作内容不同 | 否 |
+| `APPLY_FAILED` | FreeCut 桥执行抛错 | 否 |
+| `VERIFICATION_FAILED` | 后置状态校验不通过 | 否 |
+| `WRITE_FAILED` | 原子写失败 | 已尽力回滚 |
+
+关键性质：除 `WRITE_FAILED` 外的所有拒绝路径，`project.json` 的**字节内容保持不变**。集成测试对 9 条拒绝路径逐条断言这一点。
+
+## 6. 幂等
+
+索引位于 `edit-state.json` 的 `appliedCommands`：
+
+| 场景 | 判定 | 返回 |
+| --- | --- | --- |
+| 新 `commandId` + 新 `idempotencyKey` | 正常执行 | `applied` |
+| 同 `idempotencyKey`，且 payload 摘要一致 | 视为重放 | `idempotent_replay`，返回首次结果，不改时间线 |
+| 同 `idempotencyKey`，payload 摘要不同 | 键复用冲突 | `DUPLICATE_COMMAND` |
+| 同 `commandId` 但不同键 | 视为不同命令 | 按新命令处理 |
+
+## 7. revision 与带外变更
+
+侧车文件：`projects/{projectId}/coframe/edit-state.json`
+
+```json
+{
+  "schemaVersion": "coframe.edit-state/v1",
+  "projectId": "r002-demo",
+  "revision": 4,
+  "timelineStateHash": "sha256:...",
+  "externalChangeCount": 1,
+  "appliedCommands": [ { "commandId": "...", "idempotencyKey": "...", "payloadHash": "...", "revision": 4 } ],
+  "updatedAt": "..."
+}
+```
+
+- 读取时重算 `timelineStateHash`；与记录不一致 → 判定有人在 CoFrame 之外改过时间线 → `revision += 1`、`externalChangeCount += 1`，写 `external-change` 日志。
+- 摘要只覆盖 `id/canvas/rate/tracks/clips/transitions/linkedGroups`，排除 `name`、`updatedAt`、`currentFrame`、`zoomLevel`。
+- 因此"AI 下命令 → 人手动拖一下 → AI 再下命令"必然触发一次 `REVISION_CONFLICT`，AI 必须重读时间线后再提。
+
+## 8. 操作日志
+
+文件：`projects/{projectId}/coframe/oplog.jsonl`，append-only，每行一条：
+
+| kind | 内容 |
+| --- | --- |
+| `applied` | commandId、operationType、revisionBefore/After、affected、inverse |
+| `rejected` | commandId、code、message、revision |
+| `external-change` | revision、新旧 hash、检测时间 |
+
+日志只追加，不改写历史行；不记录媒体内容、不记录路径、不记录任何用户隐私数据。
+
+## 9. 执行链路（必须按序）
+
+```text
+① validateCommand        参数与信封校验（纯函数，无 I/O）
+② loadProjectDocument    工程存在性与可解析性
+③ ensureMediaLinked      媒体存在性与工程引用登记
+④ loadEditState          revision 与 hash（含带外变更检测）
+⑤ 幂等索引检查            replay / duplicate
+⑥ revision 比较          陈旧即 REVISION_CONFLICT
+⑦ planCommand            语义命令 → 上游 wire ops + 期望状态 + inverse
+⑧ bridge.apply           经 window.freecut.editProject 驱动真实动作层
+⑨ 后置状态校验            逐项 checks，任一失败即拒绝
+⑩ 原子提交               project.json（temp+rename）→ edit-state → oplog
+```
+
+⑦ 之后仍有任何失败，均不得写盘。
+
+## 10. 明确不在本协议范围
+
+- 批量事务（`batchEdit`）与跨命令回滚；
+- `addText`、`addTransition`、`setTransform`、`addEffect`；
+- 质量预检与自动返修；
+- 素材理解结果注入（CoDirector/CoEdit 语义层）；
+- 对外公开 HTTP API（当前只有本地 CLI 与 Node 入口）。
+
+这些属于 R00.2.5 之后，需负责人另行授权。

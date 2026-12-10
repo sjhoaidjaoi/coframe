@@ -1,0 +1,81 @@
+{
+  "schema_version": "coframe.phase071-audio-control/v1",
+  "mixed": {
+    "samples": 2648000,
+    "pcm_sha256": "42d5651f21b64b0f52abae3f0adee3f45f38786e59835317bee19d6a2b84c1bc",
+    "rms_dbfs": -17.979,
+    "peak_dbfs": -1.961,
+    "spectral_centroid_hz": 12348.828
+  },
+  "original_only": {
+    "samples": 2648000,
+    "pcm_sha256": "90c86facdc9a307d50ab5ff840cd639dfd8044e20f2d5474c9881e07e3331328",
+    "rms_dbfs": -240.0,
+    "peak_dbfs": -240.0,
+    "spectral_centroid_hz": 0.0
+  },
+  "pcm_not_identical": true,
+  "difference_rms_dbfs": -17.979,
+  "validation": {
+    "schema_version": "coframe.render-validation/v1",
+    "status": "FULLY_VALIDATED",
+    "file_exists": true,
+    "file_size_valid": true,
+    "sha256": "87a1d39b497dd1092891fd08418b33a4ae969de851fd90f725f1b600d307d932",
+    "full_video_decode": true,
+    "full_audio_decode": true,
+    "output_width": 1280,
+    "output_height": 720,
+    "output_frame_count": 827,
+    "expected_frame_count": 827,
+    "output_duration_us": 27566667,
+    "video_codec": "h264",
+    "pixel_format": "yuv420p",
+    "audio_codec": "aac",
+    "audio_sample_rate_hz": 48000,
+    "audio_channels": 2,
+    "audio_sample_count": 1324000,
+    "expected_audio_sample_count": 1323200,
+    "errors": []
+  },
+  "timings": {
+    "ffmpeg_render_ms": 29544,
+    "input_count": 3,
+    "graph_chars": 10074,
+    "quantization_error_us": 16667
+  },
+  "quality_review": {
+    "schema_version": "coframe.story-render-quality/v1",
+    "status": "WARN",
+    "flags": [
+      "AUDIO_MEAN_TOO_LOW"
+    ],
+    "clip_count": 10,
+    "minimum_clip_duration_us": 2933333,
+    "median_clip_duration_us": 3200000,
+    "maximum_clip_duration_us": 3200000,
+    "ultra_short_clip_count": 0,
+    "ultra_short_ratio": 0.0,
+    "transition_counts": {
+      "DISSOLVE": 9
+    },
+    "motion_effect_counts": {
+      "NONE": 8,
+      "PUSH_IN": 1,
+      "PUSH_OUT": 1
+    },
+    "story_beat_counts": {
+      "COLD_OPEN": 1,
+      "DEVELOPMENT": 1,
+      "ESTABLISHING": 1,
+      "RESOLUTION": 1
+    },
+    "text_overlay_count": 4,
+    "black_interval_seconds": [],
+    "freeze_intervals": [],
+    "mean_volume_db": -91.0,
+    "max_volume_db": -91.0,
+    "automatic_user_satisfaction_claim": false,
+    "manual_visual_review_required": true
+  }
+}

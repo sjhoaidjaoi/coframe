@@ -1,0 +1,190 @@
+{
+  "schema_version": "coframe.r001-r1-status/v2",
+  "date": "2026-12-09",
+  "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+  "R00_1_ENGINEERING_RESULT": "PASS_WITH_RECORDED_NONBLOCKING_DIAGNOSTICS",
+  "R00_1_OWNER_MANUAL_ACCEPTANCE": "COMPLETED_BY_OWNER",
+  "R00_2_AUTHORIZATION": "APPROVED",
+  "R01_AUTHORIZATION": "NOT_GRANTED",
+  "freecut": {
+    "commit": "5ceeeb388eef5423640b7db157706274bf1b8165",
+    "source_tree": ".tools/freecut-upstream",
+    "commit_or_push_performed": false,
+    "history_rewritten": false
+  },
+  "automated_gates": {
+    "freecut_unit": {
+      "exit_code": 0,
+      "files_passed": 700,
+      "tests_passed": 5107,
+      "tests_failed": 0,
+      "duration_seconds": 137.47
+    },
+    "freecut_headless_chrome": {
+      "exit_code": 0,
+      "render_layout": "PASS",
+      "edit_contracts": "19/19_PASS",
+      "lifecycle": "PASS",
+      "media_export": "PASS"
+    },
+    "freecut_headless_node": {
+      "exit_code": 0,
+      "passed": 114,
+      "failed": 0
+    },
+    "freecut_lint": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 443,
+      "new_warning_keys": 0
+    },
+    "coframe_build": {
+      "exit_code": 0,
+      "built_seconds": 10.6
+    },
+    "architecture_boundaries": {
+      "exit_code": 0,
+      "checks": 8,
+      "changed_health_introduced_dead_code": 0,
+      "changed_health_introduced_complexity": 0,
+      "changed_health_introduced_duplication": 0
+    },
+    "legacy": {
+      "pytest_passed": 59,
+      "ruff_exit_code": 0,
+      "docs_status": "PASS",
+      "alembic_current": "0011_phase070_head"
+    }
+  },
+  "render_profile": {
+    "id": "shorts-h264-high-v2",
+    "status": "PASS",
+    "pixel_format": "yuv420p",
+    "accepted_color_ranges": [
+      "limited",
+      "full"
+    ],
+    "full_range_evidence": true,
+    "arbitrary_pixel_formats_rejected": true
+  },
+  "model_compliance": {
+    "status": "PASS",
+    "production_files": 605,
+    "forbidden_weight_files": 0,
+    "allowed_weight_files": 3,
+    "external_model_requests_on_startup": 0,
+    "policy_and_enforcement_tests": "8/8_PASS"
+  },
+  "ui_automation": {
+    "status": "PASS",
+    "stages": 17,
+    "state_snapshots": 12,
+    "unexpected_page_errors": 0,
+    "unexpected_console_errors": 0,
+    "known_runtime_warnings": 2,
+    "export_bytes": 2510131
+  },
+  "artifacts": [
+    {
+      "path": ".tools/r00.1-r1/artifacts/r001-r1-travel-1080p.mp4",
+      "resolution": "1920x1080",
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "bbb22d7638bc1d73838693ffd7b2c91a710067c161d44d47617a9db89f7a3214"
+    },
+    {
+      "path": ".tools/r00.1-r1/artifacts/r001-r1-campus-1080p.mp4",
+      "resolution": "1920x1080",
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "3945d4b2c1466849a55fce4152bcb7cde64eb753db928096a451328f559cb310"
+    },
+    {
+      "path": ".tools/r00.1-r1/artifacts/r001-r1-voice-music-1080x1920.mp4",
+      "resolution": "1080x1920",
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "849bd6b738585305858e834a5ff261141316ddec894f15008310402b3227a427"
+    },
+    {
+      "path": ".tools/r00.1-r1/ui-e2e/ui-workbench-export.mp4",
+      "resolution": "1920x1080",
+      "codec": "H.264/AAC",
+      "validation": "PASS",
+      "sha256": "86b7c411a0aaa03ab17c572f79a65a72110f11cc3ace5a32ddc3225e86bfa5b9"
+    }
+  ],
+  "open_nonblocking_diagnostics": [
+    "R001-FREECUT-VIDEOSAMPLE-GC-WARN-01",
+    "R001-FREECUT-FONT-FALLBACK-01"
+  ],
+  "human_acceptance_pending": [
+    "native workspace picker",
+    "mouse and shortcut feel",
+    "playback smoothness and long scrub",
+    "subjective visual quality",
+    "subjective audio quality",
+    "A/V sync judgement",
+    "subtitle and transition review",
+    "common player and NLE compatibility"
+  ],
+  "next_gate": "docs/coframe-v2/acceptance/R00.1-R1-manual-checklist.md",
+  "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+  "owner_acceptance": {
+    "completed_by": "Project owner (human operation and subjective judgement)",
+    "reported_at": "2026-12-09",
+    "source": "Owner written instruction: CoFrame 2.0 final R00.1 review and R00.2 start",
+    "scope": "Editing base, real workspace selection, three test projects, playback/scrub, split/trim/drag/undo/redo, subtitle/transition/volume/save, full playback of four MP4s, import of one MP4 into CapCut (剪映)",
+    "reported_results": {
+      "workspace_and_projects": "OK",
+      "playback_and_scrub": "OK, basically smooth",
+      "split_trim_drag_undo_redo": "OK",
+      "subtitle_transition_volume_save": "OK",
+      "four_exports_full_playback": "No unexpected black frames, no obvious A/V desync, no severe audio defects",
+      "capcut_import": "Recognised normally (owner-reported; no automated evidence)"
+    },
+    "independently_verified_by_codex": false,
+    "statement": "Subjective and NLE results are owner-reported only. Codex did not and cannot independently verify them."
+  },
+  "final_review": {
+    "record": "docs/coframe-v2/acceptance/R00.1-final-review-and-acceptance.md",
+    "performed_by": "Codex",
+    "date": "2026-12-09",
+    "blocking_issues_found": 0,
+    "checks": {
+      "git_state": "MATCHES_DOCUMENTATION",
+      "freecut_commit_fixed": "5ceeeb388eef5423640b7db157706274bf1b8165",
+      "r1_fixes_present": true,
+      "artifact_hashes_match": "4/4",
+      "production_build": "PASS",
+      "preview_http": "HTTP_200",
+      "dev_server_5173": "NOT_RUN",
+      "browser_evidence": "17 stages / 12 states / 17 screenshots present",
+      "key_feature_tests_present": true,
+      "model_isolation": "PASS (re-run)",
+      "nonblocking_issues_registered": true,
+      "owner_report_conflict": "NONE"
+    },
+    "corrections": [
+      "Second console error was an ExportRenderWorker main-thread fallback, not a second VideoSample GC warning; registered as R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01.",
+      "Issues count in KNOWN_ISSUES.md drifted from the registry (141 vs 132); corrected to read from the registry."
+    ]
+  },
+  "targeted_verification": {
+    "freecut_build_exit_code": 0,
+    "freecut_targeted_tests": "80/80 PASS (6 files)",
+    "workbench_tests": "30/30 PASS",
+    "model_isolation_exit_code": 0,
+    "export_validation": "2/2 PASS",
+    "logs": ".tools/r00.2/logs/"
+  },
+  "deferred_not_closed": [
+    "VideoSample GC warning long-session resource behaviour",
+    "unreproduced FONTS_NOT_APPLIED",
+    "upstream lint warnings (443, 0 errors, 0 new keys)",
+    "long video / large asset / complex project performance",
+    "broader device and player compatibility",
+    "commercial distribution licence audit",
+    "professional edit quality comparison against human CapCut work"
+  ]
+}

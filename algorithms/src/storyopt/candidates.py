@@ -5,16 +5,19 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from uuid import UUID
 
-from eventgraph import EventGraphResultV2, EventRecord
+from eventgraph import EventCandidateV2, EventGraphResultV2, EventRecord
 from storyopt.contracts import (
     ClipCandidate,
     CreationIntent,
     EventPlanningRecord,
+    LocalEvidenceWindow,
+    LocalFrameSample,
     SourceSubtitle,
     StoryOptConfig,
     clamp,
     stable_digest,
 )
+from storyopt.creative import style_profile
 
 
 def event_planning_records(
@@ -42,15 +45,9 @@ def _lexical_relevance(
 ) -> tuple[float, tuple[str, ...]]:
     haystack = " ".join((title, *labels)).casefold()
     target_terms = {
-        term.casefold()
-        for term in (*intent.focus_events, *intent.include_terms)
-        if term.strip()
+        term.casefold() for term in (*intent.focus_events, *intent.include_terms) if term.strip()
     }
-    excluded = {
-        term.casefold()
-        for term in intent.exclude_terms
-        if term.strip()
-    }
+    excluded = {term.casefold() for term in intent.exclude_terms if term.strip()}
     matches = sum(term in haystack for term in target_terms)
     conflicts = sum(term in haystack for term in excluded)
     score = clamp(0.45 + min(0.45, matches * 0.18) - conflicts * 0.30)
@@ -67,18 +64,7 @@ def _preferred_duration(
     intent: CreationIntent,
     config: StoryOptConfig,
 ) -> int:
-    if intent.style == "ENERGETIC" or intent.style == "LIGHT":
-        target = 2_400_000
-    elif intent.style == "CINEMATIC":
-        target = 5_500_000
-    elif intent.style == "DOCUMENTARY":
-        target = 6_000_000
-    else:
-        target = 4_000_000
-    return max(
-        config.minimum_clip_duration_us,
-        min(config.maximum_clip_duration_us, target),
-    )
+    return style_profile(intent, config).preferred_clip_us
 
 
 def _windows(
@@ -102,9 +88,6 @@ def _windows(
         ),
         (start_us, start_us + maximum_desired),
     }
-    if available >= minimum_us * 2:
-        variants.add((start_us, start_us + minimum_us))
-        variants.add((end_us - minimum_us, end_us))
     return tuple(sorted(variants))
 
 
@@ -113,7 +96,7 @@ def build_clip_candidates(
     intent: CreationIntent,
     config: StoryOptConfig | None = None,
     *,
-    subtitles: Mapping[str, Sequence[SourceSubtitle]] | None = None,
+    subtitles: Mapping[UUID, Sequence[SourceSubtitle]] | None = None,
 ) -> tuple[ClipCandidate, ...]:
     resolved = config or StoryOptConfig()
     if len(graph.candidates) > resolved.max_candidates:
@@ -121,6 +104,7 @@ def build_clip_candidates(
     event_by_id = {event.event_id: event for event in graph.events}
     rows: list[ClipCandidate] = []
     preferred = _preferred_duration(intent, resolved)
+    profile = style_profile(intent, resolved)
     for graph_candidate in graph.candidates:
         if graph_candidate.mapping_status in {
             "OUTSIDE_SUPPORT",
@@ -131,27 +115,13 @@ def build_clip_candidates(
             pass
         event = event_by_id.get(graph_candidate.event_id or "")
         title = event.title if event is not None else ""
-        labels = tuple(
-            sorted(
-                {
-                    *graph_candidate.scene_labels,
-                    *graph_candidate.activity_labels,
-                    *graph_candidate.authorized_subject_tags,
-                }
-            )
-        )
-        relevance, reasons = _lexical_relevance(
-            intent,
-            title=title,
-            labels=labels,
-        )
         for index, (start_us, end_us) in enumerate(
             _windows(
                 graph_candidate.source_start_us,
                 graph_candidate.source_end_us,
                 preferred,
-                resolved.minimum_clip_duration_us,
-                resolved.maximum_clip_duration_us,
+                profile.minimum_clip_us,
+                profile.maximum_clip_us,
             )
         ):
             candidate_id = stable_digest(
@@ -162,9 +132,68 @@ def build_clip_candidates(
                 ],
                 "coframe.storyopt.clip-candidate",
             )
+            evidence_windows = tuple(
+                LocalEvidenceWindow(
+                    start_us=max(start_us, window.start_us),
+                    end_us=min(end_us, window.end_us),
+                    source_ref=window.source_ref,
+                    evidence_kind=window.evidence_kind,
+                    audio_tokens=window.audio_tokens,
+                    speech_tokens=window.speech_tokens,
+                    scene_labels=window.scene_labels,
+                    activity_labels=window.activity_labels,
+                    keyframe_ids=window.keyframe_ids,
+                    quality_score=window.quality_score,
+                    quality_risks=window.quality_risks,
+                    producer_identity=window.producer_identity,
+                )
+                for window in graph_candidate.local_evidence_windows
+                if window.end_us > start_us and window.start_us < end_us
+            )
+            labels = tuple(
+                sorted(
+                    {
+                        *(
+                            label
+                            for window in evidence_windows
+                            for label in (
+                                *window.scene_labels,
+                                *window.activity_labels,
+                            )
+                        ),
+                    }
+                )
+            )
+            relevance, reasons = _lexical_relevance(
+                intent,
+                title=title,
+                labels=labels,
+            )
+            frame_samples = tuple(
+                LocalFrameSample(
+                    frame_index=sample.frame_index,
+                    time_us=sample.time_us,
+                    video_stream_index=graph_candidate.source_video_stream_index,
+                )
+                for sample in graph_candidate.local_frame_samples
+                if start_us <= sample.time_us < end_us
+            )
+            quality_values = [
+                window.quality_score
+                for window in evidence_windows
+                if window.quality_score is not None
+            ]
+            reference_start, reference_end = _mapped_crop_reference(
+                graph_candidate,
+                start_us,
+                end_us,
+            )
             local_subtitles = tuple(
                 row
-                for row in (subtitles or {}).get(candidate_id, ())
+                for row in (subtitles or {}).get(
+                    UUID(graph_candidate.asset_id),
+                    (),
+                )
                 if row.end_us > start_us and row.start_us < end_us
             )
             rows.append(
@@ -178,32 +207,38 @@ def build_clip_candidates(
                     viewpoint_id=graph_candidate.viewpoint_id,
                     source_start_us=start_us,
                     source_end_us=end_us,
+                    source_video_stream_index=graph_candidate.source_video_stream_index,
                     first_frame_index=(
-                        graph_candidate.frame_indexes[0]
-                        if graph_candidate.frame_indexes
-                        else None
+                        min((sample.frame_index for sample in frame_samples), default=None)
                     ),
                     last_frame_index=(
-                        graph_candidate.frame_indexes[-1]
-                        if graph_candidate.frame_indexes
-                        else None
+                        max((sample.frame_index for sample in frame_samples), default=None)
                     ),
-                    keyframe_ids=graph_candidate.keyframe_ids,
+                    frame_samples=frame_samples,
+                    keyframe_ids=tuple(
+                        sorted(
+                            {
+                                keyframe
+                                for window in evidence_windows
+                                for keyframe in window.keyframe_ids
+                            }
+                        )
+                    ),
                     event_title=title,
                     labels=labels,
                     relevance=relevance,
-                    quality=graph_candidate.quality_score,
-                    quality_risks=graph_candidate.quality_risks,
+                    quality=(sum(quality_values) / len(quality_values) if quality_values else None),
+                    quality_risks=tuple(
+                        sorted(
+                            {risk for window in evidence_windows for risk in window.quality_risks}
+                        )
+                    ),
                     event_importance=(
-                        event.importance.creative_score
-                        if event is not None
-                        else 0.0
+                        event.importance.creative_score if event is not None else 0.0
                     ),
                     duplicate_group_id=graph_candidate.duplicate_group_id,
                     duplicate_kind=graph_candidate.duplicate_kind,
-                    independent_view_evidence=(
-                        graph_candidate.independent_view_evidence
-                    ),
+                    independent_view_evidence=(graph_candidate.independent_view_evidence),
                     alignment_status=(
                         "EXACT_SYNC"
                         if graph_candidate.mapping_status == "SUPPORTED"
@@ -211,49 +246,70 @@ def build_clip_candidates(
                         if graph_candidate.alignment_status == "OFFSET_ONLY"
                         else "UNKNOWN"
                     ),
-                    reference_component_id=(
-                        graph_candidate.reference_time_component_id
+                    reference_component_id=(graph_candidate.reference_time_component_id),
+                    reference_start_us=reference_start,
+                    reference_end_us=reference_end,
+                    alignment_uncertainty_us=(graph_candidate.alignment_uncertainty_us),
+                    audio_evidence=tuple(
+                        sorted(
+                            {
+                                token
+                                for window in evidence_windows
+                                for token in (*window.audio_tokens, *window.speech_tokens)
+                            }
+                        )
                     ),
-                    reference_start_us=graph_candidate.reference_start_us,
-                    reference_end_us=graph_candidate.reference_end_us,
-                    alignment_uncertainty_us=(
-                        graph_candidate.alignment_uncertainty_us
+                    semantic_evidence=labels,
+                    content_evidence=tuple(
+                        sorted({window.source_ref for window in evidence_windows})
                     ),
-                    audio_evidence=graph_candidate.audio_tokens,
-                    semantic_evidence=(
-                        *graph_candidate.scene_labels,
-                        *graph_candidate.activity_labels,
-                    ),
-                    content_evidence=(
-                        *graph_candidate.authorized_subject_tags,
-                        *graph_candidate.local_evidence_refs,
-                    ),
+                    evidence_windows=evidence_windows,
                     subtitles=local_subtitles,
-                    has_original_audio=bool(
-                        graph_candidate.audio_tokens
-                        or graph_candidate.speech_tokens
+                    has_original_audio=any(
+                        window.audio_tokens or window.speech_tokens for window in evidence_windows
                     ),
-                    authorization_ok=bool(
-                        graph_candidate.authorization_identity
-                    ),
-                    authorization_refs=(
-                        graph_candidate.authorization_identity
-                    ),
-                    upstream_feature_identity=(
-                        graph_candidate.upstream_feature_identity
-                    ),
+                    authorization_ok=bool(graph_candidate.authorization_identity),
+                    authorization_refs=graph_candidate.authorization_identity,
+                    upstream_feature_identity=(graph_candidate.upstream_feature_identity),
                     reasons=tuple(
                         sorted(
                             {
                                 *reasons,
                                 *graph_candidate.reasons,
                                 f"CROP_VARIANT:{index}",
+                                *(
+                                    ("LOCAL_EVIDENCE_WINDOWS_APPLIED",)
+                                    if evidence_windows
+                                    else ("LOCAL_EVIDENCE_UNAVAILABLE",)
+                                ),
                             }
                         )
                     ),
                 )
             )
     return tuple(rows)
+
+
+def _mapped_crop_reference(
+    graph_candidate: EventCandidateV2,
+    start_us: int,
+    end_us: int,
+) -> tuple[int | None, int | None]:
+    candidate_start = graph_candidate.source_start_us
+    candidate_end = graph_candidate.source_end_us
+    reference_start = graph_candidate.reference_start_us
+    reference_end = graph_candidate.reference_end_us
+    if (
+        graph_candidate.mapping_status != "SUPPORTED"
+        or reference_start is None
+        or reference_end is None
+        or int(reference_end) - int(reference_start) != candidate_end - candidate_start
+    ):
+        return None, None
+    return (
+        int(reference_start) + start_us - candidate_start,
+        int(reference_start) + end_us - candidate_start,
+    )
 
 
 def enrich_subtitles(

@@ -2,12 +2,12 @@
   "schemaVersion": "coframe.media-library/v1",
   "libraryId": "HEBTU-Campus-V1",
   "displayName": "河北师范大学校园实景高清标准素材库 V1",
-  "campus": "UNKNOWN",
+  "campus": "河北师范大学（负责人提供的本地素材；场景标签由画面人工判读，待负责人确认）",
   "state": "DATASET_BLOCKED",
-  "stateReason": "No licensed, downloaded original footage is present on disk. Network access from this machine was unavailable (localhost HTTP proxy refused connections), so none of the candidate sources below could be verified, licensed or downloaded. Nothing here may be promoted to an acceptance asset until the owner supplies the files with a recorded licence.",
+  "stateReason": "5 owner-provided originals are present on disk (389.26 s total), but every file is below 1920x1080 (four 1280x720, one 960x544) and 3 of 5 carry a third-party Douyin overlay. 0 of the 8 required admitted assets exist, so nothing is promoted to an acceptance asset. Licence is UNKNOWN beyond local functional testing.",
   "createdAt": "2026-12-11T12:40:00Z",
-  "updatedAt": "2026-12-11T12:40:00Z",
-  "updatedBy": "r00.2.5-t02",
+  "updatedAt": "2026-12-11T14:22:24.743Z",
+  "updatedBy": "r00.2.5-t02-r1",
   "requirements": {
     "minimumAssets": 8,
     "targetAssets": 20,
@@ -17,7 +17,11 @@
     "minimumWidth": 1920,
     "minimumHeight": 1080,
     "minimumFps": 24,
-    "preferredFps": [30, 50, 60],
+    "preferredFps": [
+      30,
+      50,
+      60
+    ],
     "banned": "No upscaling, sharpening, AI frame interpolation, watermark removal or other school's footage may be labelled as native HEBTU HD footage."
   },
   "rightsPolicy": {
@@ -136,5 +140,111 @@
     "校园夕阳",
     "校园全景航拍"
   ],
-  "shotSizeTargets": ["远景", "全景", "中景", "特写", "固定镜头", "平移镜头", "推拉镜头", "运动镜头", "高空航拍", "地面行走视角"]
+  "shotSizeTargets": [
+    "远景",
+    "全景",
+    "中景",
+    "特写",
+    "固定镜头",
+    "平移镜头",
+    "推拉镜头",
+    "运动镜头",
+    "高空航拍",
+    "地面行走视角"
+  ],
+  "originals": [
+    {
+      "asset_id": "2121391a596afa9ee1d69342a702cb40",
+      "file": "originals/2121391a596afa9ee1d69342a702cb40.mp4",
+      "duration_seconds": 64.2,
+      "resolution": "1280x720",
+      "codec": "hevc",
+      "fps": 30,
+      "sample_rate": "48 kHz stereo AAC",
+      "sha256": "67aa276808e6529d51864b76c989bae359e75d8831044a50756d9a4b851891a5",
+      "scene": "HEBTU 航拍全景：时光塔、中心广场、图书馆屋顶、校园道路",
+      "watermark": false,
+      "verdict": "FAILED",
+      "reason": "below 1920x1080",
+      "admitted": false,
+      "licence": "owner-provided; local functional testing only; public display / redistribution / third-party model use UNKNOWN"
+    },
+    {
+      "asset_id": "199b7549c6e902d3069eee3818cacbb8",
+      "file": "originals/199b7549c6e902d3069eee3818cacbb8.mp4",
+      "duration_seconds": 46.226667,
+      "resolution": "1280x720",
+      "codec": "hevc",
+      "fps": 30,
+      "sha256": "50420c5d86ba9c48fcfb471d80ee462597b0e7b02223ea688ad7e7416bcd4b07",
+      "scene": "秋季校园绿化、红叶、教学楼",
+      "watermark": "douyin repost overlay + end card",
+      "verdict": "FAILED",
+      "reason": "below 1920x1080 + third-party watermark",
+      "admitted": false,
+      "licence": "owner-provided; local functional testing only; watermark indicates third-party repost, not usable as product footage"
+    },
+    {
+      "asset_id": "4955d0b9bfa7141e0a98477e3b72aad0",
+      "file": "originals/4955d0b9bfa7141e0a98477e3b72aad0.mp4",
+      "duration_seconds": 24.633333,
+      "resolution": "1280x720",
+      "codec": "hevc",
+      "fps": 30,
+      "sha256": "1b0f49de464bb5bd2ce2b2f509dd601d84c4399d5027c9c412b0212deaa34c50",
+      "scene": "校园日落天际线",
+      "watermark": "douyin repost overlay",
+      "verdict": "FAILED",
+      "reason": "below 1920x1080 + third-party watermark",
+      "admitted": false,
+      "licence": "owner-provided; local functional testing only"
+    },
+    {
+      "asset_id": "55062ae5f966c4c1e618dac31105e504",
+      "file": "originals/55062ae5f966c4c1e618dac31105e504.mp4",
+      "duration_seconds": 81.633333,
+      "resolution": "1280x720",
+      "codec": "hevc",
+      "fps": 30,
+      "sha256": "471f94660dcba7914e619ef320a786a88e0e68aa7c81a511b8cd1c0621169a2e",
+      "scene": "秋季校园：银杏道、湖畔、时光塔、校训石（怀天下 求真知）、天鹅",
+      "watermark": "douyin repost overlay (飞行与镜头)",
+      "verdict": "FAILED",
+      "reason": "below 1920x1080 + third-party watermark",
+      "admitted": false,
+      "licence": "owner-provided; local functional testing only; watermark indicates third-party repost"
+    },
+    {
+      "asset_id": "68d62135d8007614ff73b23046343648",
+      "file": "originals/68d62135d8007614ff73b23046343648.mp4",
+      "duration_seconds": 172.566667,
+      "resolution": "960x544",
+      "codec": "hevc",
+      "fps": 30,
+      "sha256": "e6f6000e1feaec4cfa6168cafd995025132de6ba925e94ab01670b335b3dec6c",
+      "scene": "HEBTU 日间航拍：主楼、图书馆、校门、林荫道、暮色校园",
+      "watermark": false,
+      "verdict": "FAILED",
+      "reason": "below 1920x1080",
+      "admitted": false,
+      "licence": "owner-provided; local functional testing only; public display / redistribution / third-party model use UNKNOWN"
+    }
+  ],
+  "admittedAssets": 0,
+  "requiredAssets": 8,
+  "totalOriginalDurationSeconds": 389.26,
+  "ownerDecisionNeeded": "Either (a) accept the 720p/960x544 candidate footage as an explicit functional-test-only exception, or (b) supply >=8 clean 1080p HEBTU clips. Product-quality showcase renders stay blocked until (b).",
+  "candidateNote": "The candidates[] list below is a historical lead record from the earlier blocked round; none of it is present on disk and none of it is included in the library.",
+  "renders": {
+    "dir": "renders/",
+    "state": "PENDING_MANUAL",
+    "files": [
+      "HEBTU-01-baseline.mp4",
+      "HEBTU-02-text.mp4",
+      "HEBTU-03-transition.mp4",
+      "HEBTU-04-batch-edit.mp4",
+      "HEBTU-05-locked-edit.mp4"
+    ],
+    "note": "720p local functional acceptance renders produced by the real workbench export UI from clean (non-watermarked) originals only; not product-quality showcase material."
+  }
 }

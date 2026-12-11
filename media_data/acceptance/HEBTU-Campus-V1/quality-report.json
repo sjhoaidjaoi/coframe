@@ -1,7 +1,7 @@
 {
   "schemaVersion": "coframe.media-quality-report/v1",
   "libraryId": "HEBTU-Campus-V1",
-  "generatedAt": "2026-12-11T12:45:45.178Z",
+  "generatedAt": "2026-12-11T13:47:58.607Z",
   "tools": {
     "ffmpeg": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\ffmpeg\\9.1\\bin\\ffmpeg.exe",
     "ffprobe": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\ffmpeg\\9.1\\bin\\ffprobe.exe"
@@ -23,15 +23,294 @@
     "banned": "No upscaling, sharpening, AI frame interpolation, watermark removal or other school's footage may be labelled as native HEBTU HD footage."
   },
   "summary": {
-    "originalCount": 0,
-    "totalDurationSeconds": 0,
+    "originalCount": 5,
+    "totalDurationSeconds": 389.26,
     "passCandidates": 0,
     "reviewRequired": 0,
-    "failed": 0,
+    "failed": 5,
     "meetsMinimumAssetCount": false,
-    "meetsMinimumDuration": false,
+    "meetsMinimumDuration": true,
     "libraryState": "DATASET_BLOCKED"
   },
   "note": "Automatic verdicts are triage only. A human must watch every clip and record reviewedByHuman before an asset enters the library.",
-  "assets": []
+  "assets": [
+    {
+      "assetId": "199b7549c6e902d3069eee3818cacbb8",
+      "fileName": "199b7549c6e902d3069eee3818cacbb8.mp4",
+      "absolutePath": "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\originals\\199b7549c6e902d3069eee3818cacbb8.mp4",
+      "sizeBytes": 7494416,
+      "sha256": "50420c5d86ba9c48fcfb471d80ee462597b0e7b02223ea688ad7e7416bcd4b07",
+      "probe": {
+        "ok": true,
+        "durationSeconds": 46.226667,
+        "bitrateBps": 1296985,
+        "sizeBytes": 7494416,
+        "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "pixFmt": "yuv420p",
+          "colorSpace": "bt709",
+          "colorRange": "tv",
+          "profile": "Main",
+          "frames": "1386"
+        },
+        "audio": {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      },
+      "probeError": null,
+      "decode": {
+        "status": 0,
+        "stderr": ""
+      },
+      "metrics": {
+        "blackIntervals": [],
+        "freezeIntervals": [],
+        "blurSamples": 0,
+        "blurMedian": null
+      },
+      "previews": [
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\199b7549c6e902d3069eee3818cacbb8\\frame-1-4.62s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\199b7549c6e902d3069eee3818cacbb8\\frame-2-15.25s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\199b7549c6e902d3069eee3818cacbb8\\frame-3-30.51s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\199b7549c6e902d3069eee3818cacbb8\\frame-4-41.60s.jpg"
+      ],
+      "reviewedByHuman": false,
+      "quality": {
+        "verdict": "FAILED",
+        "reasons": [
+          "resolution 1280x720 is below 1920x1080"
+        ],
+        "reviewedByHuman": false
+      }
+    },
+    {
+      "assetId": "2121391a596afa9ee1d69342a702cb40",
+      "fileName": "2121391a596afa9ee1d69342a702cb40.mp4",
+      "absolutePath": "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\originals\\2121391a596afa9ee1d69342a702cb40.mp4",
+      "sizeBytes": 11018531,
+      "sha256": "67aa276808e6529d51864b76c989bae359e75d8831044a50756d9a4b851891a5",
+      "probe": {
+        "ok": true,
+        "durationSeconds": 64.2,
+        "bitrateBps": 1373025,
+        "sizeBytes": 11018531,
+        "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "pixFmt": "yuv420p",
+          "colorSpace": "bt709",
+          "colorRange": "tv",
+          "profile": "Main",
+          "frames": "1926"
+        },
+        "audio": {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      },
+      "probeError": null,
+      "decode": {
+        "status": 0,
+        "stderr": ""
+      },
+      "metrics": {
+        "blackIntervals": [],
+        "freezeIntervals": [],
+        "blurSamples": 0,
+        "blurMedian": null
+      },
+      "previews": [
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\2121391a596afa9ee1d69342a702cb40\\frame-1-6.42s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\2121391a596afa9ee1d69342a702cb40\\frame-2-21.19s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\2121391a596afa9ee1d69342a702cb40\\frame-3-42.37s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\2121391a596afa9ee1d69342a702cb40\\frame-4-57.78s.jpg"
+      ],
+      "reviewedByHuman": false,
+      "quality": {
+        "verdict": "FAILED",
+        "reasons": [
+          "resolution 1280x720 is below 1920x1080"
+        ],
+        "reviewedByHuman": false
+      }
+    },
+    {
+      "assetId": "4955d0b9bfa7141e0a98477e3b72aad0",
+      "fileName": "4955d0b9bfa7141e0a98477e3b72aad0.mp4",
+      "absolutePath": "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\originals\\4955d0b9bfa7141e0a98477e3b72aad0.mp4",
+      "sizeBytes": 1504910,
+      "sha256": "1b0f49de464bb5bd2ce2b2f509dd601d84c4399d5027c9c412b0212deaa34c50",
+      "probe": {
+        "ok": true,
+        "durationSeconds": 24.633333,
+        "bitrateBps": 488739,
+        "sizeBytes": 1504910,
+        "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "pixFmt": "yuv420p",
+          "colorSpace": "bt709",
+          "colorRange": "tv",
+          "profile": "Main",
+          "frames": "739"
+        },
+        "audio": {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      },
+      "probeError": null,
+      "decode": {
+        "status": 0,
+        "stderr": ""
+      },
+      "metrics": {
+        "blackIntervals": [],
+        "freezeIntervals": [],
+        "blurSamples": 0,
+        "blurMedian": null
+      },
+      "previews": [
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\4955d0b9bfa7141e0a98477e3b72aad0\\frame-1-2.46s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\4955d0b9bfa7141e0a98477e3b72aad0\\frame-2-8.13s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\4955d0b9bfa7141e0a98477e3b72aad0\\frame-3-16.26s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\4955d0b9bfa7141e0a98477e3b72aad0\\frame-4-22.17s.jpg"
+      ],
+      "reviewedByHuman": false,
+      "quality": {
+        "verdict": "FAILED",
+        "reasons": [
+          "resolution 1280x720 is below 1920x1080"
+        ],
+        "reviewedByHuman": false
+      }
+    },
+    {
+      "assetId": "55062ae5f966c4c1e618dac31105e504",
+      "fileName": "55062ae5f966c4c1e618dac31105e504.mp4",
+      "absolutePath": "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\originals\\55062ae5f966c4c1e618dac31105e504.mp4",
+      "sizeBytes": 10738236,
+      "sha256": "471f94660dcba7914e619ef320a786a88e0e68aa7c81a511b8cd1c0621169a2e",
+      "probe": {
+        "ok": true,
+        "durationSeconds": 81.633333,
+        "bitrateBps": 1052338,
+        "sizeBytes": 10738236,
+        "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "hevc",
+          "width": 1280,
+          "height": 720,
+          "fps": 30,
+          "pixFmt": "yuv420p",
+          "colorSpace": "bt709",
+          "colorRange": "tv",
+          "profile": "Main",
+          "frames": "2449"
+        },
+        "audio": {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      },
+      "probeError": null,
+      "decode": {
+        "status": 0,
+        "stderr": ""
+      },
+      "metrics": {
+        "blackIntervals": [],
+        "freezeIntervals": [],
+        "blurSamples": 0,
+        "blurMedian": null
+      },
+      "previews": [
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\55062ae5f966c4c1e618dac31105e504\\frame-1-8.16s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\55062ae5f966c4c1e618dac31105e504\\frame-2-26.94s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\55062ae5f966c4c1e618dac31105e504\\frame-3-53.88s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\55062ae5f966c4c1e618dac31105e504\\frame-4-73.47s.jpg"
+      ],
+      "reviewedByHuman": false,
+      "quality": {
+        "verdict": "FAILED",
+        "reasons": [
+          "resolution 1280x720 is below 1920x1080"
+        ],
+        "reviewedByHuman": false
+      }
+    },
+    {
+      "assetId": "68d62135d8007614ff73b23046343648",
+      "fileName": "68d62135d8007614ff73b23046343648.mp4",
+      "absolutePath": "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\originals\\68d62135d8007614ff73b23046343648.mp4",
+      "sizeBytes": 11036544,
+      "sha256": "e6f6000e1feaec4cfa6168cafd995025132de6ba925e94ab01670b335b3dec6c",
+      "probe": {
+        "ok": true,
+        "durationSeconds": 172.566667,
+        "bitrateBps": 511641,
+        "sizeBytes": 11036544,
+        "formatName": "mov,mp4,m4a,3gp,3g2,mj2",
+        "video": {
+          "codec": "hevc",
+          "width": 960,
+          "height": 544,
+          "fps": 30,
+          "pixFmt": "yuv420p",
+          "colorSpace": "bt709",
+          "colorRange": "tv",
+          "profile": "Main",
+          "frames": "5177"
+        },
+        "audio": {
+          "codec": "aac",
+          "sampleRate": 44100,
+          "channels": 1
+        }
+      },
+      "probeError": null,
+      "decode": {
+        "status": 0,
+        "stderr": ""
+      },
+      "metrics": {
+        "blackIntervals": [],
+        "freezeIntervals": [],
+        "blurSamples": 0,
+        "blurMedian": null
+      },
+      "previews": [
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\68d62135d8007614ff73b23046343648\\frame-1-17.26s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\68d62135d8007614ff73b23046343648\\frame-2-56.95s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\68d62135d8007614ff73b23046343648\\frame-3-113.89s.jpg",
+        "C:\\Users\\wangiii\\Desktop\\coframe\\media_data\\acceptance\\HEBTU-Campus-V1\\previews\\68d62135d8007614ff73b23046343648\\frame-4-155.31s.jpg"
+      ],
+      "reviewedByHuman": false,
+      "quality": {
+        "verdict": "FAILED",
+        "reasons": [
+          "resolution 960x544 is below 1920x1080"
+        ],
+        "reviewedByHuman": false
+      }
+    }
+  ],
+  "tool": "tools/media-quality-check.mjs",
+  "command": "node tools/media-quality-check.mjs --library media_data/acceptance/HEBTU-Campus-V1 --previews --ffmpeg .tools/ffmpeg/9.1/bin/ffmpeg.exe --ffprobe .tools/ffmpeg/9.1/bin/ffprobe.exe",
+  "environment": "Windows 11, Node v24.22.2, bundled FFmpeg 9.1 (LGPL build in .tools/ffmpeg)"
 }

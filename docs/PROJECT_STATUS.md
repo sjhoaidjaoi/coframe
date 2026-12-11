@@ -1,6 +1,6 @@
 # CoFrame 项目当前状态（单一事实入口）
 
-- 最近更新：2026-12-11（Asia/Shanghai），R00.2.5-T02 batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库
+- 最近更新：2026-12-11（Asia/Shanghai），R00.2.5-T02-R1 可信人类权限边界、真实进程崩溃恢复、素材入库与五份 720p 本地验收成片
 - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
 - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
 
@@ -11,8 +11,8 @@
 | 产品名 | 同幕 CoFrame |
 | 对外产品版本 | 尚无正式发布版本（V0.1 未发布） |
 | 工程版本标识 | `workbench@0.2.0`（R00.2 命令控制层）；后端/算法沿用 Phase 03–07.1 基线 |
-| 当前研发阶段 | R00.2 阶段已按批准范围收口（`PASS_WITH_SCOPE`）；R00.2.5 仅 T01 获授权且工程完成、待负责人验收；R00.2 阶段全量结论仍为 `IN_PROGRESS_NOT_PASS` |
-| 当前分支 / 基线 | `main`，本次整理前 HEAD `4cf0e0a1b1bf7b3d42daa8a84926c27caa96fac4`（本地领先 `origin/main` 1 个提交） |
+| 当前研发阶段 | R00.2 阶段已按批准范围收口（`PASS_WITH_SCOPE`）；R00.2.5-T01/T02 工程完成（T02 含 R1），均待负责人验收；T02 素材库 `DATASET_BLOCKED`、五份 720p 本地验收成片 `PENDING_MANUAL`；R00.2 阶段全量结论仍为 `IN_PROGRESS_NOT_PASS` |
+| 当前分支 / 基线 | `feat/r00.2.5-t02`，HEAD `eca1e00f0c901338210dbc6f7465a656d1bf76c7`；R00.2.5-T02-R1 成果仍在未提交工作树（文档编辑前核验） |
 | 远程仓库 | `https://github.com/sjhoaidjaoi/coframe.git` |
 | FreeCut 固定上游 | `.tools/freecut-upstream`，commit `5ceeeb388eef5423640b7db157706274bf1b8165`（本地工作树有未提交修改，未被本次任务改动） |
 
@@ -26,11 +26,14 @@ R00_2_STAGE_STATUS              = IN_PROGRESS_NOT_PASS（阶段全量未 PASS）
 R00_2_R1                        = PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
 R00_2_5_AUTHORIZATION           = APPROVED（T01: addText + addTransition；T02: batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库）
 R00_2_5_T01_ENGINEERING         = DONE
-R00_2_5_T01_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
-R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE（仓库内无负责人书面确认；此前声称的 PASS_WITH_NOTES 无证据）
+R00_2_5_T02_ENGINEERING         = DONE（R1）
 R00_2_5_T02_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
-R00_2_5_T02_DATASET             = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）
-R00_2_5_T02_ACCEPTANCE_RENDERS  = BLOCKED（无合法高清校园素材）
+R00_2_5_T02_R1_TRUSTED_HUMAN_AUTHORITY = DONE（principal.mjs + owner-grant HMAC + 8 项定向测试）
+R00_2_5_T02_R1_REAL_PROCESS_CRASH      = DONE（真实子进程退出码 137 + fresh-process recover，1 项测试）
+R00_2_5_T02_DATASET             = DATASET_BLOCKED（5 份真实原件共 389.26 s，0 份达 1080p，0 段正式入库）
+R00_2_5_T02_ACCEPTANCE_RENDERS  = PENDING_MANUAL（五份 720p 本地验收成片已生成）
+R00_2_5_T02_TESTS               = PASS（259/259，0 skip，exit 0，56190.942 ms）
 R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
 R00_2_5_REMAINING_SUBTASKS      = NOT_GRANTED
 R01 / PHASE_08 / PHASE_09-14    = NOT_GRANTED
@@ -50,16 +53,18 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 4. **MVP 原型优先路线图**（2026-12-11）：`docs/coframe-v2/mvp-prototype-roadmap.md` 与 T02 提示词。
 5. **本次工程整理与文档同步**（2026-12-11，本任务）：缓存清理、`.gitignore` 复核、跨 Agent 文档补齐。
 6. **V0.1-PRE-01 产品化立项与文档冻结**（2026-12-11）：产品需求、AI 剪辑引擎方案、评测方案、算法复用表、开源采用与致谢、README 重写、T01 人工验收指南、路线图改为 MVP-00..06。全部为文档与仓库介绍更新，**未修改业务源码**。
-7. **R00.2.5-T02 batchEdit + LockSet + 高清校园素材库**（2026-12-11）：原子批量编辑（≤200 条、禁嵌套、幂等、失败整批回滚）、人工锁定最小机制（item/range、冲突整批拒绝、持久化、AI 不可伪造覆盖）、素材库 HEBTU-Campus-V1 骨架与画质检测工具；全量测试 249/249。素材库 `DATASET_BLOCKED`（0 段入库，5 条候选全部未授权未下载），E-01..E-05 高清成片 `BLOCKED`。
+7. **R00.2.5-T02 batchEdit + LockSet + 高清校园素材库**（2026-12-11）：原子批量编辑（≤200 条、禁嵌套、幂等、失败整批回滚）、人工锁定最小机制（item/range、冲突整批拒绝、持久化、当时声称 AI 不可伪造覆盖）、素材库 HEBTU-Campus-V1 骨架与画质检测工具；全量测试 249/249。素材库 `DATASET_BLOCKED`（0 段入库，5 条候选全部未授权未下载），E-01..E-05 高清成片 `BLOCKED`。（R1 复核发现当时仍可伪造 human/force，已由第 8 条修复。）
+8. **R00.2.5-T02-R1 可信权限、真实恢复与验收渲染**（2026-12-11）：HMAC-SHA256 可信负责人授权（`workbench/src/principal.mjs`：ai|owner 双通道、owner-grant 绑定 command digest + nonce + 120 s TTL、owner key 0600 且位于仓库外、审计 `owner-authorizations.jsonl`）、`sourcePassThrough` 阻断伪造权限字段、8 项可信授权测试、1 项真实子进程崩溃恢复测试（exit 137 + fresh-process recover + 幂等重放 + LockSet 重启存活）；批次回滚补字节/业务态证据，真实工作台开工程/手动删段/UI 导出闭环，五份 720p 本地验收成片；全量测试 259/259。素材库收到 5 份真实原件共 389.26 s，均低于 1080p 且 3 份带第三方抖音水印，仍 `DATASET_BLOCKED`。
 
 ## 4. 当前正在开发的任务
 
-无。R00.2.5-T02 工程侧已 DONE，处于 `PENDING_OWNER_ACCEPTANCE`；素材库阻塞待负责人决定素材获取路线。按规则不得在负责人验收前开始下一子任务或 MVP-02。
+无。R00.2.5-T02-R1 工程侧已 `DONE`，处于 `PENDING_OWNER_ACCEPTANCE`；五份 720p 本地验收成片为 `PENDING_MANUAL`；素材库 `DATASET_BLOCKED`（5 份真实原件均低于 1080p，0 段正式入库）。负责人需审阅成片、决定素材例外/补拍并核对 T02 证据，之后才决定 MVP-02；MVP-02 未授权，不得开始。
 
 ## 5. 当前已授权任务
 
-- **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库）均已工程完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`、`R00.2.5-T02-acceptance.md` 验收。
-- 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（需负责人提供合法素材）。
+- **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库，含 R1 可信人类权限/真实进程崩溃恢复/验收渲染）均已工程完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`、`R00.2.5-T02-acceptance.md` 验收。
+- T01 负责人验收仍为 `PENDING_OWNER_ACCEPTANCE`：仓库内没有负责人书面确认文件，此前交接中声称的 `PASS_WITH_NOTES` 无证据支持，不得据此升级。
+- 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（需负责人提供合法素材或明确 720p 功能测试例外）。
 - **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
 - 不允许：R00.2.5 其余子任务、MVP-02、R01、Phase 08+，除非负责人另行书面授权。
 
@@ -68,11 +73,14 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 | 功能 | 实现路径 | 证据级别 |
 | --- | --- | --- |
 | FreeCut 剪辑工作台（多轨时间线、预览、关键帧、效果、转场、音频、MP4 导出） | `.tools/freecut-upstream/src/` | 真实 Chrome UI 自动化覆盖导入/拖入/播放/scrub/分割/修剪/Undo/Redo/音量/保存/刷新恢复/导出 |
-| `EditCommand/v1` 命令层（8 种单操作 + batchEdit + lockItems/unlockItems） | `workbench/src/command-schema.mjs`、`op-plans.mjs`、`executor.mjs`、`lock-set.mjs` | 自动化 249 项通过（2026-12-11，34 个测试文件，见 §7） |
+| `EditCommand/v1` 命令层（8 种单操作 + batchEdit + lockItems/unlockItems） | `workbench/src/command-schema.mjs`、`op-plans.mjs`、`executor.mjs`、`lock-set.mjs` | 自动化 259 项通过（2026-12-11 R1，见 §8） |
 | 操作：`addClip` `splitClip` `trimClip` `moveClip` `removeClip` `setVolume` `addText` `addTransition` | `workbench/src/op-plans.mjs`（8 个 planner） | R00.2.4 六项 + T01 两项，均有真实执行证据 |
-| 原子批量 `batchEdit`（≤200 条、幂等、整批回滚、提交前 revision+hash 复核） | `workbench/src/executor.mjs`、`command-schema.mjs`、`state-store.mjs` | 6 个专用测试（含 12 条混合命令、崩溃恢复、并发冲突） |
-| 人工锁定最小机制 `LockSet`（item/range、冲突整批拒绝、持久化、AI 不可覆盖） | `workbench/src/lock-set.mjs`、`command-schema.mjs` | 7 个专用测试；锁定 UI 未实现 |
-| 标准素材库画质检测 | `tools/media-quality-check.mjs` | 合成片段自测通过；真实素材库 `DATASET_BLOCKED` |
+| 原子批量 `batchEdit`（≤200 条、幂等、整批回滚、提交前 revision+hash 复核） | `workbench/src/executor.mjs`、`command-schema.mjs`、`state-store.mjs` | 6 个专用测试（含 12 条混合命令、崩溃恢复、并发冲突）；R1 增加回滚后 `project.json` 字节一致与 `edit-state.json` 业务态一致断言 |
+| 人工锁定最小机制 `LockSet`（item/range、冲突整批拒绝、持久化、AI 通道不可覆盖（R1 起）） | `workbench/src/lock-set.mjs`、`command-schema.mjs` | 7 个专用测试；锁定/解锁与 force 覆盖需已验证 owner-grant；锁定 UI 未实现 |
+| 可信人类权限边界（HMAC 签名 owner-grant） | `workbench/src/principal.mjs`、`workbench/bin/coframe-owner-console.mjs`、`command-schema.mjs`、`executor.mjs` | 8 项定向测试；ai\|owner 双通道（默认 ai）；owner-grant 绑定 command digest + nonce + 120 s TTL；owner key 0600 且位于仓库外；`executor.mjs:248` 逐命令 `authorizeCommand`；AI 入口无 key，不能签发授权 |
+| 真实进程崩溃恢复 | `workbench/tests/real-process-crash.test.mjs`、`workbench/src/journal.mjs`、`bin/coframe-recover.mjs` | 1 项真实子进程测试：exit 137、fresh-process recover、幂等重放、LockSet 重启存活、重启后锁保护仍生效 |
+| 五份 720p 本地验收成片 | `media_data/acceptance/HEBTU-Campus-V1/renders/` | 真实工作台 UI 导出，ffprobe 1280x720 h264/yuvj420p/30fps+aac；`PENDING_MANUAL`，仅本地功能验收 |
+| 标准素材库画质检测 | `tools/media-quality-check.mjs` | 5 份真实原件实测（389.26 s），0 份达 1920×1080，0 段入库；真实素材库 `DATASET_BLOCKED` |
 | 原子提交与崩溃恢复（journal、quarantine、幂等、项目锁） | `workbench/src/state-store.mjs`、`journal.mjs`、`idempotency.mjs`、`durable-fs.mjs` | 故障注入测试通过 |
 | 时间基与 `CoFrameTimeline/v1` 只读投影 | `workbench/src/time.mjs`、`timeline-v1.mjs` | 单测通过 |
 | 旧 CoFrame 后端（媒体、分析、对齐、事件图、StoryOpt、渲染） | `backend/src/coframe_backend/` | 各阶段状态 JSON 记录 PASS_WITH_APPROVED_SCOPE |
@@ -90,8 +98,8 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 7. 面向用户的产品化导入/保存/导出体验与质量预检。
 8. **自主 AI 剪辑引擎**（候选选择 → 叙事规划 → `TimelinePlan` → `EditCommandBatch/v1`）：仅完成方案设计，代码未实现。
 9. **片段锁定语义的 UI 部分**（锁定按钮、锁定高亮、自然语言解锁、与工作台写入互斥）：命令层与持久化已完成（T02），界面留到 MVP-05。
-10. **合法高清校园素材库**：HEBTU-Campus-V1 目前 `DATASET_BLOCKED`（0 段），需负责人采购/申请/实拍。
-11. **V0.1 评测基线**：测试集与盲评流程已定义，尚未采集与执行。
+10. **合法高清校园素材库**：HEBTU-Campus-V1 已收到 5 份负责人提供的真实原件（共 389.26 s），但全部低于 1920×1080（四份 1280×720、一份 960×544），其中 3 份带第三方抖音水印；按标准 0/8 段入库，仍 `DATASET_BLOCKED`。需负责人书面接受 720p 作为功能测试例外，或补 ≥8 段干净 1080p 素材。
+11. **V0.1 评测基线**：测试集与盲评流程已定义，五份 720p 成片可作为评测链路的参考交付物，但尚未执行盲评；质量结论前必须升级到 1080p 素材。
 12. **9:16 导出预设**：FreeCut 侧能力未验证，V0.1 必测。
 
 ## 7.1 V0.1 新增文档（本任务产出，2026-12-11）
@@ -104,6 +112,10 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 
 | 命令 | 结果 |
 | --- | --- |
+| `node --test --test-reporter=tap workbench/tests/*.test.mjs`（R1 全量） | **PASS：259/259，0 fail / 0 skip，exit 0，56190.942 ms**；日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log` |
+| R1 前序运行（如实记录） | 258/259（`integration-six-ops` 曾从 AI 执行器声称 `source.kind=human`；改为 `kind=ai` 后修复）、218 pass/41 skip（哈希 fixture 缺失，重新生成）、再次 258/259（lock-race 争用脚本被单行 `//` 注释吞掉后半段；改为换行拼接并加 readiness barrier 后修复） |
+| 历史记录：R00.2.5-T02 全量 | 249/249 PASS（`.tools/r00.2.5-t02/full-test.log`） |
+| 以下为 2026-12-11 早先记录（保留原文，非 R1 结果） | |
 | `node --test --test-isolation=none tests/time.test.mjs`（workbench） | 10/10 PASS |
 | `node --test --test-isolation=none --test-reporter=spec "tests/*.test.mjs"`（workbench 全量） | **BLOCKED**：本机在 `journal.test.mjs` 子进程用例处挂起；`concurrency`(0/5)、`fault-injection`(0/10) 因沙箱禁止 Node 子进程管道（`spawn EPERM`）失败；`edit-state-hash`(20/21) 因共享 fixture 被前序测试清空失败。详见 `docs/maintenance/ENGINEERING_SYNC_20261211.md` §3 |
 | 历史记录：R00.2.5-T01 全量 | 236/236 PASS（负责人验收前记录，未改动） |
@@ -115,7 +127,8 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 
 - R00.1：负责人已完成人工验收（`COMPLETED_BY_OWNER`）。
 - R00.2 / R00.2-R1：负责人按批准范围验收（`PASS_WITH_SCOPE`），延期项 P-1..P-6、风险 D-1..D-6 与 RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
-- R00.2.5-T01：`PENDING_OWNER_ACCEPTANCE`，验收清单 `R00.2.5-T01-acceptance.md`；**可直接给负责人看的人工验收指南**为 `R00.2.5-T01-owner-review-guide.md`（含 4 份 MP4 绝对路径、哈希核对、判定表）。本次未修改任何验收结论。
+- R00.2.5-T01：`PENDING_OWNER_ACCEPTANCE`，验收清单 `R00.2.5-T01-acceptance.md`；**可直接给负责人看的人工验收指南**为 `R00.2.5-T01-owner-review-guide.md`（含 4 份 MP4 绝对路径、哈希核对、判定表）。仓库内没有负责人书面确认，此前声称的 `PASS_WITH_NOTES` 无证据支持，本次未修改任何验收结论。
+- R00.2.5-T02-R1：工程 `DONE`，负责人验收 `PENDING_OWNER_ACCEPTANCE`；五份 720p 本地验收成片 `PENDING_MANUAL`，仅证明功能链路可跑通，不作为产品级画质展示；素材库 `DATASET_BLOCKED` 仍需负责人决定 720p 例外或补 1080p 素材。
 - Phase 03 存在历史口径冲突：阶段总体 `OWNER_REVIEW_REQUIRED`，子阶段有 `PASS_WITH_APPROVED_SCOPE`。本次任务不修改、不升级任何历史结论。
 
 ## 10. 未解决的问题与延期风险

@@ -17,11 +17,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { listJournals } from '../src/journal.mjs';
-import {
-  readLedgerDetailed,
-  readOpLogStrict,
-  readStateSummary,
-} from '../src/state-store.mjs';
+// T02-R1 defect fix: readLedgerDetailed lives in idempotency.mjs; importing it
+// from state-store.mjs made this CLI fail with a SyntaxError before it could
+// diagnose anything (found by the real-process crash test).
+import { readLedgerDetailed } from '../src/idempotency.mjs';
+import { readOpLogStrict, readStateSummary } from '../src/state-store.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
 
 const OWNER_CONFIRMATION_PHRASE = 'RESTORE-VERIFIED-HISTORY';

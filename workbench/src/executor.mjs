@@ -28,7 +28,14 @@ import {
   validateOperationParams,
 } from './command-schema.mjs';
 import { EDIT_STATE_HASH_VERSION, authoritativeEditStateHash } from './edit-state-hash.mjs';
+import { appendFileDurable } from './durable-fs.mjs';
 import { FreeCutBridge } from './freecut-bridge.mjs';
+import {
+  DEFAULT_AI_PRINCIPAL,
+  authorizeCommand,
+  ownerAuditPath,
+  ownerAuditRecord,
+} from './principal.mjs';
 import {
   createLocks,
   describeConflicts,
@@ -101,6 +108,7 @@ export class EditCommandExecutor {
   #now;
   #faultHook;
   #lockOptions;
+  #principal;
 
   constructor({
     workspaceRoot,
@@ -110,6 +118,7 @@ export class EditCommandExecutor {
     now = () => Date.now(),
     faultHook = null,
     lock = {},
+    principal = DEFAULT_AI_PRINCIPAL,
   }) {
     if (!workspaceRoot) throw new Error('workspaceRoot is required');
     if (!freecutRoot) throw new Error('freecutRoot is required');
@@ -120,9 +129,16 @@ export class EditCommandExecutor {
     this.#now = now;
     this.#faultHook = faultHook;
     this.#lockOptions = { ttlMs: 60_000, waitMs: 0, ...lock };
+    // R00.2.5-T02-R1: the trusted caller context is bound here by the host entry.
+    // It is never read from the command; omitting it means "AI, least privilege".
+    this.#principal = principal;
   }
 
-  static async create({ workspaceRoot, freecutRoot, build = false, headless = true, now, faultHook, lock }) {
+  get principal() {
+    return { channel: this.#principal.channel, actor: this.#principal.actor, keyId: this.#principal.keyId ?? null };
+  }
+
+  static async create({ workspaceRoot, freecutRoot, build = false, headless = true, now, faultHook, lock, principal }) {
     const bridge = await FreeCutBridge.open({ freecutRoot, build, headless });
     return new EditCommandExecutor({
       workspaceRoot,
@@ -132,6 +148,7 @@ export class EditCommandExecutor {
       now,
       faultHook,
       lock,
+      principal,
     });
   }
 
@@ -223,6 +240,33 @@ export class EditCommandExecutor {
       });
     }
     const command = validated.command;
+
+    // 0. Authority, decided by the trusted host context — not by the envelope.
+    //    A command that claims a human source from the AI channel never reaches
+    //    the lock layer, and an owner-channel command must carry a grant signed
+    //    with the owner key for exactly this content.
+    const authority = authorizeCommand(command, this.#principal, { now: this.#now() });
+    if (!authority.ok) {
+      const denied = rejection(command, authority.code, authority.message, {
+        durationMs: this.#now() - startedAt,
+      });
+      this.#logRejection(command, denied, null);
+      return denied;
+    }
+    if (authority.audit) {
+      try {
+        appendFileDurable(
+          this.#workspaceRoot,
+          ownerAuditPath(this.#workspaceRoot, command.projectId),
+          `${JSON.stringify(ownerAuditRecord(authority.audit, { projectId: command.projectId }))}\n`,
+        );
+      } catch (error) {
+        return rejection(command, ERROR_CODES.WRITE_FAILED, `owner authorization audit could not be recorded: ${error.message}`, {
+          durationMs: this.#now() - startedAt,
+        });
+      }
+    }
+
     const fingerprint = requestFingerprint(command);
 
     let lock;

@@ -1,6 +1,6 @@
 # CoFrame 研发路线图（V0.1 产品化版）
 
-- 更新日期：2026-12-11（V0.1-PRE-01；同日增补 R00.2.5-T02 工程结果）
+- 更新日期：2026-12-11（V0.1-PRE-01；同日增补 R00.2.5-T02 与 T02-R1 工程结果）
 - 本文件是**当前有效路线**。
 - 历史 Phase 路线（`docs/agent/ROADMAP.md`、`docs/11-development-roadmap.md`）与 R00.x 路线
   （`docs/coframe-v2/roadmap.md`）作为历史事实保留，**不得删除或改写**；
@@ -27,7 +27,7 @@
 | 里程碑 | 目标 | 当前状态 |
 | --- | --- | --- |
 | MVP-00 | 产品需求、开源治理、当前验收准备 | `IN_PROGRESS`（本次交付） |
-| MVP-01 | 原子批量编辑与可靠执行 | `IN_PROGRESS`（T02 工程完成、待负责人验收；素材库 `DATASET_BLOCKED`） |
+| MVP-01 | 原子批量编辑与可靠执行 | `IN_PROGRESS`（T02-R1 工程完成、待负责人验收；素材库 `DATASET_BLOCKED`） |
 | MVP-02 | 真实 AI 模型接入与产品 API | `NOT_STARTED` |
 | MVP-03 | 多模态素材理解与分析整合 | `NOT_STARTED`（算法已存在，未接入） |
 | MVP-04 | 自主 AI 剪辑引擎 | `NOT_STARTED`（StoryOpt 未编译到时间线） |
@@ -70,14 +70,20 @@
 - **测试**：单元（planner/校验/回滚）+ 集成（并发、崩溃恢复、锁定冲突）+ 真实渲染对照
 - **验收**：负责人确认批量编辑可用、失败零残留、锁定不可被 AI 命令触碰；`PENDING_MANUAL` 明确列出
 
-#### 当前进展（2026-12-11，工程 DONE / 未验收）
+#### 当前进展（2026-12-11 R1，工程 DONE / 未验收）
 
 - 已完成：`batchEdit`（上限 200 条、一次 preflight、失败整批回滚）、幂等重放、`CONCURRENT_MODIFICATION` 复核、
   `lockItems`/`unlockItems` 与 `LOCKED_RANGE_CONFLICT`（item/range 两类，持久化 `edit-state.json`）。
-- 测试：workbench 全量 249/249，新增 13 项（`batch-edit.test.mjs` 6、`lock-protection.test.mjs` 7）。
-- **阻塞**：标准素材库 HEBTU-Campus-V1 为 `DATASET_BLOCKED`（0 段 / 0 秒，5 条候选未授权未下载），
-  E-01..E-05 高清验收成片 `BLOCKED`；因此 T02 的人工验收素材尚不具备。
-- 未实现：锁定 UI（MVP-05）、前端批量选中与撤销接入；`moveClip` 仍不校验重叠。
+- R1 增补：`workbench/src/principal.mjs` 可信人类权限边界（ai|owner 双通道，owner-grant 绑定命令摘要 + nonce + 120 s TTL，
+  owner key 0600 且在仓库外）、`sourcePassThrough` 阻断伪造权限字段、真实子进程崩溃恢复
+  （`--fault-at after-journal --fault-mode exit` → exit 137 → fresh-process recover）、批次回滚字节/业务态证据、
+  真实工作台开工程/手动删段/UI 导出闭环。
+- 测试：workbench 全量 **259/259 PASS**（0 skip，exit 0，56190.942 ms，日志
+  `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`）；新增 8 项可信授权测试 + 1 项真实进程崩溃测试。
+- 素材：HEBTU-Campus-V1 收到 5 份真实原件（共 389.26 s，四份 1280×720、一份 960×544，3 份带抖音水印），
+  0 份达 1080p、0/8 段入库，仍 `DATASET_BLOCKED`；五份 720p 本地验收成片已用真实工作台导出并记 `PENDING_MANUAL`。
+- **待负责人决策**：接受 720p 作为功能测试例外，或补 ≥8 段干净 1080p 素材；验收 T02-R1 证据后再决定 MVP-02。
+- 未实现：锁定 UI（MVP-05）、前端批量选中与撤销接入；`moveClip` 仍不校验重叠；导出 worker 在本机回退主线程。
 - 本节不改变任何阶段授权状态：MVP-02 及之后仍为 `NOT_STARTED` / 未授权。
 
 ### MVP-02 真实 AI 模型接入与产品 API
@@ -155,7 +161,8 @@
 ## 5. 阶段门禁
 
 1. 未获授权不得跨里程碑并行开工。
-2. **当前门禁**：R00.2.5-T01 与 T02 均待负责人人工验收（T02 工程 `DONE`）；T02 素材库 `DATASET_BLOCKED`；
+2. **当前门禁**：R00.2.5-T01 与 T02 均待负责人人工验收（T02-R1 工程 `DONE`，五份 720p 成片 `PENDING_MANUAL`）；
+   T02 素材库 `DATASET_BLOCKED`（5 份原件均低于 1080p）；T01 无负责人书面确认（此前声称的 `PASS_WITH_NOTES` 无证据）。
    MVP-02、R00.2.5 其余子任务、R01、Phase 08 均未授权。
 3. T02 验收通过后，需负责人**书面授权 MVP-02**，才可开始模型接入业务代码；T01 的负责人签署仍需独立完成。
 4. Agent 只能声明“工程完成”，不得声明“阶段 PASS”。

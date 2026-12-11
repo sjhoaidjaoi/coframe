@@ -1,24 +1,28 @@
 {
   "schema_version": "coframe.r0025-t02-status/v1",
-  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + HEBTU-Campus-V1 standard media library",
+  "revision": "R00.2.5-T02-R1",
+  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders",
   "updated_at": "2026-12-11",
   "authorization": {
-    "source": "Owner written instruction (CoFrame V0.1 MVP-01 R00.2.5-T02 task sheet, 2026-12-11)",
-    "scope": "Task A standard media library; Task B batchEdit; Task C LockSet minimum mechanism; Task D/E HD rendering + acceptance renders (blocked on Task A); Task F tests; Task G docs",
+    "source": "Owner written instruction (CoFrame V0.1 R00.2.5-T02-R1 task sheet, 2026-12-11)",
+    "scope": "Task A dataset intake; Task B trusted human authority; Task C batchEdit rollback/idempotency evidence; Task D real-process crash recovery; Task E real workbench closed loop; Task F five HD acceptance renders; Task G/H/I tests + docs; Task J git sync",
     "r00_2_5_t02_authorization": "APPROVED",
-    "gate_note": "The task sheet authorizes dataset work immediately and T02 development once the T01 owner gate is satisfied. The sheet does not contain an explicit T01 owner sign-off, so T01 owner acceptance is still recorded as PENDING_OWNER_ACCEPTANCE and no stage PASS is claimed. T02 engineering was completed in this session as instructed by the same sheet's 'complete T02 development after the legal prerequisites' instruction; T02 owner acceptance remains pending.",
+    "t01_owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+    "gate_note": "The R1 task sheet instructs the agent to verify a previously claimed T01 owner confirmation. No written owner confirmation exists in the repository (the claim only appears in a handover summary), so T01 remains PENDING_OWNER_ACCEPTANCE and no stage PASS is claimed.",
     "other_r00_2_5_sub_tasks": "NOT_GRANTED",
     "r01_authorization": "NOT_GRANTED",
     "phase_08_authorization": "NOT_GRANTED"
   },
   "status": {
-    "task_a_dataset": "DATASET_BLOCKED",
-    "task_b_batch_edit": "DONE",
+    "task_a_dataset": "PENDING_MANUAL",
+    "task_b_trusted_human_authority": "DONE",
+    "task_c_batch_edit": "DONE",
     "task_c_lock_set": "DONE",
-    "task_d_render_pipeline": "PASS_WITH_NOTES",
-    "task_e_acceptance_renders": "BLOCKED",
-    "task_f_tests": "PASS",
-    "task_g_docs": "DONE",
+    "task_d_real_process_crash": "DONE",
+    "task_e_workbench_closed_loop": "DONE",
+    "task_f_acceptance_renders": "PENDING_MANUAL",
+    "task_g_tests": "PASS",
+    "task_h_docs": "DONE",
     "engineering_status": "DONE",
     "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
     "stage_status_unchanged": true,
@@ -30,80 +34,130 @@
     "quality_report": "media_data/acceptance/HEBTU-Campus-V1/quality-report.json",
     "record": "docs/acceptance/HEBTU-Campus-V1.md",
     "tool": "tools/media-quality-check.mjs",
+    "originals_found": 5,
+    "total_duration_seconds": 389.26,
     "admitted_assets": 0,
-    "qualified_assets": 0,
-    "total_duration_seconds": 0,
-    "candidates_registered": 5,
-    "candidate_state": "all UNKNOWN licence, none purchased, none downloaded",
+    "pass_candidates": 0,
+    "failed": 5,
+    "library_state": "DATASET_BLOCKED",
+    "assets": [
+      { "asset_id": "2121391a596afa9ee1d69342a702cb40", "duration_seconds": 64.2, "resolution": "1280x720", "codec": "hevc", "fps": 30, "watermark": false, "verdict": "FAILED", "reason": "below 1920x1080" },
+      { "asset_id": "199b7549c6e902d3069eee3818cacbb8", "duration_seconds": 46.226667, "resolution": "1280x720", "codec": "hevc", "fps": 30, "watermark": "douyin repost overlay", "verdict": "FAILED", "reason": "below 1920x1080 + third-party watermark" },
+      { "asset_id": "4955d0b9bfa7141e0a98477e3b72aad0", "duration_seconds": 24.633333, "resolution": "1280x720", "codec": "hevc", "fps": 30, "watermark": "douyin repost overlay", "verdict": "FAILED", "reason": "below 1920x1080 + third-party watermark" },
+      { "asset_id": "55062ae5f966c4c1e618dac31105e504", "duration_seconds": 81.633333, "resolution": "1280x720", "codec": "hevc", "fps": 30, "watermark": "douyin repost overlay (飞行与镜头)", "verdict": "FAILED", "reason": "below 1920x1080 + third-party watermark" },
+      { "asset_id": "68d62135d8007614ff73b23046343648", "duration_seconds": 172.566667, "resolution": "960x544", "codec": "hevc", "fps": 30, "watermark": false, "verdict": "FAILED", "reason": "below 1920x1080" }
+    ],
+    "licence": "Owner-provided files; use limited to local functional testing until the owner states the licence explicitly. No asset may be republished or sent to a third-party model.",
     "blockers": [
-      "no licensed original footage exists on disk",
-      "no network access from this machine during the session (HTTP proxy 127.0.0.1:7688 refused connection)"
+      "0 of 5 originals reaches 1920x1080, so 0 of 8 required admitted assets exist",
+      "3 of 5 originals carry a third-party Douyin overlay and were excluded from all acceptance renders"
     ],
-    "requirements_not_met": [
-      ">= 8 admitted assets",
-      ">= 90 s total duration",
-      "every asset with an explicit licence covering local testing and derivative editing"
+    "owner_decision_needed": "Either accept 720p/960x544 candidate footage as a functional-test-only substitute (recorded as an explicit exception) or supply >=8 clean 1080p HEBTU clips."
+  },
+  "task_b_trusted_human_authority": {
+    "problem": "Before R1 any caller could claim human authority by writing source.kind=human / source.actor / force / overrideReason / lockedBy into the command JSON, and lock-set accepted those fields without an independent boundary.",
+    "solution": [
+      "workbench/src/principal.mjs: trusted caller context with channels ai|owner (default ai, fail-closed); createAiPrincipal used by workbench/bin/coframe-edit.mjs; owner grant coframe.owner-grant/v1 = HMAC-SHA256 over canonical command digest + nonce + 120 s TTL",
+      "workbench/src/principal.mjs: generateOwnerKey / writeOwnerKey (0o600) / loadOwnerKey (refuses paths inside the repo, owner key lives outside the repository, e.g. %USERPROFILE%\\.coframe\\owner-key.json)",
+      "workbench/src/executor.mjs: authorizeCommand(command, principal) runs before planning every command; an AI-channel command that claims source.kind=human, or an owner-channel command without a valid grant, is refused with LOCK_REQUIRES_HUMAN / LOCK_OVERRIDE_REQUIRES_HUMAN / PRINCIPAL_INVALID",
+      "workbench/src/command-schema.mjs + workbench/src/lock-set.mjs: human-only lock mutations stay human-only and are additionally gated by the verified principal, not by the payload field",
+      "workbench/bin/coframe-owner-console.mjs: the only local entry that loads the owner key and signs commands; the AI entry never receives the key"
     ],
-    "render_gap_note": "No fake or low-quality footage was substituted."
+    "trust_assumption": "The owner console is the trusted local management entry point: whoever can read the 0600 owner key file controls the machine account and is treated as the operator. The AI entry point never receives the key.",
+    "tests": "workbench/tests/trusted-authority.test.mjs (8 tests: forged human lock/unlock/force refused, fabricated grant from another key refused, owner-channel command without grant refused, grant bound to other content or expired refused, owner console locks+unlocks with audit, plain AI edit still works and a lock inside a batch is refused whole)",
+    "audit": "Owner-signed operations are journalled per project to coframe/owner-authorizations.jsonl (ownerAuditPath / ownerAuditRecord, records principal, keyId and command digest)",
+    "future_http_rule": "A future HTTP API must bind the caller role on the server from the authenticated session and must never accept role/force from the request body."
   },
   "task_b_batch_edit": {
     "operation_type": "batchEdit",
-    "protocol": "EditCommand/v1 (see docs/coframe-v2/edit-command-protocol.md section 9.1)",
+    "protocol": "EditCommand/v1 (docs/coframe-v2/edit-command-protocol.md 9.1)",
     "limits": { "max_operations": 200, "nested_batch": "FORBIDDEN", "empty_batch": "BATCH_INVALID", "lock_mutations_in_batch": "FORBIDDEN (LOCK_REQUIRES_HUMAN)" },
     "atomicity": "single executor transaction, one preflight, commit-only-at-end, rollback on any failure",
-    "idempotency": "batchId identity: same commandId+content replays (replay.marker=idempotent_replay); same commandId+different content is refused; a committed batchId reused by another commandId is DUPLICATE_COMMAND",
-    "conflict_detection": "expectedRevision + authoritative project hash re-check immediately before commit; out-of-band change -> CONCURRENT_MODIFICATION",
+    "idempotency": "batchId identity: same commandId+content replays (replay.marker=idempotent_replay); same commandId+different content refused; a committed batchId reused by another commandId is DUPLICATE_COMMAND",
+    "r1_changes": [
+      "authority is decided at the trusted entry point, not from payload fields: executor.authorizeCommand() checks the principal for every command before planning, and an AI-channel command that claims source.kind=human is refused",
+      "batch rollback test now asserts project.json byte equality, edit-state.json business-state equality, empty LockSet, unchanged revision, no new applied commands, no partial timeline edits",
+      "Distinct-cell semantics kept: journal records the failure for audit; valid journal entries are never deleted to fake a clean rollback"
+    ],
     "deliverables": [
       "workbench/src/command-schema.mjs",
       "workbench/src/executor.mjs",
       "workbench/src/op-plans.mjs",
-      "workbench/src/state-store.mjs",
+      "workbench/src/lock-set.mjs",
+      "workbench/src/principal.mjs",
+
       "workbench/tests/batch-edit.test.mjs",
       "workbench/tests/lock-protection.test.mjs",
-      "docs/coframe-v2/edit-command-protocol.md"
+      "workbench/tests/trusted-authority.test.mjs",
+      "workbench/tests/real-process-crash.test.mjs"
     ]
   },
   "task_c_lock_set": {
     "module": "workbench/src/lock-set.mjs",
     "commands": ["lockItems", "unlockItems"],
     "kinds": ["item", "range"],
-    "covers": "video, subtitle/text and audio clips are all locked as item locks; range locks cover a track window",
-    "persistence": "media_data projects sidecar edit-state.json -> locks { schemaVersion, entries[] }",
+    "persistence": "project sidecar edit-state.json -> locks { schemaVersion, entries[] }",
     "conflict_code": "LOCKED_RANGE_CONFLICT",
-    "human_only": "creating a lock, and any force override, requires source=human + overrideReason; AI force is rejected with LOCK_OVERRIDE_REQUIRES_HUMAN, AI createLock rejected with LOCK_REQUIRES_HUMAN",
-    "ui": "not implemented (deferred to MVP-05)"
+    "human_only": "creating/removing a lock and any force override require the owner channel with a verified signed grant; AI-channel requests are refused before execution",
+    "reopen": "LockSet reloads from edit-state.json in a new executor instance and survives a real workbench reopen (evidence in .tools/r00.2.5-t02-r1/evidence/projects.json -> heb05)",
+    "ui": "no lock button in the workbench UI (deferred to MVP-05)"
+  },
+  "task_d_real_process_crash": {
+    "framework": "reuses the R00.2-R1 fault-injection harness: a real Node child process runs the batch with --fault-at after-journal --fault-mode exit and dies with exit code 137",
+    "evidence": "workbench/tests/real-process-crash.test.mjs",
+    "tests": 1,
+    "framework_note": "the fault-injection framework is reused from R00.2-R1; this task adds one end-to-end real-child-process test on top of it",
+    "result": "real child exit code 137 recorded; recover run in a fresh independent process restored the committed state; no partial batch result; replay of the same batch executes once; LockSet read back by the new process; lock protection still enforced after restart"
   },
   "task_e_acceptance_renders": {
-    "state": "BLOCKED",
-    "files": ["HEBTU-01-baseline.mp4", "HEBTU-02-text.mp4", "HEBTU-03-transition.mp4", "HEBTU-04-batch-edit.mp4", "HEBTU-05-locked-edit.mp4"],
-    "reason": "no licensed HEBTU-Campus-V1 originals, so producing these files is impossible; previous low-quality street footage is not an acceptable substitute",
-    "evidence_instead": [
-      ".tools/r00.2.5-t02/test.log (full suite)",
-      "workbench/tests/batch-edit.test.mjs (12-command mixed batch, rollback, idempotent replay, concurrency)",
-      "workbench/tests/lock-protection.test.mjs (lock conflicts and persistence)"
+    "state": "PENDING_MANUAL",
+    "canvas": "1280x720 (limited by the only clean 720p source clip 2121391a; upscaling was explicitly rejected)",
+    "encoder": "h264 yuvj420p, 30/1 fps, aac 48 kHz stereo audio",
+    "render_pipeline": "real workbench export UI (no direct FFmpeg concat); the export worker fell back to the main-thread renderer on this machine, recorded as renderWorkerFallbackObserved",
+    "files": [
+      { "name": "HEBTU-01-baseline.mp4", "duration_seconds": 14.912, "frames": 447, "sha256": "abafb82a0e9af1c26700e89fc9fb5bbb18aed63904fd02ee4a396d5af4317dc9", "project": "heb01-baseline" },
+      { "name": "HEBTU-02-text.mp4", "duration_seconds": 14.912, "frames": 447, "sha256": "00363ab4da595146ded7df4bc205bde20dec180000a15f6647a6302c3a9d1231", "project": "heb02-text" },
+      { "name": "HEBTU-03-transition.mp4", "duration_seconds": 14.912, "frames": 447, "sha256": "9896bed081ead24029b1bd8bb36813a26c12a81020a7d26fbb1ed0b463bce7e2", "project": "heb03-transition" },
+      { "name": "HEBTU-04-batch-edit.mp4", "duration_seconds": 20.672, "frames": 620, "sha256": "e6199447975aa87dd36129133c7f8f1fb75186165627e67571038f0b1733ec8e", "project": "heb04-batch-edit" },
+      { "name": "HEBTU-05-locked-edit.mp4", "duration_seconds": 14.912, "frames": 447, "sha256": "9dfcfbfa5e995a8899f6b5ed9349761b47bb3e5bfa286a5ecbc9d4e375240060", "project": "heb05-locked-edit" }
+    ],
+    "output_dir": "media_data/acceptance/HEBTU-Campus-V1/renders",
+    "manual_edit_evidence": "heb04 timeline 12 clips -> 10 clips via a real UI keyboard delete (removed efcc95ca... and its linked audio c92a6a11...), persisted after reload, and the exported 620-frame file matches the shortened timeline",
+    "limitations": [
+      "source footage is 720p, below the library standard, so these renders are local functional acceptance only and not product-quality showcase material",
+      "the heb03 crossfade blends two adjacent segments of the same source shot; the transition exists in the project and render but is visually subtle"
     ]
   },
   "tests": {
     "commands": [
-      "node --test <all 34 workbench test files>",
-      "node tools/media-quality-check.mjs"
+      "node --test --test-reporter=tap workbench/tests/*.test.mjs",
+      "node tools/media-quality-check.mjs --library media_data/acceptance/HEBTU-Campus-V1 --previews --ffmpeg .tools/ffmpeg/9.1/bin/ffmpeg.exe --ffprobe .tools/ffmpeg/9.1/bin/ffprobe.exe",
+      "node scripts/r00_2/build_t02_r1_workspace.mjs --reset",
+      "node scripts/r00_2/render_t02_r1_acceptance.mjs"
     ],
-    "totals": { "tests": 249, "pass": 249, "fail": 0, "cancelled": 0, "skipped": 0, "duration_ms": 67278, "exit_code": 0 },
-    "log": ".tools/r00.2.5-t02/full-test.log",
-    "new_tests": { "batch_edit": 6, "lock_protection": 7, "command_schema_batch_contract": "added to existing file" },
-    "flaky_note": "one earlier single-process run failed lock-race 'two reclaimers cannot both move the same stale lock' under parallel load; the isolated file passes 5/5 and the recorded full run is 249/249.",
+    "totals": { "tests": 259, "pass": 259, "fail": 0, "cancelled": 0, "skipped": 0, "duration_ms": 56190.942, "exit_code": 0 },
+    "log": ".tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log",
+    "new_tests": { "trusted_authority": 8, "crash_real_process": 1, "batch_rollback_evidence": "extended in batch-edit.test.mjs", "lock_race": "hardened with a readiness barrier" },
+    "run_history": [
+      { "when": "2026-12-11 22:00", "result": "258/259, 1 fail: integration-six-ops claimed source.kind=human from the AI executor", "action": "test fixed to declare kind=ai" },
+      { "when": "2026-12-11 22:09", "result": "218 pass / 41 skip: hash fixture missing", "action": "regenerated fixture via integration-six-ops" },
+      { "when": "2026-12-11 22:11", "result": "258/259, 1 fail: lock-race 'two reclaimers' both ACQUIRED", "action": "root cause found: contender script was built by joining lines with '' so the added // barrier comment swallowed the rest of the one-line program; fixed to join with newline and synchronised both contenders on a readiness barrier" },
+      { "when": "2026-12-11 22:15", "result": "259/259 pass, 0 skip, exit 0, 56190.942 ms", "action": "recorded as the R1 evidence run" }
+    ],
     "not_run": [
       "FreeCut 5107-test upstream suite (owner previously instructed not to rerun)",
       "Android and backend suites (unchanged by T02)",
-      "media quality checks on real HEBTU footage (no footage)"
+      "1080p media quality checks (no 1080p footage exists)"
     ]
   },
   "known_limits": [
     "removeTransition / removeTrack still unsupported upstream; undo of addText leaves an empty overlay track",
     "moveClip does not verify overlap between clips (pre-existing executor gap, unchanged)",
-    "manual edits in the browser do not take the project lock; only revision + hash checks guard the window between batch start and commit. Mutual exclusion on the workbench is a hard prerequisite for MVP-05",
+    "manual browser edits do not take the project lock; only revision + hash checks guard the window between batch start and commit. Serial execution was enforced manually for this acceptance round; mutual exclusion is a hard prerequisite for MVP-05",
     "lock UI (lock button, lock highlighting, natural-language unlock) is not implemented",
-    "lock conflict detection walks clips in the touched windows; a transition whose overlap window touches a locked clip is rejected, but locks do not pin absolute timeline positions after a manual reorder outside the command layer"
+    "the export worker fell back to the main-thread renderer on this machine (renderWorkerFallbackObserved), so worker-path export is still unverified on this hardware",
+    "lock-race remains an intermittent-risk area: the barrier removes the observed timing flake, but the risk record stays open until repeated runs are stable",
+    "output canvas is 720p because the only clean clip is 720p; upscaling was rejected"
   ],
-  "next_step": "Owner reviews the dataset record and the batch/lock evidence. Provide licensed HEBTU footage (purchase, official permission or self-shot) to unblock Task A and the five acceptance renders; then owner reviews T02 and decides whether to authorize MVP-02."
+  "next_step": "Owner reviews the five renders, the dataset record and the T02 evidence, decides whether to accept 720p footage as a functional-test exception or supply 1080p clips, and only then decides about MVP-02."
 }

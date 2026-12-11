@@ -261,6 +261,23 @@
 
 ⑦ 之后仍有任何失败，均不得写盘。
 
+### 9.2 可信调用方上下文（R00.2.5-T02-R1）
+
+`EditCommand/v1` 是调用方可控的 JSON。`source.kind`、`source.actor`、`force`、`overrideReason`、`lockedBy` 都是普通字段，**不能**单独作为人工授权的证明。R1 增加进程级可信上下文（`workbench/src/principal.mjs`）：
+
+```text
+channel = ai   （默认；workbench/bin/coframe-edit.mjs 使用 createAiPrincipal）
+channel = owner（workbench/bin/coframe-owner-console.mjs 使用 owner key 签发授权）
+```
+
+- 默认 fail-closed：未传 principal 时按 `ai` 处理，因此“忘记传参”永远不会获得人工权限。
+- owner key：`generateOwnerKey()` 生成的 `coframe.owner-key/v1` 文件，`writeOwnerKey()` 以 `0o600` 落盘，按约定放在仓库之外（例如 `%USERPROFILE%\.coframe\owner-key.json`）；`loadOwnerKey(file, { repoRoot })` 拒绝仓库内路径。
+- 授权：`signOwnerCommand()` 生成 `coframe.owner-grant/v1`，HMAC-SHA256 覆盖命令摘要（`commandDigest` / `grantPayload`，排除 grant 自身）+ `nonce` + 120 s TTL；执行器在 plan 之前对每条命令调用 `authorizeCommand()`，AI 通道伪造 `source.kind="human"`、伪造 grant、过期或换内容重放都会被拒绝（`LOCK_REQUIRES_HUMAN` / `LOCK_OVERRIDE_REQUIRES_HUMAN` / `PRINCIPAL_INVALID`）。
+- 审计：人工授权写入工程 sidecar `projects/<projectId>/coframe/owner-authorizations.jsonl`（`ownerAuditPath` / `ownerAuditRecord`，含 principal、keyId、命令摘要）。
+- 未来 HTTP API：角色必须由服务端会话绑定，**禁止**从请求体读取 role/force/grant。
+
+`trusted-authority.test.mjs`（8 项）与 `real-process-crash.test.mjs`（1 项）覆盖上述边界；人工真实验收仍以负责人书面确认为准。
+
 ## 10. 明确不在本协议范围
 
 - `setTransform`、`addEffect`、`removeTransition`（R00.2.5-T01 只新增 `addText` 与 `addTransition`，见 §11）；

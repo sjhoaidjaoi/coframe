@@ -6,10 +6,44 @@
 
 ---
 
-## 0. 2026-12-11 20:55 增补：R00.2.5-T02 真实结果（本节最新）
+## 0. 2026-12-11 22:15 增补：R00.2.5-T02-R1 结果（本节最新）
 
-本节晚于下方 0 节；T02 相关事实以本节为准（下文 0.2/0.3 中“批量未实现 / 锁定未实现 / T02 未授权”
-属 T02 开工前表述，已被本节取代）。分支 `feat/r00.2.5-t02`，基线
+R1 覆盖七项负责人评审问题，工程 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`；未宣布阶段 PASS，
+未进入 MVP-02。全量测试 **259/259 PASS，0 skip，exit 0，56190.942 ms**
+（`node --test --test-reporter=tap workbench/tests/*.test.mjs`，日志
+`.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`）。
+
+| 评审问题 | R1 处理 | 证据（路径） | 剩余限制 |
+| --- | --- | --- | --- |
+| T01 状态冲突（曾声称 PASS_WITH_NOTES） | 核查仓库无负责人书面确认，T01 保持 `PENDING_OWNER_ACCEPTANCE`，不据此升级 | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json` authorization.gate_note；`R00.2.5-T01-acceptance.md` | 仍需负责人独立书面签署 |
+| 人类身份可伪造（`source.kind=human` / force / lockedBy） | `principal.mjs` ai\|owner 双通道；owner-grant = HMAC-SHA256(command digest + nonce + 120 s TTL)，owner key 0600 且在仓库外；`executor.mjs:248` 逐命令 `authorizeCommand`；`sourcePassThrough` 只复制已知字段；审计 `owner-authorizations.jsonl` | `workbench/src/principal.mjs`、`workbench/bin/coframe-owner-console.mjs`、`workbench/tests/trusted-authority.test.mjs`（8 项） | 未来 HTTP API 必须由服务端会话绑定角色，不得信任请求体 |
+| 批次回滚只有口头结论 | 失败后断言 `project.json` 字节一致、`edit-state.json` 业务态一致、LockSet 为空、revision 不变、无新增 applied 命令、无部分时间线编辑 | `workbench/tests/batch-edit.test.mjs`；`.tools/r00.2.5-t02-r1/evidence/` | journal 保留失败记录（审计用途，不删除） |
+| FaultInjection 不等于真实进程崩溃 | 真实子进程 `process.exit(3)`，崩溃点 `COFRAME_CRASH_POINT=journal:append:temp-write`；fresh-process recover、幂等重放、LockSet 重启存活、重启后锁保护仍生效 | `workbench/tests/real-process-crash.test.mjs`（1 项）；`.tools/r00.2.5-t02-r1/evidence/` | 未覆盖断电/文件系统级损坏 |
+| bridge/executor 重建不等于真实重启 | 恢复在全新独立进程执行并读回已提交状态，不依赖内存对象重建 | `workbench/tests/real-process-crash.test.mjs`、`bin/coframe-recover.mjs` | 真实设备重启/多机并发未验证 |
+| 工作台开工程/手动编辑/导出闭环 | 真实 UI 打开 `heb04`，键盘删除 2 个片段（12→10，含关联音频），刷新后持久化，导出 620 帧与缩短时间线一致 | `.tools/r00.2.5-t02-r1/evidence/projects.json`（`heb04-batch-edit`）；`media_data/acceptance/HEBTU-Campus-V1/renders/` | 导出 worker 本机回退主线程（`renderWorkerFallbackObserved`）；浏览器人工编辑不持项目锁 |
+| 素材库为空 | 收到 5 份负责人提供原件（389.26 s：四份 1280×720、一份 960×544；3 份带抖音水印），0 份达 1080p、0/8 段入库，仍 `DATASET_BLOCKED`；五份 720p 本地验收成片 `PENDING_MANUAL` | `docs/acceptance/HEBTU-Campus-V1.md`、`media_data/acceptance/HEBTU-Campus-V1/{quality-report.json,renders/}` | 负责人需接受 720p 功能测试例外，或补 ≥8 段干净 1080p 素材；1080p 前不得做质量结论 |
+
+R1 前序运行如实记录：258/259（`integration-six-ops` 曾从 AI 执行器声称 human，改为 `kind=ai` 后修复）、
+218 pass/41 skip（哈希 fixture 缺失，重新生成）、再次 258/259（lock-race 争用脚本以空串拼接导致 `//`
+注释吞掉后半段，改为换行拼接 + readiness barrier 后修复）。lock-race 风险记录仍 OPEN。
+
+```text
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（无书面确认）
+R00_2_5_T02_ENGINEERING        = DONE（R1）
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED
+R00_2_5_T02_ACCEPTANCE_RENDERS = PENDING_MANUAL（五份 720p）
+R00_2_5_T02_TESTS              = PASS（259/259）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+---
+
+## 0. 2026-12-11 20:55 增补：R00.2.5-T02 真实结果（R1 前历史记录）
+
+本节为 R1 前的 T02 记录；R1 事实以上方 22:15 节为准（下方 0.2/0.3 中“批量未实现 / 锁定未实现 / T02 未授权”
+属 T02 开工前表述，已被取代）。分支 `feat/r00.2.5-t02`，基线
 `4a3f2924f23bb4f94dc35422cc9735ef6f03960d`，成果全在**未提交工作树**。
 
 ### 0.1 工程结果

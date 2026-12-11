@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { appendFileDurable, assertContained } from '../src/durable-fs.mjs';
 import { EditCommandExecutor, FaultInjectionError, readCommandFile } from '../src/executor.mjs';
+import { createAiPrincipal } from '../src/principal.mjs';
 import { editStateDir, readOpLog } from '../src/state-store.mjs';
 import { toTimelineV1 } from '../src/timeline-v1.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
@@ -136,6 +137,10 @@ async function applyCommands(args) {
     build: Boolean(args.build),
     faultHook,
     lock: { waitMs: args['lock-wait'] ? Number(args['lock-wait']) : 0 },
+    // R00.2.5-T02-R1: this CLI is the AI/automation entry. The principal is bound
+    // here, not read from --command JSON, so a payload claiming source.kind=human
+    // is refused before it can reach the lock layer.
+    principal: createAiPrincipal({ actor: 'coframe-edit-cli', tool: 'coframe-edit.mjs apply' }),
   });
   const results = [];
   try {

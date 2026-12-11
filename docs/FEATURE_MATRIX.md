@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-11（R00.2.5-T02 增补 batchEdit / 锁定 / 标准素材库；原表事实未改动）
+更新日期：2026-12-11（R00.2.5-T02-R1 增补可信人类权限、真实进程崩溃恢复与 720p 本地验收成片；原表事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -14,22 +14,24 @@
 | 视频素材导入 | P0 | PASS_WITH_SCOPE | FreeCut 媒体库 + `backend/.../media/` | UI 自动化覆盖 | 分阶段 | 后端导入桥未实现 |
 | 时间线与多轨道 | P0 | PASS_WITH_SCOPE | FreeCut timeline + `workbench/src/timeline-v1.mjs` | 单测 + UI | 分阶段 | `CoFrameTimeline/v1` 仅只读投影 |
 | 播放与预览 | P0 | PASS_WITH_SCOPE | FreeCut preview | UI 自动化覆盖 | 分阶段 | 预览/导出全效果一致性未全量覆盖 |
-| 手动剪辑（分割/修剪/移动/删除/音量） | P0 | TESTED | `workbench/src/op-plans.mjs` | 249 项 | 工程完成 | 见 §D 命令层缺口 |
-| 原子批量编辑（`batchEdit`） | P0 | TESTED | `command-schema.mjs` + `executor.mjs` + `op-plans.mjs` | `tests/batch-edit.test.mjs` 6 项；全量 249 | T02 待负责人验收 | 上限 200 条；失败整批回滚；`@opId.clipIds.N` 跨操作引用 |
-| 片段/区间锁定（`lockItems`/`unlockItems`） | P0 | TESTED | `workbench/src/lock-set.mjs` | `tests/lock-protection.test.mjs` 7 项 | T02 待负责人验收 | 无锁定 UI（留 MVP-05）；浏览器人工编辑不持锁 |
+| 手动剪辑（分割/修剪/移动/删除/音量） | P0 | TESTED | `workbench/src/op-plans.mjs` | 259 项 | 工程完成 | 见 §D 命令层缺口 |
+| 原子批量编辑（`batchEdit`） | P0 | TESTED | `command-schema.mjs` + `executor.mjs` + `op-plans.mjs` | `tests/batch-edit.test.mjs` 6 项（R1 增加回滚字节/业务态断言）；全量 259 | T02 待负责人验收 | 上限 200 条；失败整批回滚；`@opId.clipIds.N` 跨操作引用；R1 `sourcePassThrough` 阻断伪造 authority 字段 |
+| 片段/区间锁定（`lockItems`/`unlockItems`） | P0 | TESTED | `workbench/src/lock-set.mjs` | `tests/lock-protection.test.mjs` 7 项 | T02 待负责人验收 | 锁定/解锁与 force 覆盖需已验证 owner-grant；无锁定 UI（留 MVP-05）；浏览器人工编辑不持锁 |
 | 撤销与重做 | P0 | PASS_WITH_SCOPE | FreeCut undo stack（唯一） | UI 自动化覆盖 | 分阶段 | 命令层**不**并入 UI 撤销栈（设计决定） |
 | 项目保存与重新打开 | P0 | PASS_WITH_SCOPE | FreeCut `project.json` + 侧车 `edit-state.json` | 刷新恢复 UI 验证 | 分阶段 | 无云端项目 |
 | 字幕与文本 | P0 | IMPLEMENTED | `addText` planner（overlay 轨） | 单测 + 真实成片 | T01 待负责人验收 | 仅单条文本创建，无样式/多段编辑 |
 | 转场 | P0 | IMPLEMENTED | `addTransition` planner（crossfade） | 单测 + 真实成片（PSNR 19.14dB@42） | T01 待负责人验收 | 仅 crossfade；无 removeTransition planner |
 | 音频处理 | P0 | IMPLEMENTED | FreeCut 音频 + `setVolume` | 单测 + UI 音量验证 | 分阶段 | 无混音/降噪/淡入淡出命令 |
 | 视频渲染与导出（MP4） | P0 | PASS_WITH_SCOPE | FreeCut WebCodecs 导出 + FFmpeg 渲染 | 4 份真实 1920×1080/30fps 成片 + ffprobe | 分阶段 | 长视频/低配设备未验证 |
+| 五份 720p 本地验收成片（T02-R1） | P0 | TESTED | `media_data/acceptance/HEBTU-Campus-V1/renders/`（真实工作台 UI 导出） | ffprobe 5/5：1280×720 / h264 yuvj420p / 30fps / aac | `PENDING_MANUAL` | 仅本地功能验收，非产品级画质展示；导出 worker 回退主线程（`renderWorkerFallbackObserved`） |
 
 ## B. AI 编辑与执行机制（V0.1 P0）
 
 | 功能 | 优先级 | 状态 | 实现路径 | 测试 | 验收 | 问题 |
 | --- | --- | --- | --- | --- | --- | --- |
-| AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner）+ `batchEdit` | 249 项 | 工程完成 | 缺 `removeTransition` 等 planner；批量已补齐 |
-| AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 | 故障注入 | R00.2-R1 范围验收 | 锁不覆盖浏览器编辑器 |
+| AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner）+ `batchEdit` | 259 项 | 工程完成 | 缺 `removeTransition` 等 planner；批量已补齐 |
+| AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 + `principal.mjs` | 故障注入 + 真实子进程崩溃恢复 | R00.2-R1 / T02-R1 范围验收 | 锁不覆盖浏览器编辑器 |
+| 可信人类权限边界 | P0 | TESTED | `workbench/src/principal.mjs`、`bin/coframe-owner-console.mjs`、`executor.mjs` | `tests/trusted-authority.test.mjs` 8 项 | T02 待负责人验收 | ai\|owner 双通道（默认 ai）；owner-grant 绑定命令摘要 + nonce + 120 s TTL；owner key 0600 且在仓库外 |
 | AI 模型真实接入 | P0 | NOT_STARTED | — | NOT_RUN | — | 无 provider 抽象、无外发授权开关 |
 | 多模态素材理解 | P0 | IMPLEMENTED（后端） | `backend/.../analysis/` + `algorithms/cosense` | 阶段测试 | 分阶段 | 未接入工作台流程 |
 | 镜头边界识别 | P1 | IMPLEMENTED | `algorithms/src/coshot` | 阶段测试 | 分阶段 | 自然素材泛化未全量验证 |
@@ -47,7 +49,7 @@
 | 跨设备时空对齐 | P2 | IMPLEMENTED（算法） | `coalign` 已实现；产品化未做 |
 | Android 移动端 | P1 | IMPLEMENTED（骨架） | 构建/lint 历史通过；未接入统一时间线 |
 | 数据安全与异常恢复 | P0 | TESTED | journal/quarantine/幂等/锁；生产级对象存储未做 |
-| 批量编辑 | P0 | TESTED | 原子批量已实现（T02），249 项测试通过；无前端批量选中 UI |
+| 批量编辑 | P0 | TESTED | 原子批量已实现（T02），259 项测试通过；无前端批量选中 UI |
 | 工作台 ↔ 后端 HTTP API | P0 | NOT_STARTED | 当前无产品级桥 |
 | 9:16 竖屏导出预设 | P0 | NOT_STARTED | FreeCut 侧未验证，V0.1 必测 |
 
@@ -59,7 +61,7 @@
 | `setTransform` / `addEffect` | 无 | 可补 |
 | `removeTrack` | 无（上游也无） | 需上游配合，P3 |
 | 批量原子执行 | 已实现（T02 `batchEdit`） | 原子提交、失败整批回滚、上限 200 条 |
-| 片段/区间锁定 | 已实现（T02 `lock-set.mjs`） | 仅命令层；无锁定 UI |
+| 片段/区间锁定 | 已实现（T02 `lock-set.mjs`） | 仅命令层；锁定/解锁需已验证 owner-grant；无锁定 UI |
 
 ## E. 统计口径（供 V0.1 完成度使用）
 
@@ -83,7 +85,7 @@
 | L6 | 命令层执行 | P0 | TESTED | `executor.mjs` 8 操作 + `batchEdit` + LockSet | 锁定 UI 与前端批量交互未做 | MVP-01 |
 | L7 | 自动质量复核 | P0 | NOT_STARTED | 渲染/ffprobe 可用 | 无 QC 检查器 | MVP-06 |
 | L8 | 局部重规划 | P0 | NOT_STARTED | `deltaedit` 仅算法包 | 无产品化 | MVP-05 |
-| L9 | 人工审核与锁定 | P0 | NOT_STARTED | 无 | 无审核视图、无 `LockSet` | MVP-05 |
+| L9 | 人工审核与锁定 | P0 | NOT_STARTED | `LockSet` 命令层（T02） | 无审核视图、无锁定 UI；锁定/解锁需 owner-grant | MVP-05 |
 | — | 评测集与盲评流程 | P0 | NOT_STARTED | 评测工具包 `evaluation/` | 测试集未采集、无基线 | MVP-04/06 |
 
 > 结论（截至 2026-12-11）：**端到端 AI 剪辑闭环不存在**。L3 与 L6 有真实实现，
@@ -93,8 +95,9 @@
 
 | 素材库 | 优先级 | 状态 | 路径 | 测试/检测 | 验收 |
 | --- | --- | --- | --- | --- | --- |
-| HEBTU-Campus-V1（河北师大高清校园） | P0 | `DATASET_BLOCKED` | `media_data/acceptance/HEBTU-Campus-V1/`；记录 `docs/acceptance/HEBTU-Campus-V1.md` | `tools/media-quality-check.mjs`（ffprobe + 全片解码 + 黑帧/冻结/模糊 + SHA-256） | `DATASET_BLOCKED`：已入库 0 段 / 0 秒，已登记 5 条候选（授权 `UNKNOWN`、未购买、未下载） |
+| HEBTU-Campus-V1（河北师大高清校园） | P0 | `DATASET_BLOCKED` | `media_data/acceptance/HEBTU-Campus-V1/`；记录 `docs/acceptance/HEBTU-Campus-V1.md` | `tools/media-quality-check.mjs`（ffprobe + 全片解码 + 黑帧/冻结/模糊 + SHA-256） | `DATASET_BLOCKED`：收到 5 份负责人提供原件（共 389.26 s、四份 1280×720 + 一份 960×544、3 份带第三方抖音水印），0 份达 1920×1080，0/8 段正式入库 |
 
 - 解阻条件：≥8 段、总时长 ≥90 秒、每段 ≥5 秒、≥1920×1080、≥24fps，且全部授权明确并人工复核。
-- E-01..E-05 五份高清验收成片 `BLOCKED`；**不得**用历史低清素材冒充高清，检测工具永不自动入库。
-- 历史低清素材只保留作回归对照，不作为校园验收素材。
+- 五份 720p 本地验收成片（`renders/`，1280×720 + aac）已通过真实工作台 UI 导出，状态 `PENDING_MANUAL`；仅证明功能链路，不作为产品级画质展示。1080p 验收版本仍待素材升级。
+- 素材库策略：HEBTU-Campus-V1 作为长期校园场景标准验收集，AI 模型接入与质量优化优先在同一版本上横向对比；同时保留旅行、聚会、日常场景用于泛化。
+- **不得**用历史低清素材冒充高清，检测工具永不自动入库；低清素材仅作回归对照。

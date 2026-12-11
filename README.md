@@ -6,9 +6,11 @@ CoFrame 把旅行、校园活动、朋友聚会和日常 Vlog 的碎片素材，
 可人工审核、可局部精修**的时间线：AI 负责素材理解与叙事编排，人负责最终决定。
 
 > **当前状态：产品研发阶段（V0.1 筹备中）。**
-> AI 自动剪辑的完整闭环**尚未打通**，当前不存在“输入提示词就自动出成片”的可用版本。
-> 已具备的是：可运行的可视化剪辑工作台、结构化命令层、镜头/质量/音频/叙事算法，
-> 以及分阶段通过验收的渲染与导出能力。请勿把规划中的能力当作业已完成。
+> **尚未集成任何真实多模态 AI 模型**，因此当前**不存在 AI 自动专业剪辑能力**，也不存在“输入提示词就自动出成片”的可用版本。
+> 已具备的是：可运行的可视化剪辑工作台、结构化命令层（含可信人类权限与真实崩溃恢复）、
+> 镜头/质量/音频/叙事算法，以及分阶段通过验收的渲染与导出能力。
+> 媒体库仪表盘下已有 **5 份 720p 本地验收成片**（`media_data/acceptance/HEBTU-Campus-V1/renders/`，
+> `PENDING_MANUAL`），仅用于功能验收，不是产品级画质展示。请勿把规划中的能力当作已完成。
 >
 > 任何 Agent 接手前必须先读 [AGENTS.md](AGENTS.md)、[docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)、
 > [docs/AGENT_HANDOVER.md](docs/AGENT_HANDOVER.md)。
@@ -53,15 +55,16 @@ V0.1 的目标范围与验收标准见 [V0.1 产品规格](docs/V0.1_PRODUCT_SPE
 | 可视化剪辑工作台 | 时间线、多轨、片段、字幕、转场、预览（基于 FreeCut 固定版） |
 | 结构化命令层 | `EditCommand/v1`：8 个单操作 + `batchEdit` 原子批量（上限 200 条，失败整批回滚） |
 | 片段锁定（命令层） | `lockItems`/`unlockItems`：item/range 两类锁，冲突返回 `LOCKED_RANGE_CONFLICT` |
-| 原子提交与恢复 | revision CAS、幂等重放、journal、崩溃恢复、项目锁 |
+| 可信人类权限 | `principal.mjs`：ai\|owner 双通道，owner-grant HMAC + 120 s TTL，owner key 0600 在仓库外；AI 不能伪造 human / force / 锁定覆盖 |
+| 原子提交与恢复 | revision CAS、幂等重放、journal、真实子进程崩溃恢复、项目锁 |
 | 时间线契约 | `CoFrameTimeline/v1` 只读投影（微秒 + 有理数帧率） |
 | 镜头检测 | 自研 coshot / coshot_explain：独立开发集硬切 F1 0.909、渐变区间 F1 0.889 |
 | 关键帧与质量 | cokey、coquality：清晰度/曝光/抖动/黑帧/冻结 |
 | 音频特征 | coaudio：响度、静音、语音活动、节拍、指纹 |
 | 语义与对齐 | cosense（视觉/语音契约）、coalign（跨设备时间对齐） |
 | 事件与叙事 | eventgraph、storyopt v0.3.2（约束求解 + 可解释输出） |
-| 渲染导出 | FFmpeg 9.1 + 工作台导出，1080p H.264/AAC |
-| 测试与评测 | Python/Node/浏览器真实测试；镜头评测工具包 |
+| 渲染导出 | FFmpeg 9.1 + 工作台导出，1080p H.264/AAC；本机另有 5 份 720p 本地验收成片（`PENDING_MANUAL`） |
+| 测试与评测 | Python/Node/浏览器真实测试；workbench 259/259；镜头评测工具包 |
 
 ### 规划中（尚未实现，见路线图）
 
@@ -107,21 +110,24 @@ R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
 R00_2_STATUS=PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
 R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R00_2_5_T01_ENGINEERING=DONE
-R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
-R00_2_5_T02_ENGINEERING=DONE
+R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE（无负责人书面确认）
+R00_2_5_T02_ENGINEERING=DONE（R1）
 R00_2_5_T02_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
-R00_2_5_T02_DATASET=DATASET_BLOCKED（已入库 0 段）
+R00_2_5_T02_DATASET=DATASET_BLOCKED（5 份原件，0/8 段入库）
+R00_2_5_T02_ACCEPTANCE_RENDERS=PENDING_MANUAL（5 份 720p）
+R00_2_5_T02_TESTS=PASS（259/259）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
 MVP_02_AUTHORIZATION=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
 ```
 
-- **当前门禁**：负责人需完成 T01 签署（旧验收素材画质差不等于功能错误）、T02 验收，并决定
-  HEBTU-Campus-V1 素材获取路线。素材库当前 `DATASET_BLOCKED`（0 段 / 0 秒，5 条候选未授权未下载），
-  5 份高清验收成片 `BLOCKED`。
+- **当前门禁**：负责人需审阅五份 720p 验收成片、决定 HEBTU-Campus-V1 素材例外（接受 720p 功能测试例外，
+  或补 ≥8 段干净 1080p），并验收 T02-R1；T01 仍需负责人独立书面签署（此前声称的 `PASS_WITH_NOTES` 无证据）。
+  素材库当前 `DATASET_BLOCKED`（5 份原件共 389.26 s，均低于 1920×1080，3 份带第三方抖音水印）。
 - T01/T02 验收前，**MVP-02 及之后阶段均未获授权**，不得开始模型接入或后续里程碑。
-- 测试：workbench 全量 **249/249**（`node --test`，日志 `.tools/r00.2.5-t02/full-test.log`）。
+- 测试：workbench 全量 **259/259 PASS**（0 skip，exit 0，56190.942 ms，
+  `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`）。
 - 验收材料：[T01 人工验收指南](docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md) ·
   [T01 验收报告](docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md) ·
   [T01 证据索引](docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json) ·
@@ -218,6 +224,7 @@ cd workbench; npm test
 说明：
 
 - `.tools/` 与媒体文件被 Git 忽略；不上传上游源码、二进制或私人素材。
+- **原始视频与导出的 MP4 一律不入 Git**（仅保留 `quality-report.json`、SHA-256 与文字记录）。
 - 密码只写入被忽略的 `.env`，不要贴在聊天或命令行参数里。
 - 更细的说明见 [workbench/README.md](workbench/README.md)、
   [本地环境](docs/development/local-setup.md)。

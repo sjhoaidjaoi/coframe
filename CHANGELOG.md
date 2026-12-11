@@ -5,6 +5,60 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-11 — R00.2.5-T02-R1 可信人类权限、真实崩溃恢复与 720p 验收渲染
+
+分支 `feat/r00.2.5-t02`（HEAD `eca1e00`），R1 成果在当前工作树（未提交）。
+
+### 新增（可信人类权限）
+
+- `workbench/src/principal.mjs`：ai|owner 双通道（默认 ai，失败关闭），owner-grant `coframe.owner-grant/v1`
+  为 HMAC-SHA256 签名，绑定 command digest + nonce + 120 s TTL；owner key 以 0600 持久化且必须位于仓库外。
+- `workbench/bin/coframe-owner-console.mjs`：owner 签名入口；`executor.mjs:248` 对每条命令调用
+  `authorizeCommand`，AI 通道不能声明 human / force / 锁定覆盖；审计写入
+  `projects/<id>/coframe/owner-authorizations.jsonl`。
+- `sourcePassThrough`：规范化命令只复制已知 `source` 字段，阻断伪造 `source.kind` / actor / force /
+  overrideReason / lockedBy；锁定与解锁需已验证 owner-grant。
+
+### 新增（真实恢复与回滚证据）
+
+- `workbench/tests/real-process-crash.test.mjs`：真实子进程 `process.exit(3)`（崩溃点
+  `COFRAME_CRASH_POINT=journal:append:temp-write`），fresh-process recover、幂等重放、LockSet 重启存活、
+  重启后锁保护仍生效；不再以 in-process FaultInjection 代替真实进程重启。
+- `workbench/tests/batch-edit.test.mjs`：回滚后断言 `project.json` 字节一致、`edit-state.json` 业务态一致、
+  LockSet 为空、revision 不变、无新增 applied 命令、无部分时间线编辑；journal 保留失败记录供审计。
+- 真实工作台闭环：打开 `heb04`、UI 键盘删除 2 个片段（12→10，含关联音频）、刷新后持久化、导出 620 帧。
+
+### 新增（素材与渲染）
+
+- HEBTU-Campus-V1 收到 5 份负责人提供原件（共 389.26 s：四份 1280×720、一份 960×544；3 份带第三方抖音水印），
+  0 份达 1920×1080、0/8 段正式入库，仍 `DATASET_BLOCKED`；负责人需接受 720p 功能测试例外或补 ≥8 段干净 1080p。
+- 五份 720p 本地验收成片：`media_data/acceptance/HEBTU-Campus-V1/renders/`（HEBTU-01 baseline 14.912 s、
+  HEBTU-02 text 14.912 s、HEBTU-03 transition 14.912 s、HEBTU-04 batch-edit 20.672 s、HEBTU-05 locked-edit 14.912 s；
+  1280×720 h264 yuvj420p 30fps + aac），由真实工作台 UI 导出，状态 `PENDING_MANUAL`；仅本地功能验收，
+  不作为产品级画质展示。导出 worker 在本机回退主线程（`renderWorkerFallbackObserved`）。
+
+### 测试
+
+- `node --test --test-reporter=tap workbench/tests/*.test.mjs`：**259 tests / 259 pass / 0 fail / 0 skipped**，
+  exit 0，56190.942 ms，日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`。
+- 新增 `workbench/tests/trusted-authority.test.mjs`（8 项）与 `workbench/tests/real-process-crash.test.mjs`（1 项）；
+  较 T02 的 249 本次 +10。
+- 前序失败如实记录：`integration-six-ops` 从 AI 执行器声称 human（改为 `kind=ai`）、哈希 fixture 缺失
+  （重新生成）、lock-race 争用脚本被单行 `//` 注释吞掉后半段（改为换行拼接 + readiness barrier）；
+  lock-race 风险记录仍 OPEN。
+
+### 文档同步
+
+- 同步 `docs/PROJECT_STATUS.md`、`FEATURE_MATRIX.md`、`ROADMAP.md`、`NEXT_TASK.md`、`AGENT_HANDOVER.md`、
+  `PROJECT_PROGRESS_REPORT.md`、`V0.1_EVALUATION_PLAN.md` 与 `README.md`；T01 仍 `PENDING_OWNER_ACCEPTANCE`
+  （仓库内无书面确认，此前声称的 `PASS_WITH_NOTES` 无证据）。
+
+### 未变更 / 未做
+
+- 未进入 MVP-02 / R01 / Phase 08；未宣布任何阶段 PASS；未实现锁定 UI；未重写 FreeCut；未新增第三方依赖。
+- 已知限制：`moveClip` 不校验重叠；浏览器人工编辑不持有项目锁；导出 worker 路径未验证；
+  输出画布仅 720p（拒绝放大）。
+
 ## [未发布] 2026-12-11 — R00.2.5-T02 原子批量、LockSet 最小机制与 HEBTU-Campus-V1 素材库
 
 分支 `feat/r00.2.5-t02`（基线 `4a3f2924f23bb4f94dc35422cc9735ef6f03960d`），**仅工作树成果，未提交**。

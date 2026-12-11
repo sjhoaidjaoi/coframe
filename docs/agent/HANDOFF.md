@@ -1,6 +1,48 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（最新）
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（最新）
+
+```text
+CURRENT_BRANCH                 = feat/r00.2.5-t02（HEAD eca1e00）
+WORKTREE                       = 脏：R1 代码、测试与证据尚未提交
+R00_2_5_T02_REVISION           = R00.2.5-T02-R1
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED（5 份真实原件，0 段达 1080p，0 段正式入库）
+R00_2_5_T02_ACCEPTANCE_RENDERS = PENDING_MANUAL（5 份 720p 本地功能验收成片）
+R00_2_5_T02_TESTS              = PASS（259/259，0 skip，exit 0，56190.942 ms）
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（仓库内无书面确认）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+- 本次真实交付：
+  - 信任的人为权威：`workbench/src/principal.mjs`（`ai`/`owner` 通道、默认 AI 最小权限、`coframe.owner-grant/v1`
+    HMAC-SHA256 + nonce + 120 s TTL、owner 私钥 0600 且强制仓库外）与 `workbench/bin/coframe-owner-console.mjs`
+    （init-key / apply）；`executor.mjs:248` 在指纹与锁前调用 `authorizeCommand`，`command-schema.mjs` 新增
+    `SOURCE_NOT_AUTHORIZED` / `OWNER_GRANT_REQUIRED` / `OWNER_GRANT_INVALID`，owner 签名操作写
+    `projects/<id>/coframe/owner-authorizations.jsonl`。信任假设：持有本机 0600 私钥的 owner 控制台即操作者，
+    AI 入口拿不到密钥；未来 HTTP API 必须在服务端绑定角色。
+  - 真实进程崩溃恢复：`workbench/tests/real-process-crash.test.mjs` 用真实子进程（`--fault-at after-journal
+    --fault-mode exit`）以退出码 137 死亡，再由全新进程恢复，验证无半批、幂等重放一次、LockSet 可读、锁定仍生效。
+  - 5 份验收 MP4 与 `HEBTU-Campus-V1` 真实素材登记（5 份原件、合计 389.26 s、全部 <1080p、3 份带抖音水印）。
+- 已解决缺陷（按缺陷记录，不作为成果）：信任边界接入初期，锁命令在命令规范化/计划转换中丢失授权材料，真实 owner
+  锁定被误判为无授权（`LOCK_REQUIRES_HUMAN` / `OWNER_GRANT_REQUIRED`）；修复为显式保留 `ownerGrant` 并统一由
+  `authorizeCommand` 判定，`trusted-authority.test.mjs` 8 项回归锁定该边界。
+- 未提交文件：
+  - 修改：`workbench/bin/{coframe-edit,coframe-recover}.mjs`、`workbench/src/{command-schema,executor,idempotency}.mjs`、
+    `workbench/tests/{batch-edit,integration-six-ops,lock-protection,lock-race}.test.mjs`、`AGENTS.md`、
+    `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、素材库 `quality-report.json`、`docs/agent/*`
+  - 新增：`workbench/src/principal.mjs`、`workbench/bin/coframe-owner-console.mjs`、
+    `workbench/tests/{trusted-authority,real-process-crash}.test.mjs`、
+    `scripts/r00_2/{build_t02_r1_workspace,render_t02_r1_acceptance}.mjs`、`media_data/acceptance/HEBTU-Campus-V1/renders/`
+- 测试：`node --test --test-reporter=tap workbench/tests/*.test.mjs` → **259/259 PASS，0 skip，exit 0，56190.942 ms**，
+  日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`。三次失败重跑均已记录，未删测试、未降断言。
+- **下一位 Agent 的第一个任务**：仍无代码任务。等负责人（1）观看 5 份 720p 成片并确认 T01/T02 人工验收，
+  （2）就素材库作出书面决定（接受 720p 功能验收例外，或补齐 ≥8 段干净 1080p 校园素材），（3）审阅 T02-R1 证据。
+- 明确禁止：把 5 份 720p 成片当 1080p 验收、宣称 T02/阶段 PASS、代填 T01 `PASS_WITH_NOTES`、未经授权进入 MVP-02/R01/Phase 08。
+
+## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（历史，已被 R1 段取代）
 
 ```text
 CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f292）

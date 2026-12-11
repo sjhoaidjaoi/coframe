@@ -16,7 +16,19 @@ function contenderScript() {
     "import fs from 'node:fs';",
     "import path from 'node:path';",
     `import { acquireProjectLock, releaseProjectLock } from ${JSON.stringify(JOURNAL_MODULE)};`,
-    "const [root,projectId,holdMs]=process.argv.slice(1);",
+    "const [root,projectId,holdMs,readyDir,label]=process.argv.slice(1);",
+    "// Barrier: when a ready directory is supplied, both contenders announce",
+    "// readiness and only start racing once both are up. Without it a slow",
+    "// child boot can turn the race into a legal sequential acquisition.",
+    "if(readyDir&&readyDir!=='-'){",
+    " fs.mkdirSync(readyDir,{recursive:true});",
+    " fs.writeFileSync(path.join(readyDir,label+'.ready'),'1');",
+    " const started=Date.now();",
+    " while(fs.readdirSync(readyDir).filter(n=>n.endsWith('.ready')).length<2){",
+    "  if(Date.now()-started>10000){console.log('BARRIER_TIMEOUT');process.exit(4);}",
+    "  await new Promise(r=>setTimeout(r,5));",
+    " }",
+    "}",
     "try{",
     "const lock=await acquireProjectLock(root,projectId,{commandId:'race',waitMs:0});",
     "const active=path.join(root,'projects',projectId,'coframe','active-owner');",
@@ -32,14 +44,18 @@ function contenderScript() {
     "console.log('REJECTED:'+error.code);",
     "process.exit(2);",
     "}",
-  ].join('');
+  ].join('\n');
 }
 
-function runContender(root, projectId, holdMs = 25) {
+function runContender(root, projectId, holdMs = 25, readyDir = '-', label = 'solo') {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, ['-e', contenderScript(), root, projectId, String(holdMs)], {
-      stdio: ['ignore', 'pipe', 'pipe'],
-    });
+    const child = spawn(
+      process.execPath,
+      ['-e', contenderScript(), root, projectId, String(holdMs), readyDir, label],
+      {
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
     let stdout = '';
     let stderr = '';
     child.stdout.on('data', (chunk) => { stdout += chunk; });
@@ -71,8 +87,21 @@ test('two reclaimers cannot both move the same stale lock', async () => {
       expiresAt: 2,
     }),
   );
-  const results = await Promise.all([runContender(root, projectId, 80), runContender(root, projectId, 80)]);
-  assert.equal(results.filter((entry) => entry.stdout === 'ACQUIRED').length, 1, JSON.stringify(results));
+  // The two contenders synchronise on a readiness barrier so they genuinely
+  // race over the same stale lock. Without it, a slow child boot lets the
+  // second contender acquire legally after the first released, which is not a
+  // race violation but used to fail the "exactly one ACQUIRED" assertion.
+  const readyDir = fs.mkdtempSync(path.join(os.tmpdir(), 'coframe-lock-race-'));
+  try {
+    const results = await Promise.all([
+      runContender(root, projectId, 150, readyDir, 'left'),
+      runContender(root, projectId, 150, readyDir, 'right'),
+    ]);
+    assert.equal(results.filter((entry) => entry.stdout === 'ACQUIRED').length, 1, JSON.stringify(results));
+    assert.equal(results.filter((entry) => entry.stdout === 'OVERLAP').length, 0, JSON.stringify(results));
+  } finally {
+    fs.rmSync(readyDir, { recursive: true, force: true });
+  }
   const evidence = fs.readdirSync(path.dirname(file)).filter((name) => name.includes('lock.json.stale-'));
   assert.equal(evidence.length, 1);
   assert.equal(fs.existsSync(file), false);

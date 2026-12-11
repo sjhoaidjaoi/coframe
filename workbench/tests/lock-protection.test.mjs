@@ -10,9 +10,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { COMMAND_SCHEMA_VERSION, ERROR_CODES } from '../src/command-schema.mjs';
+import { COMMAND_SCHEMA_VERSION, ERROR_CODES, validateCommand } from '../src/command-schema.mjs';
 import { EditCommandExecutor } from '../src/executor.mjs';
 import { FreeCutBridge } from '../src/freecut-bridge.mjs';
+import { createOwnerPrincipal, generateOwnerKey, signOwnerCommand } from '../src/principal.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
 import { toTimelineV1 } from '../src/timeline-v1.mjs';
 import { createWorkspace, readStateFile } from './helpers/workspace.mjs';
@@ -28,6 +29,19 @@ const VIDEO = 'm-video';
 
 const AI = { kind: 'ai', actor: 'r00.2.5-t02-lock', tool: 'node:test' };
 const HUMAN = { kind: 'human', actor: 'owner', tool: 'node:test' };
+
+/**
+ * R00.2.5-T02-R1: human authority is bound by the host entry, not by
+ * `source.kind`. This executor simulates the owner console (it holds an owner
+ * key and signs every human command); the payload alone grants nothing.
+ */
+const OWNER = createOwnerPrincipal({ actor: 'owner', key: generateOwnerKey() });
+/** Sign the normalized command exactly as the owner console does. */
+const owner = (command) => {
+  const validated = validateCommand(command);
+  assert.equal(validated.ok, true, JSON.stringify(validated));
+  return signOwnerCommand(validated.command, OWNER);
+};
 
 function envelope({ commandId, operationType, params, expectedRevision, source, force, overrideReason }) {
   return {
@@ -78,13 +92,15 @@ function audioCompanionOf(root, videoId) {
 
 async function lock(executor, root, items, revision) {
   const result = await executor.execute(
-    envelope({
-      commandId: `lock-${revision}-${items.length}`,
-      expectedRevision: revision,
-      operationType: 'lockItems',
-      params: { items },
-      source: HUMAN,
-    }),
+    owner(
+      envelope({
+        commandId: `lock-${revision}-${items.length}`,
+        expectedRevision: revision,
+        operationType: 'lockItems',
+        params: { items },
+        source: HUMAN,
+      }),
+    ),
   );
   assert.equal(result.status, 'applied', `lock: ${JSON.stringify(result)}`);
   return readStateFile(root, PROJECT_ID).revision;
@@ -93,7 +109,7 @@ async function lock(executor, root, items, revision) {
 test('R00.2.5-T02: a locked clip refuses every direct AI edit', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { ids } = await seedProject(executor);
     let revision = await lock(executor, ws.root, [{ itemId: ids.A }], 3);
@@ -125,7 +141,7 @@ test('R00.2.5-T02: a locked clip refuses every direct AI edit', { skip: SKIP }, 
 test('R00.2.5-T02: text and audio locks are honoured too', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { revision, ids } = await seedProject(executor);
     const textResult = await executor.execute(
@@ -167,7 +183,7 @@ test('R00.2.5-T02: text and audio locks are honoured too', { skip: SKIP }, async
 test('R00.2.5-T02: a transition that rewrites a locked neighbour is refused', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { ids } = await seedProject(executor);
     const revision = await lock(executor, ws.root, [{ itemId: ids.B }], 3);
@@ -195,7 +211,7 @@ test('R00.2.5-T02: a transition that rewrites a locked neighbour is refused', { 
 test('R00.2.5-T02: a locked time range refuses writes inside the window', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { revision } = await seedProject(executor);
     const current = await lock(executor, ws.root, [{ trackId: 'track-v1', startFrame: 0, endFrame: 179 }], revision);
@@ -229,7 +245,7 @@ test('R00.2.5-T02: a locked time range refuses writes inside the window', { skip
 test('R00.2.5-T02: a batch touching a lock is refused as a whole', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { ids } = await seedProject(executor);
     const revision = await lock(executor, ws.root, [{ itemId: ids.A }], 3);
@@ -266,7 +282,7 @@ test('R00.2.5-T02: a batch touching a lock is refused as a whole', { skip: SKIP 
 test('R00.2.5-T02: locks persist across reopen and only a human unlock releases them', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const first = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const first = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { ids } = await seedProject(first);
     await lock(first, ws.root, [{ itemId: ids.B }], 3);
@@ -274,7 +290,7 @@ test('R00.2.5-T02: locks persist across reopen and only a human unlock releases 
 
     // A new process/bridge sees the same LockSet, still protected.
     const bridge2 = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-    const second = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge: bridge2 });
+    const second = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge: bridge2, principal: OWNER });
     try {
       const state = readStateFile(ws.root, PROJECT_ID);
       assert.equal(state.locks.entries.length, 1);
@@ -290,13 +306,15 @@ test('R00.2.5-T02: locks persist across reopen and only a human unlock releases 
       assert.equal(blocked.code, ERROR_CODES.LOCKED_RANGE_CONFLICT);
 
       const released = await second.execute(
-        envelope({
-          commandId: 'unlock-b',
-          operationType: 'unlockItems',
-          params: { lockIds: [state.locks.entries[0].lockId] },
-          expectedRevision: state.revision,
-          source: HUMAN,
-        }),
+        owner(
+          envelope({
+            commandId: 'unlock-b',
+            operationType: 'unlockItems',
+            params: { lockIds: [state.locks.entries[0].lockId] },
+            expectedRevision: state.revision,
+            source: HUMAN,
+          }),
+        ),
       );
       assert.equal(released.status, 'applied', JSON.stringify(released));
       const current = readStateFile(ws.root, PROJECT_ID);
@@ -315,6 +333,7 @@ test('R00.2.5-T02: locks persist across reopen and only a human unlock releases 
       await bridge2.close?.();
     }
   } finally {
+    await bridge.close?.();
     fs.rmSync(ws.root, { recursive: true, force: true });
   }
 });
@@ -322,7 +341,7 @@ test('R00.2.5-T02: locks persist across reopen and only a human unlock releases 
 test('R00.2.5-T02: an AI caller cannot mint a lock override or take a lock', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
-  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge, principal: OWNER });
   try {
     const { revision, ids } = await seedProject(executor);
 
@@ -357,17 +376,29 @@ test('R00.2.5-T02: an AI caller cannot mint a lock override or take a lock', { s
 
     // A human override is audited and allowed.
     const humanOverride = await executor.execute(
-      envelope({
-        commandId: 'human-force',
-        operationType: 'removeClip',
-        params: { itemIds: [ids.A] },
-        expectedRevision: current,
-        source: HUMAN,
-        force: true,
-        overrideReason: 'owner decided the opening shot is no longer needed',
-      }),
+      owner(
+        envelope({
+          commandId: 'human-force',
+          operationType: 'removeClip',
+          params: { itemIds: [ids.A] },
+          expectedRevision: current,
+          source: HUMAN,
+          force: true,
+          overrideReason: 'owner decided the opening shot is no longer needed',
+        }),
+      ),
     );
     assert.equal(humanOverride.status, 'applied', JSON.stringify(humanOverride));
+    // The override is recorded in the append-only owner audit, not just oplog.
+    const audit = fs
+      .readFileSync(path.join(ws.root, 'projects', PROJECT_ID, 'coframe', 'owner-authorizations.jsonl'), 'utf8')
+      .trim()
+      .split('\n')
+      .map((line) => JSON.parse(line));
+    assert.ok(
+      audit.some((entry) => entry.commandId === 'human-force' && entry.force === true && entry.actor === 'owner'),
+      JSON.stringify(audit),
+    );
   } finally {
     await bridge.close?.();
     fs.rmSync(ws.root, { recursive: true, force: true });

@@ -1,8 +1,61 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-11 20:55（Asia/Shanghai）— R00.2.5-T02 batchEdit + LockSet + 高清校园素材库骨架
+最后更新：2026-12-11 22:20（Asia/Shanghai）— R00.2.5-T02-R1 信任边界 + 真实进程崩溃恢复 + 5 份 720p 功能验收成片
 
-## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（负责人待验收，素材库阻塞）
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（负责人待验收，素材库仍阻塞）
+
+```text
+CURRENT_BRANCH                  = feat/r00.2.5-t02（HEAD eca1e00；R1 改动尚未提交）
+R00_2_5_T02_REVISION            = R00.2.5-T02-R1
+R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET             = DATASET_BLOCKED（5 份真实原件，0 段达 1080p，0 段正式入库）
+R00_2_5_T02_ACCEPTANCE_RENDERS  = PENDING_MANUAL（5 份 720p 本地功能验收成片）
+R00_2_5_T02_TESTS               = PASS（259/259，0 skip，exit 0，56190.942 ms）
+R00_2_5_T01_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE（仓库内仍无负责人书面确认）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+```
+
+- 信任的人为权威（R1 新增）：`workbench/src/principal.mjs` 定义 `ai` / `owner` 两个可信通道，默认 `ai`、最小权限、失败关闭；
+  owner 授权为 `coframe.owner-grant/v1` 的 HMAC-SHA256 签名（含 nonce、120 s TTL，绑定 commandId/projectId/内容摘要），
+  私钥由 `workbench/bin/coframe-owner-console.mjs` 管理，0600、放在仓库之外，AI 入口永远拿不到；
+  `workbench/src/executor.mjs:248` 在指纹与加锁之前调用 `authorizeCommand`：命令自称 `source.kind=human` 而通道为 AI 时返回
+  `SOURCE_NOT_AUTHORIZED`，AI 行使 `lockItems`/`unlockItems` 或 `force` 分别返回 `LOCK_REQUIRES_HUMAN` /
+  `LOCK_OVERRIDE_REQUIRES_HUMAN`。`workbench/src/command-schema.mjs` 只保留来源字段并新增授权错误码，判定权在宿主 principal，
+  不从命令信封读取身份。owner 签名操作写入 `projects/<id>/coframe/owner-authorizations.jsonl`（含 principal/channel/keyId/commandId）。
+  信任假设：本机持有 0600 私钥的 owner 控制台即操作者；未来 HTTP API 必须在服务端绑定角色，不得信任请求体。
+- 已解决缺陷（按缺陷记录，不作为成果）：信任边界接入初期，锁命令在命令规范化/计划转换中丢失授权材料，真实 owner 锁定被误判为
+  无授权而失败（`LOCK_REQUIRES_HUMAN` / `OWNER_GRANT_REQUIRED`）；修复为显式保留 `ownerGrant` 并统一由 `authorizeCommand` 判定。
+  `workbench/tests/trusted-authority.test.mjs` 8 项回归覆盖伪造 human 解锁/force/建锁、伪造 principal、真实 owner 加锁解锁、
+  覆盖审计、普通 AI 编辑可执行、AI 批次触碰锁定项整批拒绝。
+- 真实进程崩溃恢复：`workbench/tests/real-process-crash.test.mjs` 让真实子进程以 `--fault-at after-journal --fault-mode exit`
+  退出码 137 死亡，再由全新进程 `coframe-recover.mjs` 恢复；断言不留下半批、幂等重放只执行一次、新进程可读 LockSet、
+  重启后锁定仍生效。R00.2-R1 的 journal 故障注入口径继续复用。
+- 批量回滚证据：第三条命令失败时 `project.json` 字节相等、`edit-state.json` 业务状态相等（允许并记录失败审计 journal）、
+  LockSet 为空、revision 不变、无新增 applied 命令、无半截时间线/重复字幕/片段/过渡；不删除合法 journal 伪造“零残留”；
+  同批幂等重放与 `batchId` 被另一 `commandId` 复用均有覆盖。
+- 测试：`node --test --test-reporter=tap workbench/tests/*.test.mjs` → **259 tests / 259 pass / 0 fail / 0 skipped，exit 0，56190.942 ms**，
+  日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`。真实重跑史：22:00 258/259（integration-six-ops 从 AI 执行器
+  错称 `source.kind=human`，改测试为 `ai`）；22:09 218 pass/41 skip（authoritative-hash fixture 缺失，由集成测试重新生成）；
+  22:11 258/259（lock-race “two reclaimers”双双 ACQUIRED，根因是竞争者脚本用 `''` 拼接行导致新增 `//` 注释吞掉程序，
+  以换行拼接 + 就绪屏障修复，未削弱断言）。lock-race 间歇性风险仍保持 OPEN。
+- 素材库 HEBTU-Campus-V1：收到 5 份负责人真实原件，合计 389.26 s，全部低于 1920×1080（4 份 1280×720、1 份 960×544），
+  其中 3 份带第三方抖音水印；8 份要求中 **0 份达标入库**，状态 `DATASET_BLOCKED`。需负责人决定：接受 720p 作为有记录的
+  功能验收例外，或补充 ≥8 段干净的 1080p 校园素材。长期策略：HEBTU-Campus-V1 为校园场景标准验收集，同时保留旅行、聚会、
+  日常生活场景，避免算法只适配校园。
+- 验收成片：5 份 MP4 已输出到 `media_data/acceptance/HEBTU-Campus-V1/renders`（时长 14.912/14.912/14.912/20.672/14.912 s，
+  均 1280×720 h264 yuvj420p 30fps + aac；SHA-256 见状态 JSON）。全部经真实工作台导出 UI 产出；导出 worker 回退到主线程渲染
+  （`renderWorkerFallbackObserved`）；heb04 含真实 UI 键盘删除的人工编辑（12→10 片段）并在刷新后保持。因源素材仅 720p，
+  5 份均只能作本地功能验收，不能替代 1080p 验收。
+- T01 口径：交接材料曾声称 `R00_2_5_T01_OWNER_ACCEPTANCE=PASS_WITH_NOTES`，但仓库内没有任何负责人书面确认，权威文件仍是
+  `PENDING_OWNER_ACCEPTANCE`；本轮保持 PENDING 并记录该不一致，需负责人观看新增 720p 对照成片后确认。
+- 仍开放的边界：命令层无 `removeTransition`/`removeTrack`；`moveClip` 不校验重叠；浏览器人工编辑不持项目锁（当前靠人工串行，
+  互斥是 MVP-05 硬前置）；无锁定 UI；worker 导出路径未验证；720p 画布限制。
+- 下一步：负责人查看 5 份成片、就素材例外作出决定并审阅 T02 证据；之后才讨论 MVP-02（一个真实多模态模型、复用素材理解算法、
+  最小工作台/后端 API、意图解析、结构化剪辑计划、`batchEdit` 产出真实可编辑工程，再做质量迭代）。**MVP-02 尚未授权，阶段不宣布 PASS。**
+
+## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（历史，已被 R1 段取代）
 
 ```text
 CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f2924f23bb4f94dc35422cc9735ef6f03960d）

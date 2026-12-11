@@ -405,6 +405,93 @@ test('R00.2.5-T02: a failing operation leaves zero partial edits', { skip: SKIP 
   }
 });
 
+test('R00.2.5-T02-R1: a batch failing on its third operation rolls back byte-for-byte', { skip: SKIP }, async () => {
+  const ws = createWorkspace({ projectId: PROJECT_ID });
+  const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });
+  const executor = new EditCommandExecutor({ workspaceRoot: ws.root, freecutRoot: FREECUT_ROOT, bridge });
+  const raw = (file) => (fs.existsSync(file) ? fs.readFileSync(file) : null);
+  try {
+    const { revision, ids } = await seedProject(executor);
+    const projectFile = path.join(ws.root, 'projects', PROJECT_ID, 'project.json');
+    const stateFile = path.join(ws.root, 'projects', PROJECT_ID, 'coframe', 'edit-state.json');
+    const failuresDir = path.join(ws.root, 'projects', PROJECT_ID, 'coframe', 'journal');
+    const before = {
+      project: raw(projectFile),
+      state: raw(stateFile),
+      locks: readStateFile(ws.root, PROJECT_ID).locks,
+      applied: readStateFile(ws.root, PROJECT_ID).appliedCommands.length,
+    };
+
+    // Operations 1 and 2 are legal and take effect on a temporary timeline; the
+    // third one is refused by the action layer (it would overlap clip A), so the
+    // rollback must undo two real intermediate edits, not a no-op.
+    const command = batch({
+      commandId: 'batch-third-fail',
+      expectedRevision: revision,
+      operations: [
+        { opId: 'ok-add-1', operationType: 'addClip', params: { mediaId: VIDEO, startFrame: 1200, sourceInFrame: 60, sourceOutFrame: 239 } },
+        { opId: 'ok-vol-2', operationType: 'setVolume', params: { itemId: ids.C, volumeDb: -9 } },
+        { opId: 'bad-add-3', operationType: 'addClip', params: { mediaId: VIDEO, startFrame: 100, sourceInFrame: 60, sourceOutFrame: 239 } },
+      ],
+    });
+    const result = await executor.execute(command);
+    assert.equal(result.status, 'rejected', JSON.stringify(result));
+    assert.equal(result.code, ERROR_CODES.VERIFICATION_FAILED);
+    assert.equal(result.revisionBefore, revision);
+    assert.equal(result.revisionAfter, revision);
+    assert.equal(result.verification.passed, false);
+    assert.match(result.message, /operation 3\/3 \(bad-add-3 addClip\)/);
+
+    // 1-2. project.json and edit-state.json are byte-identical.
+    assert.ok(before.project.equals(raw(projectFile)), 'project.json is byte-identical');
+    assert.ok(before.state.equals(raw(stateFile)), 'edit-state.json is byte-identical');
+    // 3. LockSet identical, 4. revision did not move, 5. no committed command.
+    const afterState = readStateFile(ws.root, PROJECT_ID);
+    assert.deepEqual(afterState.locks, before.locks, 'the lock set is unchanged');
+    assert.equal(afterState.revision, revision);
+    assert.equal(afterState.appliedCommands.length, before.applied);
+    assert.equal(afterState.authoritativeHash, readStateFile(ws.root, PROJECT_ID).authoritativeHash);
+    const applied = readLines(path.join(ws.root, 'projects', PROJECT_ID, 'coframe', 'oplog.jsonl')).filter(
+      (entry) => entry.type === 'command-applied' && entry.commandId === 'batch-third-fail',
+    );
+    assert.equal(applied.length, 0, 'the refused batch left no committed command');
+    // 6. no partial timeline edit, 7. no duplicated clip/text/transition.
+    const timeline = toTimelineV1(loadProjectDocument(ws.root, PROJECT_ID).project);
+    assert.equal(timeline.clips.filter((clip) => clip.timeline.startFrame === 1200).length, 0, 'the first temporary edit was rolled back');
+    assert.equal(timeline.clips.find((clip) => clip.id === ids.C).volumeDb, 0, 'the second temporary edit was rolled back');
+    assert.equal(timeline.clips.filter((clip) => clip.kind === 'text').length, 0);
+    assert.equal(timeline.transitions.length, 0);
+
+    // The refusal is auditable but the valid journal of earlier commands stays.
+    assert.ok(fs.statSync(path.join(ws.root, 'projects', PROJECT_ID, 'coframe', 'oplog.jsonl')).size > 0);
+    if (fs.existsSync(failuresDir)) {
+      const leftovers = fs.readdirSync(failuresDir).filter((name) => name.includes('batch-third-fail'));
+      assert.equal(leftovers.length, 0, 'no transaction journal is left behind for a refused batch');
+    }
+
+    // Replaying the refused batch is refused again, even with the same bytes.
+    const replay = await executor.execute(command);
+    assert.equal(replay.status, 'rejected', JSON.stringify(replay));
+    assert.ok(before.project.equals(raw(projectFile)), 'project.json is still byte-identical after the replay');
+    assert.ok(before.state.equals(raw(stateFile)), 'edit-state.json is still byte-identical after the replay');
+
+    // 8. a later legal edit still applies at the same revision.
+    const followUp = await executor.execute(
+      envelope({
+        commandId: 'after-third-fail',
+        expectedRevision: revision,
+        operationType: 'setVolume',
+        params: { itemId: ids.C, volumeDb: -9 },
+      }),
+    );
+    assert.equal(followUp.status, 'applied', JSON.stringify(followUp));
+    assert.equal(readStateFile(ws.root, PROJECT_ID).revision, revision + 1);
+  } finally {
+    await bridge.close?.();
+    fs.rmSync(ws.root, { recursive: true, force: true });
+  }
+});
+
 test('R00.2.5-T02: a crash after the journal is recovered exactly once', { skip: SKIP }, async () => {
   const ws = createWorkspace({ projectId: PROJECT_ID });
   const bridge = await FreeCutBridge.open({ freecutRoot: FREECUT_ROOT });

@@ -55,6 +55,9 @@ export const FINGERPRINT_FIELDS = Object.freeze([
  *   check, so the value must not influence content identity.
  * - source / issuedAt / reason: provenance and timestamps with no effect on
  *   the resulting edit state.
+ * - ownerGrant: R00.2.5-T02-R1. The grant is bound to the command content, so it
+ *   cannot change the effect; keeping it out of the fingerprint means a replay
+ *   does not need a fresh signature and a re-signed retry stays a replay.
  */
 export const FINGERPRINT_EXCLUDED_FIELDS = Object.freeze([
   'commandId',
@@ -63,6 +66,7 @@ export const FINGERPRINT_EXCLUDED_FIELDS = Object.freeze([
   'source',
   'issuedAt',
   'reason',
+  'ownerGrant',
 ]);
 
 export function fingerprintInput(command) {

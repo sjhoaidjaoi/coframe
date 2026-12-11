@@ -77,7 +77,10 @@ function command({ operationType, params, expectedRevision }) {
     expectedRevision,
     operationType,
     params,
-    source: { kind: commandSeq % 2 === 0 ? 'ai' : 'human', actor: 'r00.2-integration', tool: 'node:test' },
+    // This integration test drives the versioned command layer from the automation
+    // (AI) entry, so every command is issued as `source.kind: 'ai'`. Trusted human
+    // authority is exercised separately in trusted-authority.test.mjs.
+    source: { kind: 'ai', actor: 'r00.2-integration', tool: 'node:test' },
     idempotencyKey: `itest-idem-${String(commandSeq).padStart(3, '0')}`,
   };
 }

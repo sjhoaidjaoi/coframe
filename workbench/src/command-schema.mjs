@@ -144,6 +144,13 @@ export const ERROR_CODES = Object.freeze({
   // a lock, and cannot mint its own `force` authorization.
   LOCK_REQUIRES_HUMAN: 'LOCK_REQUIRES_HUMAN',
   LOCK_OVERRIDE_REQUIRES_HUMAN: 'LOCK_OVERRIDE_REQUIRES_HUMAN',
+  // R00.2.5-T02-R1: authority comes from the trusted host entry, never from the
+  // envelope. These codes are returned when a command's claimed identity does
+  // not match the principal the host loaded, or when the owner grant is missing,
+  // expired, bound to other content, or signed by another key.
+  SOURCE_NOT_AUTHORIZED: 'SOURCE_NOT_AUTHORIZED',
+  OWNER_GRANT_REQUIRED: 'OWNER_GRANT_REQUIRED',
+  OWNER_GRANT_INVALID: 'OWNER_GRANT_INVALID',
 });
 
 const ITEM_ID = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -722,6 +729,10 @@ export function validateCommand(raw) {
       reason: raw.reason,
       force: raw.force === true,
       overrideReason: raw.overrideReason,
+      // R00.2.5-T02-R1: an owner-console grant rides with the command but is not
+      // an edit parameter. It is dropped from the fingerprint (like source) and
+      // verified by the trusted executor entry, never trusted here.
+      ownerGrant: raw.ownerGrant,
     },
   };
 }

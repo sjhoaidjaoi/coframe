@@ -1,8 +1,26 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-11（R00.2.5-T02 新增边界登记追加）
+更新日期：2026-12-11（R00.2.5-T02-R1 信任边界、崩溃恢复与素材库事实更新）
 
-## 000. 2026-12-11 20:55 R00.2.5-T02 新增边界（已登记，非本轮修复）
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 边界与已解决缺陷
+
+以下条目更新或取代 20:55 段同 ID 记录；`T02-NO-WRITE-MUTEX-01`、`T02-LOCK-UI-01`、
+`T02-RANGE-LOCK-DRIFT-01`、`T02-MOVECLIP-OVERLAP-01` 仍 OPEN，内容不变，不在本表重复。
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `T02-AUTH-MATERIAL-DROP-01` | P1 | R1 接入信任边界时的真实缺陷：锁命令在命令规范化/计划转换中丢失授权材料，真实 owner 锁定被误判为无授权而失败（`LOCK_REQUIRES_HUMAN` / `OWNER_GRANT_REQUIRED`）。修复为显式保留 `ownerGrant` 并统一由 `authorizeCommand` 判定，`trusted-authority.test.mjs` 8 项回归覆盖。按已解决缺陷记录，不计为成果 | CLOSED（2026-12-11，有回归测试） |
+| `T02-DATASET-BLOCKED-01` | P1 | HEBTU-Campus-V1 收到 5 份负责人真实原件，合计 389.26 s；全部低于 1920×1080（4 份 1280×720、1 份 960×544），3 份带第三方抖音水印；8 份要求中 0 份达标入库。5 份 720p 成片只能作本地功能验收。解阻需负责人书面决定：接受 720p 例外，或补 ≥8 段干净 1080p 校园素材 | BLOCKED（待负责人决定） |
+| `T02-LOCKRACE-FLAKY-01` | P3 | `lock-race.test.mjs` 的 “two reclaimers cannot both move the same stale lock” 在 22:11 全量运行中失败：竞争者脚本用 `''` 拼接行，新增 `//` 注释吞掉后续程序导致双方均 ACQUIRED；已改为换行拼接 + 就绪屏障，未削弱断言。属时序敏感测试，间歇风险保留 | OPEN |
+| `T02-OWNER-KEY-TRUST-01` | P2 | 信任假设：本机持有 0600 私钥的 owner 控制台即操作者，AI 入口永远拿不到密钥；当前无远程调用面。未来 HTTP API 必须在服务端绑定角色并重新评估密钥托管，不得信任请求体中的身份 | OPEN（已接受的架构假设） |
+
+- 真实进程崩溃恢复已用真实子进程验证（`--fault-at after-journal --fault-mode exit`，exit 137 → 新进程 recover）：
+  无半批、幂等重放一次、LockSet 可读、重启后锁定仍生效；不构成“崩溃问题已全部解决”的结论。
+- 批回滚证据以字节级 `project.json` 相等 + 业务状态相等为准；失败审计 journal 允许保留，禁止删除合法 journal 伪造零残留。
+- 仍开放：命令层无 `removeTransition`/`removeTrack`；`moveClip` 不校验重叠；浏览器人工编辑不持项目锁（互斥为 MVP-05 硬前置）；
+  无锁定 UI；worker 导出路径未验证；720p 画布限制。
+
+## 000. 2026-12-11 20:55 R00.2.5-T02 新增边界（历史，R1 段已更新同 ID 条目）
 
 | ID | 级别 | 内容 | 状态 |
 | --- | --- | --- | --- |

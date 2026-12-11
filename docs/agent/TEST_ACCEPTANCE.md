@@ -1,8 +1,31 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-11（R00.2.5-T02 测试与验收追加）
+更新时间：2026-12-11（R00.2.5-T02-R1 测试与验收追加）
 
-## 000. 2026-12-11 20:40 R00.2.5-T02 测试与验收
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 测试与验收
+
+| 项目 | 命令/口径 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| workbench 全量（36 个测试文件） | `node --test --test-reporter=tap workbench/tests/*.test.mjs` | **259 tests / 259 pass / 0 fail / 0 skipped**，exit 0，56190.942 ms | `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log` |
+| 新增：可信权威 | `workbench/tests/trusted-authority.test.mjs`（8 用例） | 含于 259/259：伪造 human 解锁/force/建锁、伪造 principal 被拒；真实 owner key 加锁/解锁；覆盖审计；普通 AI 编辑可执行；AI 批次触碰锁定项整批拒绝 | 同日志；`workbench/src/principal.mjs` |
+| 新增：真实进程崩溃 | `workbench/tests/real-process-crash.test.mjs`（1 用例，多步断言） | 含于 259/259：子进程 `--fault-at after-journal --fault-mode exit` 退出码 137；全新进程恢复为合法已提交状态、无半批；幂等重放只执行一次；LockSet 可读；重启后锁定仍生效 | 同日志 |
+| 批回滚 | `workbench/tests/batch-edit.test.mjs` | 含于 259/259：第三命令失败后 `project.json` 字节相等、`edit-state.json` 业务状态相等（失败审计 journal 允许）、LockSet 空、revision 不变、无新增 applied 命令、无重复字幕/片段/过渡；`batchId` 复用有覆盖 | 同日志 |
+| 素材库画质 | `node tools/media-quality-check.mjs` | 5 份真实原件全部低于 1920×1080（4×1280×720、1×960×544），3 份带第三方水印；**0/8 达标入库** | `media_data/acceptance/HEBTU-Campus-V1/quality-report.json` |
+| 5 份验收成片 | ffprobe / 真实工作台导出 UI | 5/5 存在：14.912/14.912/14.912/20.672/14.912 s，均 1280×720 h264 yuvj420p 30fps + aac；worker 回退主线程（`renderWorkerFallbackObserved`）；heb04 含真实键盘删除 12→10 并持久化 | `media_data/acceptance/HEBTU-Campus-V1/renders/`；SHA-256 见状态 JSON |
+| T02 工程状态 | — | `DONE` | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json` |
+| T02 负责人验收 | — | **PENDING_MANUAL**（`PENDING_OWNER_ACCEPTANCE`，无书面结论） | 状态 JSON；5 份成片待观看 |
+| 素材库 HEBTU-Campus-V1 | — | **BLOCKED**（`DATASET_BLOCKED`：5 份原件、389.26 s、0 段达 1080p、0 段正式入库） | `docs/acceptance/HEBTU-Campus-V1.md` |
+| T01 负责人验收 | — | **PENDING_MANUAL**（仓库内无书面确认；交接曾称 `PASS_WITH_NOTES`，无证据） | `R00.2.5-T01-acceptance.md` |
+
+- 测试数量：T02 249 → R1 **259（+10）**；无删除、无降低断言、无跳过。
+- 真实重跑史（全部保留）：22:00 258/259（integration-six-ops 从 AI 执行器错称 `source.kind=human`，改测试为 `ai`）；
+  22:09 218 pass/41 skip（authoritative-hash fixture 缺失，由集成测试重新生成）；22:11 258/259（lock-race 脚本
+  `''` 拼接导致 `//` 注释吞程序，换行 + 就绪屏障修复，未削弱断言）。lock-race 间歇风险仍 OPEN。
+- `NOT_RUN`：FreeCut 上游 5107 测试（负责人此前明确不重跑）；Android 与后端套件（本轮未触及）；
+  worker 导出路径；1080p 正式验收成片（无达标素材）。
+- 本节取代 20:40 段的素材/成片/测试数字；**不宣布阶段 PASS，T01/T02 人工验收均未发生**。
+
+## 000. 2026-12-11 20:40 R00.2.5-T02 测试与验收（历史）
 
 | 项目 | 命令/口径 | 结果 | 证据 |
 | --- | --- | --- | --- |

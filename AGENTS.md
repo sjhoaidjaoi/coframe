@@ -33,11 +33,14 @@ R00_2_4=DONE
 R00_2_R1=PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
 R00_2_5_AUTHORIZATION=APPROVED（T01: addText + addTransition；T02: batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库）
 R00_2_5_T01_ENGINEERING=DONE
-R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE（仓库内无负责人书面确认；交接中声称的 PASS_WITH_NOTES 无证据支持）
 R00_2_5_T02_ENGINEERING=DONE
 R00_2_5_T02_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
-R00_2_5_T02_DATASET=DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）
-R00_2_5_T02_ACCEPTANCE_RENDERS=BLOCKED（无合法高清校园素材）
+R00_2_5_T02_R1_TRUSTED_HUMAN_AUTHORITY=DONE（workbench/src/principal.mjs + workbench/bin/coframe-owner-console.mjs + 8 项定向测试）
+R00_2_5_T02_R1_REAL_PROCESS_CRASH=DONE（workbench/tests/real-process-crash.test.mjs，真实子进程退出码 137 + fresh-process recover）
+R00_2_5_T02_DATASET=DATASET_BLOCKED（HEBTU-Campus-V1 实际 5 份原件，总计 389.26 s；0 份达 1080p，0 段正式入库）
+R00_2_5_T02_ACCEPTANCE_RENDERS=PENDING_MANUAL（5 份 MP4 已用合格授权范围内的 720p 候选素材本地生成，清晰度未达素材标准）
+R00_2_5_T02_TESTS=PASS（259/259，0 skip，exit 0，56190.942 ms）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
 R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R01_AUTHORIZATION=NOT_GRANTED
@@ -47,7 +50,11 @@ R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 
 授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 R00.2.5-T02。**不得**进入 R00.2.5 其余子任务、R00.2.6 及之后、R01 或 Phase 08，除非负责人另行书面授权。
 
-`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。R00.2.5-T02 的素材库为 `DATASET_BLOCKED`、高清验收成片为 `BLOCKED`，详见 `docs/acceptance/HEBTU-Campus-V1.md`。
+`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。R00.2.5-T02 的素材库为 `DATASET_BLOCKED`（真实收到 5 份原件，但均低于 1080p、其中 3 份带第三方抖音水印，0 段正式入库），5 份验收 MP4 已用许可范围内的 720p 候选素材本地生成并标记 `PENDING_MANUAL`，详见 `docs/acceptance/HEBTU-Campus-V1.md` 与 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`。
+
+## 2.0 长期标准素材集（2026-12-11 起）
+
+`HEBTU-Campus-V1` 是 CoFrame 长期校园场景标准验收素材集，后续 AI 模型接入、素材理解、自动成片、局部精修与质量优化必须优先使用同一版本校园素材做横向对比；同时保留旅行、聚会、日常生活等场景，避免算法只适配校园。素材集当前只有 720p/960x544 候选，正式 1080p 版本待负责人提供。
 
 ## 2.1 当前开发策略（2026-12-11 起）
 

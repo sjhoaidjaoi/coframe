@@ -1,8 +1,40 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-11（R00.2.5-T02 工程完成，待负责人验收；素材库 DATASET_BLOCKED）
+更新日期：2026-12-11（R00.2.5-T02-R1 工程完成，待负责人验收；素材库仍 DATASET_BLOCKED）
 
-## 000. 2026-12-11 20:55 R00.2.5-T02（batchEdit + LockSet 最小机制 + HEBTU-Campus-V1）
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1（信任的人为权威 + 真实进程崩溃恢复 + 验收成片）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T02-R1（负责人 2026-12-11 修订任务书授权） |
+| 状态 | `PENDING_ACCEPTANCE`（工程 `DONE`；负责人验收 `PENDING_OWNER_ACCEPTANCE`；素材库 `DATASET_BLOCKED`；成片 `PENDING_MANUAL`） |
+| 允许范围 | `workbench/src/{principal,command-schema,executor,idempotency}.mjs`、`workbench/bin/{coframe-owner-console,coframe-edit,coframe-recover}.mjs`、`workbench/tests/`、`scripts/r00_2/`、`media_data/acceptance/HEBTU-Campus-V1/`、`docs/`、`AGENTS.md` |
+| 禁止范围 | FreeCut 上游重写、数据库/栈替换、测试断言降级、历史验收结论、未授权媒体入库、购买素材、伪造负责人确认 |
+| 结果 | 可信 `ai`/`owner` 通道与 owner 签名授权（HMAC-SHA256、nonce、120 s TTL、0600 仓库外密钥、审计 jsonl）；`authorizeCommand` 在指纹/加锁前失败关闭；真实子进程崩溃（exit 137）后新进程恢复且幂等、锁定仍生效；批回滚字节级证据；5 份 720p MP4 经真实导出 UI 产出（含 heb04 真实键盘删除 12→10 并持久化）；全量 **259/259 PASS**（+10，0 skip，exit 0，56190.942 ms） |
+| 未完成 | 素材库 0/8 达标（5 份原件均 <1080p、3 份带第三方水印）→ `DATASET_BLOCKED`，需负责人决定接受 720p 例外或补 1080p；锁定 UI、浏览器人工编辑与 AI 的写入互斥（MVP-05 硬前置）；worker 导出路径未验证 |
+| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`、`media_data/acceptance/HEBTU-Campus-V1/renders/`、`workbench/tests/{trusted-authority,real-process-crash}.test.mjs` |
+| 下一步 | 负责人观看 5 份成片 + 决定素材例外 + 审阅 R1 证据；T01/T02 人工验收仍 `PENDING`；之后才可讨论 MVP-02 授权 |
+
+```text
+R00_2_5_T02_REVISION           = R00.2.5-T02-R1
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED
+R00_2_5_T02_ACCEPTANCE_RENDERS = PENDING_MANUAL
+R00_2_5_T02_TESTS              = PASS（259/259）
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+R00_2_5_REMAINING_SUBTASKS     = NOT_GRANTED
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+- 已解决缺陷（按缺陷记录）：信任边界接入初期，锁命令在命令规范化/计划转换中丢失授权材料，真实 owner 锁定被误判为
+  无授权而失败（`LOCK_REQUIRES_HUMAN` / `OWNER_GRANT_REQUIRED`）；修复为显式保留 `ownerGrant` 并由 `authorizeCommand`
+  统一判定，8 项 `trusted-authority` 回归覆盖伪造 human/principal、真实 owner 加解锁、覆盖审计与整批拒绝。
+- 重跑史如实保留：22:00 258/259（测试错称 `source.kind=human`）、22:09 218/259（fixture 缺失）、22:11 258/259
+  （lock-race 脚本 `''` 拼接吞注释，换行 + 就绪屏障修复）；lock-race 间歇风险未关闭。
+
+## 000. 2026-12-11 20:55 R00.2.5-T02（batchEdit + LockSet 最小机制 + HEBTU-Campus-V1，历史）
 
 | 字段 | 内容 |
 | --- | --- |

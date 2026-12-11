@@ -3,7 +3,7 @@
 ## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（最新）
 
 ```text
-CURRENT_BRANCH                 = feat/r00.2.5-t02（HEAD eca1e00）
+CURRENT_BRANCH                 = feat/r00.2.5-t02（HEAD 4d7225b，已推送 origin）
 WORKTREE                       = 脏：R1 代码、测试与证据尚未提交
 R00_2_5_T02_REVISION           = R00.2.5-T02-R1
 R00_2_5_T02_ENGINEERING        = DONE
@@ -46,7 +46,7 @@ MVP_02_AUTHORIZATION           = NOT_GRANTED
 
 ```text
 CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f292）
-WORKTREE                       = 已提交并推送（HEAD 94d25e0，工作树干净；另有本行所在收尾提交）
+WORKTREE                       = 已提交并推送（R1 HEAD 4d7225b；工作树仅剩记录 SHA 的收尾提交）
 R00_2_5_T02_ENGINEERING        = DONE
 R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
 R00_2_5_T02_DATASET            = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）

@@ -5,7 +5,7 @@
 ## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（负责人待验收，素材库仍阻塞）
 
 ```text
-CURRENT_BRANCH                  = feat/r00.2.5-t02（HEAD eca1e00；R1 改动尚未提交）
+CURRENT_BRANCH                  = feat/r00.2.5-t02（HEAD 4d7225b，已推送 origin）
 R00_2_5_T02_REVISION            = R00.2.5-T02-R1
 R00_2_5_T02_ENGINEERING         = DONE
 R00_2_5_T02_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE

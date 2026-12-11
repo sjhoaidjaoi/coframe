@@ -3,6 +3,14 @@
   "revision": "R00.2.5-T02-R1",
   "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders",
   "updated_at": "2026-12-11",
+  "git": {
+    "branch": "feat/r00.2.5-t02",
+    "base_commit": "eca1e00f0c901338210dbc6f7465a656d1bf76c7",
+    "commit": "4d7225b16a919655fab9d9568ab2aa34698fdbeb",
+    "pushed_at": "2026-12-11T22:24:19+08:00",
+    "remote": "origin/feat/r00.2.5-t02",
+    "push_result": "success (eca1e00..4d7225b)"
+  },
   "authorization": {
     "source": "Owner written instruction (CoFrame V0.1 R00.2.5-T02-R1 task sheet, 2026-12-11)",
     "scope": "Task A dataset intake; Task B trusted human authority; Task C batchEdit rollback/idempotency evidence; Task D real-process crash recovery; Task E real workbench closed loop; Task F five HD acceptance renders; Task G/H/I tests + docs; Task J git sync",

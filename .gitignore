@@ -35,7 +35,16 @@ captures/
 *.iml
 
 # Media and derived artifacts
-media_data/
+media_data/*
+# Only the small, non-media manifests of the standard campus library are tracked.
+# Originals, proxies, renders, previews and every other media file stay ignored.
+!media_data/acceptance/
+media_data/acceptance/*
+!media_data/acceptance/HEBTU-Campus-V1/
+media_data/acceptance/HEBTU-Campus-V1/*
+!media_data/acceptance/HEBTU-Campus-V1/manifest.json
+!media_data/acceptance/HEBTU-Campus-V1/quality-report.json
+!media_data/acceptance/HEBTU-Campus-V1/README.md
 media_data_test/
 test-media/
 uploads/

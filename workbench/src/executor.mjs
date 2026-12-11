@@ -26,6 +26,7 @@ import { FreeCutBridge } from './freecut-bridge.mjs';
 import {
   FINGERPRINT_VERSION,
   buildLedgerEntry,
+  buildLedgerIndex,
   buildReplayResult,
   readLedger,
   requestFingerprint,
@@ -36,12 +37,19 @@ import {
   acquireProjectLock,
   applyTransaction,
   markCommitted,
-  reconcile,
+  reconcileLocked,
   releaseProjectLock,
   writeJournal,
 } from './journal.mjs';
 import { planCommand } from './op-plans.mjs';
-import { EditStateError, appendOpLog, loadEditState, readOpLogStrict, recordApplied, summarizeState } from './state-store.mjs';
+import {
+  EditStateError,
+  appendOpLog,
+  loadEditState,
+  readOpLogStrict,
+  readStateSummary,
+  recordApplied,
+} from './state-store.mjs';
 import { toTimelineV1 } from './timeline-v1.mjs';
 import { computeMediaLinks, loadProjectDocument, mediaExists, readMediaMetadata } from './workspace.mjs';
 
@@ -123,15 +131,44 @@ export class EditCommandExecutor {
     if (this.#faultHook) this.#faultHook(point);
   }
 
-  /** Read-only state summary. Does not take the project lock. */
+  /** Read-only state summary. Performs no initialization, migration or repair. */
   readState(projectId) {
     const { project } = loadProjectDocument(this.#workspaceRoot, projectId);
-    return summarizeState(this.#workspaceRoot, projectId, project);
+    return readStateSummary(this.#workspaceRoot, projectId, project);
   }
 
-  /** Run journal recovery for a project. Exposed for the CLI and tests. */
-  recover(projectId) {
-    return reconcile(this.#workspaceRoot, projectId);
+  /**
+   * Lock-protected recovery/migration entry. Reconcile first, then load the
+   * state so a valid legacy sidecar is migrated and a damaged state is recovered
+   * under the same lock.
+   */
+  async recover(projectId) {
+    const lock = await acquireProjectLock(this.#workspaceRoot, projectId, {
+      commandId: 'recover',
+      ...this.#lockOptions,
+    });
+    try {
+      const report = reconcileLocked(this.#workspaceRoot, projectId, {
+        faultHook: (point) => this.#fault(point),
+      });
+      const document = loadProjectDocument(this.#workspaceRoot, projectId);
+      const loaded = loadEditState(this.#workspaceRoot, projectId, document.project, {
+        reason: 'explicit-recover',
+        faultHook: (point) => this.#fault(point),
+      });
+      return {
+        ...report,
+        revision: loaded.state.revision,
+        recovered: report.recovered,
+        migrated: loaded.migrated,
+        recoveryUnverified: loaded.state.recoveryUnverified ?? false,
+        legacyHistoryUnverifiable: loaded.state.legacyHistoryUnverifiable ?? false,
+        recoveryConflict: loaded.state.recoveryConflict ?? false,
+        migrationConflict: loaded.state.migrationConflict ?? false,
+      };
+    } finally {
+      releaseProjectLock(this.#workspaceRoot, projectId, lock.token);
+    }
   }
 
   #mediaMetadataResolver() {
@@ -179,7 +216,9 @@ export class EditCommandExecutor {
         ...this.#lockOptions,
       });
     } catch (error) {
-      const code = error instanceof JournalError ? ERROR_CODES.LOCK_UNAVAILABLE : ERROR_CODES.JOURNAL_ERROR;
+      const code = error instanceof JournalError
+        ? ERROR_CODES[error.code] ?? ERROR_CODES.LOCK_UNAVAILABLE
+        : ERROR_CODES.JOURNAL_ERROR;
       return rejection(command, code, error.message, {
         durationMs: this.#now() - startedAt,
         fingerprint,
@@ -201,7 +240,7 @@ export class EditCommandExecutor {
 
     // 1. Complete any interrupted commit before reading anything.
     try {
-      reconcile(this.#workspaceRoot, projectId);
+      reconcileLocked(this.#workspaceRoot, projectId);
     } catch (error) {
       return rejection(command, ERROR_CODES.RECOVERY_FAILED, `journal recovery failed: ${error.message}`, {
         durationMs: this.#now() - startedAt,
@@ -267,6 +306,11 @@ export class EditCommandExecutor {
         },
       );
     }
+    // A torn final op-log record is not rejected here: only the transaction that
+    // wrote it can prove its origin, and applyTransaction re-proves it against
+    // the journal step before any byte is touched. Anything it cannot prove
+    // there is refused byte-identically.
+    const tornOplogPending = Boolean(oplog.tail?.invalid);
 
     // 4. Idempotency ledger (authoritative, unbounded).
     const ledger = readLedger(this.#workspaceRoot, projectId);
@@ -279,8 +323,37 @@ export class EditCommandExecutor {
         { durationMs: this.#now() - startedAt, fingerprint, fingerprintVersion, revisionBefore: state.revision, revisionAfter: state.revision },
       );
     }
+    if (ledger.tail?.invalid) {
+      return rejection(
+        command,
+        ERROR_CODES.JSONL_TORN_TAIL_UNVERIFIABLE,
+        'idempotency ledger ends with an unterminated record that no journal could verify; owner review is required',
+        {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        },
+      );
+    }
+    const ledgerIndex = buildLedgerIndex(ledger.entries);
+    if (ledgerIndex.duplicateCommandIds.length > 0 || ledgerIndex.duplicateIdempotencyKeys.length > 0) {
+      return rejection(
+        command,
+        ERROR_CODES.IDEMPOTENCY_HISTORY_UNVERIFIABLE,
+        'idempotency ledger contains duplicate command identity and cannot be indexed safely',
+        {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        },
+      );
+    }
 
-    const decision = resolveIdempotency({ entries: ledger.entries, command, fingerprint });
+    const decision = resolveIdempotency({ index: ledgerIndex, command, fingerprint });
     if (decision.kind === 'replay') {
       return buildReplayResult(decision.entry, command, { durationMs: this.#now() - startedAt });
     }
@@ -292,6 +365,41 @@ export class EditCommandExecutor {
         command,
         unverifiable ? ERROR_CODES.IDEMPOTENCY_HISTORY_UNVERIFIABLE : ERROR_CODES.DUPLICATE_COMMAND,
         `idempotency conflict (${decision.reason}): commandId="${command.commandId}" key="${command.idempotencyKey}"`,
+        {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        },
+      );
+      this.#logRejection(command, result, state);
+      return result;
+    }
+
+    // Write gate is intentionally after safe replay. Existing verified results
+    // remain replayable, but no new edit may run in an uncertain state.
+    const gateReasons = [];
+    if (state.recoveryConflict) gateReasons.push('recoveryConflict');
+    if (state.migrationConflict) gateReasons.push('migrationConflict');
+    // A torn op-log tail whose only audit reason is `oplog-incomplete` may be
+    // repaired by the very transaction that wrote it: applyTransaction proves
+    // the torn bytes against the journal step before touching the file. Every
+    // other uncertainty keeps the write gate closed.
+    const auditReasons = loaded.historyAudit?.reasons ?? [];
+    const tornOnlyUnverified =
+      Boolean(tornOplogPending) &&
+      auditReasons.length > 0 &&
+      auditReasons.every((reason) => reason === 'oplog-incomplete');
+    if (state.recoveryUnverified && !tornOnlyUnverified) gateReasons.push('recoveryUnverified');
+    if (state.legacyHistoryUnverifiable) gateReasons.push('legacyHistoryUnverifiable');
+    if (gateReasons.length > 0) {
+      const result = rejection(
+        command,
+        state.recoveryConflict || state.migrationConflict
+          ? ERROR_CODES.OWNER_REVIEW_REQUIRED
+          : ERROR_CODES.RECOVERY_REQUIRED,
+        `new edits are blocked pending owner verification (${gateReasons.join(', ')})`,
         {
           revisionBefore: state.revision,
           revisionAfter: state.revision,
@@ -571,13 +679,24 @@ export class EditCommandExecutor {
     // 12. Write-ahead journal, then apply it. A crash anywhere after the
     //     journal is durable is repaired by reconcile() on the next run.
     const txn = {
+      schemaVersion: 'coframe.txn-journal/v2',
       txnId,
       projectId,
       commandId: command.commandId,
       createdAt: executedAt,
       state: 'prepared',
+      hashVersion: EDIT_STATE_HASH_VERSION,
+      projectHashBefore: observedHash,
+      projectHashAfter: nextHash,
+      revisionBefore: state.revision,
+      revisionAfter: nextState.revision,
       steps: [
-        { kind: 'project', document: committedProject },
+        {
+          kind: 'project',
+          document: committedProject,
+          projectHashBefore: observedHash,
+          projectHashAfter: nextHash,
+        },
         { kind: 'media-links', document: mediaLinks.document },
         { kind: 'sidecar', document: nextState },
         { kind: 'oplog', entries: oplogEntries },

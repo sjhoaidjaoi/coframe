@@ -75,15 +75,16 @@ test('R1 reliability behaviours against the real action layer', { skip: SKIP ? '
     };
     const projectBeforeReplay = fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8');
     const replay = await executor.execute(reordered);
-    assert.equal(replay.status, 'idempotent_replay');
-    assert.equal(replay.idempotentReplay, true);
-    assert.equal(replay.schemaVersion, RESULT_SCHEMA_VERSION);
-    assert.equal(replay.code, ERROR_CODES.OK);
-    assert.equal(replay.revisionBefore, applied.revisionBefore);
-    assert.equal(replay.revisionAfter, applied.revisionAfter);
-    assert.deepEqual(replay.affected, applied.affected);
-    assert.deepEqual(replay.verification, applied.verification);
-    assert.equal(replay.replayOf.commandId, add.commandId);
+    assert.equal(replay.schemaVersion, 'coframe.edit-result-replay/v1', JSON.stringify(replay));
+    assert.equal(replay.replay.marker, 'idempotent_replay');
+    assert.equal(replay.replay.idempotentReplay, true);
+    assert.equal(replay.result.schemaVersion, RESULT_SCHEMA_VERSION);
+    assert.equal(replay.result.code, ERROR_CODES.OK);
+    assert.equal(replay.result.revisionBefore, applied.revisionBefore);
+    assert.equal(replay.result.revisionAfter, applied.revisionAfter);
+    assert.deepEqual(replay.result.affected, applied.affected);
+    assert.deepEqual(replay.result.verification, applied.verification);
+    assert.equal(replay.replay.replayOf.commandId, add.commandId);
     assert.equal(
       fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8'),
       projectBeforeReplay,
@@ -93,8 +94,8 @@ test('R1 reliability behaviours against the real action layer', { skip: SKIP ? '
     // --- 4. replay across a second executor instance -----------------------
     const second = new EditCommandExecutor({ workspaceRoot: root, freecutRoot: FREECUT_ROOT, bridge });
     const crossExecutor = await second.execute(add);
-    assert.equal(crossExecutor.status, 'idempotent_replay');
-    assert.equal(crossExecutor.revisionAfter, 1);
+    assert.equal(crossExecutor.replay.marker, 'idempotent_replay');
+    assert.equal(crossExecutor.result.revisionAfter, 1);
     assert.equal(executor.readState(projectId).revision, 1);
 
     // --- 5. out-of-band change while a command is running ------------------
@@ -128,8 +129,10 @@ test('R1 reliability behaviours against the real action layer', { skip: SKIP ? '
 
     // --- 6. the next command sees the manual edit as an external change ----
     const state = executor.readState(projectId);
-    assert.equal(state.revision, 2, 'the manual edit advances the revision');
-    assert.equal(state.externalChangeCount, 1);
+    assert.equal(state.revision, 1, 'read-only state inspection must not advance revision');
+    assert.equal(state.drift, true);
+    assert.equal(state.requiresRecovery, true);
+    assert.equal(state.externalChangeCount, 0);
 
     // --- 7. ledger and op log are consistent ------------------------------
     const ledger = readLedger(root, projectId);
@@ -153,7 +156,7 @@ test('R1 reliability behaviours against the real action layer', { skip: SKIP ? '
       makeCommand({ projectId, operationType: 'setVolume', params: { itemId: applied.affected.clipIds[0], volumeDb: -3 }, expectedRevision: 2 }),
     );
     assert.equal(blocked.status, 'rejected');
-    assert.equal(blocked.code, ERROR_CODES.STATE_CORRUPTED);
+    assert.ok([ERROR_CODES.STATE_CORRUPTED, ERROR_CODES.RECOVERY_FAILED].includes(blocked.code));
     assert.ok(fs.existsSync(sidecar), 'the damaged sidecar must be preserved');
     // restore for cleanliness of the temp workspace
     fs.writeFileSync(sidecar, original);

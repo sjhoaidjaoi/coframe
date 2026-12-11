@@ -739,6 +739,436 @@ function planSetVolume(command, ctx) {
   };
 }
 
+/**
+ * R00.2.5-T01: create a real FreeCut TextItem on a video track.
+ *
+ * The clip id is derived from the commandId, so a replayed command can never
+ * create a second text item and the inverse stays exact.
+ */
+function planAddText(command, ctx) {
+  const { params } = command;
+  const { timeline } = ctx;
+  const windowEnd = params.startFrame + params.durationInFrames;
+  const trackOverlaps = (trackId) =>
+    timeline.clips.some(
+      (clip) =>
+        clip.trackId === trackId &&
+        clip.timeline.startFrame < windowEnd &&
+        clip.timeline.endFrame > params.startFrame,
+    );
+
+  // Target track selection is deterministic:
+  //   1. an explicit `trackId` must exist, be a real video track and be free
+  //      across the requested window;
+  //   2. otherwise the first video track (top-to-bottom order) that is free
+  //      across the window is used;
+  //   3. otherwise a new overlay video track is created above every existing
+  //      track — this mirrors FreeCut's own "add text" UI action, which puts a
+  //      new text layer on its own track instead of colliding with footage.
+  let targetTrackId = null;
+  if (params.trackId !== undefined) {
+    const requested = trackById(timeline, params.trackId);
+    if (!requested) {
+      return planFailure(ERROR_CODES.TRACK_NOT_FOUND, `track "${params.trackId}" does not exist`, {
+        trackId: params.trackId,
+      });
+    }
+    if (requested.kind !== 'video' || requested.isGroup) {
+      return planFailure(
+        ERROR_CODES.TRACK_NOT_FOUND,
+        `track "${params.trackId}" cannot host a text item (kind ${requested.kind}${requested.isGroup ? ', group' : ''})`,
+        { trackId: params.trackId },
+      );
+    }
+    if (trackOverlaps(requested.id)) {
+      return planFailure(
+        ERROR_CODES.TIMELINE_RANGE_INVALID,
+        `track "${params.trackId}" already has a clip in frame window ${params.startFrame}–${windowEnd}; pick a free window or omit trackId to create an overlay track`,
+        { trackId: params.trackId, startFrame: params.startFrame, endFrame: windowEnd },
+      );
+    }
+    targetTrackId = requested.id;
+  } else {
+    const freeTrack = timeline.tracks
+      .filter((entry) => entry.kind === 'video' && !entry.isGroup)
+      .sort((a, b) => a.order - b.order)
+      .find((entry) => !trackOverlaps(entry.id));
+    targetTrackId = freeTrack?.id ?? null;
+  }
+
+  const needsNewTrack = targetTrackId === null;
+  const orders = timeline.tracks.map((entry) => entry.order);
+  const overlayOrder = needsNewTrack ? Math.min(0, ...orders) - 1 : null;
+  const knownTrackIds = new Set(timeline.tracks.map((entry) => entry.id));
+  const textId = `text-${command.commandId}`;
+  if (textId.length > 128) {
+    return planFailure(ERROR_CODES.TEXT_INVALID, 'commandId is too long to derive a stable text clip id');
+  }
+  if (clipById(timeline, textId)) {
+    return planFailure(ERROR_CODES.COMMAND_INVALID, `text clip "${textId}" already exists`);
+  }
+  const expected = {
+    id: textId,
+    trackId: targetTrackId,
+    createdTrackId: null,
+    startFrame: params.startFrame,
+    durationFrames: params.durationInFrames,
+    text: params.text,
+    fontSize: params.fontSize,
+    color: params.color,
+    textAlign: params.textAlign,
+    verticalAlign: params.verticalAlign,
+    fontWeight: params.fontWeight,
+    countBefore: timeline.clips.length,
+    trackCountBefore: timeline.tracks.length,
+  };
+  const textOps = (trackId) => [
+    {
+      op: 'addText',
+      id: textId,
+      text: params.text,
+      from: params.startFrame,
+      durationInFrames: params.durationInFrames,
+      trackId,
+      ...(params.fontSize !== undefined ? { fontSize: params.fontSize } : {}),
+      ...(params.color !== undefined ? { color: params.color } : {}),
+      ...(params.textAlign !== undefined ? { textAlign: params.textAlign } : {}),
+      ...(params.verticalAlign !== undefined ? { verticalAlign: params.verticalAlign } : {}),
+      ...(params.fontWeight !== undefined ? { fontWeight: params.fontWeight } : {}),
+    },
+    // FreeCut's addItem() re-places a new item to the first non-overlapping
+    // slot on the target track (placeItemsWithoutTimelineOverlap). On a fresh
+    // overlay track the requested window is free, but this second action-layer
+    // update makes the requested start/duration authoritative either way. Both
+    // ops run inside the same executor session and are only committed after
+    // verification, so the intermediate position is never persisted.
+    {
+      op: 'updateItem',
+      id: textId,
+      updates: {
+        from: params.startFrame,
+        durationInFrames: params.durationInFrames,
+        trackId,
+      },
+    },
+  ];
+  const steps = [];
+  if (needsNewTrack) {
+    steps.push(() => ({
+      note: `create overlay video track (order ${overlayOrder}) for text "${params.text.slice(0, 40)}"`,
+      ops: [{ op: 'addTrack', kind: 'video', order: overlayOrder }],
+    }));
+  }
+  steps.push((running) => {
+    let trackId = targetTrackId;
+    if (needsNewTrack) {
+      const created = running.timeline.tracks.find(
+        (entry) => !knownTrackIds.has(entry.id) && entry.kind === 'video',
+      );
+      if (!created) throw new Error('the overlay video track was not created');
+      if (
+        running.timeline.clips.some(
+          (clip) =>
+            clip.trackId === created.id &&
+            clip.timeline.startFrame < windowEnd &&
+            clip.timeline.endFrame > params.startFrame,
+        )
+      ) {
+        throw new Error('the new overlay track unexpectedly overlaps the requested window');
+      }
+      trackId = created.id;
+      expected.createdTrackId = created.id;
+    }
+    expected.trackId = trackId;
+    return {
+      note: `add text "${params.text.slice(0, 40)}" at frame ${params.startFrame} on ${trackId}`,
+      ops: textOps(trackId),
+    };
+  });
+  const verify = ({ finalTimeline }) => {
+    const checks = [
+      check('addText:clip-created', Boolean(clipById(finalTimeline, textId)), { id: textId }),
+      check(
+        'addText:clip-count',
+        finalTimeline.clips.length === expected.countBefore + 1,
+        { expected: expected.countBefore + 1, actual: finalTimeline.clips.length },
+      ),
+      check(
+        'addText:track-count',
+        finalTimeline.tracks.length === expected.trackCountBefore + (needsNewTrack ? 1 : 0),
+        {
+          expected: expected.trackCountBefore + (needsNewTrack ? 1 : 0),
+          actual: finalTimeline.tracks.length,
+        },
+      ),
+    ];
+    if (needsNewTrack) {
+      const created = expected.createdTrackId
+        ? finalTimeline.tracks.find((entry) => entry.id === expected.createdTrackId)
+        : null;
+      checks.push(
+        check('addText:overlay-track-created', Boolean(created) && created.kind === 'video', {
+          expected: { kind: 'video', order: overlayOrder },
+          actual: created ? { id: created.id, kind: created.kind, order: created.order } : null,
+        }),
+      );
+      checks.push(
+        check('addText:overlay-track-order', created?.order === overlayOrder, {
+          expected: overlayOrder,
+          actual: created?.order ?? null,
+        }),
+      );
+    }
+    checks.push(
+      ...expectClip(finalTimeline, textId, {
+        startFrame: expected.startFrame,
+        durationFrames: expected.durationFrames,
+        mediaId: null,
+        trackId: expected.trackId,
+      }).checks,
+    );
+    const clip = clipById(finalTimeline, textId);
+    checks.push(
+      check('addText:kind', clip?.kind === 'text', { expected: 'text', actual: clip?.kind ?? null }),
+    );
+    checks.push(
+      check('addText:content', clip?.text?.content === expected.text, {
+        expected: expected.text,
+        actual: clip?.text?.content ?? null,
+      }),
+    );
+    if (expected.fontSize !== undefined) {
+      checks.push(
+        check('addText:fontSize', clip?.text?.fontSize === expected.fontSize, {
+          expected: expected.fontSize,
+          actual: clip?.text?.fontSize ?? null,
+        }),
+      );
+    }
+    if (expected.color !== undefined) {
+      checks.push(
+        check('addText:color', clip?.text?.color === expected.color, {
+          expected: expected.color,
+          actual: clip?.text?.color ?? null,
+        }),
+      );
+    }
+    if (expected.textAlign !== undefined) {
+      checks.push(
+        check('addText:textAlign', clip?.text?.textAlign === expected.textAlign, {
+          expected: expected.textAlign,
+          actual: clip?.text?.textAlign ?? null,
+        }),
+      );
+    }
+    if (expected.verticalAlign !== undefined) {
+      checks.push(
+        check('addText:verticalAlign', clip?.text?.verticalAlign === expected.verticalAlign, {
+          expected: expected.verticalAlign,
+          actual: clip?.text?.verticalAlign ?? null,
+        }),
+      );
+    }
+    if (expected.fontWeight !== undefined) {
+      checks.push(
+        check('addText:fontWeight', clip?.text?.fontWeight === expected.fontWeight, {
+          expected: expected.fontWeight,
+          actual: clip?.text?.fontWeight ?? null,
+        }),
+      );
+    }
+    return checks;
+  };
+  return {
+    ok: true,
+    steps,
+    verify,
+    inverse: () => ({
+      operationType: 'removeClip',
+      params: { itemIds: [textId], linked: false },
+      note: needsNewTrack
+        ? 'remove the text clip created by this addText (the empty overlay track stays: FreeCut headless exposes addTrack but no removeTrack)'
+        : 'remove the text clip created by this addText',
+    }),
+    affected: () => ({ clipIds: [textId], linkedClipIds: [] }),
+    mediaIds: [],
+  };
+}
+
+/**
+ * R00.2.5-T01: add a real crossfade between two adjacent clips.
+ *
+ * The duration is validated against the exact handles FreeCut would require
+ * (left clip tail / right clip head) instead of letting the upstream action
+ * silently clamp it, which would make the stored duration disagree with the
+ * request.
+ */
+function planAddTransition(command, ctx) {
+  const { params } = command;
+  const { timeline, sourceDurationFrames } = ctx;
+  const left = clipById(timeline, params.leftClipId);
+  const right = clipById(timeline, params.rightClipId);
+  if (!left) return planFailure(ERROR_CODES.ITEM_NOT_FOUND, `clip "${params.leftClipId}" does not exist`);
+  if (!right) return planFailure(ERROR_CODES.ITEM_NOT_FOUND, `clip "${params.rightClipId}" does not exist`);
+  if (!['video', 'image'].includes(left.kind) || !['video', 'image'].includes(right.kind)) {
+    return planFailure(
+      ERROR_CODES.TRANSITION_INVALID,
+      `transitions need video or image clips (left: ${left.kind}, right: ${right.kind})`,
+    );
+  }
+  if (left.trackId !== right.trackId) {
+    return planFailure(ERROR_CODES.TRANSITION_INVALID, 'both clips must be on the same track');
+  }
+  if (left.timeline.endFrame !== right.timeline.startFrame) {
+    return planFailure(
+      ERROR_CODES.TRANSITION_INVALID,
+      `clips are not adjacent (left ends ${left.timeline.endFrame}, right starts ${right.timeline.startFrame})`,
+      { leftEnd: left.timeline.endFrame, rightStart: right.timeline.startFrame },
+    );
+  }
+  const existing = timeline.transitions.find(
+    (entry) => entry.leftClipId === left.id && entry.rightClipId === right.id,
+  );
+  if (existing) {
+    return planFailure(ERROR_CODES.TRANSITION_EXISTS, `a transition already exists between "${left.id}" and "${right.id}"`, {
+      id: existing.id,
+    });
+  }
+  const maxByClipDuration = Math.min(left.timeline.durationFrames, right.timeline.durationFrames) - 1;
+  if (maxByClipDuration < 1) {
+    return planFailure(ERROR_CODES.TRANSITION_INVALID, 'clips are too short for any transition');
+  }
+  if (params.durationInFrames > maxByClipDuration) {
+    return planFailure(
+      ERROR_CODES.TRANSITION_INVALID,
+      `durationInFrames ${params.durationInFrames} exceeds the maximum ${maxByClipDuration} for these clips`,
+      { maxByClipDuration },
+    );
+  }
+  const leftTotal = sourceDurationFrames(left.id);
+  const rightTotal = sourceDurationFrames(right.id);
+  const leftTailHandle = leftTotal === null ? null : leftTotal - (left.source?.outFrame ?? 0);
+  const rightHeadHandle = rightTotal === null ? null : (right.source?.inFrame ?? 0);
+  const leftPortion = Math.floor(params.durationInFrames * params.alignment);
+  const rightPortion = params.durationInFrames - leftPortion;
+  if (leftTailHandle !== null && rightPortion > leftTailHandle) {
+    return planFailure(
+      ERROR_CODES.TRANSITION_HANDLE_INSUFFICIENT,
+      `left clip has ${leftTailHandle} tail frame(s) but the transition needs ${rightPortion}`,
+      { leftTailHandle, required: rightPortion },
+    );
+  }
+  if (rightHeadHandle !== null && leftPortion > rightHeadHandle) {
+    return planFailure(
+      ERROR_CODES.TRANSITION_HANDLE_INSUFFICIENT,
+      `right clip has ${rightHeadHandle} head frame(s) but the transition needs ${leftPortion}`,
+      { rightHeadHandle, required: leftPortion },
+    );
+  }
+  const expected = {
+    left: left.id,
+    right: right.id,
+    trackId: left.trackId,
+    type: params.type,
+    durationFrames: params.durationInFrames,
+    alignment: params.alignment,
+    presentation: params.presentation,
+    startFrame: left.timeline.endFrame - leftPortion,
+    countBefore: timeline.transitions.length,
+    clipStateBefore: {
+      left: { start: left.timeline.startFrame, duration: left.timeline.durationFrames },
+      right: { start: right.timeline.startFrame, duration: right.timeline.durationFrames },
+    },
+    id: null,
+  };
+  const findTransition = (finalTimeline) =>
+    finalTimeline.transitions.find(
+      (entry) => entry.leftClipId === expected.left && entry.rightClipId === expected.right,
+    ) ?? null;
+  const verify = ({ finalTimeline }) => {
+    const created = findTransition(finalTimeline);
+    expected.id = created?.id ?? null;
+    const checks = [
+      check('addTransition:created', Boolean(created), { left: expected.left, right: expected.right }),
+      check(
+        'addTransition:count',
+        finalTimeline.transitions.length === expected.countBefore + 1,
+        { expected: expected.countBefore + 1, actual: finalTimeline.transitions.length },
+      ),
+    ];
+    if (created) {
+      checks.push(check('addTransition:type', created.type === expected.type, {
+        expected: expected.type,
+        actual: created.type,
+      }));
+      checks.push(check('addTransition:duration', created.durationFrames === expected.durationFrames, {
+        expected: expected.durationFrames,
+        actual: created.durationFrames,
+      }));
+      checks.push(check('addTransition:alignment', Math.abs((created.alignment ?? 0.5) - expected.alignment) < 1e-9, {
+        expected: expected.alignment,
+        actual: created.alignment ?? null,
+      }));
+      checks.push(check('addTransition:track', created.trackId === expected.trackId, {
+        expected: expected.trackId,
+        actual: created.trackId,
+      }));
+      checks.push(check('addTransition:startFrame', created.startFrame === expected.startFrame, {
+        expected: expected.startFrame,
+        actual: created.startFrame,
+      }));
+      if (expected.presentation !== undefined) {
+        checks.push(check('addTransition:presentation', created.presentation === expected.presentation, {
+          expected: expected.presentation,
+          actual: created.presentation ?? null,
+        }));
+      }
+      const leftAfter = clipById(finalTimeline, expected.left);
+      const rightAfter = clipById(finalTimeline, expected.right);
+      checks.push(check('addTransition:left-clip-unchanged', Boolean(leftAfter) &&
+        leftAfter.timeline.startFrame === expected.clipStateBefore.left.start &&
+        leftAfter.timeline.durationFrames === expected.clipStateBefore.left.duration, {
+        before: expected.clipStateBefore.left,
+        after: leftAfter ? { start: leftAfter.timeline.startFrame, duration: leftAfter.timeline.durationFrames } : null,
+      }));
+      checks.push(check('addTransition:right-clip-unchanged', Boolean(rightAfter) &&
+        rightAfter.timeline.startFrame === expected.clipStateBefore.right.start &&
+        rightAfter.timeline.durationFrames === expected.clipStateBefore.right.duration, {
+        before: expected.clipStateBefore.right,
+        after: rightAfter ? { start: rightAfter.timeline.startFrame, duration: rightAfter.timeline.durationFrames } : null,
+      }));
+    }
+    return checks;
+  };
+  return {
+    ok: true,
+    steps: [
+      () => ({
+        note: `add a ${params.type} transition (${params.durationInFrames} frames) between ${left.id} and ${right.id}`,
+        ops: [
+          {
+            op: 'addTransition',
+            leftClipId: left.id,
+            rightClipId: right.id,
+            type: params.type,
+            durationInFrames: params.durationInFrames,
+            alignment: params.alignment,
+            ...(params.presentation !== undefined ? { presentation: params.presentation } : {}),
+          },
+        ],
+      }),
+    ],
+    verify,
+    inverse: () => ({
+      operationType: 'removeTransition',
+      params: { transitionId: expected.id },
+      note: 'remove the transition created by this addTransition',
+    }),
+    affected: () => ({ clipIds: [left.id, right.id], linkedClipIds: [] }),
+    mediaIds: [],
+  };
+}
+
 const PLANNERS = {
   addClip: planAddClip,
   moveClip: planMoveClip,
@@ -746,6 +1176,8 @@ const PLANNERS = {
   trimClip: planTrimClip,
   removeClip: planRemoveClip,
   setVolume: planSetVolume,
+  addText: planAddText,
+  addTransition: planAddTransition,
 };
 
 /** Plan a validated command against the current timeline. */

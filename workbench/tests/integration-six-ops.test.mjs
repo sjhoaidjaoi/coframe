@@ -271,9 +271,10 @@ test('six real edit operations through the versioned command layer', { skip: SKI
 
     // --- 10. idempotent replay of an applied command ----------------------
     const replay = await executor.execute(volumeCommand);
-    assert.equal(replay.status, 'idempotent_replay');
-    assert.equal(replay.idempotentReplay, true);
-    assert.equal(replay.revisionAfter, volume.revisionAfter);
+    assert.equal(replay.schemaVersion, 'coframe.edit-result-replay/v1');
+    assert.equal(replay.replay.marker, 'idempotent_replay');
+    assert.equal(replay.replay.idempotentReplay, true);
+    assert.equal(replay.result.revisionAfter, volume.revisionAfter);
     assert.equal(executor.readState(PROJECT_ID).revision, 7);
 
     const keyReuse = await executor.execute({
@@ -300,7 +301,8 @@ test('six real edit operations through the versioned command layer', { skip: SKI
 
     const afterManual = executor.readState(PROJECT_ID);
     assert.equal(afterManual.drift, true, 'an out-of-band manual edit must be detected');
-    assert.equal(afterManual.revision, 8);
+    assert.equal(afterManual.revision, 7, 'read-only state inspection must not advance revision');
+    assert.equal(afterManual.requiresRecovery, true);
 
     const staleAfterManual = await executor.execute(
       command({ operationType: 'setVolume', params: { itemId: left.id, volumeDb: -1 }, expectedRevision: 7 }),

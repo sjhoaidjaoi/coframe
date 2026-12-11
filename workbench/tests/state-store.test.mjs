@@ -3,7 +3,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { COMMAND_SCHEMA_VERSION, STATE_SCHEMA_VERSION, validateCommand } from '../src/command-schema.mjs';
+import {
+  COMMAND_SCHEMA_VERSION,
+  ERROR_CODES,
+  RESULT_SCHEMA_VERSION,
+  STATE_SCHEMA_VERSION,
+  validateCommand,
+} from '../src/command-schema.mjs';
 import { EDIT_STATE_HASH_VERSION, authoritativeEditStateHash } from '../src/edit-state-hash.mjs';
 import {
   appendOpLog,
@@ -109,11 +115,22 @@ test('applied command index replays identical content and refuses mismatches', (
   const { state } = loadEditState(root, 'p1', project);
   const cmd = command();
   const result = {
+    schemaVersion: RESULT_SCHEMA_VERSION,
+    commandId: cmd.commandId,
+    projectId: cmd.projectId,
+    operationType: cmd.operationType,
+    status: 'applied',
+    code: ERROR_CODES.OK,
+    message: 'setVolume applied',
     revisionBefore: 0,
     revisionAfter: 1,
-    code: 'OK',
-    affected: { clipIds: ['c1'] },
+    idempotentReplay: false,
+    affected: { clipIds: ['c1'], linkedClipIds: ['c1'] },
+    verification: { passed: true, checks: [] },
+    inverse: { operationType: 'setVolume', params: { itemId: 'c1', volumeDb: 0 } },
+    durationMs: 1,
     executedAt: new Date().toISOString(),
+    txnId: 'txn-state-1',
   };
   const next = recordApplied(state, cmd, result);
   saveEditState(root, 'p1', next);

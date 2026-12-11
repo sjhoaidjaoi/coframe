@@ -61,15 +61,31 @@ function projectClip(item, projectR, tracksById) {
   const sourceInFrame = hasSource ? numberOf(item.sourceStart) : null;
   const sourceOutFrame = hasSource ? numberOf(item.sourceEnd) : null;
   const track = tracksById.get(item.trackId);
+  const kind = clipKind(item);
 
   return {
     id: item.id,
-    kind: clipKind(item),
+    kind,
     trackId: item.trackId,
     trackKind: track?.kind ?? 'video',
     label: item.label ?? '',
     mediaId: item.mediaId ?? null,
     linkedGroupId: item.linkedGroupId ?? null,
+    // R00.2.5-T01: text content and style are authoritative state, so they are
+    // part of the projection (and therefore of the edit-state hash).
+    ...(kind === 'text'
+      ? {
+          text: {
+            content: item.text ?? '',
+            fontSize: numberOf(item.fontSize, 80),
+            fontFamily: item.fontFamily ?? null,
+            fontWeight: item.fontWeight ?? null,
+            textAlign: item.textAlign ?? null,
+            verticalAlign: item.verticalAlign ?? null,
+            color: item.color ?? null,
+          },
+        }
+      : {}),
     timeline: {
       startFrame,
       startUs,
@@ -95,17 +111,29 @@ function projectClip(item, projectR, tracksById) {
   };
 }
 
-function projectTransition(transition, projectR) {
-  const startFrame = numberOf(
-    Number.isFinite(transition.startFrame) ? transition.startFrame : transition.from,
-  );
+function projectTransition(transition, projectR, clipsById) {
   const durationFrames = numberOf(transition.durationInFrames);
+  const alignment = numberOf(transition.alignment, 0.5);
+  let startFrame;
+  if (Number.isFinite(transition.startFrame)) {
+    startFrame = transition.startFrame;
+  } else if (Number.isFinite(transition.from)) {
+    startFrame = transition.from;
+  } else {
+    // FreeCut stores the cut-centred window implicitly: the transition starts
+    // `floor(duration * alignment)` frames before the cut.
+    const left = clipsById.get(transition.leftClipId);
+    const cut = left ? left.timeline.startFrame + left.timeline.durationFrames : 0;
+    startFrame = cut - Math.floor(durationFrames * Math.min(1, Math.max(0, alignment)));
+  }
   return {
     id: transition.id,
     type: transition.type ?? 'unknown',
     trackId: transition.trackId ?? null,
     leftClipId: transition.leftClipId ?? null,
     rightClipId: transition.rightClipId ?? null,
+    alignment,
+    presentation: transition.presentation ?? null,
     startFrame,
     startUs: framesToUs(startFrame, projectR),
     durationFrames,
@@ -149,8 +177,9 @@ export function toTimelineV1(project, meta = {}) {
   const clips = items
     .map((item) => projectClip(item, rate, tracksById))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  const clipsById = new Map(clips.map((clip) => [clip.id, clip]));
   const transitions = (Array.isArray(timeline.transitions) ? timeline.transitions : [])
-    .map((transition) => projectTransition(transition, rate))
+    .map((transition) => projectTransition(transition, rate, clipsById))
     .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
   const clipById = new Map(clips.map((clip) => [clip.id, clip]));

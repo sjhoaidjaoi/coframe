@@ -75,11 +75,27 @@ function applyWithFault(root, file, point) {
 }
 
 function recover(root, projectId) {
-  return runCli(['recover', '--workspace', root, '--project', projectId]);
+  // RISK-19: recovery is a controlled owner action; the CLI refuses to write
+  // state without an explicit owner confirmation phrase, operator and reason.
+  return runCli([
+    'recover',
+    '--workspace', root,
+    '--project', projectId,
+    '--owner-confirm', 'RESTORE-VERIFIED-HISTORY',
+    '--operator', 'fault-injection-test',
+    '--reason', 'recover after injected process exit',
+  ]);
 }
 
 function applyNormally(root, file) {
   return runCli(['apply', '--workspace', root, '--command', file, '--freecut-root', FREECUT_ROOT]);
+}
+
+function view(result) {
+  if (result?.schemaVersion === 'coframe.edit-result-replay/v1') {
+    return { ...result.result, status: result.replay.marker, replay: result.replay };
+  }
+  return { ...result, replay: null };
 }
 
 const FAULT_POINTS = [
@@ -126,7 +142,7 @@ for (const point of FAULT_POINTS) {
     if (point === 'before-journal') {
       assert.equal(fs.readFileSync(p.project, 'utf8'), projectBefore, 'an uncommitted command must leave the project untouched');
       const blocked = applyNormally(root, file);
-      assert.equal(blocked.parsed.status, 'applied', 'after an uncommitted crash the command may still be applied once');
+      assert.equal(view(blocked.parsed).status, 'applied', 'after an uncommitted crash the command may still be applied once');
       assert.equal(readStateFile(root, projectId).revision, 1);
       return;
     }
@@ -152,7 +168,7 @@ for (const point of FAULT_POINTS) {
 
     // A retry in a fresh process must replay, never apply twice.
     const retry = applyNormally(root, file);
-    assert.equal(retry.parsed.status, 'idempotent_replay', retry.stderr);
+    assert.equal(view(retry.parsed).status, 'idempotent_replay', retry.stderr);
     assert.equal(readStateFile(root, projectId).revision, 1);
   });
 }

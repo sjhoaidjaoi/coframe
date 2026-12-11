@@ -15,9 +15,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { appendFileDurable, assertContained } from '../src/durable-fs.mjs';
 import { EditCommandExecutor, FaultInjectionError, readCommandFile } from '../src/executor.mjs';
-import { reconcile } from '../src/journal.mjs';
-import { readOpLog } from '../src/state-store.mjs';
+import { editStateDir, readOpLog } from '../src/state-store.mjs';
 import { toTimelineV1 } from '../src/timeline-v1.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
 
@@ -61,6 +61,21 @@ function print(value, asJson) {
     return;
   }
   console.log(JSON.stringify(value, null, 2));
+}
+
+function resultView(result) {
+  if (result?.schemaVersion === 'coframe.edit-result-replay/v1') {
+    return {
+      status: result.replay.marker,
+      result: result.result,
+      replay: result.replay,
+    };
+  }
+  return {
+    status: result?.status ?? 'unknown',
+    result,
+    replay: null,
+  };
 }
 
 async function readOnly(command, args) {
@@ -128,22 +143,57 @@ async function applyCommands(args) {
       const command = typeof entry === 'string' ? readCommandFile(entry) : entry;
       const result = await executor.execute(command);
       results.push(result);
-      const line = `[${result.status}] ${result.operationType ?? '?'} ${result.commandId ?? '?'} -> ${result.code}` +
-        (result.revisionAfter !== null && result.revisionAfter !== undefined ? ` (rev ${result.revisionBefore}->${result.revisionAfter})` : '');
+      const view = resultView(result);
+      const actual = view.result;
+      const line = `[${view.status}] ${actual.operationType ?? '?'} ${actual.commandId ?? '?'} -> ${actual.code}` +
+        (actual.revisionAfter !== null && actual.revisionAfter !== undefined ? ` (rev ${actual.revisionBefore}->${actual.revisionAfter})` : '');
       console.error(line);
-      if (result.status === 'rejected') break;
+      if (actual.status === 'rejected') break;
     }
   } finally {
     await executor.close();
   }
   print(results.length === 1 ? results[0] : results, true);
-  return results.some((result) => result.status === 'rejected') ? 2 : 0;
+  return results.some((result) => resultView(result).result?.status === 'rejected') ? 2 : 0;
 }
 
-function recoverProject(args) {
+const OWNER_CONFIRMATION_PHRASE = 'RESTORE-VERIFIED-HISTORY';
+
+async function recoverProject(args) {
   const workspace = path.resolve(requireArg(args, 'workspace'));
   const projectId = requireArg(args, 'project');
-  const report = reconcile(workspace, projectId);
+  // RISK-19: recovery is a WRITE, so it is a separate explicit step. There is no
+  // "clear recoveryUnverified" switch: the owner must name a recovery source and
+  // repeat the exact confirmation phrase, and the authorization itself becomes an
+  // append-only audit record next to the sidecar.
+  if (args['owner-confirm'] !== OWNER_CONFIRMATION_PHRASE) {
+    throw new UsageError(
+      `recover writes state and requires --owner-confirm ${OWNER_CONFIRMATION_PHRASE} plus --operator <name> and --reason <text>; run coframe-recover.mjs diagnose first`,
+    );
+  }
+  const operator = typeof args.operator === 'string' ? args.operator.trim() : '';
+  const reason = typeof args.reason === 'string' ? args.reason.trim() : '';
+  if (!operator || !reason) throw new UsageError('recover requires non-empty --operator and --reason');
+  const stateDir = editStateDir(workspace, projectId);
+  if (!fs.existsSync(stateDir)) throw new UsageError('project state directory does not exist; run coframe-recover.mjs diagnose first');
+  const authorizationFile = path.join(stateDir, 'recovery-authorizations.jsonl');
+  assertContained(workspace, authorizationFile);
+  const authorization = {
+    schemaVersion: 'coframe.recovery-authorization/v1',
+    action: 'recover',
+    projectId,
+    operator,
+    reason,
+    confirmationPhrase: OWNER_CONFIRMATION_PHRASE,
+    at: new Date().toISOString(),
+  };
+  appendFileDurable(workspace, authorizationFile, `${JSON.stringify(authorization)}\n`);
+  const executor = new EditCommandExecutor({
+    workspaceRoot: workspace,
+    freecutRoot: path.resolve(args['freecut-root'] ?? DEFAULT_FREECUT_ROOT),
+    lock: { waitMs: args['lock-wait'] ? Number(args['lock-wait']) : 0 },
+  });
+  const report = await executor.recover(projectId);
   print(report, true);
   return 0;
 }
@@ -159,7 +209,7 @@ async function main() {
   if (command === 'state' || command === 'timeline' || command === 'oplog') {
     return readOnly(command, args);
   }
-  if (command === 'recover') return recoverProject(args);
+  if (command === 'recover' || command === 'migrate') return recoverProject(args);
   if (command === 'apply' || command === 'run') return applyCommands(args);
   throw new UsageError(`unknown command "${command}"`);
 }

@@ -11,6 +11,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  assertContained,
+  assertSafeDirectoryPath,
+  ensureSafeDirectory,
+  readRegularFile,
+  writeFileAtomic,
+} from './durable-fs.mjs';
 
 const SAFE_COMPONENT = /^[A-Za-z0-9._:-]{1,128}$/;
 const NON_SOURCE_NAMES = new Set(['metadata.json', 'thumbnail.jpg', 'thumbnail.meta.json', 'source.link.json', 'cache']);
@@ -26,13 +33,28 @@ export function workspacePaths(workspaceRoot) {
   const root = path.resolve(workspaceRoot);
   return {
     root,
-    projects: path.join(root, 'projects'),
-    media: path.join(root, 'media'),
-    projectDir: (projectId) => path.join(root, 'projects', assertComponent(projectId, 'projectId')),
-    projectFile: (projectId) => path.join(root, 'projects', assertComponent(projectId, 'projectId'), 'project.json'),
+    projects: assertContained(root, path.join(root, 'projects'), 'projects directory'),
+    media: assertContained(root, path.join(root, 'media'), 'media directory'),
+    projectDir: (projectId) =>
+      assertContained(
+        root,
+        path.join(root, 'projects', assertComponent(projectId, 'projectId')),
+        'project directory',
+      ),
+    projectFile: (projectId) =>
+      assertContained(
+        root,
+        path.join(root, 'projects', assertComponent(projectId, 'projectId'), 'project.json'),
+        'project file',
+      ),
     mediaLinksFile: (projectId) =>
-      path.join(root, 'projects', assertComponent(projectId, 'projectId'), 'media-links.json'),
-    mediaDir: (mediaId) => path.join(root, 'media', assertComponent(mediaId, 'mediaId')),
+      assertContained(
+        root,
+        path.join(root, 'projects', assertComponent(projectId, 'projectId'), 'media-links.json'),
+        'media-links file',
+      ),
+    mediaDir: (mediaId) =>
+      assertContained(root, path.join(root, 'media', assertComponent(mediaId, 'mediaId')), 'media directory'),
   };
 }
 
@@ -41,13 +63,15 @@ export function projectExists(workspaceRoot, projectId) {
 }
 
 export function loadProjectDocument(workspaceRoot, projectId) {
-  const file = workspacePaths(workspaceRoot).projectFile(projectId);
+  const paths = workspacePaths(workspaceRoot);
+  assertSafeDirectoryPath(workspaceRoot, paths.projectDir(projectId), { allowMissing: true });
+  const file = paths.projectFile(projectId);
   if (!fs.existsSync(file)) {
     const error = new Error(`project "${projectId}" not found in workspace`);
     error.code = 'PROJECT_NOT_FOUND';
     throw error;
   }
-  const raw = fs.readFileSync(file, 'utf8');
+  const raw = readRegularFile(file, { allowMissing: false, maxBytes: 256 * 1024 * 1024, label: 'project document' }).toString('utf8');
   let project;
   try {
     project = JSON.parse(raw);
@@ -62,9 +86,7 @@ export function loadProjectDocument(workspaceRoot, projectId) {
 /** Atomic project write: temp file in the same directory, then rename. */
 export function writeProjectDocument(workspaceRoot, projectId, project) {
   const file = workspacePaths(workspaceRoot).projectFile(projectId);
-  const temp = `${file}.tmp-${process.pid}-${Date.now()}`;
-  fs.writeFileSync(temp, JSON.stringify(project, null, 2), 'utf8');
-  fs.renameSync(temp, file);
+  writeFileAtomic(workspaceRoot, file, JSON.stringify(project, null, 2));
   return file;
 }
 
@@ -134,8 +156,8 @@ export function ensureMediaLinked(workspaceRoot, projectId, mediaIds) {
   const { document, added, changed } = computeMediaLinks(workspaceRoot, projectId, mediaIds);
   if (changed) {
     const file = workspacePaths(workspaceRoot).mediaLinksFile(projectId);
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(document, null, 2), 'utf8');
+    ensureSafeDirectory(workspaceRoot, path.dirname(file));
+    writeFileAtomic(workspaceRoot, file, JSON.stringify(document, null, 2));
   }
   return added;
 }

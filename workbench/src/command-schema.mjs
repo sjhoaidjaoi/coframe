@@ -23,7 +23,33 @@ export const OPERATION_TYPES = Object.freeze([
   'trimClip',
   'removeClip',
   'setVolume',
+  // R00.2.5-T01: real text and crossfade transition authoring through FreeCut.
+  'addText',
+  'addTransition',
 ]);
+
+/** Upstream FreeCut TransitionType values supported by the edit layer. */
+export const TRANSITION_TYPES = Object.freeze(['crossfade']);
+
+/**
+ * Built-in transition presentations that the FreeCut renderer resolves without a
+ * custom registry. Anything outside this list is refused instead of being stored
+ * as an object that would silently render as a plain cut.
+ */
+export const TRANSITION_PRESENTATIONS = Object.freeze([
+  'fade',
+  'wipe',
+  'slide',
+  'flip',
+  'clockWipe',
+  'iris',
+  'dissolve',
+]);
+
+/** Text style values accepted by FreeCut's TextItem. */
+export const TEXT_ALIGNS = Object.freeze(['left', 'center', 'right']);
+export const TEXT_VERTICAL_ALIGNS = Object.freeze(['top', 'middle', 'bottom']);
+export const TEXT_WEIGHTS = Object.freeze(['bold', 'semibold', 'medium']);
 
 export const SOURCE_KINDS = Object.freeze(['human', 'ai', 'system']);
 
@@ -40,18 +66,40 @@ export const ERROR_CODES = Object.freeze({
   TIMELINE_RANGE_INVALID: 'TIMELINE_RANGE_INVALID',
   TRIM_CLAMPED: 'TRIM_CLAMPED',
   SPLIT_OUT_OF_RANGE: 'SPLIT_OUT_OF_RANGE',
+  // R00.2.5-T01: text and transition authoring has its own precise failures so a
+  // caller can tell a bad request from a missing upstream capability.
+  TEXT_INVALID: 'TEXT_INVALID',
+  TRANSITION_INVALID: 'TRANSITION_INVALID',
+  TRANSITION_HANDLE_INSUFFICIENT: 'TRANSITION_HANDLE_INSUFFICIENT',
+  TRANSITION_EXISTS: 'TRANSITION_EXISTS',
   REVISION_CONFLICT: 'REVISION_CONFLICT',
   DUPLICATE_COMMAND: 'DUPLICATE_COMMAND',
   // R00.2-R1: the id/key matched history but the command content could not be
   // proven identical, or the stored result is gone. Never re-execute silently.
   IDEMPOTENCY_HISTORY_UNVERIFIABLE: 'IDEMPOTENCY_HISTORY_UNVERIFIABLE',
+  RECOVERY_REQUIRED: 'RECOVERY_REQUIRED',
+  MIGRATION_REQUIRED: 'MIGRATION_REQUIRED',
+  // R00.2-R1 directed repair (A02): legacy history sources disagree about the
+  // revision. Migration stops instead of adopting the lower (or the higher) one.
+  MIGRATION_CONFLICT: 'MIGRATION_CONFLICT',
+  RECOVERY_CONFLICT: 'RECOVERY_CONFLICT',
+  OWNER_REVIEW_REQUIRED: 'OWNER_REVIEW_REQUIRED',
+  // R00.2-R1 directed repair (C01): the filesystem offers no atomic
+  // create-if-absent primitive, so a project lock cannot be taken safely.
+  LOCK_EXCLUSIVE_CREATE_UNSUPPORTED: 'LOCK_EXCLUSIVE_CREATE_UNSUPPORTED',
   // R00.2-R1: the document changed after it was read (manual browser save,
   // another process). The command is refused instead of overwriting the edit.
   CONCURRENT_MODIFICATION: 'CONCURRENT_MODIFICATION',
   LOCK_UNAVAILABLE: 'LOCK_UNAVAILABLE',
+  LOCK_STATE_UNKNOWN: 'LOCK_STATE_UNKNOWN',
+  LOCK_OWNER_HOST_UNKNOWN: 'LOCK_OWNER_HOST_UNKNOWN',
   STATE_CORRUPTED: 'STATE_CORRUPTED',
   RECOVERY_FAILED: 'RECOVERY_FAILED',
   JOURNAL_ERROR: 'JOURNAL_ERROR',
+  JOURNAL_APPEND_CONFLICT: 'JOURNAL_APPEND_CONFLICT',
+  JOURNAL_PRECONDITION_UNVERIFIABLE: 'JOURNAL_PRECONDITION_UNVERIFIABLE',
+  JSONL_CORRUPTED: 'JSONL_CORRUPTED',
+  JSONL_TORN_TAIL_UNVERIFIABLE: 'JSONL_TORN_TAIL_UNVERIFIABLE',
   APPLY_FAILED: 'APPLY_FAILED',
   VERIFICATION_FAILED: 'VERIFICATION_FAILED',
   WRITE_FAILED: 'WRITE_FAILED',
@@ -236,6 +284,96 @@ function normalizeSetVolume(params) {
   return { ok: true, value: { itemId: itemId.value, volumeDb: volume } };
 }
 
+function normalizeAddText(params) {
+  if (typeof params.text !== 'string' || params.text.trim().length === 0) {
+    return fail(ERROR_CODES.TEXT_INVALID, 'params.text must be a non-empty string');
+  }
+  if (params.text.length > 2000) {
+    return fail(ERROR_CODES.TEXT_INVALID, 'params.text must be at most 2000 characters');
+  }
+  if (!isInt(params.startFrame) || params.startFrame < 0) {
+    return fail(ERROR_CODES.TIMELINE_RANGE_INVALID, 'params.startFrame must be an integer >= 0');
+  }
+  if (!isInt(params.durationInFrames) || params.durationInFrames <= 0) {
+    return fail(ERROR_CODES.TIMELINE_RANGE_INVALID, 'params.durationInFrames must be an integer > 0');
+  }
+  if (params.trackId !== undefined) {
+    const trackId = requireString(params.trackId, 'params.trackId', ITEM_ID);
+    if (!trackId.ok) return trackId;
+  }
+  if (params.fontSize !== undefined && (typeof params.fontSize !== 'number' || !(params.fontSize > 0) || params.fontSize > 1000)) {
+    return fail(ERROR_CODES.TEXT_INVALID, 'params.fontSize must be a number in (0, 1000]');
+  }
+  if (params.color !== undefined && !/^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(params.color)) {
+    return fail(ERROR_CODES.TEXT_INVALID, 'params.color must be #rrggbb or #rrggbbaa');
+  }
+  if (params.textAlign !== undefined && !TEXT_ALIGNS.includes(params.textAlign)) {
+    return fail(ERROR_CODES.TEXT_INVALID, `params.textAlign must be one of ${TEXT_ALIGNS.join(', ')}`);
+  }
+  if (params.verticalAlign !== undefined && !TEXT_VERTICAL_ALIGNS.includes(params.verticalAlign)) {
+    return fail(
+      ERROR_CODES.TEXT_INVALID,
+      `params.verticalAlign must be one of ${TEXT_VERTICAL_ALIGNS.join(', ')}`,
+    );
+  }
+  if (params.fontWeight !== undefined && !TEXT_WEIGHTS.includes(params.fontWeight)) {
+    return fail(ERROR_CODES.TEXT_INVALID, `params.fontWeight must be one of ${TEXT_WEIGHTS.join(', ')}`);
+  }
+  return {
+    ok: true,
+    value: {
+      text: params.text,
+      startFrame: params.startFrame,
+      durationInFrames: params.durationInFrames,
+      trackId: params.trackId,
+      fontSize: params.fontSize,
+      color: params.color,
+      textAlign: params.textAlign,
+      verticalAlign: params.verticalAlign,
+      fontWeight: params.fontWeight,
+    },
+  };
+}
+
+function normalizeAddTransition(params) {
+  const leftClipId = requireString(params.leftClipId, 'params.leftClipId', ITEM_ID);
+  if (!leftClipId.ok) return leftClipId;
+  const rightClipId = requireString(params.rightClipId, 'params.rightClipId', ITEM_ID);
+  if (!rightClipId.ok) return rightClipId;
+  if (leftClipId.value === rightClipId.value) {
+    return fail(ERROR_CODES.TRANSITION_INVALID, 'leftClipId and rightClipId must be different clips');
+  }
+  if (!TRANSITION_TYPES.includes(params.type ?? 'crossfade')) {
+    return fail(
+      ERROR_CODES.TRANSITION_INVALID,
+      `params.type must be one of ${TRANSITION_TYPES.join(', ')} (FreeCut only implements crossfade)`,
+    );
+  }
+  if (!isInt(params.durationInFrames) || params.durationInFrames <= 0) {
+    return fail(ERROR_CODES.TIMELINE_RANGE_INVALID, 'params.durationInFrames must be an integer > 0');
+  }
+  if (params.alignment !== undefined && (typeof params.alignment !== 'number' || params.alignment < 0 || params.alignment > 1)) {
+    return fail(ERROR_CODES.TRANSITION_INVALID, 'params.alignment must be a number within [0, 1]');
+  }
+  if (params.presentation !== undefined && !TRANSITION_PRESENTATIONS.includes(params.presentation)) {
+    return fail(
+      ERROR_CODES.TRANSITION_INVALID,
+      `params.presentation must be one of ${TRANSITION_PRESENTATIONS.join(', ')}`,
+    );
+  }
+  return {
+    ok: true,
+    value: {
+      leftClipId: leftClipId.value,
+      rightClipId: rightClipId.value,
+      type: params.type ?? 'crossfade',
+      durationInFrames: params.durationInFrames,
+      alignment: params.alignment ?? 0.5,
+      presentation: params.presentation,
+    },
+  };
+}
+
 const NORMALIZERS = {
   addClip: normalizeAddClip,
   moveClip: normalizeMoveClip,
@@ -243,6 +381,8 @@ const NORMALIZERS = {
   trimClip: normalizeTrimClip,
   removeClip: normalizeRemoveClip,
   setVolume: normalizeSetVolume,
+  addText: normalizeAddText,
+  addTransition: normalizeAddTransition,
 };
 
 /**
@@ -270,7 +410,7 @@ export function validateCommand(raw) {
   if (!OPERATION_TYPES.includes(raw.operationType)) {
     return fail(
       ERROR_CODES.UNSUPPORTED_OPERATION,
-      `operationType "${raw.operationType}" is not part of R00.2.4 (supported: ${OPERATION_TYPES.join(', ')})`,
+      `operationType "${raw.operationType}" is not part of R00.2.5-T01 (supported: ${OPERATION_TYPES.join(', ')})`,
     );
   }
   if (!isPlainObject(raw.params)) return fail(ERROR_CODES.COMMAND_INVALID, 'params must be an object');

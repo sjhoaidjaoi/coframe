@@ -23,21 +23,65 @@ import {
   releaseProjectLock,
   writeJournal,
 } from '../src/journal.mjs';
+import { authoritativeEditStateHash } from '../src/edit-state-hash.mjs';
+import { FINGERPRINT_VERSION, LEDGER_SCHEMA_VERSION } from '../src/idempotency.mjs';
 import { createWorkspace, readLines } from './helpers/workspace.mjs';
 
-function makeTxn(projectId, overrides = {}) {
+function makeTxn(projectId, project, overrides = {}) {
+  const target = { id: projectId, marker: 'committed-project' };
+  const projectHashBefore = authoritativeEditStateHash(project);
+  const projectHashAfter = authoritativeEditStateHash(target);
   return {
+    schemaVersion: 'coframe.txn-journal/v2',
     txnId: 'txn-test-1',
     projectId,
     commandId: 'cmd-1',
     createdAt: '2026-12-10T00:00:00.000Z',
     state: 'prepared',
+    hashVersion: 'coframe.edit-state-hash/v2',
+    projectHashBefore,
+    projectHashAfter,
+    revisionBefore: 0,
+    revisionAfter: 1,
     steps: [
-      { kind: 'project', document: { id: projectId, marker: 'committed-project' } },
+      { kind: 'project', document: target, projectHashBefore, projectHashAfter },
       { kind: 'media-links', document: { version: '1.0', mediaIds: [{ id: 'm-video', addedAt: 1 }] } },
       { kind: 'sidecar', document: { schemaVersion: 'coframe.edit-state/v2', projectId, revision: 1 } },
       { kind: 'oplog', entries: [{ type: 'command-applied', commandId: 'cmd-1' }, { type: 'command-result', commandId: 'cmd-1' }] },
-      { kind: 'ledger', entry: { commandId: 'cmd-1', idempotencyKey: 'idem-1', fingerprint: 'f', result: { code: 'OK' } } },
+      {
+        kind: 'ledger',
+        entry: {
+          schemaVersion: LEDGER_SCHEMA_VERSION,
+          fingerprintVersion: FINGERPRINT_VERSION,
+          fingerprint: `sha256:${'0'.repeat(64)}`,
+          commandId: 'cmd-1',
+          idempotencyKey: 'idem-1',
+          projectId,
+          operationType: 'setVolume',
+          revisionBefore: 0,
+          revisionAfter: 1,
+          appliedAt: '2026-12-10T00:00:00.000Z',
+          txnId: 'txn-test-1',
+          result: {
+            schemaVersion: 'coframe.edit-result/v1',
+            commandId: 'cmd-1',
+            projectId,
+            operationType: 'setVolume',
+            status: 'applied',
+            code: 'OK',
+            message: 'applied',
+            revisionBefore: 0,
+            revisionAfter: 1,
+            idempotentReplay: false,
+            affected: { clipIds: ['c1'], linkedClipIds: ['c1'] },
+            verification: { passed: true, checks: [] },
+            inverse: null,
+            durationMs: 1,
+            executedAt: '2026-12-10T00:00:00.000Z',
+            txnId: 'txn-test-1',
+          },
+        },
+      },
     ],
     ...overrides,
   };
@@ -88,8 +132,8 @@ test('a live lock past its TTL is never stolen', async () => {
 });
 
 test('a journal is written before any target file changes', () => {
-  const { root, projectId } = createWorkspace();
-  const txn = makeTxn(projectId);
+  const { root, projectId, project } = createWorkspace();
+  const txn = makeTxn(projectId, project);
   const before = fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8');
   writeJournal(root, projectId, txn);
   const after = fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8');
@@ -97,9 +141,9 @@ test('a journal is written before any target file changes', () => {
   assert.equal(listJournals(root, projectId).length, 1);
 });
 
-test('a crash between journal steps is repaired by reconcile', () => {
-  const { root, projectId } = createWorkspace();
-  const txn = makeTxn(projectId);
+test('a crash between journal steps is repaired by reconcile', async () => {
+  const { root, projectId, project } = createWorkspace();
+  const txn = makeTxn(projectId, project);
   writeJournal(root, projectId, txn);
 
   // Simulate a crash after the project document was written but before the rest.
@@ -110,7 +154,7 @@ test('a crash between journal steps is repaired by reconcile', () => {
   assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8')).marker, 'committed-project');
   assert.equal(fs.existsSync(path.join(root, 'projects', projectId, 'coframe', 'edit-state.json')), false);
 
-  const report = reconcile(root, projectId);
+  const report = await reconcile(root, projectId);
   assert.equal(report.recovered.length, 1);
   const sidecar = JSON.parse(fs.readFileSync(path.join(root, 'projects', projectId, 'coframe', 'edit-state.json'), 'utf8'));
   assert.equal(sidecar.revision, 1);
@@ -120,11 +164,11 @@ test('a crash between journal steps is repaired by reconcile', () => {
   assert.equal(ledger.length, 1);
 });
 
-test('reconcile is idempotent: running it again changes nothing', () => {
-  const { root, projectId } = createWorkspace();
-  const txn = makeTxn(projectId);
+test('reconcile is idempotent: running it again changes nothing', async () => {
+  const { root, projectId, project } = createWorkspace();
+  const txn = makeTxn(projectId, project);
   writeJournal(root, projectId, txn);
-  reconcile(root, projectId);
+  await reconcile(root, projectId);
 
   const snapshot = () => ({
     project: fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8'),
@@ -133,15 +177,15 @@ test('reconcile is idempotent: running it again changes nothing', () => {
     ledger: fs.readFileSync(path.join(root, 'projects', projectId, 'coframe', 'idempotency.jsonl'), 'utf8'),
   });
   const first = snapshot();
-  const second = reconcile(root, projectId);
+  const second = await reconcile(root, projectId);
   assert.equal(second.recovered.length, 0);
   assert.equal(second.alreadyCommitted.length, 1);
   assert.deepEqual(snapshot(), first);
 });
 
-test('a truncated op log of a committed transaction is repaired without touching documents', () => {
-  const { root, projectId } = createWorkspace();
-  const txn = makeTxn(projectId);
+test('a truncated op log of a committed transaction is repaired without touching documents', async () => {
+  const { root, projectId, project } = createWorkspace();
+  const txn = makeTxn(projectId, project);
   writeJournal(root, projectId, txn);
   applyTransaction(root, projectId, txn);
   markCommitted(root, projectId, txn);
@@ -149,13 +193,15 @@ test('a truncated op log of a committed transaction is repaired without touching
   const projectBefore = fs.readFileSync(path.join(root, 'projects', projectId, 'project.json'), 'utf8');
   const oplogFile = path.join(root, 'projects', projectId, 'coframe', 'oplog.jsonl');
   fs.writeFileSync(oplogFile, '');
-  assert.equal(
-    missingAppendSteps(root, projectId, readJournal(path.join(root, 'projects', projectId, 'coframe', 'journal', `${txn.txnId}.json`))),
-    1,
-    'only the op-log step lost its entries; the ledger still carries this txnId',
+  const missing = missingAppendSteps(
+    root,
+    projectId,
+    readJournal(path.join(root, 'projects', projectId, 'coframe', 'journal', `${txn.txnId}.json`)),
   );
+  assert.equal(missing.count, 2, 'only the two op-log records are missing; the ledger remains durable');
+  assert.deepEqual(missing.keys.slice(0, 2), ['txn-test-1:0', 'txn-test-1:1']);
 
-  const report = reconcile(root, projectId);
+  const report = await reconcile(root, projectId);
   assert.equal(report.repairedAppends.length, 1);
   assert.equal(readLines(oplogFile).length, 2);
   assert.equal(

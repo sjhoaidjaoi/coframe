@@ -22,6 +22,7 @@
  * re-derives the expected change from the recorded project documents.
  */
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,7 +42,9 @@ const args = process.argv.slice(2);
 const urlIndex = args.indexOf('--url');
 const BASE_URL = urlIndex >= 0 ? args[urlIndex + 1] : 'http://127.0.0.1:4174/';
 
-const ROOT = path.join(REPO_ROOT, '.tools', 'r00.2-r1');
+const ROOT = path.resolve(
+  process.env.COFRAME_R1_WORKSPACE_ROOT ?? path.join(REPO_ROOT, '.tools', 'r00.2-r1'),
+);
 const WORKSPACE = path.join(ROOT, 'workspace');
 const SOURCE_WORKSPACE = path.join(REPO_ROOT, '.tools', 'r00.2', 'workspace');
 const ARTIFACTS = path.join(ROOT, 'artifacts');
@@ -54,6 +57,11 @@ const FFPROBE = path.join(REPO_ROOT, '.tools', 'ffmpeg', '9.1', 'bin', 'ffprobe.
 
 const VIDEO_MEDIA = 'hoian-arrival';
 const MUSIC_MEDIA = 'music-light-audio';
+const ORIGINAL_ARTIFACT_SHA256 = Object.freeze({
+  'r1-before.mp4': '0b944a3dfaaeb0757d914e8d7a6465f3701f891fb67ed0ec8d46de8f83e22b4b',
+  'r1-after-commands.mp4': '0005a0409d90b7373b51a313b1f0729a6cc4dbf3d8375de6a05bb479e8171e00',
+  'r1-after-manual.mp4': '2a981c30d659c05dd4b8f8c3b6194169815c281217b890c712aebbb1551e144a',
+});
 
 const evidence = {
   schema_version: 'coframe.r002-r1-render-change/v1',
@@ -76,6 +84,10 @@ function assert(condition, message) {
 function run(binary, argv) {
   const result = spawnSync(binary, argv, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
   return { status: result.status, stdout: result.stdout ?? '', stderr: result.stderr ?? '' };
+}
+
+function fileSha256(file) {
+  return createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
 // ---------------------------------------------------------------- phase A/B
@@ -785,6 +797,24 @@ try {
     evidence.comparisons.afterManual.probe.frames === evidence.comparisons.afterCommands.probe.frames,
     'a manual split must not change the frame count',
   );
+  for (const [label, comparison] of [
+    ['before', evidence.comparisons.before],
+    ['after-commands', evidence.comparisons.afterCommands],
+    ['after-manual', evidence.comparisons.afterManual],
+  ]) {
+    assert(comparison.probe.videoCodec === 'h264', `${label} video codec must remain h264`);
+    assert(comparison.probe.audioCodec === 'aac', `${label} audio codec must remain aac`);
+    assert(
+      comparison.probe.width === 1920 && comparison.probe.height === 1080,
+      `${label} dimensions must remain 1920x1080`,
+    );
+  }
+  for (const file of [beforeFile, afterFile, manualFile]) {
+    assert(
+      fileSha256(file) === ORIGINAL_ARTIFACT_SHA256[path.basename(file)],
+      `${path.basename(file)} must match the recorded original SHA-256`,
+    );
+  }
   evidence.result = 'PASS';
 } catch (error) {
   failure = error;

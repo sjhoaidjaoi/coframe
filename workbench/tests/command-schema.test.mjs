@@ -23,8 +23,17 @@ function base(overrides = {}) {
   };
 }
 
-test('the six R00.2.4 operations are the only supported ones', () => {
-  assert.deepEqual(OPERATION_TYPES, ['addClip', 'moveClip', 'splitClip', 'trimClip', 'removeClip', 'setVolume']);
+test('the R00.2.4 six operations plus the R00.2.5-T01 two are supported', () => {
+  assert.deepEqual(OPERATION_TYPES, [
+    'addClip',
+    'moveClip',
+    'splitClip',
+    'trimClip',
+    'removeClip',
+    'setVolume',
+    'addText',
+    'addTransition',
+  ]);
 });
 
 test('a well-formed command is accepted and normalized', () => {
@@ -46,7 +55,7 @@ test('a well-formed command is accepted and normalized', () => {
 
 test('schema version, operation type and envelope fields are enforced', () => {
   assert.equal(validateCommand(base({ schemaVersion: 'coframe.edit-command/v0' })).code, ERROR_CODES.COMMAND_INVALID);
-  assert.equal(validateCommand(base({ operationType: 'addText' })).code, ERROR_CODES.UNSUPPORTED_OPERATION);
+  assert.equal(validateCommand(base({ operationType: 'addEffect' })).code, ERROR_CODES.UNSUPPORTED_OPERATION);
   assert.equal(validateCommand(base({ commandId: '' })).code, ERROR_CODES.COMMAND_INVALID);
   assert.equal(validateCommand(base({ projectId: '../etc' })).code, ERROR_CODES.COMMAND_INVALID);
   assert.equal(validateCommand(base({ expectedRevision: -1 })).code, ERROR_CODES.COMMAND_INVALID);

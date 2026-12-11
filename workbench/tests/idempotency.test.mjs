@@ -51,6 +51,7 @@ function storedResult(overrides = {}) {
     inverse: { operationType: 'setVolume', params: { itemId: 'c1', volumeDb: 0 } },
     durationMs: 12,
     executedAt: '2026-12-10T00:00:00.000Z',
+    txnId: 'txn-1',
     ...overrides,
   };
 }
@@ -103,20 +104,22 @@ test('a retry with the same content replays the complete stored result', () => {
   assert.equal(decision.kind, 'replay');
 
   const replay = buildReplayResult(decision.entry, command, { durationMs: 1 });
-  assert.equal(replay.status, 'idempotent_replay');
-  assert.equal(replay.idempotentReplay, true);
-  assert.equal(replay.schemaVersion, RESULT_SCHEMA_VERSION);
-  assert.equal(replay.code, 'OK');
-  assert.equal(replay.revisionBefore, 3);
-  assert.equal(replay.revisionAfter, 4);
-  assert.deepEqual(replay.affected, result.affected);
-  assert.deepEqual(replay.verification, result.verification);
-  assert.deepEqual(replay.inverse, result.inverse);
-  assert.equal(replay.executedAt, result.executedAt);
-  assert.equal(replay.replayOf.commandId, command.commandId);
-  assert.equal(replay.replayOf.fingerprint, fingerprint);
-  assert.equal(replay.fingerprintVersion, FINGERPRINT_VERSION);
-  assert.ok(replay.replayedAt);
+  assert.equal(replay.schemaVersion, 'coframe.edit-result-replay/v1');
+  assert.deepEqual(replay.result, result);
+  assert.equal(replay.replay.marker, 'idempotent_replay');
+  assert.equal(replay.replay.idempotentReplay, true);
+  assert.equal(replay.result.schemaVersion, RESULT_SCHEMA_VERSION);
+  assert.equal(replay.result.code, 'OK');
+  assert.equal(replay.result.revisionBefore, 3);
+  assert.equal(replay.result.revisionAfter, 4);
+  assert.deepEqual(replay.result.affected, result.affected);
+  assert.deepEqual(replay.result.verification, result.verification);
+  assert.deepEqual(replay.result.inverse, result.inverse);
+  assert.equal(replay.result.executedAt, result.executedAt);
+  assert.equal(replay.replay.replayOf.commandId, command.commandId);
+  assert.equal(replay.replay.replayOf.fingerprint, fingerprint);
+  assert.equal(replay.replay.replayOf.fingerprintVersion, FINGERPRINT_VERSION);
+  assert.ok(replay.replay.replayedAt);
 });
 
 test('same id and key but different params is a conflict, never a replay', () => {
@@ -206,13 +209,20 @@ test('a corrupt ledger line is reported, a torn tail is tolerated', () => {
   const { root, projectId } = createWorkspace();
   const file = path.join(root, 'projects', projectId, 'coframe', 'idempotency.jsonl');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, `${JSON.stringify({ commandId: 'a', idempotencyKey: 'k', fingerprint: 'f', result: {} })}\nnot-json\n`);
+  const command = validated();
+  const valid = buildLedgerEntry({
+    command,
+    fingerprint: requestFingerprint(command),
+    result: storedResult(),
+    txnId: 'txn-1',
+  });
+  fs.writeFileSync(file, `${JSON.stringify(valid)}\nnot-json\n`);
   const corrupt = readLedger(root, projectId);
   assert.equal(corrupt.entries.length, 1);
   assert.equal(corrupt.corruptLines.length, 1);
-  assert.equal(corrupt.corruptLines[0].tornTail, undefined);
+  assert.equal(corrupt.corruptLines[0].tornTail, false);
 
-  fs.writeFileSync(file, `${JSON.stringify({ commandId: 'a', idempotencyKey: 'k', fingerprint: 'f', result: {} })}\n{"commandId":"b"`);
+  fs.writeFileSync(file, `${JSON.stringify(valid)}\n{"commandId":"b"`);
   const torn = readLedger(root, projectId);
   assert.equal(torn.corruptLines.length, 1);
   assert.equal(torn.corruptLines[0].tornTail, true);

@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { readLedger, resolveIdempotency, requestFingerprint } from '../src/idempotency.mjs';
+import { EDIT_STATE_HASH_VERSION, authoritativeEditStateHash } from '../src/edit-state-hash.mjs';
 import {
   EditStateError,
   appendOpLog,
@@ -31,7 +32,7 @@ function writeSidecar(root, projectId, contents) {
   return file;
 }
 
-function seedHistory(root, projectId) {
+function seedHistory(root, projectId, project) {
   appendOpLog(root, projectId, { type: 'state-initialized', revision: 0, stateHash: 'sha256:old', at: '2026-12-10T00:00:00.000Z' });
   appendOpLog(root, projectId, {
     type: 'command-applied',
@@ -42,6 +43,8 @@ function seedHistory(root, projectId) {
     params: { itemId: 'c1', volumeDb: -6 },
     revisionBefore: 0,
     revisionAfter: 1,
+    stateHash: authoritativeEditStateHash(project),
+    hashVersion: EDIT_STATE_HASH_VERSION,
     at: '2026-12-10T00:00:01.000Z',
   });
 }
@@ -54,13 +57,13 @@ test('a corrupt sidecar with no history fails closed and keeps the file', () => 
     (error) => error instanceof EditStateError && error.code === 'STATE_CORRUPTED',
   );
   assert.ok(fs.existsSync(file), 'the damaged sidecar must not be deleted');
-  const quarantined = fs.readdirSync(path.dirname(file)).filter((name) => name.includes('.corrupt-'));
+  const quarantined = fs.readdirSync(path.dirname(file)).filter((name) => name.includes('edit-state.invalid'));
   assert.equal(quarantined.length, 1, 'a quarantined copy must be kept as evidence');
 });
 
 test('a corrupt sidecar is recovered from a verified op log, never reset to 0', () => {
   const { root, projectId, project } = createWorkspace();
-  seedHistory(root, projectId);
+  seedHistory(root, projectId, project);
   writeSidecar(root, projectId, '{"schemaVersion": "coframe.edit-state/v2", "projectId":');
 
   const loaded = loadEditState(root, projectId, project);
@@ -73,7 +76,7 @@ test('a corrupt sidecar is recovered from a verified op log, never reset to 0', 
 
 test('a missing sidecar with existing history is not treated as a first run', () => {
   const { root, projectId, project } = createWorkspace();
-  seedHistory(root, projectId);
+  seedHistory(root, projectId, project);
   const loaded = loadEditState(root, projectId, project);
   assert.equal(loaded.recovered, true);
   assert.equal(loaded.state.revision, 1);
@@ -134,7 +137,7 @@ test('a sidecar belonging to another project is never adopted', () => {
 
 test('a corrupt op log blocks recovery instead of resetting history', () => {
   const { root, projectId, project } = createWorkspace();
-  seedHistory(root, projectId);
+  seedHistory(root, projectId, project);
   const logFile = path.join(root, 'projects', projectId, 'coframe', 'oplog.jsonl');
   fs.appendFileSync(logFile, 'this line is not json\n');
   assert.throws(
@@ -145,8 +148,8 @@ test('a corrupt op log blocks recovery instead of resetting history', () => {
 });
 
 test('a torn final op-log line is tolerated and reported as torn, not as corruption', () => {
-  const { root, projectId } = createWorkspace();
-  seedHistory(root, projectId);
+  const { root, projectId, project } = createWorkspace();
+  seedHistory(root, projectId, project);
   const logFile = path.join(root, 'projects', projectId, 'coframe', 'oplog.jsonl');
   fs.appendFileSync(logFile, '{"type":"command-applied","commandId":"cmd-2"');
   const read = readOpLogStrict(root, projectId);
@@ -156,7 +159,7 @@ test('a torn final op-log line is tolerated and reported as torn, not as corrupt
 
 test('recovered history cannot be used to bypass idempotency protection', () => {
   const { root, projectId, project } = createWorkspace();
-  seedHistory(root, projectId);
+  seedHistory(root, projectId, project);
   const loaded = loadEditState(root, projectId, project);
   assert.equal(loaded.recovered, true);
 
@@ -180,5 +183,5 @@ test('recovered history cannot be used to bypass idempotency protection', () => 
     fingerprint: requestFingerprint(command),
   });
   assert.equal(decision.kind, 'conflict', 'a retry of recovered history must be refused, not re-executed');
-  assert.equal(decision.reason, 'result-unavailable');
+  assert.equal(decision.reason, 'legacy-record-unverifiable');
 });

@@ -76,6 +76,13 @@ function coframeFile(root, projectId, name) {
   return path.join(root, 'projects', projectId, 'coframe', name);
 }
 
+function view(result) {
+  if (result?.schemaVersion === 'coframe.edit-result-replay/v1') {
+    return { ...result.result, status: result.replay.marker, replay: result.replay };
+  }
+  return { ...result, replay: null };
+}
+
 test('cross-process: an identical command replays instead of editing twice', { skip: SKIP, timeout: 600_000 }, async (t) => {
   if (!fs.existsSync(path.join(FREECUT_ROOT, 'dist', 'headless.html'))) return t.skip('FreeCut harness not built');
 
@@ -97,10 +104,12 @@ test('cross-process: an identical command replays instead of editing twice', { s
   const bytesBefore = fs.readFileSync(projectFile(root, projectId), 'utf8');
   const second = runCli(applyArgs(root, file));
   assert.equal(second.status, 0, second.stderr);
-  assert.equal(second.parsed.status, 'idempotent_replay');
-  assert.equal(second.parsed.idempotentReplay, true);
-  assert.equal(second.parsed.revisionAfter, 1);
-  assert.deepEqual(second.parsed.affected, first.parsed.affected);
+  const firstView = view(first.parsed);
+  const secondView = view(second.parsed);
+  assert.equal(secondView.status, 'idempotent_replay');
+  assert.equal(secondView.replay.idempotentReplay, true);
+  assert.equal(secondView.revisionAfter, 1);
+  assert.deepEqual(secondView.affected, firstView.affected);
   assert.equal(fs.readFileSync(projectFile(root, projectId), 'utf8'), bytesBefore, 'replay must not modify the project');
 
   const ledger = readLines(coframeFile(root, projectId, 'idempotency.jsonl'));
@@ -167,14 +176,14 @@ test('cross-process: two writers at the same revision cannot both commit', { ski
 
   const [resultA, resultB] = await Promise.all([runCliAsync(applyArgs(root, a)), runCliAsync(applyArgs(root, b))]);
   const results = [resultA, resultB];
-  const applied = results.filter((entry) => entry.parsed?.status === 'applied');
-  const rejected = results.filter((entry) => entry.parsed?.status === 'rejected');
+  const applied = results.filter((entry) => view(entry.parsed).status === 'applied');
+  const rejected = results.filter((entry) => view(entry.parsed).status === 'rejected');
 
   assert.equal(applied.length, 1, `exactly one writer may commit (got ${JSON.stringify(results.map((r) => r.parsed?.status))})`);
   assert.equal(rejected.length, 1);
   assert.ok(
-    ['LOCK_UNAVAILABLE', 'REVISION_CONFLICT', 'CONCURRENT_MODIFICATION'].includes(rejected[0].parsed.code),
-    `unexpected rejection code ${rejected[0].parsed.code}`,
+    ['LOCK_UNAVAILABLE', 'REVISION_CONFLICT', 'CONCURRENT_MODIFICATION'].includes(view(rejected[0].parsed).code),
+    `unexpected rejection code ${view(rejected[0].parsed).code}`,
   );
 
   const state = readStateFile(root, projectId);
@@ -200,7 +209,7 @@ test('cross-process: two writers submitting the same command apply it once', { s
   const file = writeCommandFile(root, 'same', command);
 
   const [first, second] = await Promise.all([runCliAsync(applyArgs(root, file)), runCliAsync(applyArgs(root, file))]);
-  const statuses = [first.parsed?.status, second.parsed?.status];
+  const statuses = [view(first.parsed).status, view(second.parsed).status];
   assert.equal(statuses.filter((status) => status === 'applied').length, 1, `one apply expected, got ${statuses}`);
   const other = statuses.find((status) => status !== 'applied');
   assert.ok(['idempotent_replay', 'rejected'].includes(other), `unexpected status ${other}`);
@@ -212,7 +221,7 @@ test('cross-process: two writers submitting the same command apply it once', { s
 
   // A later retry in a fresh process must still be recognised as a replay.
   const retry = runCli(applyArgs(root, file));
-  assert.equal(retry.parsed.status, 'idempotent_replay');
+  assert.equal(view(retry.parsed).status, 'idempotent_replay');
 });
 
 test('cross-process: a stale lock left by a dead process does not block editing', { skip: SKIP, timeout: 600_000 }, async (t) => {

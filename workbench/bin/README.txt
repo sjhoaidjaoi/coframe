@@ -4,6 +4,8 @@ Read-only:
   node workbench/bin/coframe-edit.mjs state    --workspace <dir> --project <id>
   node workbench/bin/coframe-edit.mjs timeline --workspace <dir> --project <id>
   node workbench/bin/coframe-edit.mjs oplog    --workspace <dir> --project <id> [--limit 20]
+  node workbench/bin/coframe-edit.mjs recover  --workspace <dir> --project <id>
+  node workbench/bin/coframe-edit.mjs migrate  --workspace <dir> --project <id>
 
 Write (drives the fixed FreeCut workbench action layer):
   node workbench/bin/coframe-edit.mjs apply --workspace <dir> --command <cmd.json> [--build]
@@ -14,7 +16,7 @@ Options:
   --build               build the FreeCut harness first if dist/ is missing
 
 Exit codes:
-  0  applied, idempotent replay, or read-only success
+  0  applied, idempotent replay, recovery, or read-only success
   2  command rejected (project unchanged)
   1  usage or environment failure
 

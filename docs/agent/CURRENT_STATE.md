@@ -24,7 +24,7 @@ R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
   素材库登记 `media_data/acceptance/HEBTU-Campus-V1/{manifest.json,quality-report.json,README.md}`，
   权威记录 `docs/acceptance/HEBTU-Campus-V1.md`。
 - 测试：`node --test` 34 文件 **249/249 PASS**，退出码 0，日志 `.tools/r00.2.5-t02/full-test.log`（新增 13 个测试）。
-- Git：本分支未提交改动见 `HANDOFF.md`；未强推、未改写历史、未进入 MVP-02/R01/Phase 08。
+- Git：`feat/r00.2.5-t02` 已提交并推送（`3261093`、`9249dfe`、`f09343e`、`94d25e0` + 收尾文档提交），本地与 `origin/feat/r00.2.5-t02` 一致、工作树干净；未强推、未改写历史、未进入 MVP-02/R01/Phase 08。
 - 阻塞：本机无外网（HTTP 代理 `127.0.0.1:7688` 拒绝连接），5 条候选素材均 `UNKNOWN` 授权且未下载，
   因此 E-01..E-05 高清验收成片未生成，也不允许用旧低清素材顶替。
 

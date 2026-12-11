@@ -4,7 +4,7 @@
 
 ```text
 CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f292）
-WORKTREE                       = 有未提交改动（见下），未 commit、未 push
+WORKTREE                       = 已提交并推送（HEAD 94d25e0，工作树干净；另有本行所在收尾提交）
 R00_2_5_T02_ENGINEERING        = DONE
 R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
 R00_2_5_T02_DATASET            = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）

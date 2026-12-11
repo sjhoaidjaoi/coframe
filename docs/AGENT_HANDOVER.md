@@ -6,7 +6,7 @@
 
 > **本次（R00.2.5-T02）改动**：`EditCommand/v1` 新增 `batchEdit` 与 `lockItems`/`unlockItems`，
 > LockSet 最小机制接线并测试；新增 HEBTU-Campus-V1 素材库登记（`DATASET_BLOCKED`）。
-> 全部为**未提交工作树成果**，未 commit/push；未进入 MVP-02，未宣布任何阶段 PASS。
+> 全部已提交并推送到 `origin/feat/r00.2.5-t02`（HEAD `94d25e0`，工作树干净）；未进入 MVP-02，未宣布任何阶段 PASS。
 > 权威文件：`docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`R00.2.5-T02-acceptance.md`、
 > `docs/acceptance/HEBTU-Campus-V1.md`。
 
@@ -30,14 +30,15 @@
 
 ## 4. 当前分支与基线
 
-- 分支：`feat/r00.2.5-t02`
-- 基线：`4a3f2924f23bb4f94dc35422cc9735ef6f03960d`（HEAD 未变，成果全在工作树）
+- 分支：`feat/r00.2.5-t02`（已推送，跟踪 `origin/feat/r00.2.5-t02`）
+- 基线：`4a3f2924f23bb4f94dc35422cc9735ef6f03960d`；本次 4 个提交：`3261093`（命令层）、`9249dfe`（素材库+工具）、`f09343e`（.gitignore）、`94d25e0`（文档）
+- 远程核验：`git rev-parse HEAD` = `git rev-parse origin/feat/r00.2.5-t02` = `94d25e01a9dea027f514ffb5bf1312bd2bf7fd77`；工作树干净
 - 远程：`https://github.com/sjhoaidjaoi/coframe.git`
 - FreeCut 上游：`.tools/freecut-upstream`（commit `5ceeeb38…`，**有未提交修改，禁止 reset/clean**）
-- 未提交改动：`workbench/src/{command-schema,executor,op-plans,state-store}.mjs`、`workbench/tests/{command-schema,edit-state-hash}.test.mjs`、
-  `.gitignore`、`docs/coframe-v2/edit-command-protocol.md`、`docs/coframe-v2/acceptance/R00.2-status.json`、
-  `docs/coframe-v2/acceptance/R00.2.5-T01-status.json`；未跟踪：`workbench/src/lock-set.mjs`、
-  `workbench/tests/{batch-edit,lock-protection}.test.mjs`、`tools/`、`media_data/`、T02 状态与验收文档、`docs/acceptance/HEBTU-Campus-V1.md`。
+- 本次改动文件：`workbench/src/{command-schema,executor,op-plans,state-store,lock-set}.mjs`、`workbench/tests/{command-schema,edit-state-hash,batch-edit,lock-protection}.test.mjs`、
+  `tools/media-quality-check.mjs`、`media_data/acceptance/HEBTU-Campus-V1/{manifest.json,quality-report.json,README.md}`、`.gitignore`、
+  `docs/coframe-v2/edit-command-protocol.md`、`docs/coframe-v2/acceptance/{R00.2,R00.2.5-T01,R00.2.5-T02}-status.json`、
+  `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md`、`docs/acceptance/HEBTU-Campus-V1.md` 及全部状态/交接文档。
 
 ## 5. 已完成工作（摘要）
 

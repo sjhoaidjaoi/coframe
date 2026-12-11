@@ -1,6 +1,6 @@
 # CoFrame 项目当前状态（单一事实入口）
 
-- 最近更新：2026-12-11（Asia/Shanghai），V0.1-PRE-01 产品化立项与文档冻结任务
+- 最近更新：2026-12-11（Asia/Shanghai），R00.2.5-T02 batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库
 - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
 - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
 
@@ -24,9 +24,13 @@ R00_1_OWNER_MANUAL_ACCEPTANCE  = COMPLETED_BY_OWNER
 R00_2                           = PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
 R00_2_STAGE_STATUS              = IN_PROGRESS_NOT_PASS（阶段全量未 PASS）
 R00_2_R1                        = PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
-R00_2_5_AUTHORIZATION           = APPROVED（仅 T01: addText + addTransition）
+R00_2_5_AUTHORIZATION           = APPROVED（T01: addText + addTransition；T02: batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库）
 R00_2_5_T01_ENGINEERING         = DONE
 R00_2_5_T01_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET             = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）
+R00_2_5_T02_ACCEPTANCE_RENDERS  = BLOCKED（无合法高清校园素材）
 R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
 R00_2_5_REMAINING_SUBTASKS      = NOT_GRANTED
 R01 / PHASE_08 / PHASE_09-14    = NOT_GRANTED
@@ -36,7 +40,7 @@ PHASE_04 / 05 / 06              = PASS_WITH_APPROVED_SCOPE（各自状态文件�
 PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 ```
 
-机器可读来源：`docs/coframe-v2/acceptance/R00.2-status.json`、`R00.2-R1-status.json`、`R00.2-R1-acceptance-closure-status.json`、`R00.2.5-T01-status.json`。
+机器可读来源：`docs/coframe-v2/acceptance/R00.2-status.json`、`R00.2-R1-status.json`、`R00.2-R1-acceptance-closure-status.json`、`R00.2.5-T01-status.json`、`R00.2.5-T02-status.json`。
 
 ## 3. 最近完成的任务
 
@@ -46,25 +50,29 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 4. **MVP 原型优先路线图**（2026-12-11）：`docs/coframe-v2/mvp-prototype-roadmap.md` 与 T02 提示词。
 5. **本次工程整理与文档同步**（2026-12-11，本任务）：缓存清理、`.gitignore` 复核、跨 Agent 文档补齐。
 6. **V0.1-PRE-01 产品化立项与文档冻结**（2026-12-11）：产品需求、AI 剪辑引擎方案、评测方案、算法复用表、开源采用与致谢、README 重写、T01 人工验收指南、路线图改为 MVP-00..06。全部为文档与仓库介绍更新，**未修改业务源码**。
+7. **R00.2.5-T02 batchEdit + LockSet + 高清校园素材库**（2026-12-11）：原子批量编辑（≤200 条、禁嵌套、幂等、失败整批回滚）、人工锁定最小机制（item/range、冲突整批拒绝、持久化、AI 不可伪造覆盖）、素材库 HEBTU-Campus-V1 骨架与画质检测工具；全量测试 249/249。素材库 `DATASET_BLOCKED`（0 段入库，5 条候选全部未授权未下载），E-01..E-05 高清成片 `BLOCKED`。
 
 ## 4. 当前正在开发的任务
 
-无。R00.2.5-T01 工程侧已 DONE，处于 `PENDING_OWNER_ACCEPTANCE`；按规则不得在负责人验收前开始 T02 或其他子任务。
+无。R00.2.5-T02 工程侧已 DONE，处于 `PENDING_OWNER_ACCEPTANCE`；素材库阻塞待负责人决定素材获取路线。按规则不得在负责人验收前开始下一子任务或 MVP-02。
 
 ## 5. 当前已授权任务
 
-- **仅** R00.2.5-T01（`addText` + `addTransition`），已完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` 验收。
-- 允许的维护性工作：文档维护、缺陷登记、本次已获授权的仓库整理与 GitHub 同步。
+- **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库）均已工程完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`、`R00.2.5-T02-acceptance.md` 验收。
+- 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（需负责人提供合法素材）。
 - **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
-- 不允许：R00.2.5 其余子任务、R01、Phase 08+，除非负责人另行书面授权。
+- 不允许：R00.2.5 其余子任务、MVP-02、R01、Phase 08+，除非负责人另行书面授权。
 
 ## 6. 已完成的功能（已实现且有真实证据）
 
 | 功能 | 实现路径 | 证据级别 |
 | --- | --- | --- |
 | FreeCut 剪辑工作台（多轨时间线、预览、关键帧、效果、转场、音频、MP4 导出） | `.tools/freecut-upstream/src/` | 真实 Chrome UI 自动化覆盖导入/拖入/播放/scrub/分割/修剪/Undo/Redo/音量/保存/刷新恢复/导出 |
-| `EditCommand/v1` 命令层（8 种操作） | `workbench/src/command-schema.mjs`、`op-plans.mjs`、`executor.mjs` | 自动化 236 项通过（其中 6 项受沙箱子进程限制，见 §7） |
+| `EditCommand/v1` 命令层（8 种单操作 + batchEdit + lockItems/unlockItems） | `workbench/src/command-schema.mjs`、`op-plans.mjs`、`executor.mjs`、`lock-set.mjs` | 自动化 249 项通过（2026-12-11，34 个测试文件，见 §7） |
 | 操作：`addClip` `splitClip` `trimClip` `moveClip` `removeClip` `setVolume` `addText` `addTransition` | `workbench/src/op-plans.mjs`（8 个 planner） | R00.2.4 六项 + T01 两项，均有真实执行证据 |
+| 原子批量 `batchEdit`（≤200 条、幂等、整批回滚、提交前 revision+hash 复核） | `workbench/src/executor.mjs`、`command-schema.mjs`、`state-store.mjs` | 6 个专用测试（含 12 条混合命令、崩溃恢复、并发冲突） |
+| 人工锁定最小机制 `LockSet`（item/range、冲突整批拒绝、持久化、AI 不可覆盖） | `workbench/src/lock-set.mjs`、`command-schema.mjs` | 7 个专用测试；锁定 UI 未实现 |
+| 标准素材库画质检测 | `tools/media-quality-check.mjs` | 合成片段自测通过；真实素材库 `DATASET_BLOCKED` |
 | 原子提交与崩溃恢复（journal、quarantine、幂等、项目锁） | `workbench/src/state-store.mjs`、`journal.mjs`、`idempotency.mjs`、`durable-fs.mjs` | 故障注入测试通过 |
 | 时间基与 `CoFrameTimeline/v1` 只读投影 | `workbench/src/time.mjs`、`timeline-v1.mjs` | 单测通过 |
 | 旧 CoFrame 后端（媒体、分析、对齐、事件图、StoryOpt、渲染） | `backend/src/coframe_backend/` | 各阶段状态 JSON 记录 PASS_WITH_APPROVED_SCOPE |
@@ -73,16 +81,16 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 
 ## 7. 尚未完成的功能（V0.1 必需）
 
-1. `batchEdit` 原子批量执行与全量回滚（下一任务建议）。
-2. 真实 AI 模型接入层与剪辑助手（自然语言 → `EditCommand`）。
-3. 多模态素材理解接入产品流程（镜头/质量/音频特征已有后端能力，但未接入工作台）。
-4. AI 自动成片决策链路（StoryOpt 输出 → 可编辑时间线 → 工作台）。
-5. AI 局部精修闭环（DeltaEdit 仅包边界与设计，未产品化）。
-6. 参考作品理解、多人协同、跨设备时空对齐的产品化接入。
-7. 工作台 ↔ 后端的统一项目模型与 HTTP API。
-8. 面向用户的产品化导入/保存/导出体验与质量预检。
-9. **自主 AI 剪辑引擎**（候选选择 → 叙事规划 → `TimelinePlan` → `EditCommandBatch/v1`）：仅完成方案设计，代码未实现。
-10. **片段锁定语义**（`LockSet` + `LOCKED_RANGE_CONFLICT`）：规格已冻结，命令层与 UI 均未实现。
+1. 真实 AI 模型接入层与剪辑助手（自然语言 → `EditCommand`）。
+2. 多模态素材理解接入产品流程（镜头/质量/音频特征已有后端能力，但未接入工作台）。
+3. AI 自动成片决策链路（StoryOpt 输出 → 可编辑时间线 → 工作台）。
+4. AI 局部精修闭环（DeltaEdit 仅包边界与设计，未产品化）。
+5. 参考作品理解、多人协同、跨设备时空对齐的产品化接入。
+6. 工作台 ↔ 后端的统一项目模型与 HTTP API。
+7. 面向用户的产品化导入/保存/导出体验与质量预检。
+8. **自主 AI 剪辑引擎**（候选选择 → 叙事规划 → `TimelinePlan` → `EditCommandBatch/v1`）：仅完成方案设计，代码未实现。
+9. **片段锁定语义的 UI 部分**（锁定按钮、锁定高亮、自然语言解锁、与工作台写入互斥）：命令层与持久化已完成（T02），界面留到 MVP-05。
+10. **合法高清校园素材库**：HEBTU-Campus-V1 目前 `DATASET_BLOCKED`（0 段），需负责人采购/申请/实拍。
 11. **V0.1 评测基线**：测试集与盲评流程已定义，尚未采集与执行。
 12. **9:16 导出预设**：FreeCut 侧能力未验证，V0.1 必测。
 

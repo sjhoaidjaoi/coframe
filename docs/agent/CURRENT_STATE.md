@@ -1,8 +1,34 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-11 19:50（Asia/Shanghai）— V0.1-PRE-01 产品化立项与文档冻结
+最后更新：2026-12-11 20:55（Asia/Shanghai）— R00.2.5-T02 batchEdit + LockSet + 高清校园素材库骨架
 
-## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（最新）
+## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（负责人待验收，素材库阻塞）
+
+```text
+CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f2924f23bb4f94dc35422cc9735ef6f03960d）
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）
+R00_2_5_T02_ACCEPTANCE_RENDERS = BLOCKED（无合法高清校园素材）
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（未变）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+```
+
+- batchEdit：单批 ≤200 条、禁止嵌套、禁止夹带锁命令、`@opId.clipIds.N` 跨操作引用、同一事务一次 preflight、
+  全部成功才提交、失败整批回滚且 revision 与 `project.json` 字节不变、journal 保留失败记录、
+  提交前复核 revision + 权威 hash（`CONCURRENT_MODIFICATION`）。
+- LockSet：`lockItems`/`unlockItems`（item / range），冲突 `LOCKED_RANGE_CONFLICT`，批次命中锁定整批拒绝，
+  持久化于 `edit-state.json` 的 `locks`，AI 建锁/覆盖被拒（`LOCK_REQUIRES_HUMAN` / `LOCK_OVERRIDE_REQUIRES_HUMAN`）。
+  锁定 UI 未实现（按任务书留到 MVP-05）。
+- 新增 `tools/media-quality-check.mjs`（ffprobe + 全片解码 + blackdetect/freezedetect/blurdetect + SHA-256 + 关键帧），
+  素材库登记 `media_data/acceptance/HEBTU-Campus-V1/{manifest.json,quality-report.json,README.md}`，
+  权威记录 `docs/acceptance/HEBTU-Campus-V1.md`。
+- 测试：`node --test` 34 文件 **249/249 PASS**，退出码 0，日志 `.tools/r00.2.5-t02/full-test.log`（新增 13 个测试）。
+- Git：本分支未提交改动见 `HANDOFF.md`；未强推、未改写历史、未进入 MVP-02/R01/Phase 08。
+- 阻塞：本机无外网（HTTP 代理 `127.0.0.1:7688` 拒绝连接），5 条候选素材均 `UNKNOWN` 授权且未下载，
+  因此 E-01..E-05 高清验收成片未生成，也不允许用旧低清素材顶替。
+
+## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（历史）
 
 **本次不是功能开发**：只新增/更新文档、README、开源致谢与 T01 验收材料；
 未修改任何业务源码、FreeCut 上游、数据库或既有验收判定。

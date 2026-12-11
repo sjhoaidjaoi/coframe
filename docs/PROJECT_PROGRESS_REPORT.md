@@ -6,6 +6,61 @@
 
 ---
 
+## 0. 2026-12-11 20:55 增补：R00.2.5-T02 真实结果（本节最新）
+
+本节晚于下方 0 节；T02 相关事实以本节为准（下文 0.2/0.3 中“批量未实现 / 锁定未实现 / T02 未授权”
+属 T02 开工前表述，已被本节取代）。分支 `feat/r00.2.5-t02`，基线
+`4a3f2924f23bb4f94dc35422cc9735ef6f03960d`，成果全在**未提交工作树**。
+
+### 0.1 工程结果
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| `batchEdit` 原子批量 | `DONE`：上限 200 条、一次 preflight、全部成功才提交、失败整批回滚 | `workbench/src/{command-schema,executor,op-plans}.mjs` |
+| 幂等与并发 | 幂等重放、`DUPLICATE_COMMAND`、提交前 revision/hash 复核 → `CONCURRENT_MODIFICATION` | `docs/coframe-v2/edit-command-protocol.md` 批量章节 |
+| LockSet 最小机制 | `DONE`：`lockItems`/`unlockItems`，item/range，`LOCKED_RANGE_CONFLICT`，持久化 `edit-state.json` | `workbench/src/lock-set.mjs` |
+| 测试 | **249 tests / 249 pass / 0 fail / 0 skipped**，exit 0，67278ms；较 T01 的 236 **+13** | `.tools/r00.2.5-t02/full-test.log` |
+| T02 负责人验收 | `PENDING_OWNER_ACCEPTANCE` | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json` |
+
+新增测试文件：`workbench/tests/batch-edit.test.mjs`（6 项，含 12 条混合命令批次、失败回滚、幂等重放、
+并发/revision 冲突、真实子进程崩溃恢复）、`workbench/tests/lock-protection.test.mjs`（7 项）。
+曾有一次单进程并行出现 lock-race flaky 失败；单文件 5/5 通过，已如实记录，未删除或放宽用例。
+
+### 0.2 标准素材库 HEBTU-Campus-V1（`DATASET_BLOCKED`）
+
+- 已入库 **0 段 / 0 秒**；登记 **5 条候选**（vjshi 商业库 3 条 + YouTube 2 条），全部 `UNKNOWN` 授权、
+  未购买、未下载，仅作候选登记。
+- 本机本次无外网（HTTP 代理 `127.0.0.1:7688` 拒绝连接），未伪造任何下载或授权。
+- 验收要求：≥8 段、总时长 ≥90 秒、每段 ≥5 秒、≥1920×1080、≥24fps，授权明确并人工复核。
+- 登记/检测：`media_data/acceptance/HEBTU-Campus-V1/`、`tools/media-quality-check.mjs`、
+  权威记录 `docs/acceptance/HEBTU-Campus-V1.md`。
+- E-01..E-05 五份高清验收成片 `BLOCKED`（未生成），**不允许**用旧低清素材冒充。
+
+### 0.3 未做与门禁
+
+- 未进入 MVP-02 / R01 / Phase 08；未宣布任何阶段 PASS；未实现锁定 UI；未重写 FreeCut；未新增第三方依赖。
+- 已知限制：`moveClip` 不校验片段重叠（既有缺口）；浏览器人工编辑不持有项目锁（MVP-05 硬前置）；
+  `removeTransition` / `removeTrack` 上游不支持。
+
+```text
+R00_2_5_T01_ENGINEERING        = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED（0 段 / 0 秒）
+R00_2_5_T02_ACCEPTANCE_RENDERS = BLOCKED
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+### 0.4 下一步
+
+1. 负责人签署 T01（旧素材画质差不等于功能错误）。
+2. 负责人决定素材获取路线（购买 / 官方许可 / 自拍），解阻素材库与 E-01..E-05。
+3. 负责人验收 T02；在此之前 MVP-02 未获授权。
+
+---
+
 ## 0. 2026-12-11 19:50 增补：V0.1-PRE-01 产品化立项
 
 本节为**增量增补**，下方 1–14 节原文保留（历史事实不覆盖）。

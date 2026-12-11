@@ -1,6 +1,6 @@
 # CoFrame 研发路线图（V0.1 产品化版）
 
-- 更新日期：2026-12-11（V0.1-PRE-01）
+- 更新日期：2026-12-11（V0.1-PRE-01；同日增补 R00.2.5-T02 工程结果）
 - 本文件是**当前有效路线**。
 - 历史 Phase 路线（`docs/agent/ROADMAP.md`、`docs/11-development-roadmap.md`）与 R00.x 路线
   （`docs/coframe-v2/roadmap.md`）作为历史事实保留，**不得删除或改写**；
@@ -27,7 +27,7 @@
 | 里程碑 | 目标 | 当前状态 |
 | --- | --- | --- |
 | MVP-00 | 产品需求、开源治理、当前验收准备 | `IN_PROGRESS`（本次交付） |
-| MVP-01 | 原子批量编辑与可靠执行 | `BLOCKED`（等 T01 验收 + T02 授权） |
+| MVP-01 | 原子批量编辑与可靠执行 | `IN_PROGRESS`（T02 工程完成、待负责人验收；素材库 `DATASET_BLOCKED`） |
 | MVP-02 | 真实 AI 模型接入与产品 API | `NOT_STARTED` |
 | MVP-03 | 多模态素材理解与分析整合 | `NOT_STARTED`（算法已存在，未接入） |
 | MVP-04 | 自主 AI 剪辑引擎 | `NOT_STARTED`（StoryOpt 未编译到时间线） |
@@ -69,6 +69,16 @@
   - 前端批量选中与撤销接入
 - **测试**：单元（planner/校验/回滚）+ 集成（并发、崩溃恢复、锁定冲突）+ 真实渲染对照
 - **验收**：负责人确认批量编辑可用、失败零残留、锁定不可被 AI 命令触碰；`PENDING_MANUAL` 明确列出
+
+#### 当前进展（2026-12-11，工程 DONE / 未验收）
+
+- 已完成：`batchEdit`（上限 200 条、一次 preflight、失败整批回滚）、幂等重放、`CONCURRENT_MODIFICATION` 复核、
+  `lockItems`/`unlockItems` 与 `LOCKED_RANGE_CONFLICT`（item/range 两类，持久化 `edit-state.json`）。
+- 测试：workbench 全量 249/249，新增 13 项（`batch-edit.test.mjs` 6、`lock-protection.test.mjs` 7）。
+- **阻塞**：标准素材库 HEBTU-Campus-V1 为 `DATASET_BLOCKED`（0 段 / 0 秒，5 条候选未授权未下载），
+  E-01..E-05 高清验收成片 `BLOCKED`；因此 T02 的人工验收素材尚不具备。
+- 未实现：锁定 UI（MVP-05）、前端批量选中与撤销接入；`moveClip` 仍不校验重叠。
+- 本节不改变任何阶段授权状态：MVP-02 及之后仍为 `NOT_STARTED` / 未授权。
 
 ### MVP-02 真实 AI 模型接入与产品 API
 
@@ -145,8 +155,9 @@
 ## 5. 阶段门禁
 
 1. 未获授权不得跨里程碑并行开工。
-2. **当前门禁**：R00.2.5-T01 待负责人人工验收；T02 `batchEdit` 未授权；R01/Phase 08 未授权。
-3. T01 PASS 后，需负责人**书面授权 T02**，才可开始 MVP-01 业务代码。
+2. **当前门禁**：R00.2.5-T01 与 T02 均待负责人人工验收（T02 工程 `DONE`）；T02 素材库 `DATASET_BLOCKED`；
+   MVP-02、R00.2.5 其余子任务、R01、Phase 08 均未授权。
+3. T02 验收通过后，需负责人**书面授权 MVP-02**，才可开始模型接入业务代码；T01 的负责人签署仍需独立完成。
 4. Agent 只能声明“工程完成”，不得声明“阶段 PASS”。
 5. 任何里程碑若发现“靠假数据/mock 才能演示”，立即降级为 `BLOCKED` 并记录。
 

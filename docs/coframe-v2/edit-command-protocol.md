@@ -263,11 +263,11 @@
 
 ## 10. 明确不在本协议范围
 
-- 批量事务（`batchEdit`）与跨命令回滚；
 - `setTransform`、`addEffect`、`removeTransition`（R00.2.5-T01 只新增 `addText` 与 `addTransition`，见 §11）；
 - 质量预检与自动返修；
 - 素材理解结果注入（CoDirector/CoEdit 语义层）；
-- 对外公开 HTTP API（当前只有本地 CLI 与 Node 入口）。
+- 对外公开 HTTP API（当前只有本地 CLI 与 Node 入口）；
+- 锁定交互界面（锁定命令与持久化见 §12，界面按任务书留到 MVP-05）。
 
 这些属于 R00.2.5 之后，需负责人另行授权。
 
@@ -284,3 +284,88 @@ addClip, moveClip, splitClip, trimClip, removeClip, setVolume, addText, addTrans
 - `docs/coframe-v2/t01-edit-command-contract.md`
 
 本协议的 §1–§9（信封、修订、幂等、事务、错误模型）继续完全适用，不因新增两个操作而改变。
+
+## 12. R00.2.5-T02 增量（2026-12-11）：batchEdit 与锁定
+
+`operationType` 再增加 3 个：`batchEdit`、`lockItems`、`unlockItems`。前 8 个单操作契约**保持不变**。
+
+### 12.1 `batchEdit`
+
+```json
+{
+  "commandId": "batch-01",
+  "projectId": "project-abc",
+  "expectedRevision": 11,
+  "operationType": "batchEdit",
+  "params": {
+    "batchId": "ai-plan-2026-12-11-a",
+    "operations": [
+      { "opId": "c1", "operationType": "addClip", "params": { "mediaId": "...", "trackId": "video-1", "startFrame": 0 } },
+      { "opId": "c2", "operationType": "trimClip", "params": { "itemId": "@c1.clipIds.0", "startFrame": 0, "endFrame": 60 } }
+    ]
+  },
+  "source": "ai",
+  "idempotencyKey": "batch-01"
+}
+```
+
+- `batchId` 必填，字符串，是幂等窗口的键。三种情况严格区分：
+  1. 同 `commandId` + 同内容 → 重放，返回既有结果（结果带 `replay.marker = "idempotent_replay"`，不再执行）；
+  2. 同 `commandId` + 不同内容 → `DUPLICATE_COMMAND` / `IDEMPOTENCY_HISTORY_UNVERIFIABLE`（沿用私有 idempotency 账本，绝不静默重跑）；
+  3. 不同 `commandId` + 已提交过的 `batchId` → `DUPLICATE_COMMAND`，message 指明原 `commandId`。
+- `operations[].opId` 可选，缺省为 `op-<序号>`；一旦出现必须批内唯一，重复即 `BATCH_INVALID`。
+- 上限 `BATCH_MAX_OPERATIONS = 200`，超出 `BATCH_TOO_LARGE`；空批次 `BATCH_INVALID`（`a batch needs at least one operation`）；
+  嵌套 `batchEdit` 直接拒绝（`BATCH_INVALID`，`batches cannot be nested`），不设递归深度。
+- 跨操作引用：`@<opId>.clipIds[.N]` 或 `@<opId>.linkedClipIds[.N]`（`BATCH_REF_PATTERN`），
+  只能引用**同一批次内更早**的操作；规划阶段解析失败整批不执行。
+- 可批处理的操作：8 种单操作（`BATCHABLE_OPERATIONS`）。`lockItems` / `unlockItems` **不得**放进批次，
+  出现即 `LOCK_REQUIRES_HUMAN`——锁定只能由人类单独发命令，防止 AI 用批次夹带锁操作。
+
+### 12.2 原子性与回滚
+
+批次与单命令共用一次事务：
+
+1. 一次 `validateCommand`（含每条子操作参数归一化）；
+2. 一次 `loadEditState` + revision 比较（`expectedRevision`）；
+3. 一次 `preflightConflicts`（锁定预检只看批次整体触达的范围）；
+4. 逐条 `planCommand` + `bridge.apply`，全部在内存态上累积；
+5. **全部成功后**才 `verify` + 原子提交（project.json → edit-state → oplog → journal）；
+6. 任一条失败：不写盘，journal 追加 `rejected` 记录（含失败子操作的 `opId` 与错误码），
+   revision 与 `project.json` 字节不变。
+
+批次不会部分提交，也不会为了"看起来干净"删除仍有恢复价值的 journal 记录。
+崩溃恢复沿用 `recover`：批次 journal 记录带 `batchId` 与子操作进度，恢复时按最后一个已提交步骤续跑或整体作废。
+
+### 12.3 提交前冲突再核对
+
+进入原子提交前，执行器会**再次**读取权威 `project.json` 计算 hash，与规划阶段记录的 hash 比较；
+不一致即 `CONCURRENT_MODIFICATION`，整批拒绝。这只能缩小、不能消除人工编辑与 AI 批次的竞态窗口：
+浏览器编辑器当前不持有项目锁，**互斥写入是 MVP-05 的硬前置要求**，不得声称已彻底解决并发。
+
+### 12.4 `lockItems` / `unlockItems`
+
+```json
+{ "operationType": "lockItems",
+  "params": { "items": [{ "itemId": "clip-abc" }, { "trackId": "video-1", "startFrame": 0, "endFrame": 90 }],
+              "reason": "user approved opening" },
+  "source": "human" }
+```
+
+- 锁定目标二选一：`{ itemId }`（片段锁，视频/字幕/音频统一按 item 处理）或 `{ trackId, startFrame, endFrame }`（时间范围锁）。
+  单条命令最多 200 个目标，重复目标 `LOCK_SET_INVALID`。
+- `source` 必须是 `human`：AI 创建锁定被拒（`LOCK_REQUIRES_HUMAN`）；
+  任何 `force: true` 覆盖只有 `source=human` 且带 `overrideReason` 才允许，AI 覆盖被拒（`LOCK_OVERRIDE_REQUIRES_HUMAN`）。
+- `unlockItems` 接受 `{ lockIds: [...] }` 或 `{ all: true }`（二者互斥）。
+- 落盘位置：项目 sidecar `edit-state.json` 的 `locks`，结构 `{ "schemaVersion": "coframe.lock-set/v1", "entries": [...] }`。
+  每条 entry 记录 `lockId`、目标（`itemId` 或 `trackId+startFrame+endFrame`）、锁定时片段快照
+  （`trackId`、`from`、`durationInFrames`、`label`）、`lockedBy`、`source`、`createdAt`。
+- 冲突：`LOCKED_RANGE_CONFLICT`，`details.conflicts[]` 列出 `lockId`、`reason`、触达范围；
+  批次内任一子操作命中锁定 → **整批拒绝**。
+- 间接影响：转场两侧镜头之一被锁定即拒（重叠窗口判定）；片段移动后与锁定区间重叠同样拒绝。
+- 锁定不会因为批次失败、重启或重开工程而丢失；只有人类 `unlockItems` 才会移除。
+
+### 12.5 未覆盖的边界（如实记录）
+
+- `moveClip` 本身不校验片段重叠（上游与既有执行器行为，T02 未改变），锁定判定仍然生效。
+- 时间范围锁不绑定片段身份：人工在编辑器里拖走片段后，锁定的是"那段坐标"，不是"那个片段"。
+- 锁定交互界面、锁定高亮、自然语言"解锁第 2 镜"均未实现（按任务书留到 MVP-05）。

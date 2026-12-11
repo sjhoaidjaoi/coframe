@@ -12,6 +12,11 @@
   },
   "engineering_status": "DONE",
   "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+  "owner_acceptance_notes": [
+    "No written per-item owner confirmation of the eight T01 checklist items exists in the repository or in the 2026-12-11 T02 task sheet.",
+    "The owner has stated that the old acceptance footage looks too low-quality to remain the product-level showcase. That is a footage-quality judgement, not proof that addText or addTransition are broken; the two must not be conflated.",
+    "T01 will be re-verified on HEBTU-Campus-V1 renders once a licensed asset set exists (see docs/acceptance/HEBTU-Campus-V1.md)."
+  ],
   "stage_status_unchanged": true,
   "stage_status_declared": "NOT_DECLARED_BY_THIS_TASK",
   "deliverables": [

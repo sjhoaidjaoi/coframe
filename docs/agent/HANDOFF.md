@@ -1,6 +1,32 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（最新）
+## 000. 2026-12-11 20:55 R00.2.5-T02 工程完成（最新）
+
+```text
+CURRENT_BRANCH                 = feat/r00.2.5-t02（基线 4a3f292）
+WORKTREE                       = 有未提交改动（见下），未 commit、未 push
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED（HEBTU-Campus-V1 已入库 0 段）
+R00_2_5_T02_ACCEPTANCE_RENDERS = BLOCKED（无合法高清校园素材）
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（未改变）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+- 本次真实交付：`batchEdit` 原子批量（≤200 条、禁嵌套、禁夹带锁命令、`@opId.clipIds.N` 跨操作引用、
+  单事务一次 preflight、失败整批回滚、提交前 revision+权威 hash 复核）；`lockItems`/`unlockItems` 最小锁定
+  （item/range、`LOCKED_RANGE_CONFLICT`、批次命中整批拒绝、`edit-state.json` 持久化、AI 建锁与覆盖均被拒）；
+  素材库 HEBTU-Campus-V1 骨架 + `tools/media-quality-check.mjs`。
+- 未提交文件：
+  - 修改：`workbench/src/{command-schema,executor,op-plans,state-store}.mjs`、`workbench/tests/{command-schema,edit-state-hash}.test.mjs`、`.gitignore`、`AGENTS.md`、`README.md`、`CHANGELOG.md`、`docs/**`
+  - 新增：`workbench/src/lock-set.mjs`（任务前已在工作树）、`workbench/tests/{batch-edit,lock-protection}.test.mjs`、`tools/media-quality-check.mjs`、`media_data/acceptance/HEBTU-Campus-V1/*`、`docs/acceptance/HEBTU-Campus-V1.md`、`docs/coframe-v2/acceptance/R00.2.5-T02-{status.json,acceptance.md}`
+- 测试：`node --test` 34 文件 **249/249 PASS**（退出码 0，日志 `.tools/r00.2.5-t02/full-test.log`）。新增 13 个测试。
+- **下一位 Agent 的第一个任务**：无代码任务。等负责人（1）书面签署 T01、（2）验收 T02、（3）决定素材获取路线。
+  拿到合法素材后先按 `docs/acceptance/HEBTU-Campus-V1.md` §5 入库，再补 E-01..E-05 成片。
+- 明确禁止：用旧低清素材顶替高清校园成片、把候选素材当已授权素材、宣称 T02 或阶段 PASS、未经授权进入 MVP-02。
+
+## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（历史）
 
 ```text
 R00_2_5_T01_ENGINEERING_STATUS = DONE

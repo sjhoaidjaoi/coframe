@@ -3,7 +3,7 @@
     "general_project_risk_register": "docs/10-risk-register.md",
     "note": "That file remains the broad project risk matrix. This file is the canonical implementation defect, acceptance gap and technical-debt register from Phase 03.1.2.4 onward."
   },
-  "issue_count": 162,
+  "issue_count": 168,
   "issues": [
     {
       "affected_area": "Annotation completion, export and formal submission",
@@ -4300,9 +4300,159 @@
       "current_status": "OPEN",
       "final_acceptance_criteria": "Either empty track is reused on next addText (verified by test) or owner accepts residue.",
       "owner_deferral_requested": false
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-NO-WRITE-MUTEX-01",
+      "severity": "P1",
+      "title": "No write mutex between browser manual edits and AI batches",
+      "description": "The workbench does not take the project lock while a human edits. A batch only re-checks revision and the authoritative project hash immediately before commit, which narrows but cannot close the race window.",
+      "root_cause": "Project lock is only held by the command executor; the browser editor writes project.json without participating in the lock protocol.",
+      "impact": "A human save that lands between the batch preflight and commit can be overwritten. Mutual exclusion or an equivalent reliable mechanism is a hard prerequisite for MVP-05.",
+      "reproduction": "Start a batch, write project.json from the editor before commit, and observe the commit is refused (CONCURRENT_MODIFICATION); the reverse order (batch commits first) silently loses the manual edit.",
+      "blocking_scope": "Blocks the MVP-05 acceptance claim of safe concurrent human/AI editing; does not block single-writer use.",
+      "proposed_resolution": "Give the browser editor a lock lease or a save-token check, and make batch commits take the same lease.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md section 4",
+      "final_acceptance_criteria": "A documented, tested mutual-exclusion mechanism covers human editor writes and AI batch writes."
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-DATASET-BLOCKED-01",
+      "severity": "P1",
+      "title": "HEBTU-Campus-V1 standard media library is blocked with zero admitted assets",
+      "description": "The library scaffold, manifest and quality tool exist, but no licensed HEBTU original footage is available. All five candidate sources are UNKNOWN licence, not purchased and not downloaded; the machine had no network access.",
+      "root_cause": "No licensed source material and no purchasing/official-permission decision from the owner yet.",
+      "impact": "E-01..E-05 HD acceptance renders cannot be produced; T01 cannot be re-verified on HD campus footage.",
+      "reproduction": "node tools/media-quality-check.mjs --strict -> exit 1, originals=0 duration=0s.",
+      "blocking_scope": "Blocks task A acceptance and the five HD renders only; batchEdit and LockSet engineering is independent.",
+      "proposed_resolution": "Owner buys C1-C3, obtains written permission from the HEBTU media centre, or the team shoots the 12-scene list.",
+      "current_status": "OPEN",
+      "closure_evidence": "media_data/acceptance/HEBTU-Campus-V1/quality-report.json, docs/acceptance/HEBTU-Campus-V1.md",
+      "final_acceptance_criteria": ">= 8 licensed assets, >= 90 s total, every asset human-reviewed, then E-01..E-05 rendered."
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-LOCK-UI-01",
+      "severity": "P2",
+      "title": "Lock UI is not implemented",
+      "description": "LockSet exists only at the command and persistence layer (lockItems/unlockItems, edit-state.json locks); there is no lock button, lock highlight or natural-language unlock.",
+      "root_cause": "Scope decision in the T02 task sheet: lock UI is deferred to MVP-05.",
+      "impact": "A human must issue commands to lock or unlock; unsafe for product use.",
+      "reproduction": "Open the workbench; no lock affordance exists.",
+      "blocking_scope": "Product usability only; command-layer protection is complete.",
+      "proposed_resolution": "MVP-05 lock affordances bound to lockItems/unlockItems with a lock overlay in the timeline.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/acceptance/R00.2.5-T02-status.json task_c_lock_set.ui",
+      "final_acceptance_criteria": "Lock/unlock is operable in the workbench UI and reflected after reload."
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-RANGE-LOCK-DRIFT-01",
+      "severity": "P2",
+      "title": "Range locks pin coordinates, not clip identity",
+      "description": "A range lock stores trackId + startFrame + endFrame. If a human drags the clip out of that window, the lock no longer governs the content the human intended.",
+      "root_cause": "Range locks are coordinate based by design; no follow-the-clip semantics.",
+      "impact": "Range locks can silently stop protecting the intended footage after manual reordering.",
+      "reproduction": "Lock trackId video-1 0..90, then move the clip to frame 200; the window no longer overlaps it.",
+      "blocking_scope": "Correctness of the range-lock promise under manual editing.",
+      "proposed_resolution": "Track range locks to clip ids when the range was created from a clip selection, or re-validate locks on human save.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/edit-command-protocol.md section 12.5",
+      "final_acceptance_criteria": "Documented semantics plus a test proving the intended behaviour after manual reorder."
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-MOVECLIP-OVERLAP-01",
+      "severity": "P2",
+      "title": "moveClip does not verify overlap",
+      "description": "moveClip has no overlap check, so a batch of consecutive moves can place clips on top of each other. addClip does verify the target range.",
+      "root_cause": "Pre-existing executor behaviour inherited from R00.2.4; T02 did not change it.",
+      "impact": "Overlapping clips in the timeline after batch moves.",
+      "reproduction": "Move clip B onto clip A's range; the command succeeds.",
+      "blocking_scope": "Timeline integrity for move-heavy AI plans.",
+      "proposed_resolution": "Add an overlap verification check to planMoveClip, behind a compatibility flag if needed.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/acceptance/R00.2.5-T02-status.json known_limits",
+      "final_acceptance_criteria": "moveClip rejects overlaps or the owner accepts overlaps as legal."
+    },
+    {
+      "category": "EDIT_COMMAND_TRANSACTION",
+      "affected_area": "workbench command layer",
+      "planned_phase": "R00.2.5-T02",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-LOCKRACE-FLAKY-01",
+      "severity": "P3",
+      "title": "lock-race test is timing sensitive under parallel load",
+      "description": "One single-process full-suite run failed 'two reclaimers cannot both move the same stale lock'; the isolated file passes 5/5 and a later full run passed 249/249. The assertion was not weakened.",
+      "root_cause": "The test spawns competing processes; scheduling under a loaded machine occasionally lets both proceed further than the fixture expects.",
+      "impact": "Possible false red in CI; no product impact observed.",
+      "reproduction": "node --test <all 34 files> repeatedly on a loaded machine.",
+      "blocking_scope": "Test stability only.",
+      "proposed_resolution": "Make the fixture wait deterministically for the first reclaimer instead of relying on timing.",
+      "current_status": "OPEN",
+      "closure_evidence": ".tools/r00.2.5-t02/full-test.log",
+      "final_acceptance_criteria": "Ten consecutive full runs without the flake, or an explicit owner deferral."
     }
   ],
-  "last_updated_by_stage": "R00.2.5-T01",
+  "last_updated_by_stage": "R00.2.5-T02",
   "no_p0_statement": "Phase 06 repair and Phase 07 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
   "owner_approval_required_issue_ids": [
     "ALG-DISSOLVE-MOTION-01",
@@ -4419,9 +4569,9 @@
   "schema_version": "coframe.unified-deferred-issues/v1",
   "severity_summary": {
     "P0": 0,
-    "P1": 86,
-    "P2": 65,
-    "P3": 11
+    "P1": 88,
+    "P2": 68,
+    "P3": 12
   },
   "status_legend": {
     "CLOSED": "A reproduced defect or environment failure has a real fix and regression evidence, or the observed product impact was ruled out.",
@@ -4437,7 +4587,7 @@
     "DEFERRED_NOT_CLOSED": 25,
     "COVERED_BY_OTHER_EVIDENCE": 1,
     "RESOLVED_SCOPE_DETAIL": 1,
-    "OPEN": 21,
+    "OPEN": 27,
     "NOT_RUN": 6,
     "OPEN_PLANNED": 3
   },

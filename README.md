@@ -51,7 +51,8 @@ V0.1 的目标范围与验收标准见 [V0.1 产品规格](docs/V0.1_PRODUCT_SPE
 | 能力 | 说明 |
 | --- | --- |
 | 可视化剪辑工作台 | 时间线、多轨、片段、字幕、转场、预览（基于 FreeCut 固定版） |
-| 结构化命令层 | `EditCommand/v1` 8 个操作：增删改移片段、裁剪、分割、音量、字幕、转场 |
+| 结构化命令层 | `EditCommand/v1`：8 个单操作 + `batchEdit` 原子批量（上限 200 条，失败整批回滚） |
+| 片段锁定（命令层） | `lockItems`/`unlockItems`：item/range 两类锁，冲突返回 `LOCKED_RANGE_CONFLICT` |
 | 原子提交与恢复 | revision CAS、幂等重放、journal、崩溃恢复、项目锁 |
 | 时间线契约 | `CoFrameTimeline/v1` 只读投影（微秒 + 有理数帧率） |
 | 镜头检测 | 自研 coshot / coshot_explain：独立开发集硬切 F1 0.909、渐变区间 F1 0.889 |
@@ -96,7 +97,8 @@ AI 不是“提示词直出命令”，而是分层协作：
 - 撤销/重做、修订历史、操作日志。
 - 最终确认后导出；导出后可继续编辑。
 
-> 当前“锁定 UI + 局部修改”为 **NOT_STARTED**；命令层将在 MVP-01 增加锁定校验。
+> 当前命令层已有 LockSet 与 `LOCKED_RANGE_CONFLICT`（T02），但“锁定 UI + 自然语言局部修改”仍为 **NOT_STARTED**；
+> 浏览器人工编辑尚不持有项目锁。
 
 ## 7. 当前实际研发状态（2026-12-11）
 
@@ -105,17 +107,27 @@ R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
 R00_2_STATUS=PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
 R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R00_2_5_T01_ENGINEERING=DONE
-R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE   ← 当前门禁
+R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_ENGINEERING=DONE
+R00_2_5_T02_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET=DATASET_BLOCKED（已入库 0 段）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
+MVP_02_AUTHORIZATION=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
 ```
 
-- **眼前门禁**：负责人需观看 R00.2.5-T01 的 4 份 MP4 并给出人工验收结论；
-  在此之前不得开始 `batchEdit`（T02）或任何后续阶段。
+- **当前门禁**：负责人需完成 T01 签署（旧验收素材画质差不等于功能错误）、T02 验收，并决定
+  HEBTU-Campus-V1 素材获取路线。素材库当前 `DATASET_BLOCKED`（0 段 / 0 秒，5 条候选未授权未下载），
+  5 份高清验收成片 `BLOCKED`。
+- T01/T02 验收前，**MVP-02 及之后阶段均未获授权**，不得开始模型接入或后续里程碑。
+- 测试：workbench 全量 **249/249**（`node --test`，日志 `.tools/r00.2.5-t02/full-test.log`）。
 - 验收材料：[T01 人工验收指南](docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md) ·
-  [验收报告](docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md) ·
-  [证据索引](docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json)
+  [T01 验收报告](docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md) ·
+  [T01 证据索引](docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json) ·
+  [T02 验收报告](docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md) ·
+  [T02 状态 JSON](docs/coframe-v2/acceptance/R00.2.5-T02-status.json) ·
+  [HEBTU-Campus-V1 记录](docs/acceptance/HEBTU-Campus-V1.md)
 - 真实状态以 [docs/agent/CURRENT_STATE.md](docs/agent/CURRENT_STATE.md) 和阶段 JSON 为准。
 
 ## 8. 技术架构

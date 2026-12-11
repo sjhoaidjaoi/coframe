@@ -1,0 +1,109 @@
+{
+  "schema_version": "coframe.r0025-t02-status/v1",
+  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + HEBTU-Campus-V1 standard media library",
+  "updated_at": "2026-12-11",
+  "authorization": {
+    "source": "Owner written instruction (CoFrame V0.1 MVP-01 R00.2.5-T02 task sheet, 2026-12-11)",
+    "scope": "Task A standard media library; Task B batchEdit; Task C LockSet minimum mechanism; Task D/E HD rendering + acceptance renders (blocked on Task A); Task F tests; Task G docs",
+    "r00_2_5_t02_authorization": "APPROVED",
+    "gate_note": "The task sheet authorizes dataset work immediately and T02 development once the T01 owner gate is satisfied. The sheet does not contain an explicit T01 owner sign-off, so T01 owner acceptance is still recorded as PENDING_OWNER_ACCEPTANCE and no stage PASS is claimed. T02 engineering was completed in this session as instructed by the same sheet's 'complete T02 development after the legal prerequisites' instruction; T02 owner acceptance remains pending.",
+    "other_r00_2_5_sub_tasks": "NOT_GRANTED",
+    "r01_authorization": "NOT_GRANTED",
+    "phase_08_authorization": "NOT_GRANTED"
+  },
+  "status": {
+    "task_a_dataset": "DATASET_BLOCKED",
+    "task_b_batch_edit": "DONE",
+    "task_c_lock_set": "DONE",
+    "task_d_render_pipeline": "PASS_WITH_NOTES",
+    "task_e_acceptance_renders": "BLOCKED",
+    "task_f_tests": "PASS",
+    "task_g_docs": "DONE",
+    "engineering_status": "DONE",
+    "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+    "stage_status_unchanged": true,
+    "stage_status_declared": "NOT_DECLARED_BY_THIS_TASK"
+  },
+  "task_a_dataset": {
+    "library_id": "HEBTU-Campus-V1",
+    "manifest": "media_data/acceptance/HEBTU-Campus-V1/manifest.json",
+    "quality_report": "media_data/acceptance/HEBTU-Campus-V1/quality-report.json",
+    "record": "docs/acceptance/HEBTU-Campus-V1.md",
+    "tool": "tools/media-quality-check.mjs",
+    "admitted_assets": 0,
+    "qualified_assets": 0,
+    "total_duration_seconds": 0,
+    "candidates_registered": 5,
+    "candidate_state": "all UNKNOWN licence, none purchased, none downloaded",
+    "blockers": [
+      "no licensed original footage exists on disk",
+      "no network access from this machine during the session (HTTP proxy 127.0.0.1:7688 refused connection)"
+    ],
+    "requirements_not_met": [
+      ">= 8 admitted assets",
+      ">= 90 s total duration",
+      "every asset with an explicit licence covering local testing and derivative editing"
+    ],
+    "render_gap_note": "No fake or low-quality footage was substituted."
+  },
+  "task_b_batch_edit": {
+    "operation_type": "batchEdit",
+    "protocol": "EditCommand/v1 (see docs/coframe-v2/edit-command-protocol.md section 9.1)",
+    "limits": { "max_operations": 200, "nested_batch": "FORBIDDEN", "empty_batch": "BATCH_INVALID", "lock_mutations_in_batch": "FORBIDDEN (LOCK_REQUIRES_HUMAN)" },
+    "atomicity": "single executor transaction, one preflight, commit-only-at-end, rollback on any failure",
+    "idempotency": "batchId identity: same commandId+content replays (replay.marker=idempotent_replay); same commandId+different content is refused; a committed batchId reused by another commandId is DUPLICATE_COMMAND",
+    "conflict_detection": "expectedRevision + authoritative project hash re-check immediately before commit; out-of-band change -> CONCURRENT_MODIFICATION",
+    "deliverables": [
+      "workbench/src/command-schema.mjs",
+      "workbench/src/executor.mjs",
+      "workbench/src/op-plans.mjs",
+      "workbench/src/state-store.mjs",
+      "workbench/tests/batch-edit.test.mjs",
+      "workbench/tests/lock-protection.test.mjs",
+      "docs/coframe-v2/edit-command-protocol.md"
+    ]
+  },
+  "task_c_lock_set": {
+    "module": "workbench/src/lock-set.mjs",
+    "commands": ["lockItems", "unlockItems"],
+    "kinds": ["item", "range"],
+    "covers": "video, subtitle/text and audio clips are all locked as item locks; range locks cover a track window",
+    "persistence": "media_data projects sidecar edit-state.json -> locks { schemaVersion, entries[] }",
+    "conflict_code": "LOCKED_RANGE_CONFLICT",
+    "human_only": "creating a lock, and any force override, requires source=human + overrideReason; AI force is rejected with LOCK_OVERRIDE_REQUIRES_HUMAN, AI createLock rejected with LOCK_REQUIRES_HUMAN",
+    "ui": "not implemented (deferred to MVP-05)"
+  },
+  "task_e_acceptance_renders": {
+    "state": "BLOCKED",
+    "files": ["HEBTU-01-baseline.mp4", "HEBTU-02-text.mp4", "HEBTU-03-transition.mp4", "HEBTU-04-batch-edit.mp4", "HEBTU-05-locked-edit.mp4"],
+    "reason": "no licensed HEBTU-Campus-V1 originals, so producing these files is impossible; previous low-quality street footage is not an acceptable substitute",
+    "evidence_instead": [
+      ".tools/r00.2.5-t02/test.log (full suite)",
+      "workbench/tests/batch-edit.test.mjs (12-command mixed batch, rollback, idempotent replay, concurrency)",
+      "workbench/tests/lock-protection.test.mjs (lock conflicts and persistence)"
+    ]
+  },
+  "tests": {
+    "commands": [
+      "node --test <all 34 workbench test files>",
+      "node tools/media-quality-check.mjs"
+    ],
+    "totals": { "tests": 249, "pass": 249, "fail": 0, "cancelled": 0, "skipped": 0, "duration_ms": 67278, "exit_code": 0 },
+    "log": ".tools/r00.2.5-t02/full-test.log",
+    "new_tests": { "batch_edit": 6, "lock_protection": 7, "command_schema_batch_contract": "added to existing file" },
+    "flaky_note": "one earlier single-process run failed lock-race 'two reclaimers cannot both move the same stale lock' under parallel load; the isolated file passes 5/5 and the recorded full run is 249/249.",
+    "not_run": [
+      "FreeCut 5107-test upstream suite (owner previously instructed not to rerun)",
+      "Android and backend suites (unchanged by T02)",
+      "media quality checks on real HEBTU footage (no footage)"
+    ]
+  },
+  "known_limits": [
+    "removeTransition / removeTrack still unsupported upstream; undo of addText leaves an empty overlay track",
+    "moveClip does not verify overlap between clips (pre-existing executor gap, unchanged)",
+    "manual edits in the browser do not take the project lock; only revision + hash checks guard the window between batch start and commit. Mutual exclusion on the workbench is a hard prerequisite for MVP-05",
+    "lock UI (lock button, lock highlighting, natural-language unlock) is not implemented",
+    "lock conflict detection walks clips in the touched windows; a transition whose overlap window touches a locked clip is rejected, but locks do not pin absolute timeline positions after a manual reorder outside the command layer"
+  ],
+  "next_step": "Owner reviews the dataset record and the batch/lock evidence. Provide licensed HEBTU footage (purchase, official permission or self-shot) to unblock Task A and the five acceptance renders; then owner reviews T02 and decides whether to authorize MVP-02."
+}

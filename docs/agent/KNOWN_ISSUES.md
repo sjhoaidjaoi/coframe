@@ -1,6 +1,19 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-11（R00.2.5-T01 边界登记追加）
+更新日期：2026-12-11（R00.2.5-T02 新增边界登记追加）
+
+## 000. 2026-12-11 20:55 R00.2.5-T02 新增边界（已登记，非本轮修复）
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `T02-NO-WRITE-MUTEX-01` | P1 | 浏览器工作台人工编辑不持有项目锁；AI 批次只靠"提交前 revision + 权威 hash 复核"缩小竞态窗口，无法消除。AI 与人工同时写入必须互斥或等价机制，是 MVP-05 的**硬前置要求**，当前不得宣称已解决并发 | OPEN |
+| `T02-LOCK-UI-01` | P2 | 锁定只有命令层与持久化（`lockItems`/`unlockItems`、`edit-state.json.locks`），无锁定按钮、锁定高亮、自然语言解锁；按任务书留到 MVP-05 | OPEN |
+| `T02-RANGE-LOCK-DRIFT-01` | P2 | 时间范围锁绑定的是 `trackId + startFrame..endFrame` 坐标，不是片段身份；人工在编辑器里拖走片段后锁定区域与内容会脱钩 | OPEN |
+| `T02-MOVECLIP-OVERLAP-01` | P2 | `moveClip` 不校验片段重叠（既有执行器与上游行为，T02 未改变；`addClip` 有校验）。批量里连续 move 可能产生重叠时间线 | OPEN |
+| `T02-DATASET-BLOCKED-01` | P1 | HEBTU-Campus-V1 已入库 0 段：5 条候选均 `UNKNOWN` 授权、未购买、未下载，本机无外网；E-01..E-05 高清验收成片 `BLOCKED`。解阻需负责人采购/申请官方素材/实拍 | BLOCKED |
+| `T02-LOCKRACE-FLAKY-01` | P3 | 单进程并行运行全量测试时 `workbench/tests/lock-race.test.mjs` 的 "two reclaimers cannot both move the same stale lock" 曾失败 1 次；单文件 5/5 与随后全量 249/249 通过。属时序敏感测试，未改动断言 | OPEN |
+
+其余 T02 记录（写入验收文档）：批次上限 200、禁止嵌套、禁止夹带锁命令；`batchId` 与 `commandId` 的三种复用语义；锁定不会因批次失败/重启丢失。
 
 ## 000. 2026-12-11 18:51 R00.2.5-T01 新增边界（已登记，非本轮修复）
 

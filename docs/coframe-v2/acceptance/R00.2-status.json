@@ -9,10 +9,11 @@
       "R00.2.2 unified timeline contract CoFrameTimeline/v1",
       "R00.2.3 structured edit command control layer EditCommand/v1",
       "R00.2.4 first six real editing tools plus real MP4 export",
-      "R00.2.5-T01 addText + addTransition (owner signoff m01105, 2026-12-11)"
+      "R00.2.5-T01 addText + addTransition (owner signoff m01105, 2026-12-11)",
+      "R00.2.5-T02 batchEdit atomic batch + manual LockSet minimum + HEBTU-Campus-V1 standard media library (owner task sheet, 2026-12-11)"
     ],
     "not_authorized": [
-      "R00.2.5 sub-tasks other than T01",
+      "R00.2.5 sub-tasks other than T01 and T02",
       "R00.2.6 and later sub-stages",
       "R01",
       "Phase 08"
@@ -23,7 +24,8 @@
     "phase_08_authorization": "NOT_GRANTED",
     "r00_2_5_authorization": "APPROVED",
     "r00_2_5_t01_authorization": "APPROVED",
-    "r00_2_5_authorization_note": "Only R00.2.5-T01 (addText + addTransition) is authorized by owner signoff m01105; the rest of R00.2.5 remains not granted."
+    "r00_2_5_t02_authorization": "APPROVED",
+    "r00_2_5_authorization_note": "R00.2.5-T01 (addText + addTransition) authorized by owner signoff m01105. R00.2.5-T02 (batchEdit + LockSet minimum + HEBTU-Campus-V1 standard media library) authorized by the owner's 2026-12-11 T02 task sheet. That sheet's T01 owner-acceptance gate carries no explicit sign-off text, so T01 owner acceptance stays PENDING_OWNER_ACCEPTANCE, T02 owner acceptance is PENDING_OWNER_ACCEPTANCE, and no stage PASS is claimed."
   },
   "stage_status": "PASS_WITH_SCOPE",
   "sub_tasks": {
@@ -74,6 +76,22 @@
         "setVolume"
       ],
       "summary": "All six operations verified against the real FreeCut action layer through window.freecut.editProject; commands visible in the real editor, manually continuable, undoable/redoable and persistent across reload."
+    },
+    "R00.2.5-T01": {
+      "status": "ENGINEERING_DONE",
+      "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+      "deliverable": "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md",
+      "status_json": "docs/coframe-v2/acceptance/R00.2.5-T01-status.json",
+      "summary": "addText + addTransition on top of EditCommand/v1; 4 real renders produced from old street footage. Owner has not signed off in writing and has separately judged the old footage too low-quality to remain the product-level showcase, so T01 stays PENDING_OWNER_ACCEPTANCE."
+    },
+    "R00.2.5-T02": {
+      "status": "ENGINEERING_DONE",
+      "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+      "dataset": "DATASET_BLOCKED",
+      "deliverable": "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+      "status_json": "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
+      "dataset_record": "docs/acceptance/HEBTU-Campus-V1.md",
+      "summary": "batchEdit atomic transactions (max 200 ops, no nesting, batchId identity, single preflight, commit-only-at-end, rollback with journal evidence, pre-commit revision+hash re-check) and the human-only LockSet minimum (lockItems/unlockItems, LOCKED_RANGE_CONFLICT, persistence in edit-state.json, AI force rejected). 13 new tests; full workbench suite 249/249. HEBTU-Campus-V1 library scaffolded with a real quality-check tool but zero admitted assets, so E-01..E-05 HD acceptance renders are BLOCKED rather than faked."
     }
   },
   "engineering_result": "PASS",
@@ -122,13 +140,13 @@
     "Long-duration and large-scale timeline performance testing",
     "Real non-integer frame rate project export (29.97 / 23.976)",
     "Multi-writer concurrent edits on one project",
-    "addText / addTransition / setTransform / batch transaction (addText + addTransition authorized as R00.2.5-T01)",
+    "addText / addTransition delivered as R00.2.5-T01; batchEdit and the LockSet command/persistence layer delivered as R00.2.5-T02; setTransform / addEffect / removeTransition / lock UI still absent",
     "Subjective quality comparison against professional CapCut output",
     "Devices and players beyond the tested Chrome profile",
     "Export worker main-thread fallback (R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01)",
     "Owner-approved acceptance deferrals P-1..P-6 (undo/redo per-step counts, frame-45 listening, A1 observation, browser refresh record, -6 dB listening, 13-clip project vs sidecar divergence): see docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md section 4"
   ],
   "blocking_issues_found": 0,
-  "next_authorized_task": "R00.2.5-T01 addText + addTransition (authorized by m01105). R00.2.5 beyond T01, R01 and Phase 08 remain not granted.",
+  "next_authorized_task": "Nothing further beyond R00.2.5-T01 and R00.2.5-T02 is granted. Owner action required: (1) sign off T01 in writing, (2) decide the HEBTU-Campus-V1 acquisition route (purchase C1-C3 / official permission / self-shot) because the dataset is DATASET_BLOCKED, (3) review T02 evidence. R00.2.5 beyond T02, R01 and Phase 08 remain not granted.",
   "boundary_statement": "PASS_WITH_SCOPE covers only the authorized R00.2.1-R00.2.4 and R00.2-R1 scope and does not include R00.2.5. It is not a full R00.2 stage PASS, does not grant R00.2.5 beyond T01, R01 or Phase 08, and does not replace deferred acceptance items recorded in the scope signoff."
 }

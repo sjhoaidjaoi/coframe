@@ -1,6 +1,27 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-11（R00.2.5-T01 测试与验收追加）
+更新时间：2026-12-11（R00.2.5-T02 测试与验收追加）
+
+## 000. 2026-12-11 20:40 R00.2.5-T02 测试与验收
+
+| 项目 | 命令/口径 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| workbench 全量（34 个测试文件） | `node --test` | **249 tests / 249 pass / 0 fail / 0 skipped**，exit 0，67278ms | `.tools/r00.2.5-t02/full-test.log` |
+| 新增：原子批量 | `workbench/tests/batch-edit.test.mjs`（6 用例） | 含于 249/249 | 同日志；覆盖 12 条混合命令批次、失败回滚、幂等重放、并发/revision 冲突、真实子进程崩溃恢复 |
+| 新增：锁定保护 | `workbench/tests/lock-protection.test.mjs`（7 用例） | 含于 249/249 | 同日志；覆盖 item/range 锁、`LOCKED_RANGE_CONFLICT`、持久化与人工/AI 权限 |
+| 画质检测工具 | `node tools/media-quality-check.mjs` | 工具可运行；**无真实 HEBTU 素材**，未产出 `PASS_CANDIDATE` | `media_data/acceptance/HEBTU-Campus-V1/quality-report.json` |
+| T02 工程状态 | — | `DONE` | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json` |
+| T02 负责人验收 | — | **PENDING_OWNER_ACCEPTANCE** | `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` |
+| 素材库 HEBTU-Campus-V1 | — | **DATASET_BLOCKED**：0 段入库 / 0 秒，5 条候选未授权未下载 | `docs/acceptance/HEBTU-Campus-V1.md` |
+| E-01..E-05 高清验收成片 | — | **BLOCKED**（未生成，不用低清冒充） | 同上 |
+
+- 测试数量变化：T01 全量 236 → T02 全量 **249（+13）**；无删除、无降低断言、无跳过。
+- flaky 说明：曾有一次单进程并行跑出 lock-race（`two reclaimers cannot both move the same stale lock`）
+  失败；该文件单独运行 5/5 通过，正式记录的全量运行为 249/249。失败与重跑事实均保留，未隐藏。
+- `NOT_RUN`：FreeCut 上游 5107 测试（负责人此前明确不重跑）；Android 与后端套件（T02 未触及）；
+  真实 HEBTU 素材的画质检测（无素材）。
+- 本节取代 §5 中“仅 T01 已授权”的过期表述：T02 已获授权且工程 `DONE`，负责人验收仍待完成；
+  **不宣布阶段 PASS**。
 
 ## 000. 2026-12-11 18:50 R00.2.5-T01 测试与验收
 
@@ -112,6 +133,8 @@ R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 - R00.1：`PASS_WITH_APPROVED_SCOPE`（负责人条件授权；`OWNER_MANUAL_ACCEPTANCE=COMPLETED_BY_OWNER`）
 - R00.2：`IN_PROGRESS_NOT_PASS`（R00.2.1–R00.2.4 工程完成，阶段结论待人工）
 - R00.2.5：阶段 `IN_PROGRESS_NOT_PASS`；仅 T01（`addText` + `addTransition`）已授权，工程 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`；其余子任务 `NOT_GRANTED`（2026-12-11 更新）
+  - 2026-12-11 T02 追加：T02（`batchEdit` + LockSet 最小机制 + HEBTU-Campus-V1）亦已授权且工程 `DONE`，
+    负责人验收 `PENDING_OWNER_ACCEPTANCE`；素材库 `DATASET_BLOCKED`；其余子任务仍 `NOT_GRANTED`（见本节顶部记录）。
 - Phase 07：`OWNER_REVIEW_REQUIRED`
 - Phase 07.1：`OWNER_REVIEW_REQUIRED`
 - Phase 08：`NOT_GRANTED`

@@ -1,8 +1,31 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-11（V0.1-PRE-01 文档冻结完成；T01 仍待负责人验收）
+更新日期：2026-12-11（R00.2.5-T02 工程完成，待负责人验收；素材库 DATASET_BLOCKED）
 
-## 000. 2026-12-11 19:50 V0.1-PRE-01（产品化立项与文档冻结）
+## 000. 2026-12-11 20:55 R00.2.5-T02（batchEdit + LockSet 最小机制 + HEBTU-Campus-V1）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T02（负责人 2026-12-11 任务书授权） |
+| 状态 | `PENDING_ACCEPTANCE`（工程 DONE；负责人验收 `PENDING_OWNER_ACCEPTANCE`；素材库 `DATASET_BLOCKED`） |
+| 允许范围 | `workbench/src/{command-schema,executor,op-plans,state-store,lock-set}.mjs`、`workbench/tests/`、`tools/media-quality-check.mjs`、`media_data/acceptance/HEBTU-Campus-V1/`、`docs/`、`.gitignore`、`AGENTS.md`、`README.md`、`CHANGELOG.md` |
+| 禁止范围 | FreeCut 上游重写、数据库/栈替换、测试断言降级、历史验收结论、未授权媒体入库、购买素材 |
+| 结果 | `batchEdit`（≤200 条、禁嵌套、禁夹带锁命令、`@opId.clipIds.N` 引用、单事务、失败整批回滚、提交前 revision+hash 复核）；`lockItems`/`unlockItems`（item/range、`LOCKED_RANGE_CONFLICT`、持久化、AI 不可建锁/覆盖）；素材库骨架 + 画质检测工具；新增 13 个测试，全量 249/249 PASS |
+| 未完成 | 素材库 0 段（5 条候选均 UNKNOWN 授权、未下载，本机无外网）；E-01..E-05 高清成片 BLOCKED；锁定 UI（留至 MVP-05）；浏览器人工编辑与 AI 的写入互斥（MVP-05 硬前置） |
+| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md`、`R00.2.5-T02-status.json`、`docs/acceptance/HEBTU-Campus-V1.md`、`.tools/r00.2.5-t02/full-test.log` |
+| 下一步 | 负责人签署 T01 + 验收 T02 + 决定素材获取路线（购买 C1–C3 / 官方授权 / 自拍）；之后才可讨论 MVP-02 授权 |
+
+```text
+R00_2_5_T02_ENGINEERING        = DONE
+R00_2_5_T02_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R00_2_5_T02_DATASET            = DATASET_BLOCKED
+R00_2_5_T02_ACCEPTANCE_RENDERS = BLOCKED
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+R00_2_5_REMAINING_SUBTASKS     = NOT_GRANTED
+MVP_02_AUTHORIZATION           = NOT_GRANTED
+```
+
+## 000. 2026-12-11 19:50 V0.1-PRE-01（产品化立项与文档冻结，历史）
 
 | 字段 | 内容 |
 | --- | --- |

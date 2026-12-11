@@ -5,6 +5,52 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-11 — R00.2.5-T02 原子批量、LockSet 最小机制与 HEBTU-Campus-V1 素材库
+
+分支 `feat/r00.2.5-t02`（基线 `4a3f2924f23bb4f94dc35422cc9735ef6f03960d`），**仅工作树成果，未提交**。
+
+### 新增（命令层）
+
+- `EditCommand/v1` 新增 `operationType: batchEdit`（单批最多 200 条，`BATCH_MAX_OPERATIONS=200`）与
+  `lockItems` / `unlockItems`；空批次、嵌套批次、重复 `opId` → `BATCH_INVALID`，超限 → `BATCH_TOO_LARGE`。
+- 原子语义：同一事务、一次 preflight、全部成功才提交、失败整批回滚且 `revision`/`project.json` 字节不变、
+  journal 保留失败记录；提交前复核权威 revision 与 project hash，带外改动 → `CONCURRENT_MODIFICATION`。
+- 批次内跨操作引用 `@opId.clipIds.N`（只能引用更早操作）；批次内禁止夹带锁命令（`LOCK_REQUIRES_HUMAN`）。
+- 幂等：同 `commandId` + 同内容重放 → `replay.marker=idempotent_replay`；同 `commandId` + 不同内容 →
+  `DUPLICATE_COMMAND` / `IDEMPOTENCY_HISTORY_UNVERIFIABLE`；已提交 `batchId` 换 `commandId` 再用 → `DUPLICATE_COMMAND`。
+- `workbench/src/lock-set.mjs`（本任务开始前已在未提交工作树，本次为接线 + 断言 + 测试）：
+  item / range 两类锁，覆盖视频、字幕、音频片段与 `trackId+startFrame+endFrame` 时间范围；
+  冲突 → `LOCKED_RANGE_CONFLICT`（含 conflicts 明细），批次任一操作命中锁定则整批拒绝；
+  持久化于项目 sidecar `edit-state.json` 的 `locks`（`coframe.lock-set/v1`），重开/重启后仍在。
+- AI 建档与覆盖均为人类专属：AI 创建锁 → `LOCK_REQUIRES_HUMAN`，AI force → `LOCK_OVERRIDE_REQUIRES_HUMAN`；
+  锁定界面未实现（按任务书留到 MVP-05）。
+
+### 新增（标准素材库）
+
+- HEBTU-Campus-V1：状态 `DATASET_BLOCKED`，已入库 **0 段 / 0 秒**，登记 **5 条候选**（全部 `UNKNOWN` 授权、
+  未购买、未下载，仅作候选登记）；本机本次无外网（HTTP 代理 `127.0.0.1:7688` 拒绝连接），未伪造下载或授权。
+- 新增登记与检测文件：`media_data/acceptance/HEBTU-Campus-V1/{manifest,quality-report}.json`、`README.md`，
+  权威记录 `docs/acceptance/HEBTU-Campus-V1.md`，检测工具 `tools/media-quality-check.mjs`
+  （ffprobe + 全片解码 + blackdetect/freezedetect/blurdetect + SHA-256 + 关键帧，永不自动入库）。
+- `.gitignore` 仅放行上述三个登记文件，`originals/proxies/renders/previews` 全部忽略。
+- E-01..E-05 五份高清验收成片（`HEBTU-01-baseline.mp4` 等）状态 `BLOCKED`，未生成，不允许用旧低清素材冒充。
+
+### 测试
+
+- `node --test` 全部 34 个 workbench 测试文件：**249 tests / 249 pass / 0 fail / 0 skipped**，退出码 0，
+  耗时 67278ms，日志 `.tools/r00.2.5-t02/full-test.log`。
+- 新增 `workbench/tests/batch-edit.test.mjs`（6 测试）与 `workbench/tests/lock-protection.test.mjs`（7 测试）；
+  相对 T01 全量 236 本次 **+13**。
+- 曾有一次单进程并行跑出 lock-race flaky 失败，单文件 5/5 通过，已如实记录，未删除或放宽用例。
+
+### 未变更 / 未做
+
+- 未进入 MVP-02 / R01 / Phase 08；未宣布任何阶段 PASS；未实现锁定 UI；未重写 FreeCut；未新增第三方依赖。
+- 已知限制：`moveClip` 不校验片段重叠（既有执行器缺口，未改）；浏览器人工编辑不持有项目锁
+  （AI 与人工写入互斥是 MVP-05 硬前置）；`removeTransition` / `removeTrack` 上游不支持。
+- 权威文件：`docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`R00.2.5-T02-acceptance.md`、
+  `docs/acceptance/HEBTU-Campus-V1.md`、`docs/coframe-v2/edit-command-protocol.md`（已新增批量协议章节）。
+
 ## [未发布] 2026-12-11 — V0.1-PRE-01 产品化立项与文档冻结
 
 ### 新增（产品与引擎）

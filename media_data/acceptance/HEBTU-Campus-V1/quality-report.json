@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "coframe.media-quality-report/v1",
+  "libraryId": "HEBTU-Campus-V1",
+  "generatedAt": "2026-12-11T12:45:45.178Z",
+  "tools": {
+    "ffmpeg": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\ffmpeg\\9.1\\bin\\ffmpeg.exe",
+    "ffprobe": "C:\\Users\\wangiii\\Desktop\\coframe\\.tools\\ffmpeg\\9.1\\bin\\ffprobe.exe"
+  },
+  "requirements": {
+    "minimumWidth": 1920,
+    "minimumHeight": 1080,
+    "minimumFps": 24,
+    "minimumDurationSecondsPerClip": 5,
+    "minimumAssets": 8,
+    "targetAssets": 20,
+    "minimumTotalDurationSeconds": 90,
+    "targetTotalDurationSeconds": 180,
+    "preferredFps": [
+      30,
+      50,
+      60
+    ],
+    "banned": "No upscaling, sharpening, AI frame interpolation, watermark removal or other school's footage may be labelled as native HEBTU HD footage."
+  },
+  "summary": {
+    "originalCount": 0,
+    "totalDurationSeconds": 0,
+    "passCandidates": 0,
+    "reviewRequired": 0,
+    "failed": 0,
+    "meetsMinimumAssetCount": false,
+    "meetsMinimumDuration": false,
+    "libraryState": "DATASET_BLOCKED"
+  },
+  "note": "Automatic verdicts are triage only. A human must watch every clip and record reviewedByHuman before an asset enters the library.",
+  "assets": []
+}

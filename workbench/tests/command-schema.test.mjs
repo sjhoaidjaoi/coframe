@@ -23,7 +23,7 @@ function base(overrides = {}) {
   };
 }
 
-test('the R00.2.4 six operations plus the R00.2.5-T01 two are supported', () => {
+test('the R00.2.4 six, the R00.2.5-T01 two and the R00.2.5-T02 three are supported', () => {
   assert.deepEqual(OPERATION_TYPES, [
     'addClip',
     'moveClip',
@@ -33,6 +33,9 @@ test('the R00.2.4 six operations plus the R00.2.5-T01 two are supported', () => 
     'setVolume',
     'addText',
     'addTransition',
+    'batchEdit',
+    'lockItems',
+    'unlockItems',
   ]);
 });
 

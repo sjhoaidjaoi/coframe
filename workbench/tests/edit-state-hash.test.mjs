@@ -20,7 +20,13 @@ const REAL_PROJECT = path.join(REPO_ROOT, '.tools', 'r00.2', 'workspace', 'proje
 
 function loadRealProject() {
   if (!fs.existsSync(REAL_PROJECT)) return null;
-  return JSON.parse(fs.readFileSync(REAL_PROJECT, 'utf8'));
+  const project = JSON.parse(fs.readFileSync(REAL_PROJECT, 'utf8'));
+  // R00.2.5-T02 (F-01): `.tools/r00.2/workspace` is a shared, mutable artifact
+  // rebuilt by the integration suite. A leftover empty project is not the real
+  // R00.2.4 document, so treat it as absent rather than failing the whole file
+  // depending on test order.
+  if (!Array.isArray(project?.timeline?.items) || project.timeline.items.length === 0) return null;
+  return project;
 }
 
 function mutate(project, mutator) {

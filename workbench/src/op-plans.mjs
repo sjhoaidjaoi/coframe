@@ -501,7 +501,12 @@ function planSplitClip(command, ctx) {
       note: 'remove the right-hand halves created by this split; the left halves keep their source window',
       restore: { leftIds: expected.leftIds, frame: params.frame },
     }),
-    affected: () => ({ clipIds: [anchor.id], linkedClipIds: ids }),
+    affected: () => ({
+      // A split creates a new right-hand clip; batchEdit can reference it from a
+      // later operation, so created ids belong to the affected set.
+      clipIds: [anchor.id, ...expected.rightIds.filter((id) => id !== anchor.id)],
+      linkedClipIds: ids,
+    }),
     mediaIds: [],
   };
 }

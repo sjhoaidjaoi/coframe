@@ -20,9 +20,24 @@
  *   another process), the command is refused rather than overwriting that edit.
  */
 import fs from 'node:fs';
-import { ERROR_CODES, buildResult, validateCommand } from './command-schema.mjs';
+import {
+  BATCH_REF_PATTERN,
+  ERROR_CODES,
+  buildResult,
+  validateCommand,
+  validateOperationParams,
+} from './command-schema.mjs';
 import { EDIT_STATE_HASH_VERSION, authoritativeEditStateHash } from './edit-state-hash.mjs';
 import { FreeCutBridge } from './freecut-bridge.mjs';
+import {
+  createLocks,
+  describeConflicts,
+  emptyLockSet,
+  normalizeLockSet,
+  postEditConflicts,
+  preflightConflicts,
+  releaseLocks,
+} from './lock-set.mjs';
 import {
   FINGERPRINT_VERSION,
   buildLedgerEntry,
@@ -71,6 +86,7 @@ function rejection(command, code, message, extra = {}) {
     revisionAfter: extra.revisionAfter ?? null,
     affected: extra.affected ?? { clipIds: [], linkedClipIds: [] },
     verification: extra.verification ?? { passed: false, checks: [] },
+    lockConflicts: extra.lockConflicts ?? null,
     durationMs: extra.durationMs ?? null,
     fingerprint: extra.fingerprint ?? null,
     fingerprintVersion: extra.fingerprintVersion ?? null,
@@ -287,6 +303,23 @@ export class EditCommandExecutor {
     const { state } = loaded;
     const observedHash = loaded.hash;
 
+    // 3a. LockSet. A damaged lock set fails closed: an edit must never run while
+    //     the set of human-approved objects cannot be read.
+    let lockSet;
+    try {
+      lockSet = normalizeLockSet(state.locks);
+    } catch (error) {
+      const result = rejection(command, ERROR_CODES.LOCK_SET_INVALID, error.message, {
+        revisionBefore: state.revision,
+        revisionAfter: state.revision,
+        durationMs: this.#now() - startedAt,
+        fingerprint,
+        fingerprintVersion,
+      });
+      this.#logRejection(command, result, state);
+      return result;
+    }
+
     // 3b. Op-log integrity. A torn final line is tolerated (that append never
     //     completed and the transaction is not committed); corruption anywhere
     //     else stops the command instead of hiding history.
@@ -434,6 +467,38 @@ export class EditCommandExecutor {
     const projectFps = timeline.project.rate.num / timeline.project.rate.den;
     const mediaMetadata = this.#mediaMetadataResolver();
 
+    // 5b. R00.2.5-T02 dispatch. Lock mutations and multi-operation batches share
+    //     the same lock, journal, ledger and idempotency machinery as a single
+    //     edit; they only differ in what they compute before the commit.
+    if (command.operationType === 'lockItems' || command.operationType === 'unlockItems') {
+      return this.#executeLockMutation(command, {
+        document,
+        state,
+        lockSet,
+        timeline,
+        observedHash,
+        startedAt,
+        fingerprint,
+        fingerprintVersion,
+        oplog,
+      });
+    }
+    if (command.operationType === 'batchEdit') {
+      return this.#executeBatch(command, {
+        document,
+        state,
+        lockSet,
+        timeline,
+        projectFps,
+        mediaMetadata,
+        observedHash,
+        startedAt,
+        fingerprint,
+        fingerprintVersion,
+        oplog,
+      });
+    }
+
     // 6. Media access check.
     if (command.operationType === 'addClip') {
       const mediaId = command.params.mediaId;
@@ -473,6 +538,35 @@ export class EditCommandExecutor {
       });
       this.#logRejection(command, result, state);
       return result;
+    }
+
+    // 7b. Lock enforcement, before the first FreeCut action runs. Only an
+    //     explicitly authorised human override (validated in command-schema) may
+    //     pass this point with a conflicting lock.
+    const overriding = command.force === true;
+    if (!overriding) {
+      const conflicts = preflightConflicts({
+        locks: lockSet,
+        timeline,
+        operationType: command.operationType,
+        params: command.params,
+      });
+      if (conflicts.length > 0) {
+        const result = rejection(command, ERROR_CODES.LOCKED_RANGE_CONFLICT, describeConflicts(conflicts), {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          verification: {
+            passed: false,
+            checks: conflicts.map((entry) => ({ name: `lock:${entry.reason}`, passed: false, detail: entry.detail })),
+          },
+          lockConflicts: conflicts,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        });
+        this.#logRejection(command, result, state);
+        return result;
+      }
     }
 
     // 8. Drive the real FreeCut action layer.
@@ -576,6 +670,42 @@ export class EditCommandExecutor {
       );
       this.#logRejection(command, result, state);
       return result;
+    }
+
+    // 9b. Lock enforcement after every action ran: a side effect that rewrote a
+    //     locked object (neighbour trim, transition, re-layout) is caught here,
+    //     before the project document is touched.
+    if (overriding) {
+      checks.push({
+        name: 'locks:overridden-by-human',
+        passed: true,
+        detail: { overrideReason: command.overrideReason, actor: command.source.actor, tool: command.source.tool },
+      });
+    } else {
+      const conflicts = postEditConflicts({
+        locks: lockSet,
+        beforeTimeline: timeline,
+        afterTimeline: running.timeline,
+      });
+      if (conflicts.length > 0) {
+        const result = rejection(command, ERROR_CODES.LOCKED_RANGE_CONFLICT, describeConflicts(conflicts), {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          verification: {
+            passed: false,
+            checks: [
+              ...checks,
+              ...conflicts.map((entry) => ({ name: `lock:${entry.reason}`, passed: false, detail: entry.detail })),
+            ],
+          },
+          lockConflicts: conflicts,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        });
+        this.#logRejection(command, result, state);
+        return result;
+      }
     }
 
     // 10. Pre-commit out-of-band check: refuse to overwrite an edit that landed
@@ -711,6 +841,578 @@ export class EditCommandExecutor {
     markCommitted(this.#workspaceRoot, projectId, txn);
     this.#fault('before-response');
 
+    return result;
+  }
+
+  /** Mirror of the single-command source-window resolver, bound to one timeline. */
+  #sourceDurationFramesFn(timeline, projectFps, mediaMetadata) {
+    return (clipId) => {
+      const clip = timeline.clips.find((entry) => entry.id === clipId);
+      if (!clip?.mediaId) return null;
+      const metadata = mediaMetadata(clip.mediaId);
+      if (!metadata) return null;
+      const fps = Number.isInteger(metadata.fps) && metadata.fps > 0 ? metadata.fps : projectFps;
+      const duration = Number.isFinite(metadata.duration) ? metadata.duration : 0;
+      return Math.max(1, Math.round(duration * fps));
+    };
+  }
+
+  /**
+   * Replace `@opId.clipIds[.n]` references with real ids produced by an earlier
+   * operation of the same batch. Anything unresolvable is an error, never a
+   * literal string that would silently reach the edit layer.
+   */
+  #resolveBatchParams(value, results, ref) {
+    if (typeof value === 'string') {
+      const match = BATCH_REF_PATTERN.exec(value);
+      if (!match) return value;
+      const [, opId, field, index] = match;
+      const produced = results.get(opId);
+      if (!produced) throw new Error(`unresolved reference "${value}" (${ref ?? 'params'})`);
+      const list = produced[field] ?? [];
+      const position = index === undefined ? 0 : Number(index);
+      const id = list[position];
+      if (!id) {
+        throw new Error(
+          `reference "${value}" cannot be resolved: operation "${opId}" produced ${list.length} ${field} entry(ies)`,
+        );
+      }
+      return id;
+    }
+    if (Array.isArray(value)) return value.map((entry) => this.#resolveBatchParams(entry, results, ref));
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const [key, entry] of Object.entries(value)) {
+        out[key] = this.#resolveBatchParams(entry, results, ref ?? key);
+      }
+      return out;
+    }
+    return value;
+  }
+
+  /**
+   * Lock mutations (human-only, enforced in command-schema). The timeline does
+   * not change, so the project step is journaled with equal before/after hashes
+   * and the journal treats it as "already after"; only the sidecar (which owns
+   * the LockSet), the op log and the ledger are written.
+   */
+  async #executeLockMutation(command, ctx) {
+    const { document, state, lockSet, timeline, observedHash, startedAt, fingerprint, fingerprintVersion } = ctx;
+    const projectId = command.projectId;
+    const now = this.#now();
+    let outcome;
+    if (command.operationType === 'lockItems') {
+      outcome = createLocks(lockSet, command.params.items, {
+        timeline,
+        actor: command.source.actor,
+        source: command.source.kind,
+        reason: command.params.reason ?? command.reason,
+        now,
+      });
+    } else {
+      outcome = releaseLocks(lockSet, command.params);
+    }
+    if (!outcome.ok) {
+      const result = rejection(command, ERROR_CODES[outcome.code] ?? ERROR_CODES.LOCK_SET_INVALID, outcome.message, {
+        revisionBefore: state.revision,
+        revisionAfter: state.revision,
+        durationMs: this.#now() - startedAt,
+        fingerprint,
+        fingerprintVersion,
+      });
+      this.#logRejection(command, result, state);
+      return result;
+    }
+
+    const txnId = `txn-${process.pid}-${now}-${Math.random().toString(36).slice(2, 8)}`;
+    const executedAt = new Date().toISOString();
+    const checks = [
+      {
+        name: 'lockSet:durable',
+        passed: true,
+        detail: {
+          lockCount: outcome.locks.entries.length,
+          created: outcome.created?.map((entry) => entry.lockId) ?? [],
+          skipped: outcome.skipped ?? [],
+          released: outcome.released ?? [],
+        },
+      },
+    ];
+    const result = buildResult(command, {
+      status: 'applied',
+      code: ERROR_CODES.OK,
+      message: `${command.operationType} applied (${outcome.locks.entries.length} lock(s) active)`,
+      revisionBefore: state.revision,
+      revisionAfter: state.revision + 1,
+      affected: { clipIds: [], linkedClipIds: [] },
+      verification: { passed: true, checks },
+      inverse: null,
+      durationMs: this.#now() - startedAt,
+      fingerprint,
+      fingerprintVersion,
+      txnId,
+      executedAt,
+    });
+
+    const nextState = {
+      ...recordApplied(state, command, result, { fingerprint, txnId }),
+      revision: state.revision + 1,
+      authoritativeHash: observedHash,
+      timelineHash: observedHash,
+      hashVersion: EDIT_STATE_HASH_VERSION,
+      updatedAt: executedAt,
+      locks: outcome.locks,
+    };
+
+    const oplogEntries = [
+      {
+        type: 'command-applied',
+        schemaVersion: command.schemaVersion,
+        commandId: command.commandId,
+        idempotencyKey: command.idempotencyKey,
+        operationType: command.operationType,
+        fingerprint,
+        fingerprintVersion,
+        source: command.source,
+        params: command.params,
+        revisionBefore: state.revision,
+        revisionAfter: nextState.revision,
+        stateHash: observedHash,
+        hashVersion: EDIT_STATE_HASH_VERSION,
+        affected: { clipIds: [], linkedClipIds: [] },
+        inverse: null,
+        verification: { passed: true, checks },
+        result,
+        locksAfter: outcome.locks,
+        at: executedAt,
+      },
+      {
+        type: 'command-result',
+        commandId: command.commandId,
+        status: result.status,
+        code: result.code,
+        at: executedAt,
+      },
+    ];
+
+    const txn = {
+      schemaVersion: 'coframe.txn-journal/v2',
+      txnId,
+      projectId,
+      commandId: command.commandId,
+      createdAt: executedAt,
+      state: 'prepared',
+      hashVersion: EDIT_STATE_HASH_VERSION,
+      projectHashBefore: observedHash,
+      projectHashAfter: observedHash,
+      revisionBefore: state.revision,
+      revisionAfter: nextState.revision,
+      steps: [
+        {
+          kind: 'project',
+          document: document.project,
+          projectHashBefore: observedHash,
+          projectHashAfter: observedHash,
+        },
+        { kind: 'sidecar', document: nextState },
+        { kind: 'oplog', entries: oplogEntries },
+        { kind: 'ledger', entry: buildLedgerEntry({ command, fingerprint, result, txnId }) },
+      ],
+    };
+
+    this.#fault('before-journal');
+    writeJournal(this.#workspaceRoot, projectId, txn);
+    this.#fault('after-journal');
+    applyTransaction(this.#workspaceRoot, projectId, txn, { faultHook: (point) => this.#fault(point) });
+    markCommitted(this.#workspaceRoot, projectId, txn);
+    this.#fault('before-response');
+    return result;
+  }
+
+  /**
+   * Atomic multi-operation edit (R00.2.5-T02).
+   *
+   * Every operation is planned and executed against the *running* timeline, so a
+   * later operation may address a clip an earlier one created — either by an
+   * explicit `@opId.clipIds.n` reference or by the real id the action layer
+   * returned. Nothing is written to disk until every operation has been applied
+   * and verified; then one journaled transaction commits project + media links +
+   * sidecar + op log + ledger, exactly like a single command. A failure at any
+   * point writes nothing at all, so a rejected batch leaves no partial timeline.
+   */
+  async #executeBatch(command, ctx) {
+    const {
+      document,
+      state,
+      lockSet,
+      timeline,
+      projectFps,
+      mediaMetadata,
+      observedHash,
+      startedAt,
+      fingerprint,
+      fingerprintVersion,
+      oplog,
+    } = ctx;
+    const projectId = command.projectId;
+    const { batchId, operations } = command.params;
+
+    // A batchId is the durable identity of one atomic intent. Reusing it for a
+    // retry requires reusing the commandId (which replays earlier); a different
+    // commandId claiming the same batchId is refused instead of being executed
+    // twice or silently replayed as someone else's result.
+    const priorBatch = oplog.entries.find(
+      (entry) => entry?.type === 'command-applied' && entry.batch?.batchId === batchId,
+    );
+    if (priorBatch) {
+      const result = rejection(
+        command,
+        ERROR_CODES.DUPLICATE_COMMAND,
+        `batchId "${batchId}" was already committed by command "${priorBatch.commandId}"; reuse the original commandId for an idempotent retry`,
+        {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        },
+      );
+      this.#logRejection(command, result, state);
+      return result;
+    }
+
+    const overriding = command.force === true;
+    const running = { project: document.project, timeline, projectFps };
+    const results = new Map();
+    const appliedOps = [];
+    const allMediaIds = new Set();
+    const aggregate = { clipIds: [], linkedClipIds: [] };
+    const checks = [];
+
+    const failAt = (index, opId, operationType, code, message, extra = {}) => {
+      const result = rejection(command, code, `batch "${batchId}" operation ${index + 1}/${operations.length} (${opId} ${operationType}): ${message}`, {
+        revisionBefore: state.revision,
+        revisionAfter: state.revision,
+        verification: {
+          passed: false,
+          checks: [
+            ...checks,
+            { name: `batch:op:${opId}`, passed: false, detail: { index, operationType, code, message } },
+          ],
+        },
+        ...extra,
+        durationMs: this.#now() - startedAt,
+        fingerprint,
+        fingerprintVersion,
+      });
+      this.#logRejection(command, result, state);
+      return result;
+    };
+
+    for (const op of operations) {
+      let resolved;
+      try {
+        resolved = this.#resolveBatchParams(op.params, results);
+      } catch (error) {
+        return failAt(op.index, op.opId, op.operationType, ERROR_CODES.BATCH_INVALID, error.message);
+      }
+      const normalized = validateOperationParams(op.operationType, resolved);
+      if (!normalized.ok) {
+        return failAt(op.index, op.opId, op.operationType, normalized.code, normalized.message);
+      }
+      const params = normalized.value;
+
+      if (!overriding) {
+        const conflicts = preflightConflicts({
+          locks: lockSet,
+          timeline: running.timeline,
+          operationType: op.operationType,
+          params,
+        });
+        if (conflicts.length > 0) {
+          return failAt(op.index, op.opId, op.operationType, ERROR_CODES.LOCKED_RANGE_CONFLICT, describeConflicts(conflicts), {
+            lockConflicts: conflicts,
+          });
+        }
+      }
+
+      if (op.operationType === 'addClip') {
+        const mediaId = params.mediaId;
+        if (!mediaExists(this.#workspaceRoot, mediaId) || !mediaMetadata(mediaId)) {
+          return failAt(
+            op.index,
+            op.opId,
+            op.operationType,
+            ERROR_CODES.MEDIA_NOT_FOUND,
+            `media "${mediaId}" is not present in the workspace`,
+          );
+        }
+      }
+
+      const sourceDurationFrames = this.#sourceDurationFramesFn(running.timeline, projectFps, mediaMetadata);
+      const planned = planCommand(
+        // Nested planning needs a stable per-operation identity: addText derives
+        // its text clip id from the command id, so two subtitles in one batch
+        // must not collide.
+        { commandId: `${command.commandId}.${op.opId}`, operationType: op.operationType, params },
+        { timeline: running.timeline, projectFps, mediaMetadata, sourceDurationFrames },
+      );
+      if (!planned.ok) {
+        return failAt(op.index, op.opId, op.operationType, planned.code, planned.message);
+      }
+
+      const stepResults = [];
+      const mediaPayload = planned.mediaIds
+        .map((mediaId) => ({ mediaId, metadata: mediaMetadata(mediaId) }))
+        .filter((entry) => entry.metadata);
+
+      for (const [stepIndex, step] of planned.steps.entries()) {
+        let built;
+        try {
+          built = step({ project: running.project, timeline: running.timeline, projectFps, stepResults });
+        } catch (error) {
+          if (error instanceof FaultInjectionError) throw error;
+          return failAt(
+            op.index,
+            op.opId,
+            op.operationType,
+            ERROR_CODES.APPLY_FAILED,
+            `step ${stepIndex + 1} planning failed: ${error.message}`,
+          );
+        }
+        if (!built || built.ops.length === 0) {
+          stepResults.push({ results: [], note: built?.note ?? '' });
+          continue;
+        }
+        let applied;
+        try {
+          applied = await this.#bridge.apply({ project: running.project, ops: built.ops, media: mediaPayload });
+        } catch (error) {
+          if (error instanceof FaultInjectionError) throw error;
+          return failAt(
+            op.index,
+            op.opId,
+            op.operationType,
+            ERROR_CODES.APPLY_FAILED,
+            `workbench action layer rejected step ${stepIndex + 1}: ${error.message}`,
+          );
+        }
+        const failed = (applied.results ?? []).filter((entry) => !entry.ok);
+        if (failed.length > 0) {
+          return failAt(
+            op.index,
+            op.opId,
+            op.operationType,
+            ERROR_CODES.APPLY_FAILED,
+            `workbench action layer reported failure: ${failed.map((entry) => `${entry.op}: ${entry.error ?? 'unknown'}`).join('; ')}`,
+          );
+        }
+        running.project = applied.project;
+        running.timeline = toTimelineV1(applied.project);
+        stepResults.push({ results: applied.results ?? [], note: built.note });
+      }
+
+      const opChecks = planned.verify({
+        finalProject: running.project,
+        finalTimeline: running.timeline,
+        stepResults,
+      });
+      const failedChecks = opChecks.filter((entry) => !entry.passed);
+      if (failedChecks.length > 0) {
+        return failAt(
+          op.index,
+          op.opId,
+          op.operationType,
+          ERROR_CODES.VERIFICATION_FAILED,
+          `post-state verification failed: ${failedChecks.map((entry) => entry.name).join(', ')}`,
+        );
+      }
+
+      const affected = planned.affected();
+      results.set(op.opId, affected);
+      for (const clipId of affected.clipIds) aggregate.clipIds.push(clipId);
+      for (const clipId of affected.linkedClipIds) aggregate.linkedClipIds.push(clipId);
+      for (const mediaId of planned.mediaIds) allMediaIds.add(mediaId);
+      checks.push(
+        ...opChecks.map((entry) => ({
+          ...entry,
+          name: `op${op.index + 1}:${op.opId}:${entry.name}`,
+        })),
+      );
+      appliedOps.push({
+        index: op.index,
+        opId: op.opId,
+        operationType: op.operationType,
+        params,
+        affected,
+        checks: opChecks.map((entry) => entry.name),
+      });
+    }
+
+    // One post-edit LockSet pass over the whole batch: indirect damage from any
+    // operation is attributed to the batch, not to whichever op happened to touch it.
+    if (overriding) {
+      checks.push({
+        name: 'locks:overridden-by-human',
+        passed: true,
+        detail: { overrideReason: command.overrideReason, actor: command.source.actor, tool: command.source.tool },
+      });
+    } else {
+      const conflicts = postEditConflicts({ locks: lockSet, beforeTimeline: timeline, afterTimeline: running.timeline });
+      if (conflicts.length > 0) {
+        const result = rejection(command, ERROR_CODES.LOCKED_RANGE_CONFLICT, `batch "${batchId}" rejected: ${describeConflicts(conflicts)}`, {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          verification: {
+            passed: false,
+            checks: [
+              ...checks,
+              ...conflicts.map((entry) => ({ name: `lock:${entry.reason}`, passed: false, detail: entry.detail })),
+            ],
+          },
+          lockConflicts: conflicts,
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        });
+        this.#logRejection(command, result, state);
+        return result;
+      }
+    }
+
+    // Out-of-band check: refuse to commit over an edit that landed while the
+    // batch was running (browser manual save, another process).
+    this.#fault('before-precommit');
+    let currentDocument;
+    try {
+      currentDocument = loadProjectDocument(this.#workspaceRoot, projectId).project;
+    } catch (error) {
+      return rejection(command, ERROR_CODES.PROJECT_STATE_UNREADABLE, `project became unreadable: ${error.message}`, {
+        revisionBefore: state.revision,
+        revisionAfter: state.revision,
+        durationMs: this.#now() - startedAt,
+        fingerprint,
+        fingerprintVersion,
+      });
+    }
+    if (authoritativeEditStateHash(currentDocument) !== observedHash) {
+      const result = rejection(
+        command,
+        ERROR_CODES.CONCURRENT_MODIFICATION,
+        'the project document changed while the batch was running (manual save or another writer); refusing to overwrite that edit',
+        {
+          revisionBefore: state.revision,
+          revisionAfter: state.revision,
+          verification: { passed: true, checks },
+          durationMs: this.#now() - startedAt,
+          fingerprint,
+          fingerprintVersion,
+        },
+      );
+      this.#logRejection(command, result, state);
+      return result;
+    }
+    this.#fault('after-precommit');
+
+    const txnId = `txn-${process.pid}-${this.#now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const executedAt = new Date().toISOString();
+    const committedProject = { ...running.project, updatedAt: this.#now() };
+    const nextHash = authoritativeEditStateHash(committedProject);
+    const result = buildResult(command, {
+      status: 'applied',
+      code: ERROR_CODES.OK,
+      message: `batchEdit "${batchId}" applied atomically (${operations.length} operations)`,
+      revisionBefore: state.revision,
+      revisionAfter: state.revision + 1,
+      affected: aggregate,
+      verification: { passed: true, checks },
+      // A batch is undone by replaying the per-operation inverse list recorded in
+      // the op log; it is deliberately not collapsed into one pseudo operation.
+      inverse: null,
+      durationMs: this.#now() - startedAt,
+      fingerprint,
+      fingerprintVersion,
+      txnId,
+      executedAt,
+    });
+
+    const nextState = {
+      ...recordApplied(state, command, result, { fingerprint, txnId }),
+      revision: state.revision + 1,
+      authoritativeHash: nextHash,
+      timelineHash: nextHash,
+      hashVersion: EDIT_STATE_HASH_VERSION,
+      updatedAt: executedAt,
+    };
+
+    const mediaLinks = computeMediaLinks(this.#workspaceRoot, projectId, [...allMediaIds]);
+    const oplogEntries = [
+      {
+        type: 'command-applied',
+        schemaVersion: command.schemaVersion,
+        commandId: command.commandId,
+        idempotencyKey: command.idempotencyKey,
+        operationType: command.operationType,
+        fingerprint,
+        fingerprintVersion,
+        source: command.source,
+        params: command.params,
+        revisionBefore: state.revision,
+        revisionAfter: nextState.revision,
+        stateHash: nextHash,
+        hashVersion: EDIT_STATE_HASH_VERSION,
+        affected: aggregate,
+        inverse: null,
+        verification: { passed: true, checks },
+        result,
+        // Batch identity + per-operation audit trail (duplicate detection, review).
+        batch: { batchId, operations: appliedOps },
+        lockOverride: overriding
+          ? { actor: command.source.actor, reason: command.overrideReason, at: executedAt }
+          : null,
+        at: executedAt,
+      },
+      {
+        type: 'command-result',
+        commandId: command.commandId,
+        status: result.status,
+        code: result.code,
+        at: executedAt,
+      },
+    ];
+
+    const txn = {
+      schemaVersion: 'coframe.txn-journal/v2',
+      txnId,
+      projectId,
+      commandId: command.commandId,
+      createdAt: executedAt,
+      state: 'prepared',
+      hashVersion: EDIT_STATE_HASH_VERSION,
+      projectHashBefore: observedHash,
+      projectHashAfter: nextHash,
+      revisionBefore: state.revision,
+      revisionAfter: nextState.revision,
+      steps: [
+        {
+          kind: 'project',
+          document: committedProject,
+          projectHashBefore: observedHash,
+          projectHashAfter: nextHash,
+        },
+        { kind: 'media-links', document: mediaLinks.document },
+        { kind: 'sidecar', document: nextState },
+        { kind: 'oplog', entries: oplogEntries },
+        { kind: 'ledger', entry: buildLedgerEntry({ command, fingerprint, result, txnId }) },
+      ],
+    };
+
+    this.#fault('before-journal');
+    writeJournal(this.#workspaceRoot, projectId, txn);
+    this.#fault('after-journal');
+    applyTransaction(this.#workspaceRoot, projectId, txn, { faultHook: (point) => this.#fault(point) });
+    markCommitted(this.#workspaceRoot, projectId, txn);
+    this.#fault('before-response');
     return result;
   }
 }

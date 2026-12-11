@@ -26,7 +26,38 @@ export const OPERATION_TYPES = Object.freeze([
   // R00.2.5-T01: real text and crossfade transition authoring through FreeCut.
   'addText',
   'addTransition',
+  // R00.2.5-T02: one atomic transaction over the eight edit operations, plus
+  // the human-only lock mutations that protect reviewed material from AI edits.
+  'batchEdit',
+  'lockItems',
+  'unlockItems',
 ]);
+
+/** Operations that may appear inside a batch (never a batch, never a lock). */
+export const BATCHABLE_OPERATIONS = Object.freeze([
+  'addClip',
+  'moveClip',
+  'splitClip',
+  'trimClip',
+  'removeClip',
+  'setVolume',
+  'addText',
+  'addTransition',
+]);
+
+/** Hard ceiling for one batchEdit transaction (T02 contract). */
+export const BATCH_MAX_OPERATIONS = 200;
+
+/**
+ * Forward reference from a later operation to a value an earlier operation
+ * produced on the same in-memory timeline, e.g. `"@a1.clipIds.0"`.
+ * Allowed fields: `clipIds` / `linkedClipIds` of the referenced operation's
+ * `affected()` result.
+ */
+export const BATCH_REF_PATTERN = /^@([A-Za-z0-9._:-]{1,64})\.(clipIds|linkedClipIds)(?:\.([0-9]{1,3}))?$/;
+
+/** Lock scopes the LockSet understands. */
+export const LOCK_TYPES = Object.freeze(['item', 'range']);
 
 /** Upstream FreeCut TransitionType values supported by the edit layer. */
 export const TRANSITION_TYPES = Object.freeze(['crossfade']);
@@ -103,6 +134,16 @@ export const ERROR_CODES = Object.freeze({
   APPLY_FAILED: 'APPLY_FAILED',
   VERIFICATION_FAILED: 'VERIFICATION_FAILED',
   WRITE_FAILED: 'WRITE_FAILED',
+  // R00.2.5-T02: batch and lock semantics.
+  BATCH_INVALID: 'BATCH_INVALID',
+  BATCH_TOO_LARGE: 'BATCH_TOO_LARGE',
+  LOCKED_RANGE_CONFLICT: 'LOCKED_RANGE_CONFLICT',
+  LOCK_SET_INVALID: 'LOCK_SET_INVALID',
+  LOCK_NOT_FOUND: 'LOCK_NOT_FOUND',
+  // The lock state is human-only. An AI caller cannot take, release or override
+  // a lock, and cannot mint its own `force` authorization.
+  LOCK_REQUIRES_HUMAN: 'LOCK_REQUIRES_HUMAN',
+  LOCK_OVERRIDE_REQUIRES_HUMAN: 'LOCK_OVERRIDE_REQUIRES_HUMAN',
 });
 
 const ITEM_ID = /^[A-Za-z0-9._:-]{1,128}$/;
@@ -374,6 +415,203 @@ function normalizeAddTransition(params) {
   };
 }
 
+function collectBatchRefs(value, found) {
+  if (typeof value === 'string') {
+    if (BATCH_REF_PATTERN.test(value)) found.push(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectBatchRefs(item, found);
+    return;
+  }
+  if (isPlainObject(value)) {
+    for (const item of Object.values(value)) collectBatchRefs(item, found);
+  }
+}
+
+/**
+ * Batch references (`@opId.clipIds.0`) are resolved at execution time, but the
+ * per-operation normalizers check id syntax. Validation therefore runs on a copy
+ * whose references are replaced by legal placeholder ids; the placeholders are
+ * swapped back afterwards so the executed plan keeps the reference.
+ */
+function maskBatchRefs(params) {
+  const replacements = new Map();
+  let counter = 0;
+  const walk = (value) => {
+    if (typeof value === 'string') {
+      if (!BATCH_REF_PATTERN.test(value)) return value;
+      const placeholder = `batch-ref-${(counter += 1)}`;
+      replacements.set(placeholder, value);
+      return placeholder;
+    }
+    if (Array.isArray(value)) return value.map(walk);
+    if (isPlainObject(value)) {
+      const out = {};
+      for (const [key, item] of Object.entries(value)) out[key] = walk(item);
+      return out;
+    }
+    return value;
+  };
+  const restore = (value) => {
+    if (typeof value === 'string') return replacements.get(value) ?? value;
+    if (Array.isArray(value)) return value.map(restore);
+    if (isPlainObject(value)) {
+      const out = {};
+      for (const [key, item] of Object.entries(value)) out[key] = restore(item);
+      return out;
+    }
+    return value;
+  };
+  return { value: walk(params), restore };
+}
+
+/**
+ * A batch is validated in full before anything runs: every operation is
+ * normalized by the same per-operation rule set as a standalone command, ids are
+ * unique, and forward references must point at an earlier operation. A nested
+ * batch and an embedded lock mutation are refused here, not at execution time.
+ */
+function normalizeBatchEdit(params) {
+  const batchId = requireString(params.batchId, 'params.batchId', ITEM_ID);
+  if (!batchId.ok) return batchId;
+  if (!Array.isArray(params.operations)) {
+    return fail(ERROR_CODES.BATCH_INVALID, 'params.operations must be an array');
+  }
+  if (params.operations.length === 0) {
+    return fail(ERROR_CODES.BATCH_INVALID, 'a batch needs at least one operation');
+  }
+  if (params.operations.length > BATCH_MAX_OPERATIONS) {
+    return fail(
+      ERROR_CODES.BATCH_TOO_LARGE,
+      `a batch holds at most ${BATCH_MAX_OPERATIONS} operations (received ${params.operations.length})`,
+    );
+  }
+  const seen = new Set();
+  const operations = [];
+  for (const [index, raw] of params.operations.entries()) {
+    if (!isPlainObject(raw)) return fail(ERROR_CODES.BATCH_INVALID, `operations[${index}] must be an object`);
+    const operationType = raw.operationType;
+    if (typeof operationType !== 'string') {
+      return fail(ERROR_CODES.BATCH_INVALID, `operations[${index}].operationType must be a string`);
+    }
+    if (operationType === 'batchEdit') {
+      return fail(ERROR_CODES.BATCH_INVALID, 'batches cannot be nested');
+    }
+    if (operationType === 'lockItems' || operationType === 'unlockItems') {
+      return fail(
+        ERROR_CODES.LOCK_REQUIRES_HUMAN,
+        `lock mutations are human-only commands and cannot be embedded in a batch (operations[${index}])`,
+      );
+    }
+    if (!BATCHABLE_OPERATIONS.includes(operationType)) {
+      return fail(
+        ERROR_CODES.UNSUPPORTED_OPERATION,
+        `operations[${index}].operationType "${operationType}" is not batchable (supported: ${BATCHABLE_OPERATIONS.join(', ')})`,
+      );
+    }
+    let opId;
+    if (raw.opId !== undefined) {
+      const id = requireString(raw.opId, `operations[${index}].opId`, ITEM_ID);
+      if (!id.ok) return id;
+      opId = id.value;
+    } else {
+      opId = `op-${index + 1}`;
+    }
+    if (seen.has(opId)) return fail(ERROR_CODES.BATCH_INVALID, `duplicate operation id "${opId}"`);
+    if (raw.params === undefined) {
+      return fail(ERROR_CODES.BATCH_INVALID, `operations[${index}].params is required`);
+    }
+    const masked = maskBatchRefs(raw.params);
+    const normalized = validateOperationParams(operationType, masked.value);
+    if (!normalized.ok) {
+      return {
+        ok: false,
+        code: normalized.code,
+        message: `operations[${index}] (${operationType}): ${normalized.message}`,
+      };
+    }
+    const value = masked.restore(normalized.value);
+    const refs = [];
+    collectBatchRefs(value, refs);
+    for (const ref of refs) {
+      const target = BATCH_REF_PATTERN.exec(ref)[1];
+      if (!seen.has(target)) {
+        return fail(
+          ERROR_CODES.BATCH_INVALID,
+          `operations[${index}] references "${ref}" but "${target}" is not an earlier operation of this batch`,
+        );
+      }
+    }
+    seen.add(opId);
+    operations.push({ index, opId, operationType, params: value, references: [...new Set(refs)] });
+  }
+  return { ok: true, value: { batchId: batchId.value, operations } };
+}
+
+function normalizeLockItems(params) {
+  if (!Array.isArray(params.items) || params.items.length === 0) {
+    return fail(ERROR_CODES.LOCK_SET_INVALID, 'params.items must be a non-empty array');
+  }
+  if (params.items.length > 200) {
+    return fail(ERROR_CODES.LOCK_SET_INVALID, 'a lock command may create at most 200 locks');
+  }
+  const items = [];
+  const seen = new Set();
+  for (const [index, raw] of params.items.entries()) {
+    if (!isPlainObject(raw)) return fail(ERROR_CODES.LOCK_SET_INVALID, `params.items[${index}] must be an object`);
+    let entry;
+    if (raw.itemId !== undefined) {
+      const id = requireString(raw.itemId, `params.items[${index}].itemId`, ITEM_ID);
+      if (!id.ok) return id;
+      entry = { itemId: id.value };
+    } else {
+      const trackId = requireString(raw.trackId, `params.items[${index}].trackId`, ITEM_ID);
+      if (!trackId.ok) return trackId;
+      if (!isInt(raw.startFrame) || raw.startFrame < 0) {
+        return fail(
+          ERROR_CODES.TIMELINE_RANGE_INVALID,
+          `params.items[${index}].startFrame must be an integer >= 0`,
+        );
+      }
+      if (!isInt(raw.endFrame) || raw.endFrame <= raw.startFrame) {
+        return fail(
+          ERROR_CODES.TIMELINE_RANGE_INVALID,
+          `params.items[${index}].endFrame must be an integer greater than startFrame`,
+        );
+      }
+      entry = { trackId: trackId.value, startFrame: raw.startFrame, endFrame: raw.endFrame };
+    }
+    const key = entry.itemId ?? `${entry.trackId}:${entry.startFrame}:${entry.endFrame}`;
+    if (seen.has(key)) return fail(ERROR_CODES.LOCK_SET_INVALID, `duplicate lock target "${key}"`);
+    seen.add(key);
+    items.push(entry);
+  }
+  if (params.reason !== undefined && typeof params.reason !== 'string') {
+    return fail(ERROR_CODES.COMMAND_INVALID, 'params.reason must be a string when present');
+  }
+  return { ok: true, value: { items, reason: params.reason } };
+}
+
+function normalizeUnlockItems(params) {
+  if (params.all === true) {
+    if (params.lockIds !== undefined) {
+      return fail(ERROR_CODES.COMMAND_INVALID, 'unlockItems accepts either all:true or params.lockIds, not both');
+    }
+    return { ok: true, value: { all: true, lockIds: [] } };
+  }
+  if (!Array.isArray(params.lockIds) || params.lockIds.length === 0) {
+    return fail(ERROR_CODES.COMMAND_INVALID, 'unlockItems requires params.lockIds or all:true');
+  }
+  const lockIds = [];
+  for (const value of params.lockIds) {
+    const id = requireString(value, 'params.lockIds[]', ITEM_ID);
+    if (!id.ok) return id;
+    lockIds.push(id.value);
+  }
+  return { ok: true, value: { all: false, lockIds: [...new Set(lockIds)] } };
+}
+
 const NORMALIZERS = {
   addClip: normalizeAddClip,
   moveClip: normalizeMoveClip,
@@ -383,6 +621,9 @@ const NORMALIZERS = {
   setVolume: normalizeSetVolume,
   addText: normalizeAddText,
   addTransition: normalizeAddTransition,
+  batchEdit: normalizeBatchEdit,
+  lockItems: normalizeLockItems,
+  unlockItems: normalizeUnlockItems,
 };
 
 /**
@@ -410,7 +651,7 @@ export function validateCommand(raw) {
   if (!OPERATION_TYPES.includes(raw.operationType)) {
     return fail(
       ERROR_CODES.UNSUPPORTED_OPERATION,
-      `operationType "${raw.operationType}" is not part of R00.2.5-T01 (supported: ${OPERATION_TYPES.join(', ')})`,
+      `operationType "${raw.operationType}" is not part of R00.2.5 (supported: ${OPERATION_TYPES.join(', ')})`,
     );
   }
   if (!isPlainObject(raw.params)) return fail(ERROR_CODES.COMMAND_INVALID, 'params must be an object');
@@ -433,8 +674,37 @@ export function validateCommand(raw) {
   if (raw.reason !== undefined && typeof raw.reason !== 'string') {
     return fail(ERROR_CODES.COMMAND_INVALID, 'reason must be a string when present');
   }
+  if (raw.force !== undefined && typeof raw.force !== 'boolean') {
+    return fail(ERROR_CODES.COMMAND_INVALID, 'force must be a boolean when present');
+  }
+  if (raw.overrideReason !== undefined && typeof raw.overrideReason !== 'string') {
+    return fail(ERROR_CODES.COMMAND_INVALID, 'overrideReason must be a string when present');
+  }
+  // A lock override is an explicit human authorization. An AI caller cannot mint
+  // one by setting force=true: the override must name a human source and a reason.
+  if (raw.force === true) {
+    if (raw.source.kind !== 'human') {
+      return fail(
+        ERROR_CODES.LOCK_OVERRIDE_REQUIRES_HUMAN,
+        `force=true requires source.kind "human" (received "${raw.source.kind}"); locks cannot be bypassed by an AI caller`,
+      );
+    }
+    if (typeof raw.overrideReason !== 'string' || raw.overrideReason.trim().length === 0) {
+      return fail(
+        ERROR_CODES.LOCK_OVERRIDE_REQUIRES_HUMAN,
+        'force=true requires a non-empty overrideReason recorded in the audit trail',
+      );
+    }
+  }
+  // The LockSet is human review state: only a human source may take or release a lock.
+  if ((raw.operationType === 'lockItems' || raw.operationType === 'unlockItems') && raw.source.kind !== 'human') {
+    return fail(
+      ERROR_CODES.LOCK_REQUIRES_HUMAN,
+      `${raw.operationType} is human-only (source.kind must be "human", received "${raw.source.kind}")`,
+    );
+  }
 
-  const normalized = NORMALIZERS[raw.operationType](raw.params);
+  const normalized = validateOperationParams(raw.operationType, raw.params);
   if (!normalized.ok) return normalized;
 
   return {
@@ -450,8 +720,24 @@ export function validateCommand(raw) {
       idempotencyKey: idempotencyKey.value,
       issuedAt: raw.issuedAt,
       reason: raw.reason,
+      force: raw.force === true,
+      overrideReason: raw.overrideReason,
     },
   };
+}
+
+/**
+ * Validate and normalize the params of one operation. Shared by the standalone
+ * command path and by batchEdit, so a batch can never accept a params shape that
+ * a standalone command would refuse.
+ */
+export function validateOperationParams(operationType, params) {
+  const normalizer = NORMALIZERS[operationType];
+  if (!normalizer) {
+    return fail(ERROR_CODES.UNSUPPORTED_OPERATION, `operationType "${operationType}" has no parameter contract`);
+  }
+  if (!isPlainObject(params)) return fail(ERROR_CODES.COMMAND_INVALID, 'params must be an object');
+  return normalizer(params);
 }
 
 /** Build a well-formed result envelope. */
@@ -474,6 +760,8 @@ export function buildResult(command, fields) {
     affected: fields.affected ?? { clipIds: [], linkedClipIds: [] },
     verification: fields.verification ?? { passed: false, checks: [] },
     inverse: fields.inverse ?? null,
+    // R00.2.5-T02: populated only when the command was refused by a human lock.
+    lockConflicts: fields.lockConflicts ?? null,
     durationMs: fields.durationMs ?? null,
     executedAt: fields.executedAt ?? new Date().toISOString(),
   };

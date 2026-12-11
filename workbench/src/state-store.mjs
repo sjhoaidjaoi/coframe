@@ -33,6 +33,7 @@ import {
   writeFileAtomic,
 } from './durable-fs.mjs';
 import { EDIT_STATE_HASH_VERSION, authoritativeEditStateHash, isAuthoritativeHash } from './edit-state-hash.mjs';
+import { emptyLockSet, normalizeLockSet } from './lock-set.mjs';
 import {
   FINGERPRINT_VERSION,
   LEDGER_SCHEMA_VERSION,
@@ -142,6 +143,9 @@ function emptyState(projectId, hash) {
     legacyHistoryUnverifiable: false,
     migrationConflict: false,
     recoveryConflict: false,
+    // R00.2.5-T02: human review locks travel with the revision sidecar, so the
+    // same journaled transaction writes them and no failure path can half-apply them.
+    locks: emptyLockSet(),
   };
 }
 
@@ -216,6 +220,13 @@ function validateV2(state) {
   }
   for (const field of ['recoveryUnverified', 'legacyHistoryUnverifiable', 'migrationConflict', 'recoveryConflict']) {
     if (state[field] !== undefined && typeof state[field] !== 'boolean') return `${field} must be boolean`;
+  }
+  if (state.locks !== undefined) {
+    try {
+      normalizeLockSet(state.locks);
+    } catch (error) {
+      return `locks: ${error.message}`;
+    }
   }
   for (const entry of state.appliedCommands) {
     const problem = validateAppliedIndexEntry(entry);
@@ -768,6 +779,13 @@ export function recoverStateFromOpLog(workspaceRoot, projectId, project, { reaso
     recoveryReason: reason,
     recoveryUnverified: !verified,
   };
+  // R00.2.5-T02: a lock command journals the complete resulting LockSet in its
+  // op-log entry (`locksAfter`). Recovery takes the newest one instead of
+  // silently resetting the project to "nothing is locked".
+  const lockSnapshot = [...oplog.entries]
+    .reverse()
+    .find((entry) => entry?.type === 'command-applied' && entry.locksAfter !== undefined);
+  if (lockSnapshot) state.locks = normalizeLockSet(lockSnapshot.locksAfter);
   return { state, revision, hash, lastVerified: verified ?? null, oplog };
 }
 

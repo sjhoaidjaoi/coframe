@@ -21,7 +21,9 @@
 - 验证：`node --version` = `v24.22.2`；`node workbench/bin/coframe-edit.mjs --help` exit 0；
   `tests/time.test.mjs` 10/10 PASS；全量套件本机 `BLOCKED`（沙箱 `spawn EPERM` + 共享 fixture 被前序测试清空）。
   详见 `docs/maintenance/ENGINEERING_SYNC_20261211.md`。**不宣称阶段 PASS，不进入 T02。**
-- Git：本轮提交与推送结果见本节末尾维护记录（提交后追加）。
+- Git：`80197e5`（文档同步与清理）、`39eb26e`（R00.2-R1/T01 工程成果）已提交并推送
+  `origin/main`（`3666415..39eb26e`）；报告提交见 `git log -1`。未使用强推、未改写历史、未合并到其他分支。
+- 研发进度交接报告：`docs/PROJECT_PROGRESS_REPORT.md`（面向负责人与 ChatGPT，14 节）。
 
 ## 000. 2026-12-11 18:50 R00.2.5-T01 工程完成（待负责人验收）
 

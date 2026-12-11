@@ -1,8 +1,113 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-10
+更新日期：2026-12-11（R00.2.5-T01 工程完成，待负责人验收）
+
+## 000. 2026-12-11 18:50 R00.2.5-T01（addText + addTransition）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T01（仅此子任务获授权） |
+| 状态 | `PENDING_ACCEPTANCE`（工程 DONE；负责人验收 `PENDING_OWNER_ACCEPTANCE`） |
+| 允许范围 | `workbench/src/command-schema.mjs`、`workbench/src/op-plans.mjs`、`workbench/tests/`、`docs/coframe-v2/`、`.tools/r00.2.5-t01/` |
+| 禁止范围 | 生产 CoFrame 源码、测试断言降级、FreeCut 上游、现有验收工程、历史证据、Git 写操作 |
+| 结果 | 真实执行 addText（rev 9→10，自动 overlay 轨）与 addTransition（rev 10→11，crossfade@45，startFrame 40）；继续拖动 rev 12；4 份 MP4 全部 1920×1080/30fps/170 帧；ffprobe 4/4、PSNR 帧级差异成立；单元+契约 18/18、集成 1/1、全量 236/236 |
+| 已知边界 | 命令层无 `removeTransition`/`removeTrack` planner（上游 `removeTransition` 能力存在）；过渡撤销只能 UI Ctrl+Z；撤销后空 overlay 轨残留；关键字撤销不持久化 |
+| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`、`R00.2.5-T01-evidence-index.json`、`.tools/r00.2.5-t01/` |
+| 下一步 | 负责人查看 4 份 MP4 并按验收记录逐项判定；未确认前不得进入 R00.2.5 其余子任务、R01 或 Phase 08 |
+
+```text
+R00_2_STAGE_STATUS             = PASS_WITH_SCOPE（仅已授权范围）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+R00_2_5_T01_ENGINEERING_STATUS = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R01_AUTHORIZATION              = NOT_GRANTED
+PHASE_08_AUTHORIZATION         = NOT_GRANTED
+```
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+- 依据负责人书面授权（任务书 m01105）：R00.2.1–R00.2.4 与 R00.2-R1 以 **PASS_WITH_SCOPE** 收口；有证据支持项认可，缺少完整记录的人工验收项列为负责人批准延期。
+- 收口签署：`docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md`（延期项 P-1..P-6）。
+- **PASS_WITH_SCOPE ≠ 阶段全量通过**：不覆盖 R00.2.5；R00.2.5 整体、R01、Phase 08 仍未授权。
+- 已授权任务：**R00.2.5-T01（addText + addTransition）**，工程状态 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`（见顶部最新段）；R00.2.5 阶段状态 `IN_PROGRESS_NOT_PASS`。风险 D-1..D-6、RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
 
 任务状态只允许：`TODO`、`IN_PROGRESS`、`IMPLEMENTED`、`IN_REVIEW`、`BLOCKED`、`PENDING_ACCEPTANCE`、`DONE`、`DEFERRED`。
+
+## 000. R00.2-R1-OWNER-ACCEPTANCE-TURN3（2026-12-11）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2-R1（现有定向验收，不是新阶段） |
+| 任务名称 | 负责人 7 片段工程验收记录只读核对 |
+| 状态 | `PENDING_ACCEPTANCE`（工程产物已核对；过程计数与观察待负责人补充） |
+| 允许范围 | 只读检查、真实编辑器只读加载核对、记录与动态文档更新 |
+| 禁止范围 | 生产源码、测试断言、FreeCut 上游、工程文件、历史证据、Git 写操作 |
+| 结果 | 13 片段（5/5/3）、分割点 30/100、联动拖动至 170、A2 −6 dB、重开 12/12 PASS；空档 100–170 归因手动拖动 |
+| 未完成 | 撤销序列 13→13→10→7、重做序列 7→10→13→13 的计数；播放/45 帧连续性/−6 dB 听感/A1 跟随书面观察 |
+| 证据 | `.tools/r00.2/owner-acceptance/07-acceptance/R00.2-R1-OWNER-ACCEPTANCE-RECORD-20261211-turn3.md`、`06-review/evidence-turn3/saved-state-check.json` |
+| 下一步 | 负责人补齐记录并书面给出结论；不得进入 R00.2.5 |
+
+## 00. R00.2-R1-EVIDENCE-ADDENDUM（2026-12-11）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2-R1（现有定向修复，不是新阶段） |
+| 任务名称 | 证据一致性与测试补证（不改变风险状态、不宣布 PASS） |
+| 状态 | `DONE`（工程范围）；风险仍为 `PENDING_OWNER_ACCEPTANCE` |
+| 允许范围 | 文档一致性修正、补充测试、外部 ZIP 核验、动态文档更新 |
+| 禁止范围 | 生产逻辑修改以让测试通过、Git 写操作、FreeCut 上游、历史证据删除、阶段门禁变更 |
+| 结果 | 225/225 PASS；新增 3 项测试；ZIP 外部核验通过；未关闭任何风险 |
+| 证据 | `docs/coframe-v2/acceptance/R00.2-R1-owner-acceptance-evidence-addendum.md` / `.json` |
+| 下一步 | 负责人独立验收（`PENDING_OWNER_ACCEPTANCE`） |
+
+## 0. R00.2-R1-SECOND-REPAIR（本轮，2026-12-10）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2-R1（**不是新阶段**，是现有定向修复任务的第二轮） |
+| 任务名称 | 第二次独立技术审核六项缺陷修复与审核包交付 |
+| 任务描述 | 复现并修复 A01/A02/A03/B01/C01/C02，新增回归测试，运行完整回归，生成验收文档与最终审核包 |
+| 优先级 | P1 |
+| 前置依赖 | 负责人本次书面任务；R00.2 授权已批准；不需要 R00.2.5 授权 |
+| 允许修改范围 | `workbench/src/{state-store,journal,durable-fs,command-schema}.mjs`、`workbench/package.json`、`workbench/tests/`（仅新增）、`scripts/r00_2_r1/`、`docs/coframe-v2/acceptance/`（仅新增）、`docs/acceptance/phase-03-1-2-4-deferred-issues.json`、`docs/agent/` |
+| 禁止修改范围 | FreeCut 上游；六种编辑工具语义；时间线 schema；原始 v1 sidecar / ledger / oplog / journal；历史报告与日志；旧备份；真实原始 MP4；`.env` 与凭证；`docs/11-development-roadmap.md` 阶段顺序 |
+| 验收标准 | 六项缺陷在旧代码上可复现、修复后回归通过；既有 172 项测试全部保留并通过；新增 38 项回归通过；>64 MiB 账本真实追加通过；审核包在全新目录解压并哈希校验通过 |
+| 当前状态 | `PENDING_ACCEPTANCE` |
+| 实际完成结果 | 六项复现 27 项失败 → 修复后 38/38 PASS；`npm test` 210/210；集成 2/2；FreeCut 80/80；故障注入 10/10；24 进程锁竞争 5/5；媒体 22/22；安全扫描 0 finding；P1 登记 160 条一致；审核包已生成并在全新目录 240/240 哈希一致、`npm test` 193 pass / 17 显式跳过 / 0 fail |
+| 相关代码路径 | `workbench/src/{state-store,journal,durable-fs,command-schema}.mjs`、`workbench/tests/{history-consistency,legacy-revision-conflict,corrupt-ledger-init,journal-afterhash,lock-exclusive-create,ledger-large-append}.test.mjs` |
+| 相关测试证据 | `docs/coframe-v2/acceptance/R00.2-R1-final-test-matrix.md`、`docs/coframe-v2/acceptance/repair-artifacts/second-review-reproduction.md`、`.tools/r00.2-r1/repair-runs/second-review-repair/` |
+| 是否需要人工确认 | **是**。负责人须独立复核；并决定 RISK-18（junction 路径包含，下一轮第一优先加固项）、RISK-24（死文件是否删除）、RISK-19（A01 门禁解除流程） |
+
+### 0.1 本轮未执行（`NOT_RUN`）
+
+| 项 | 原因 |
+| --- | --- |
+| 模型合规隔离 | 需 `http://127.0.0.1:4174/` 运行中预览服务 |
+| 依赖漏洞 advisory 扫描 | 本地仅有 Maven OSV 数据；无 npm/PyPI；未授权联网 |
+| FreeCut 全量 5,107 项 | 负责人未授权，以 80 项定向回归替代 |
+| 真实断电 / 内核崩溃 | 仅进程终止与 fsync 路径 |
+
+### 0.2 下一轮候选任务（**需负责人单独授权，本轮不得执行**）
+
+| 候选 ID | 内容 | 依据 |
+| --- | --- | --- |
+| NEXT-R1-HARDEN-01 | 路径包含判定改用 `fs.realpathSync` 比较 / 拒绝 reparse point | RISK-18，第一优先 |
+| NEXT-R1-HARDEN-02 | journal 校验要求 project step 必须在首位 | RISK-22 |
+| NEXT-R1-HARDEN-03 | journal 哈希字段篡改也生成 conflict 记录 | RISK-23 |
+| NEXT-R1-HARDEN-04 | A01 门禁的人工解除流程 | RISK-19 |
+| NEXT-R1-PERF-01 | `auditV2History` 复用 executor 已解析的 ledger/oplog，避免重复全量解析 | RISK-04 |
+| NEXT-R1-CLEAN-01 | 删除死文件 `workbench/src/state-store-r0024.mjs` | RISK-24 |
 
 ## 1. META-AGENT-01
 
@@ -269,7 +374,25 @@
 | 相关测试证据 | `.tools/r00.2-r1/{logs,evidence,artifacts,ui}`、`docs/coframe-v2/acceptance/R00.2-R1-acceptance.md`、`R00.2-R1-status.json` |
 | 是否需要人工确认 | 是（工程完成，等待负责人验收；Agent 不得自封 PASS） |
 
-## 8. 后续任务登记规则
+## 8. R00.2-R1 定向审核修复（2026-12-10）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2-R1 directed repair |
+| 任务名称 | R1-FIX-01 至 R1-FIX-12 |
+| 任务描述 | 修复 legacy 迁移、revision 恢复、人工 journal 冲突、partial append、torn tail、锁、journal/sidecar schema、replay、P1/许可证/安全证据和复现包 |
+| 优先级 | P1 |
+| 前置依赖 | 负责人提供的 R00.2-R1 定向修复任务书 |
+| 允许修改范围 | `workbench/`、`scripts/r00_2_r1/`、`docs/coframe-v2/acceptance/R00.2-R1-*`、`docs/agent/`、唯一缺陷登记、`.tools/r00.2-r1/repair-evidence/` |
+| 禁止修改范围 | FreeCut 上游、历史日志/MP4/证据、正式需求和阶段顺序 |
+| 验收标准 | 原 119 项不回退；新增全部定向测试、真实 FreeCut 集成、80 项定向、22 项媒体、许可证/SBOM、P1 与复现包证据；等待负责人结论 |
+| 当前状态 | PENDING_ACCEPTANCE |
+| 实际完成结果 | `npm test` 172/172、integration 2/2、FreeCut 80/80、故障注入 10/10、媒体 22/22、模型隔离 PASS、静态安全 PASS_WITH_BOUNDARY、P1 PASS_WITH_BOUNDARY、最终解压包 172/172 且 0 skipped |
+| 相关代码路径 | `workbench/src/{durable-fs,journal,state-store,idempotency,executor,workspace}.mjs`、`workbench/tests/`、`scripts/r00_2_r1/` |
+| 相关测试证据 | `.tools/r00.2-r1/repair-evidence/`、`R00.2-R1-repair-test-matrix.md` |
+| 是否需要人工确认 | 是；整体 `PENDING_OWNER_ACCEPTANCE` |
+
+## 9. 后续任务登记规则
 
 - 新任务必须分配稳定 ID 和所属路线/阶段。
 - 不得仅写“继续完善”“优化系统”等模糊描述。

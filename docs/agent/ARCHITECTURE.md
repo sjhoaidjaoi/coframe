@@ -1,6 +1,6 @@
 # CoFrame 真实系统架构
 
-更新日期：2026-12-09
+更新日期：2026-12-10
 
 本文件区分“仓库中已存在的实现”和“规划中的融合目标”。仅有设计文件和目录名不代表功能已验证。
 
@@ -24,6 +24,8 @@
 - FreeCut 是唯一权威可写编辑状态；`CoFrameTimeline/v1` 只读（ADR-014）。
 - 不存在第二套可写时间线，不存在第二套撤销栈。
 - 不修改 FreeCut 的 `project.json` 格式；revision 与日志为侧车。
+
+R00.2-R1 定向修复后，提交链增加严格 JSONL ledger、同机项目锁、v2 预写 journal、before/after project 指纹、torn-tail quarantine、纯只读 state 和 PENDING owner 写入门禁。锁只覆盖 CoFrame 命令进程；浏览器编辑器仍不取锁，AI 与人工采用顺序交接。
 
 ## 1. 实际技术栈
 

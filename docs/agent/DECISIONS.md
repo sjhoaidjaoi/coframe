@@ -1,6 +1,30 @@
 # CoFrame 重要技术决策索引
 
-更新日期：2026-12-09
+更新日期：2026-12-11（新增 DEC-AGENT-006：R00.2 范围收口）
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+### DEC-AGENT-006：R00.2 范围收口依据负责人书面授权，PASS_WITH_SCOPE ≠ 阶段全量通过
+
+- 决策时间：2026-12-11
+- 问题背景：R00.2.1–R00.2.4 与 R00.2-R1 的工程与证据已齐备，但部分人工验收项缺少完整逐次记录；若继续标 `IN_PROGRESS_NOT_PASS` 会掩盖“已授权范围可收口”的事实，若直接标阶段 PASS 又会把延期项虚构成通过。
+- 最终选择：依负责人书面授权（任务书 m01105），以 **PASS_WITH_SCOPE** 收口已授权范围；延期项 P-1..P-6 显式登记为“负责人批准延期”，风险保持 OPEN；阶段字段 `stage_pass=false`。
+- 可选方案：继续 `IN_PROGRESS_NOT_PASS`；或直接 `PASS`；或只写口头结论不改状态 JSON。
+- 选择原因：PASS_WITH_SCOPE 同时表达“范围已验收”和“存在批准延期”，与状态文件、签署文档、交接文档一致，且不构成 R00.2.5/R01/Phase 08 的授权。
+- 影响范围：`R00.2-status.json`、`R00.2-owner-scope-signoff.md`、`R00.2-R1-acceptance-closure-status.json`、`R00.2-R1-status.json`、`docs/agent/*`。
+- 状态：ACTIVE
+- 负责人确认：m01105 书面授权，视为 APPROVED。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
 
 详细 ADR 仍位于 `docs/adr/`。本文件只记录入口、状态和当前 Agent 必须知道的新增治理决策，避免复制全部历史。
 

@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "coframe.r002-r1.evidence-addendum/v1",
+  "generatedAt": "2026-12-11T13:10:00+08:00",
+  "subject": "R00.2-R1 owner acceptance evidence consistency addendum",
+  "scope": "DOCUMENTATION_AND_EVIDENCE_ONLY",
+  "productionCodeChanged": false,
+  "testAssertionsChanged": false,
+  "stageGates": {
+    "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+    "R00_2_AUTHORIZATION": "APPROVED",
+    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS",
+    "R00_2_R1_OWNER_ACCEPTANCE": "PENDING_OWNER_ACCEPTANCE",
+    "R00_2_5_AUTHORIZATION": "NOT_GRANTED",
+    "R01_AUTHORIZATION": "NOT_GRANTED",
+    "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+    "R00_OLD_PHASE08_ROUTE_MAPPING": "UNVERIFIED"
+  },
+  "tests": {
+    "file": "workbench/tests/acceptance-closure.test.mjs",
+    "count": 15,
+    "added": 3,
+    "addedCases": [
+      "workspace root junction is rejected and the junction target tree is unchanged",
+      "coframe directory junction is rejected and the existing journal bytes are unchanged",
+      "RISK-22 duplicate ledger / duplicate sidecar / illegal step order rejected with zero file changes"
+    ],
+    "skipped": 0,
+    "singleFileRun": {
+      "command": "node --test --test-concurrency=1 tests/acceptance-closure.test.mjs",
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/20261211-evidence-addendum/acceptance-closure-addendum.log"
+    },
+    "fullSuiteRun": {
+      "command": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+      "npmEquivalent": "npm test",
+      "tests": 225,
+      "pass": 225,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "exitCode": 0,
+      "durationMs": 82883,
+      "log": ".tools/r00.2-r1/repair-runs/20261211-evidence-addendum/workbench-tests-addendum.log",
+      "exitFile": ".tools/r00.2-r1/repair-runs/20261211-evidence-addendum/workbench-tests-addendum.exit.txt"
+    },
+    "historicalSuite": {
+      "tests": 222,
+      "pass": 222,
+      "fail": 0,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/20261210-acceptance-closure/workbench-tests-final2.log",
+      "status": "preserved, not edited, superseded only as the authoritative number"
+    }
+  },
+  "documentationCorrections": [
+    {
+      "claim": "normalizeRealPath() / assertRealDirectory() / assertJournalPathForCreate()",
+      "actual": "realPathOrNull() / assertRealPathContained() / assertComponentIsReal() / pathsReferToSameLocation()",
+      "reason": "symbols named in the report do not exist in workbench/src/durable-fs.mjs"
+    },
+    {
+      "claim": "NFKC normalization + case folding",
+      "actual": "case folding on win32 only (normalizedForCompare); no NFKC",
+      "reason": "implementation does not normalize unicode"
+    },
+    {
+      "claim": "coframe/journals directory",
+      "actual": "coframe/journal (singular; journal.mjs journalDir())",
+      "reason": "wrong directory name in the report"
+    },
+    {
+      "claim": "validateV2HistoryAnchor() with recordCount/headHash/tailHash/previousLedgerAnchorHash",
+      "actual": "historyAnchor.version / ledgerEntryCount / ledgerHeadHash, validated inside auditV2History()",
+      "reason": "fields and function names did not match state-store.mjs"
+    },
+    {
+      "claim": "3 junction test cases",
+      "actual": "5 path-safety scenarios (workspace root, projects/<id>, coframe, coframe/journal, ordinary NTFS positive control)",
+      "reason": "test coverage description was understated"
+    }
+  ],
+  "deliveredArchiveAttestation": {
+    "path": "CoFrame-R00.2-R1-acceptance-closure-review.zip",
+    "size": 452013,
+    "sha256": "16ceb746c0fb4485c30b9bcbcc4f8a5e8150e153c3145b23d220ed6a21275e63",
+    "fileEntries": 141,
+    "contentFiles": 140,
+    "manifestLines": 140,
+    "hashMismatches": 0,
+    "missingFiles": 0,
+    "extraFiles": 0,
+    "crcExtractionErrors": 0,
+    "selfReferentialHashClaim": false,
+    "rebuilt": false,
+    "externalArtifact": ".tools/r00.2-r1/repair-runs/owner-acceptance-package-attestation.json",
+    "staleInternalMetadata": {
+      "files": ["package-result-closure.json", "package-verify-closure.json"],
+      "claim": "452009 bytes / sha256 2071cd5eed167fa0629d95d2c43b2863cc8334a1d60769b4bc5cfb0373c9e206 / entries 141",
+      "disposition": "reported as historical internal metadata; the external attestation is authoritative"
+    }
+  },
+  "unchanged": {
+    "freecutHead": "5ceeeb388eef5423640b7db157706274bf1b8165",
+    "rootHead": "4cf0e0a1b1bf7b3d42daa8a84926c27caa96fac4",
+    "rootStatusLinesBefore": 79,
+    "rootStatusLinesAfter": 81,
+    "rootStatusLinesDelta": "2 new evidence files (addendum .md/.json in a tracked docs directory)",
+    "gitWriteOperations": 0,
+    "historicalLogsDeleted": 0,
+    "historicalBackupsDeleted": 0,
+    "mediaFilesTouched": 0
+  },
+  "residualRisks": [
+    { "id": "RISK-18-R1", "status": "OPEN_RESIDUAL", "closed": false, "note": "realpath dependency plus check-then-act concurrency window; TOCTOU not eliminated" },
+    { "id": "RISK-20-R1", "status": "OPEN_RESIDUAL", "closed": false, "note": "sidecar anchor can be forged together with ledger; needs external trusted anchor" },
+    { "id": "RISK-21-R1", "status": "OPEN_RESIDUAL", "closed": false, "note": "unprovable torn tail blocks new writes; revised contract needs owner sign-off" },
+    { "id": "RISK-19", "status": "PENDING_OWNER_DECISION", "closed": false, "note": "RESTORE-VERIFIED-HISTORY is an explicit local confirmation, not authentication or signature" },
+    { "id": "PACKAGE-INTERNAL-METADATA", "status": "PENDING_OWNER_DECISION", "closed": false, "note": "accept external attestation as authoritative while internal records stay historical" }
+  ],
+  "ownerDecisionsNeeded": [
+    "accept realpath prerequisite (RISK-18) or require native Win32 reparse-point probing",
+    "accept sidecar history anchor (RISK-20) or require an external trusted anchor",
+    "confirm revised torn-tail contract (RISK-21)",
+    "confirm RISK-19 confirmation-string semantics and recovery-authorizations design",
+    "accept the stale internal package metadata handling",
+    "decide whether FreeCut 80 targeted regression must be re-run",
+    "decide model-isolation verification prerequisites"
+  ],
+  "conclusion": {
+    "engineeringEvidenceReady": true,
+    "formalAcceptance": "NOT_GRANTED",
+    "stagePass": false,
+    "risksClosed": 0,
+    "statement": "Evidence corrected and rerun; R00.2 remains IN_PROGRESS_NOT_PASS and awaits independent owner acceptance."
+  }
+}

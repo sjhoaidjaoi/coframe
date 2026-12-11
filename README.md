@@ -4,9 +4,14 @@
 
 同幕 CoFrame 是面向多人共同经历的跨设备影像理解、事件重建、个性化叙事与非破坏式协同创作系统。它把不同成员用手机拍摄的碎片化照片和视频，组织为具有时间、事件、视角和来源关系的统一结构，再将用户创作意图转化为可编辑、可验证并由 FFmpeg 渲染为 MP4 的影片时间线。
 
-> **当前 Agent 入口：** 新会话或交接必须先读取 [AGENTS.md](AGENTS.md) 和
-> [docs/agent/CURRENT_STATE.md](docs/agent/CURRENT_STATE.md)。README 下方阶段摘要属于产品历史，
-> 当前实际阶段为 R00.1-R1 `OWNER_REVIEW_REQUIRED`；R00.2、R01 和 Phase 08 均未授权。
+> **当前 Agent 入口：** 新会话或交接必须先读取 [AGENTS.md](AGENTS.md)、
+> [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)、[docs/AGENT_HANDOVER.md](docs/AGENT_HANDOVER.md)
+> 和 [docs/agent/CURRENT_STATE.md](docs/agent/CURRENT_STATE.md)。README 下方阶段摘要属于产品历史。
+>
+> 截至 2026-12-11：R00.1 = `PASS_WITH_APPROVED_SCOPE`；R00.2 = `PASS_WITH_SCOPE`
+> （仅 R00.2.1–R00.2.4 与 R00.2-R1，R00.2 阶段状态仍 `IN_PROGRESS_NOT_PASS`）；
+> R00.2.5-T01（`addText` + `addTransition`）= 工程 `DONE`、`PENDING_OWNER_ACCEPTANCE`；
+> R00.2.5 其余子任务、R01、Phase 08 = `NOT_GRANTED`。
 
 ## 项目定位
 

@@ -19,25 +19,56 @@ CoFrame 面向朋友旅行、校园活动和朋友聚会，处理多人真实拍
 - 测试与验收：[TEST_ACCEPTANCE](docs/agent/TEST_ACCEPTANCE.md)
 - 当前阶段门禁：[ROADMAP](docs/agent/ROADMAP.md)
 
-截至 2026-12-09：
+截至 2026-12-11（与 `docs/coframe-v2/acceptance/*.json` 核对一致）：
 
 ```text
 R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
 R00_1_OWNER_MANUAL_ACCEPTANCE=COMPLETED_BY_OWNER
-R00_2_AUTHORIZATION=APPROVED
+R00_2_STATUS=PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
 R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R00_2_1=DONE
 R00_2_2=DONE
 R00_2_3=DONE
-R00_2_4=DONE（工程范围，待负责人人工验收）
-R00_2_5_AUTHORIZATION=NOT_GRANTED
+R00_2_4=DONE
+R00_2_R1=PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
+R00_2_5_AUTHORIZATION=APPROVED（仅 T01: addText + addTransition）
+R00_2_5_T01_ENGINEERING=DONE
+R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 ```
 
-R00.2 的授权范围严格限于 R00.2.1–R00.2.4。**不得**进入 R00.2.5、R01 或 Phase 08，除非负责人另行书面授权。
+授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1 与 R00.2.5-T01。**不得**进入 R00.2.5 其余子任务、T02、R01 或 Phase 08，除非负责人另行书面授权。
 
-`R00.2.4=DONE` 只表示六种剪辑工具已实现并通过真实测试，**不表示 R00.2 阶段 PASS**；阶段结论只能由负责人按 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md` 确认。
+`R00.2.4=DONE`、`R00.2.5-T01=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。
+
+## 2.1 当前开发策略（2026-12-11 起）
+
+**可用产品原型优先 → 真实用户体验 → 功能扩展 → 功能优化 → 自主核心算法深化 → 完整竞赛产品。**
+
+复用优先、不做无必要重构、不重复开发已有功能、优先打通 AI 素材理解 → 自动剪辑 → 可编辑时间线 → 局部精修 → 导出闭环。详见 `docs/PROJECT_OVERVIEW.md` 与 `docs/ROADMAP.md`。
+
+## 2.2 文档映射（两套文档，避免重复维护）
+
+| 主题 | 当前权威文件 |
+| --- | --- |
+| 产品概览与策略 | `docs/PROJECT_OVERVIEW.md` |
+| 当前真实状态 | `docs/PROJECT_STATUS.md`（摘要）+ 阶段状态 JSON（权威） |
+| 功能矩阵 | `docs/FEATURE_MATRIX.md` |
+| 路线图 | `docs/ROADMAP.md`（当前策略）+ `docs/agent/ROADMAP.md`（Phase 历史）+ `docs/coframe-v2/mvp-prototype-roadmap.md`（MVP 细化） |
+| 下一任务建议 | `docs/NEXT_TASK.md`（**建议，非授权**） |
+| 开发规范 | `docs/DEVELOPMENT_GUIDELINES.md` + `docs/agent/DEVELOPMENT_RULES.md` |
+| 架构 | `docs/ARCHITECTURE.md`（摘要）+ `docs/agent/ARCHITECTURE.md`（细节） |
+| 交接 | `docs/AGENT_HANDOVER.md` + `docs/agent/HANDOFF.md` |
+| 已知问题 | `docs/agent/KNOWN_ISSUES.md` + 唯一机器登记 JSON |
+| 测试与验收 | `docs/agent/TEST_ACCEPTANCE.md` + `docs/coframe-v2/acceptance/` |
+| 决策日志 | `docs/agent/DECISIONS.md` + `docs/adr/` |
+| 维护记录 | `docs/maintenance/` |
+
+两套文档只做“摘要 ↔ 细节”分工，**同一事实不得写两个互相矛盾的版本**。新增状态事实只写入权威文件，摘要文件引用即可。
 
 ## 3. 新 Agent 强制接手协议
 
@@ -45,18 +76,20 @@ R00.2 的授权范围严格限于 R00.2.1–R00.2.4。**不得**进入 R00.2.5�
 
 1. 确认当前项目根目录和实际工作目录。
 2. 读取本 `AGENTS.md`。
-3. 读取 `docs/agent/CURRENT_STATE.md`。
-4. 读取 `docs/agent/HANDOFF.md`。
-5. 读取 `docs/agent/TASKS.md`。
-6. 读取 `docs/agent/DEVELOPMENT_RULES.md`。
-7. 读取 `docs/agent/PROJECT_CONTEXT.md` 和 `docs/agent/ROADMAP.md`。
-8. 按当前任务读取相关架构、决策、测试、缺陷和正式阶段状态。
-9. 执行 `git status --short --branch`、`git rev-parse HEAD`，检查近期提交；存在 FreeCut/Worktree 时分别检查。
-10. 打开与任务相关的实际源代码、迁移、契约和测试，不得只看文件名或旧报告。
-11. 核对文档、代码、Git 工作树和真实测试证据是否一致。
-12. 确认当前任务已有负责人授权，且没有上一阶段未关闭门禁。
-13. 确认任务依赖、允许修改范围、禁止修改范围和验收标准。
-14. 完成上下文恢复并先向用户报告当前事实，之后才能修改代码。
+3. 读取 `docs/PROJECT_STATUS.md` 与 `docs/AGENT_HANDOVER.md`（当前状态与交接摘要）。
+4. 读取 `docs/agent/CURRENT_STATE.md`。
+5. 读取 `docs/agent/HANDOFF.md`。
+6. 读取 `docs/agent/TASKS.md`。
+7. 读取 `docs/agent/DEVELOPMENT_RULES.md` 与 `docs/DEVELOPMENT_GUIDELINES.md`。
+8. 读取 `docs/agent/PROJECT_CONTEXT.md`、`docs/PROJECT_OVERVIEW.md`、`docs/agent/ROADMAP.md`、`docs/ROADMAP.md`、`docs/NEXT_TASK.md`。
+9. 读取 `docs/FEATURE_MATRIX.md` 与 `docs/agent/KNOWN_ISSUES.md`。
+10. 按当前任务读取相关架构、决策、测试、缺陷和正式阶段状态。
+11. 执行 `git status --short --branch`、`git rev-parse HEAD`，检查近期提交；存在 FreeCut/Worktree 时分别检查。
+12. 打开与任务相关的实际源代码、迁移、契约和测试，不得只看文件名或旧报告。
+13. 核对文档、代码、Git 工作树和真实测试证据是否一致。
+14. 确认当前任务已有负责人授权，且没有上一阶段未关闭门禁。
+15. 确认任务依赖、允许修改范围、禁止修改范围和验收标准。
+16. 完成上下文恢复并先向用户报告当前事实，之后才能修改代码。
 
 未完成上述步骤，禁止直接开发。
 
@@ -64,6 +97,14 @@ R00.2 的授权范围严格限于 R00.2.1–R00.2.4。**不得**进入 R00.2.5�
 
 | 文档 | 用途 |
 | --- | --- |
+| `docs/PROJECT_OVERVIEW.md` | 产品背景、定位、目标用户、底座与许可证、原型优先策略 |
+| `docs/PROJECT_STATUS.md` | 当前真实状态摘要（阶段、授权、测试、风险、运行方式） |
+| `docs/FEATURE_MATRIX.md` | 功能矩阵（优先级 / 状态 / 路径 / 测试 / 验收） |
+| `docs/ROADMAP.md` | 当前 MVP→V0.1→V1.0 路线与历史映射 |
+| `docs/NEXT_TASK.md` | 下一任务建议（**建议，非授权**） |
+| `docs/AGENT_HANDOVER.md` | 跨 Agent 交接摘要与接手检查清单 |
+| `docs/DEVELOPMENT_GUIDELINES.md` | 原型优先开发规范与阶段授权要求 |
+| `docs/ARCHITECTURE.md` | 当前真实架构摘要（含 AI 层现状） |
 | `docs/agent/PROJECT_CONTEXT.md` | 产品背景、目标、边界和负责人要求 |
 | `docs/agent/DEVELOPMENT_RULES.md` | 技术栈、目录、数据库、API、安全、测试、Git 规范 |
 | `docs/agent/ARCHITECTURE.md` | 当前真实架构与未来架构边界 |
@@ -133,7 +174,34 @@ R00.2 的授权范围严格限于 R00.2.1–R00.2.4。**不得**进入 R00.2.5�
 - `docs/agent/TASKS.md`
 - `docs/agent/HANDOFF.md`
 
-并按影响更新架构、决策、测试和缺陷文档。
+并按影响同步更新：
+
+- `docs/PROJECT_STATUS.md`（状态变化）
+- `docs/FEATURE_MATRIX.md`（功能状态变化）
+- `docs/NEXT_TASK.md`（下一步建议变化）
+- `docs/AGENT_HANDOVER.md`（交接内容变化）
+- `docs/agent/KNOWN_ISSUES.md` 与唯一缺陷登记 JSON（缺陷变化）
+- `docs/agent/TEST_ACCEPTANCE.md`（测试/验收变化）
+- `docs/maintenance/`（清理、迁移、维护记录）
+
+## 9.1 多 Agent 长期协作要求
+
+**每个 Agent 开始开发前必须阅读**（顺序）：`AGENTS.md`、`docs/PROJECT_OVERVIEW.md`、`docs/PROJECT_STATUS.md`、`docs/DEVELOPMENT_GUIDELINES.md`、`docs/ROADMAP.md`、`docs/NEXT_TASK.md`、`docs/AGENT_HANDOVER.md`、`docs/agent/KNOWN_ISSUES.md`，随后检查当前 Git 分支、工作树、未提交修改与真实代码状态。
+
+**每个 Agent 完成开发任务后必须**：
+
+1. 执行相关自动化测试。
+2. 更新项目研发进度（`CURRENT_STATE.md`、`PROJECT_STATUS.md`）。
+3. 更新功能矩阵（`FEATURE_MATRIX.md`）。
+4. 更新已知问题与风险（`KNOWN_ISSUES.md` + 缺陷登记 JSON）。
+5. 更新变更日志（`CHANGELOG.md`）。
+6. 更新跨 Agent 交接文档（`HANDOFF.md`、`AGENT_HANDOVER.md`）。
+7. 更新下一步任务建议（`NEXT_TASK.md`）。
+8. 在获得相应授权后完成 Git 提交及推送。
+9. 输出最新研发进度报告（`docs/PROJECT_PROGRESS_REPORT.md`）。
+10. 停止在当前阶段验收节点，不擅自开始下一阶段。
+
+任何 Agent 不得仅依赖聊天记录判断项目进度。以真实代码、Git 提交、测试证据、负责人授权及当前有效研发文档为依据。发生冲突时必须明确记录，不能擅自选择有利于宣称任务完成的证据。
 
 ## 10. 开发结束强制交接
 

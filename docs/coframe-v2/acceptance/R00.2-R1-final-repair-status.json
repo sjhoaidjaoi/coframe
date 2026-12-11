@@ -1,0 +1,289 @@
+{
+  "schemaVersion": "coframe.r00.2-r1-final-repair-status/v1",
+  "generatedAt": "2026-12-10T12:45:00Z",
+  "generatedAtLocal": "2026-12-10 20:45 (Asia/Shanghai)",
+  "round": "R00.2-R1 second independent review directed repair",
+  "isNewStage": false,
+  "stageGates": {
+    "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+    "R00_2_AUTHORIZATION": "APPROVED",
+    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS",
+    "R00_2_R1_FIRST_REPAIR": "COMPLETED",
+    "R00_2_R1_SECOND_REVIEW": "NEEDS_FIX",
+    "R00_2_R1_SECOND_REPAIR": "COMPLETED",
+    "R00_2_R1_OWNER_ACCEPTANCE": "PENDING_OWNER_ACCEPTANCE",
+    "R00_2_5_AUTHORIZATION": "NOT_GRANTED",
+    "R01_AUTHORIZATION": "NOT_GRANTED",
+    "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+    "R00_OLD_PHASE08_ROUTE_MAPPING": "UNVERIFIED"
+  },
+  "agentDeclaration": "The agent does not declare R00.2 or R00.2-R1 passed. Automated completion is not owner acceptance.",
+  "repository": {
+    "root": "C:/Users/wangiii/Desktop/coframe",
+    "branch": "main",
+    "head": "4cf0e0a1b1bf7b3d42daa8a84926c27caa96fac4",
+    "aheadOfOrigin": 1,
+    "trackedModified": 29,
+    "untracked": 31,
+    "stashEntries": 0,
+    "gitWriteOperationsPerformed": false
+  },
+  "freecut": {
+    "path": ".tools/freecut-upstream",
+    "branch": "main",
+    "head": "5ceeeb388eef5423640b7db157706274bf1b8165",
+    "pinnedBaseline": "5ceeeb388eef5423640b7db157706274bf1b8165",
+    "headMatchesPin": true,
+    "worktreeEntries": 23,
+    "worktreeModified": 20,
+    "worktreeUntracked": 3,
+    "changedByThisRound": false
+  },
+  "backup": {
+    "directory": ".tools/r00.2-r1/repair-backups/20261210T112920060Z",
+    "fileCount": 55,
+    "bytesExcludingManifest": 787143,
+    "sha256SumsFile": ".tools/r00.2-r1/repair-backups/20261210T112920060Z/SHA256SUMS.txt",
+    "sha256SumsSha256": "b0ed46320e7e8dab85c923adeea7292361340f62ab35c8885cb210836843004c",
+    "verifiedReadable": true,
+    "historicalBackupPreserved": {
+      "directory": ".tools/r00.2-r1/repair-backups/20261210T041835071Z",
+      "fileCount": 73,
+      "sha256SumsSha256": "421f2b233dc92cd22b3544cb7a5566556050532d3a6d25fa9ffae2db466faa8d",
+      "overwritten": false
+    },
+    "previousEvidencePreservedTo": ".tools/r00.2-r1/repair-runs/round-1-evidence-snapshot-20261210T041835071Z"
+  },
+  "environment": {
+    "node": "v24.22.2",
+    "npm": "11.19.1",
+    "os": "Microsoft Windows NT 10.0.26300.0",
+    "filesystem": "NTFS",
+    "hardLinkSupported": true,
+    "ffmpeg": ".tools/ffmpeg/9.1/bin/ffmpeg.exe",
+    "freecutHarnessBuilt": true
+  },
+  "defects": [
+    {
+      "id": "A01",
+      "registryId": "R00.2-R1-SR-A01",
+      "title": "v2 sidecar history trusted without ledger cross-check; executed command judged new again",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/state-store.mjs"],
+      "regressionTests": ["workbench/tests/history-consistency.test.mjs"],
+      "regressionCount": 7,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    },
+    {
+      "id": "A02",
+      "registryId": "R00.2-R1-SR-A02",
+      "title": "legacy v1 migration adopted the lower sidecar revision and ignored higher source revisions",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/state-store.mjs"],
+      "regressionTests": ["workbench/tests/legacy-revision-conflict.test.mjs"],
+      "regressionCount": 6,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    },
+    {
+      "id": "A03",
+      "registryId": "R00.2-R1-SR-A03",
+      "title": "damaged or empty ledger counted as no history and re-initialized revision 0",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/state-store.mjs"],
+      "regressionTests": ["workbench/tests/corrupt-ledger-init.test.mjs"],
+      "regressionCount": 6,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    },
+    {
+      "id": "B01",
+      "registryId": "R00.2-R1-SR-B01",
+      "title": "journal payload never verified against declared afterHash before project.json write",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/journal.mjs"],
+      "regressionTests": ["workbench/tests/journal-afterhash.test.mjs"],
+      "regressionCount": 8,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    },
+    {
+      "id": "C01",
+      "registryId": "R00.2-R1-SR-C01",
+      "title": "project lock silently downgraded to a replacing rename when hard links were unavailable",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/journal.mjs"],
+      "regressionTests": ["workbench/tests/lock-exclusive-create.test.mjs"],
+      "regressionCount": 8,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    },
+    {
+      "id": "C02",
+      "registryId": "R00.2-R1-SR-C02",
+      "title": "ledger append read the whole file for a trailing-newline check, capping appends at 64 MiB",
+      "severity": "P1",
+      "reproducedOnOldCode": true,
+      "reproductionEvidence": ".tools/r00.2-r1/repair-runs/baseline-before-fix/repro-all-six.log",
+      "changedFiles": ["workbench/src/durable-fs.mjs", "workbench/src/journal.mjs"],
+      "regressionTests": ["workbench/tests/ledger-large-append.test.mjs"],
+      "regressionCount": 3,
+      "result": "PASS",
+      "status": "FIXED_ENGINEERING_PENDING_OWNER_ACCEPTANCE"
+    }
+  ],
+  "tests": {
+    "workbenchNpmTest": {
+      "command": "npm test  (node --test --test-concurrency=1 \"tests/*.test.mjs\")",
+      "total": 210,
+      "passed": 210,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "preexistingTests": 172,
+      "newTestsThisRound": 38,
+      "log": ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log",
+      "status": "PASS"
+    },
+    "integration": {
+      "command": "npm run test:integration",
+      "total": 2,
+      "passed": 2,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/second-review-repair/integration.log",
+      "status": "PASS"
+    },
+    "freecutTargeted": {
+      "command": "node node_modules/vitest/vitest.mjs run <6 files>",
+      "files": 6,
+      "total": 80,
+      "passed": 80,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/second-review-repair/freecut-targeted-80.log",
+      "status": "PASS"
+    },
+    "faultInjection": {
+      "total": 10,
+      "passed": 10,
+      "mode": "real child process process.exit(137)",
+      "status": "PASS"
+    },
+    "multiProcessLock": {
+      "lockRace": { "total": 5, "passed": 5, "includes24ProcessRace": true },
+      "concurrency": { "total": 5, "passed": 5 },
+      "recoverLocking": { "total": 2, "passed": 2 },
+      "status": "PASS"
+    },
+    "realMedia": {
+      "command": "node scripts/r00_2_r1/render_change_verification.mjs --analyze-only",
+      "total": 22,
+      "passed": 22,
+      "mode": "analyze-only over three real MP4 artifacts",
+      "result": "PASS",
+      "exitCode": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/media/render-change-verification-22.json"
+    },
+    "staticSecurityScan": {
+      "files": 21,
+      "syntaxFailures": 0,
+      "findings": 0,
+      "status": "PASS_WITH_BOUNDARY",
+      "evidence": ".tools/r00.2-r1/repair-evidence/security/static-security-scan.json"
+    },
+    "p1Registry": {
+      "actualIssueCount": 160,
+      "registryIssueCount": 160,
+      "registryConsistent": true,
+      "p1Total": 86,
+      "originalP1Total": 71,
+      "directedRepairP1Total": 15,
+      "closedWithoutEvidenceCount": 0,
+      "unresolvedOriginalCount": 7,
+      "status": "PASS_WITH_BOUNDARY",
+      "evidence": ".tools/r00.2-r1/repair-evidence/p1/p1-reaudit.json"
+    },
+    "supplyChain": {
+      "installedPackages": 601,
+      "unresolvedLicenses": 0,
+      "sourcesVerified": 3,
+      "sourceSpdx": ["MIT", "MIT", "MIT"],
+      "status": "REVIEW_READY",
+      "evidence": ".tools/r00.2-r1/repair-evidence/supply-chain/"
+    },
+    "ledgerBenchmark": {
+      "records": [1000, 10000, 100000],
+      "correctness": "PASS",
+      "readMs": [4.832, 40.8473, 391.5257],
+      "indexBuildMs": [0.319, 5.1908, 37.6786],
+      "tenLookupMs": [0.2116, 0.1942, 0.2732],
+      "status": "PASS",
+      "evidence": ".tools/r00.2-r1/repair-evidence/benchmark/ledger-benchmark.json"
+    },
+    "modelIsolation": {
+      "status": "NOT_RUN",
+      "reason": "scripts/r00_1/verify_model_isolation.mjs requires a running preview server at http://127.0.0.1:4174/; the server was not started this round (net::ERR_CONNECTION_REFUSED). The previous round's PASS is not reused as this round's result.",
+      "log": ".tools/r00.2-r1/repair-runs/second-review-repair/model-isolation.log"
+    },
+    "dependencyVulnerabilityScan": {
+      "status": "NOT_RUN",
+      "reason": "Only Maven OSV offline data is present under .tools; no npm or PyPI advisory database exists locally and no network advisory query is authorised."
+    },
+    "freecutFullSuite": {
+      "status": "NOT_RUN",
+      "reason": "The owner has not authorised rerunning all 5,107 FreeCut tests; the 80-test targeted regression is the agreed substitute."
+    },
+    "realPowerLoss": {
+      "status": "NOT_RUN",
+      "reason": "Only process termination and fsync paths were exercised; real power loss / kernel crash / filesystem corruption was not simulated."
+    }
+  },
+  "testIsolationFix": {
+    "problem": "tests/integration-six-ops.test.mjs rewrites the real fixture .tools/r00.2/workspace/projects/r002-itest/project.json while tests/edit-state-hash.test.mjs reads it; node --test runs test files in parallel by default, so 21 tests failed spuriously.",
+    "fix": "workbench/package.json test and test:integration now pass --test-concurrency=1 (serial test-file execution).",
+    "existingTestsModified": false,
+    "assertionsReduced": false
+  },
+  "independentReview": {
+    "agentD": {
+      "role": "independent read-only defect verification",
+      "artifact": "docs/coframe-v2/acceptance/repair-artifacts/agent-d-independent-review.md"
+    },
+    "agentE": {
+      "role": "git / security / licence / integrity audit",
+      "artifact": "docs/coframe-v2/acceptance/repair-artifacts/agent-e-integrity-audit.md",
+      "blockingFindings": [
+        "B1 previous review ZIP did not contain the current final source/tests -> resolved by repackaging this round",
+        "B2 previous git-final-status artefacts were stale -> resolved by recapturing this round"
+      ]
+    },
+    "agentsABCActuallySpawned": false,
+    "note": "Agent A/B/C work was executed by MAIN because all six fixes share workbench/src/{state-store,journal,durable-fs}.mjs; parallel writers would overwrite each other. No agent is fabricated."
+  },
+  "reviewPackage": {
+    "file": "CoFrame-R00.2-R1-final-repair-review.zip",
+    "manifest": "docs/coframe-v2/acceptance/R00.2-R1-final-repair-package.md",
+    "fullyOfflineReproductionClaimed": false
+  },
+  "residualRisks": [
+    "FreeCut browser editor does not honour the CoFrame project lock; AI/human concurrency is detect-and-refuse, not mutual exclusion.",
+    "Filesystems without atomic hard-link creation now fail closed (LOCK_EXCLUSIVE_CREATE_UNSUPPORTED); editing on such a volume is unavailable until the owner decides.",
+    "Different hostname / network-share locks remain unsupported and fail closed.",
+    "Real power loss, kernel crash and filesystem corruption untested.",
+    "Model isolation NOT_RUN this round (preview server not running).",
+    "Dependency advisory scan NOT_RUN (no offline npm/PyPI advisory data, no network authorisation).",
+    "docs/coframe-v2/third-party-compliance.md still carries the R00.1 '425 packages' wording and does not reference the new 601-package SBOM.",
+    "auditV2History adds one extra ledger/oplog read per loadEditState; not optimised this round.",
+    "The A02 revision audit deliberately treats a source revision LOWER than the sidecar as legitimate (external timeline changes raise the sidecar revision without ledger records)."
+  ]
+}

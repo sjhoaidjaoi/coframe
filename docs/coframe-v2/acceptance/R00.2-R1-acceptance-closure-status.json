@@ -1,0 +1,345 @@
+{
+  "schemaVersion": "coframe.r002-r1-acceptance-closure-status/v1",
+  "generatedAt": "2026-12-11T13:00:00+08:00",
+  "round": "R00.2-R1 Acceptance Closure",
+  "stageGates": {
+    "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+    "R00_2_AUTHORIZATION": "APPROVED",
+    "R00_2_STAGE_STATUS": "PASS_WITH_SCOPE",
+    "R00_2_R1_OWNER_ACCEPTANCE": "PASS_WITH_SCOPE",
+    "R00_2_5_AUTHORIZATION": "NOT_GRANTED",
+    "R01_AUTHORIZATION": "NOT_GRANTED",
+    "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+    "R00_OLD_PHASE08_ROUTE_MAPPING": "UNVERIFIED"
+  },
+  "git": {
+    "root": {
+      "branch": "main",
+      "head": "4cf0e0a1b1bf7b3d42daa8a84926c27caa96fac4",
+      "aheadOfOrigin": 1,
+      "statusLines": 81,
+      "trackedModified": 29,
+      "untracked": 52,
+      "note": "81 lines after this round added 2 evidence documents; 79 before"
+    },
+    "freecut": {
+      "head": "5ceeeb388eef5423640b7db157706274bf1b8165",
+      "statusLines": 23,
+      "trackedModified": 20,
+      "untracked": 3
+    },
+    "gitWriteOperations": 0
+  },
+  "tests": {
+    "finalFullSuite": {
+      "command": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+      "npmEquivalent": "npm test",
+      "startedAt": "2026-12-11T12:56:00+08:00",
+      "finishedAt": "2026-12-11T12:58:00+08:00",
+      "tests": 225,
+      "pass": 225,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "exitCode": 0,
+      "durationMs": 82883,
+      "log": ".tools/r00.2-r1/repair-runs/20261211-evidence-addendum/workbench-tests-addendum.log"
+    },
+    "integration": {
+      "command": "node --test --test-concurrency=1 tests/integration-*.test.mjs",
+      "tests": 2,
+      "pass": 2,
+      "fail": 0,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/20261210-acceptance-closure/integration-tests-final.log"
+    },
+    "newTests": {
+      "files": [
+        "workbench/tests/acceptance-closure.test.mjs"
+      ],
+      "count": 15,
+      "pass": 15,
+      "fail": 0,
+      "exitCode": 0,
+      "log": ".tools/r00.2-r1/repair-runs/20261211-evidence-addendum/acceptance-closure-addendum.log",
+      "historicalCount": 12
+    },
+    "notRun": [
+      "FreeCut 5107 full suite (not required by task book)",
+      "FreeCut 80 targeted regression (no FreeCut integration change this round)",
+      "real power-loss test (not required; child-process interruption tests used instead)",
+      "scripts/r00_1/verify_model_isolation.mjs (no Playwright/Chromium/preview service; downloading forbidden)",
+      "media MP4 verification (no media touched)"
+    ],
+    "historicalFullSuite": {
+      "command": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+      "npmEquivalent": "npm test",
+      "startedAt": "2026-12-10T22:08:00+08:00",
+      "finishedAt": "2026-12-10T22:10:00+08:00",
+      "tests": 222,
+      "pass": 222,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "todo": 0,
+      "exitCode": 0,
+      "durationMs": 86444,
+      "log": ".tools/r00.2-r1/repair-runs/20261210-acceptance-closure/workbench-tests-final2.log"
+    }
+  },
+  "sixDefects": {
+    "A01": {
+      "status": "PASS",
+      "tests": [
+        "history-consistency.test.mjs",
+        "replay-contract.test.mjs"
+      ]
+    },
+    "A02": {
+      "status": "PASS",
+      "tests": [
+        "legacy-migration.test.mjs",
+        "legacy-revision-conflict.test.mjs"
+      ]
+    },
+    "A03": {
+      "status": "PASS",
+      "tests": [
+        "corrupt-ledger-init.test.mjs",
+        "revision-recovery.test.mjs"
+      ]
+    },
+    "B01": {
+      "status": "PASS",
+      "tests": [
+        "journal-afterhash.test.mjs",
+        "journal.test.mjs"
+      ]
+    },
+    "C01": {
+      "status": "PASS",
+      "tests": [
+        "lock-exclusive-create.test.mjs",
+        "lock-race.test.mjs",
+        "concurrency.test.mjs"
+      ]
+    },
+    "C02": {
+      "status": "PASS",
+      "tests": [
+        "ledger-large-append.test.mjs",
+        "ledger-scale.test.mjs"
+      ]
+    }
+  },
+  "risks": {
+    "RISK-18": {
+      "title": "Windows NTFS junction path containment",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/src/durable-fs.mjs",
+        "workbench/src/journal.mjs"
+      ],
+      "tests": [
+        "acceptance-closure.test.mjs (3)",
+        "journal-security.test.mjs",
+        "torn-tail-repair.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-18-R1": {
+      "title": "realpath reliability prerequisite",
+      "status": "OPEN_RESIDUAL",
+      "closed": false
+    },
+    "RISK-19": {
+      "title": "A01 gate controlled recovery",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/bin/coframe-recover.mjs",
+        "workbench/src/executor.mjs"
+      ],
+      "doc": "docs/coframe-v2/acceptance/R00.2-R1-owner-recovery-procedure.md",
+      "tests": [
+        "recover-locking.test.mjs",
+        "fault-injection.test.mjs",
+        "acceptance-closure.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-20": {
+      "title": "200-record history window",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/src/state-store.mjs"
+      ],
+      "tests": [
+        "acceptance-closure.test.mjs (2: 250 / 1000 records)",
+        "ledger-scale.test.mjs",
+        "ledger-large-append.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-20-R1": {
+      "title": "sidecar anchor co-rewrite residual",
+      "status": "OPEN_RESIDUAL",
+      "closed": false
+    },
+    "RISK-21": {
+      "title": "oplog torn tail classification",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/src/durable-fs.mjs",
+        "workbench/src/journal.mjs",
+        "workbench/src/executor.mjs"
+      ],
+      "tests": [
+        "acceptance-closure.test.mjs (3)",
+        "torn-tail-repair.test.mjs",
+        "partial-append-repair.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-21-R1": {
+      "title": "provability depends on surviving journal",
+      "status": "OPEN_RESIDUAL",
+      "closed": false
+    },
+    "RISK-22": {
+      "title": "journal step order and pre-write validation",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/src/journal.mjs"
+      ],
+      "tests": [
+        "acceptance-closure.test.mjs (3)",
+        "journal.test.mjs",
+        "prepared-journal-conflict.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-23": {
+      "title": "journal hash tamper conflict record",
+      "status": "MITIGATED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "code": [
+        "workbench/src/journal.mjs"
+      ],
+      "tests": [
+        "acceptance-closure.test.mjs (1)",
+        "journal-afterhash.test.mjs",
+        "prepared-journal-conflict.test.mjs"
+      ],
+      "failClosed": true
+    },
+    "RISK-23-R1": {
+      "title": "conflict record local deletion residual",
+      "status": "OPEN_RESIDUAL",
+      "closed": false
+    },
+    "RISK-24": {
+      "title": "deprecated state-store-r0024.mjs",
+      "status": "ARCHIVED_PENDING_OWNER_ACCEPTANCE",
+      "closed": false,
+      "from": "workbench/src/state-store-r0024.mjs",
+      "to": "docs/coframe-v2/archive/deprecated-source/state-store-r0024.mjs.txt",
+      "sha256": "73e5b8c272da455ded1cbe4cbd3660f52c48a6c63ef77b9e0652ec598d566dc8",
+      "referencesInCode": 0
+    }
+  },
+  "artifacts": {
+    "previousReviewZip": {
+      "path": "CoFrame-R00.2-R1-final-repair-review.zip",
+      "size": 3425002,
+      "sha256": "4d615a1263b958f19836ac588698eaa4f2d9b64ab5dae68a5e22307ff1e11795",
+      "entries": 262,
+      "expectedEntries": 253,
+      "verified": "size and sha256 match the task book; entry count differs (262 vs 253) and is reported, not rewritten"
+    },
+    "closureReviewZip": {
+      "path": "CoFrame-R00.2-R1-acceptance-closure-review.zip",
+      "size": "see package-result-closure.json",
+      "sha256": "see package-result-closure.json",
+      "note": "the ZIP never stores a claim about its own final SHA256"
+    },
+    "backups": [
+      ".tools/r00.2-r1/repair-backups/20261210T041835071Z (73 files)",
+      ".tools/r00.2-r1/repair-backups/20261210T112920060Z (56 files)",
+      ".tools/r00.2-r1/repair-backups/20261210T221500+0800-acceptance-closure-baseline (7 files + SHA256SUMS.txt)",
+      ".tools/r00.2-r1/repair-backups/risk24-state-store-r0024.mjs"
+    ],
+    "fileMoveManifest": "docs/coframe-v2/acceptance/R00.2-R1-acceptance-closure-file-move-manifest.md",
+    "riskMatrix": "docs/coframe-v2/acceptance/R00.2-R1-acceptance-closure-risk-matrix.md",
+    "testMatrix": "docs/coframe-v2/acceptance/R00.2-R1-acceptance-closure-test-matrix.md",
+    "gitState": "docs/coframe-v2/acceptance/R00.2-R1-acceptance-closure-git-state.md",
+    "report": "docs/coframe-v2/acceptance/R00.2-R1-acceptance-closure-report.md",
+    "preflight": ".tools/r00.2-r1/repair-runs/20261210-acceptance-closure/owner-acceptance-preflight.md",
+    "closurePackage": {
+      "path": "CoFrame-R00.2-R1-acceptance-closure-review.zip",
+      "entries": 141,
+      "contentFiles": 140,
+      "manifestLines": 140,
+      "verify": "package-verify-closure.json passed:true, superseded by the external attestation of the delivered archive",
+      "sizeAndSha256": "recorded outside the archive in owner-acceptance-package-attestation.json (see artifacts.closureZipAttestation)"
+    },
+    "closureZipAttestation": {
+      "json": ".tools/r00.2-r1/repair-runs/owner-acceptance-package-attestation.json",
+      "md": ".tools/r00.2-r1/repair-runs/owner-acceptance-package-attestation.md",
+      "size": 452013,
+      "sha256": "16ceb746c0fb4485c30b9bcbcc4f8a5e8150e153c3145b23d220ed6a21275e63",
+      "fileEntries": 141,
+      "contentFiles": 140,
+      "manifestLines": 140,
+      "hashMismatches": 0,
+      "missing": 0,
+      "extra": 0,
+      "crcErrors": 0,
+      "selfReferentialHashClaim": false,
+      "internalMetadataStale": true
+    }
+  },
+  "pendingOwnerDecisions": [
+    "accept realpath prerequisite (RISK-18) or require native Win32 reparse-point probing",
+    "accept sidecar history anchor as sufficient mitigation (RISK-20) or require external trusted anchor",
+    "accept revised torn-tail contract (RISK-21): unprovable tails block forever",
+    "confirm RISK-19 confirmation phrase RESTORE-VERIFIED-HISTORY and recovery-authorizations.jsonl design",
+    "decide whether FreeCut 80 targeted regression must be re-run",
+    "decide whether to prepare Playwright/Chromium and run model isolation verification",
+    "decide external retention policy for conflict records (RISK-23)",
+    "accept explanation of previous ZIP entry count 262 vs 253 without repackaging history"
+  ],
+  "scope_signoff": {
+    "document": "docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md",
+    "signed_at": "2026-12-11",
+    "authorization_ref": "m01105",
+    "status": "PASS_WITH_SCOPE",
+    "scope": "R00.2.1-R00.2.4 and R00.2-R1 authorized scope only",
+    "deferred_items": "P-1..P-6 in signoff section 4; none treated as PASS",
+    "risks_closed": 0
+  },
+  "conclusion": {
+    "engineeringReadyForOwnerReview": true,
+    "formalAcceptance": "PASS_WITH_SCOPE",
+    "stagePass": false,
+    "risksMarkedClosed": 0,
+    "note": "PASS_WITH_SCOPE covers only the authorized R00.2.1-R00.2.4 and R00.2-R1 scope; it is not a full stage PASS and does not include R00.2.5. R00.2.5-T01 is separately authorized by m01105 and remains IN_PROGRESS_NOT_PASS."
+  },
+  "evidenceAddendum": {
+    "addedAt": "2026-12-11T13:00:00+08:00",
+    "reason": "source-vs-report consistency correction requested by owner; no production code or test assertion changed to make tests pass",
+    "document": "docs/coframe-v2/acceptance/R00.2-R1-owner-acceptance-evidence-addendum.md",
+    "machine": "docs/coframe-v2/acceptance/R00.2-R1-owner-acceptance-evidence-addendum.json",
+    "testsAdded": 3,
+    "testsAddedDetail": [
+      "workspace root junction rejected, junction target tree unchanged",
+      "coframe directory junction rejected, existing journal bytes unchanged",
+      "RISK-22 duplicated ledger / duplicated sidecar / illegal step order rejected with zero writes"
+    ]
+  }
+}

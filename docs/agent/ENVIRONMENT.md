@@ -1,15 +1,16 @@
 # CoFrame 可复现开发环境
 
-更新日期：2026-12-09
+更新日期：2026-12-10
 
 ## 0. R00.2 命令控制层环境
 
 | 项 | 值 |
 | --- | --- |
 | 代码位置 | `workbench/`（Node ESM，`type: module`） |
-| Node 要求 | `>= 22`；实测 v24.22.2 |
-| 依赖 | 无新增 npm 依赖（复用 FreeCut 已安装的 Playwright） |
-| 测试 | `cd workbench && npm test`（30 项：29 单元 + 1 集成） |
+| Node 要求 | `>= 22`；R00.2-R1 最终实测 v24.22.2 |
+| npm | 最终真实测试可用；受管沙箱的进程创建曾失败，已在负责人批准的沙箱外执行 |
+| 依赖 | workbench 无第三方依赖；复用 FreeCut 已安装 Playwright |
+| 测试 | `cd workbench && npm test`（最终 172 项） |
 | 集成测试前置 | FreeCut `dist/` 已构建（`--build` 或 `scripts/r00_1/setup_freecut.ps1`） |
 | CLI | `node workbench/bin/coframe-edit.mjs help` |
 | 证据目录 | `.tools/r00.2/{logs,evidence,artifacts,workspace}` |

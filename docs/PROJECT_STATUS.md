@@ -1,0 +1,131 @@
+# CoFrame 项目当前状态（单一事实入口）
+
+- 最近更新：2026-12-11（Asia/Shanghai），工程整理与研发状态同步任务
+- 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
+- 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
+
+## 1. 基本事实
+
+| 项 | 值 |
+| --- | --- |
+| 产品名 | 同幕 CoFrame |
+| 对外产品版本 | 尚无正式发布版本（V0.1 未发布） |
+| 工程版本标识 | `workbench@0.2.0`（R00.2 命令控制层）；后端/算法沿用 Phase 03–07.1 基线 |
+| 当前研发阶段 | R00.2 阶段已按批准范围收口（`PASS_WITH_SCOPE`）；R00.2.5 仅 T01 获授权且工程完成、待负责人验收；R00.2 阶段全量结论仍为 `IN_PROGRESS_NOT_PASS` |
+| 当前分支 / 基线 | `main`，本次整理前 HEAD `4cf0e0a1b1bf7b3d42daa8a84926c27caa96fac4`（本地领先 `origin/main` 1 个提交） |
+| 远程仓库 | `https://github.com/sjhoaidjaoi/coframe.git` |
+| FreeCut 固定上游 | `.tools/freecut-upstream`，commit `5ceeeb388eef5423640b7db157706274bf1b8165`（本地工作树有未提交修改，未被本次任务改动） |
+
+## 2. 阶段状态（权威来源，不得自行升级）
+
+```text
+R00_1                          = PASS_WITH_APPROVED_SCOPE
+R00_1_OWNER_MANUAL_ACCEPTANCE  = COMPLETED_BY_OWNER
+R00_2                           = PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
+R00_2_STAGE_STATUS              = IN_PROGRESS_NOT_PASS（阶段全量未 PASS）
+R00_2_R1                        = PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
+R00_2_5_AUTHORIZATION           = APPROVED（仅 T01: addText + addTransition）
+R00_2_5_T01_ENGINEERING         = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+R00_2_5_REMAINING_SUBTASKS      = NOT_GRANTED
+R01 / PHASE_08 / PHASE_09-14    = NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING   = UNVERIFIED
+PHASE_03 总体                    = OWNER_REVIEW_REQUIRED（子阶段间存在历史口径冲突，见 §9）
+PHASE_04 / 05 / 06              = PASS_WITH_APPROVED_SCOPE（各自状态文件）
+PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
+```
+
+机器可读来源：`docs/coframe-v2/acceptance/R00.2-status.json`、`R00.2-R1-status.json`、`R00.2-R1-acceptance-closure-status.json`、`R00.2.5-T01-status.json`。
+
+## 3. 最近完成的任务
+
+1. **R00.2-R1 定向修复与收口**（2026-12-10）：严格 JSONL ledger、项目锁、v2 预写 journal、torn-tail quarantine、只读 state、PENDING owner 写入门禁；工程测试 225/225。
+2. **R00.2 负责人范围签署**（2026-12-11）：`R00.2-owner-scope-signoff.md` 明确阶段范围与延期项 P-1..P-6。
+3. **R00.2.5-T01 addText + addTransition**（2026-12-11 18:49）：命令层、planner、真实 FreeCut 执行与真实 ffprobe 证据全部完成；4 份真实 MP4 成片；测试 18/18、集成 1/1、全量 236/236。
+4. **MVP 原型优先路线图**（2026-12-11）：`docs/coframe-v2/mvp-prototype-roadmap.md` 与 T02 提示词。
+5. **本次工程整理与文档同步**（2026-12-11，本任务）：缓存清理、`.gitignore` 复核、跨 Agent 文档补齐。
+
+## 4. 当前正在开发的任务
+
+无。R00.2.5-T01 工程侧已 DONE，处于 `PENDING_OWNER_ACCEPTANCE`；按规则不得在负责人验收前开始 T02 或其他子任务。
+
+## 5. 当前已授权任务
+
+- **仅** R00.2.5-T01（`addText` + `addTransition`），已完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` 验收。
+- 允许的维护性工作：文档维护、缺陷登记、本次已获授权的仓库整理与 GitHub 同步。
+- 不允许：R00.2.5 其余子任务、R01、Phase 08+，除非负责人另行书面授权。
+
+## 6. 已完成的功能（已实现且有真实证据）
+
+| 功能 | 实现路径 | 证据级别 |
+| --- | --- | --- |
+| FreeCut 剪辑工作台（多轨时间线、预览、关键帧、效果、转场、音频、MP4 导出） | `.tools/freecut-upstream/src/` | 真实 Chrome UI 自动化覆盖导入/拖入/播放/scrub/分割/修剪/Undo/Redo/音量/保存/刷新恢复/导出 |
+| `EditCommand/v1` 命令层（8 种操作） | `workbench/src/command-schema.mjs`、`op-plans.mjs`、`executor.mjs` | 自动化 236 项通过（其中 6 项受沙箱子进程限制，见 §7） |
+| 操作：`addClip` `splitClip` `trimClip` `moveClip` `removeClip` `setVolume` `addText` `addTransition` | `workbench/src/op-plans.mjs`（8 个 planner） | R00.2.4 六项 + T01 两项，均有真实执行证据 |
+| 原子提交与崩溃恢复（journal、quarantine、幂等、项目锁） | `workbench/src/state-store.mjs`、`journal.mjs`、`idempotency.mjs`、`durable-fs.mjs` | 故障注入测试通过 |
+| 时间基与 `CoFrameTimeline/v1` 只读投影 | `workbench/src/time.mjs`、`timeline-v1.mjs` | 单测通过 |
+| 旧 CoFrame 后端（媒体、分析、对齐、事件图、StoryOpt、渲染） | `backend/src/coframe_backend/` | 各阶段状态 JSON 记录 PASS_WITH_APPROVED_SCOPE |
+| 算法包 coshot/cokey/coquality/coaudio/cosense/coalign/eventgraph/storyopt | `algorithms/src/` | 分阶段验收，限制见各状态 JSON |
+| Android Kotlin/Compose 客户端骨架 | `android/app/` | Debug 构建/lint/JVM 单测历史通过；未接入统一时间线 |
+
+## 7. 尚未完成的功能（V0.1 必需）
+
+1. `batchEdit` 原子批量执行与全量回滚（下一任务建议）。
+2. 真实 AI 模型接入层与剪辑助手（自然语言 → `EditCommand`）。
+3. 多模态素材理解接入产品流程（镜头/质量/音频特征已有后端能力，但未接入工作台）。
+4. AI 自动成片决策链路（StoryOpt 输出 → 可编辑时间线 → 工作台）。
+5. AI 局部精修闭环（DeltaEdit 仅包边界与设计，未产品化）。
+6. 参考作品理解、多人协同、跨设备时空对齐的产品化接入。
+7. 工作台 ↔ 后端的统一项目模型与 HTTP API。
+8. 面向用户的产品化导入/保存/导出体验与质量预检。
+
+## 8. 自动化测试结果（2026-12-11 本次实测）
+
+| 命令 | 结果 |
+| --- | --- |
+| `node --test --test-isolation=none tests/time.test.mjs`（workbench） | 10/10 PASS |
+| `node --test --test-isolation=none --test-reporter=spec "tests/*.test.mjs"`（workbench 全量） | **BLOCKED**：本机在 `journal.test.mjs` 子进程用例处挂起；`concurrency`(0/5)、`fault-injection`(0/10) 因沙箱禁止 Node 子进程管道（`spawn EPERM`）失败；`edit-state-hash`(20/21) 因共享 fixture 被前序测试清空失败。详见 `docs/maintenance/ENGINEERING_SYNC_20261211.md` §3 |
+| 历史记录：R00.2.5-T01 全量 | 236/236 PASS（负责人验收前记录，未改动） |
+| 历史记录：R00.2-R1 全量 | 225/225 PASS |
+
+未执行项：后端 pytest（本次未运行，环境/MySQL 依赖）、Android Gradle 构建（未运行）、真实人工验收（`OWNER_REVIEW_REQUIRED`）。凡未执行一律记 `NOT_RUN`，不得写成 PASS。
+
+## 9. 人工验收结果
+
+- R00.1：负责人已完成人工验收（`COMPLETED_BY_OWNER`）。
+- R00.2 / R00.2-R1：负责人按批准范围验收（`PASS_WITH_SCOPE`），延期项 P-1..P-6、风险 D-1..D-6 与 RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
+- R00.2.5-T01：`PENDING_OWNER_ACCEPTANCE`，验收清单 `R00.2.5-T01-acceptance.md`。
+- Phase 03 存在历史口径冲突：阶段总体 `OWNER_REVIEW_REQUIRED`，子阶段有 `PASS_WITH_APPROVED_SCOPE`。本次任务不修改、不升级任何历史结论。
+
+## 10. 未解决的问题与延期风险
+
+详细登记：`docs/acceptance/phase-03-1-2-4-deferred-issues.json`（唯一机器登记，162 条，P0=0 / P1=86 / P2=65 / P3=11，OPEN=21）。摘要见 `docs/agent/KNOWN_ISSUES.md`。
+
+V0.1 前必须处理的高优先项：
+
+1. R00.2.5-T01 负责人验收未完成 → 阻塞 T02 授权。
+2. `removeTransition` 能力误判：上游实际存在该处理器，真实缺口在命令层 planner（本次已更正文档，见 `docs/maintenance/ENGINEERING_SYNC_20261211.md`）。
+3. R00.2 延期项 P-1..P-6 与 D-1..D-6 仍 OPEN。
+4. 两套路线（Phase 00–14 与 R00.x）映射未获负责人书面确认。
+
+## 11. 当前项目运行方式
+
+```powershell
+# 工作台命令层（Node，无需安装依赖）
+cd workbench
+node --test --test-isolation=none --test-concurrency=1 "tests/*.test.mjs"
+
+# 后端（需 .venv + MySQL 8.x，未在本次任务验证）
+python -m uvicorn coframe_backend.main:app --reload
+```
+
+环境变量模板：仓库根 `.env.example`（实际 `.env` 不入库）。详细环境见 `docs/agent/ENVIRONMENT.md`。
+
+## 12. 下一步建议
+
+1. 负责人先按 `R00.2.5-T01-acceptance.md` 完成 T01 验收（这是当前唯一门禁）。
+2. 验收通过并书面授权后，执行 T02 `batchEdit` 原子批量 + 全量回滚（见 `docs/NEXT_TASK.md`）。
+3. 同步决策 R00.x 与旧 Phase 路线的正式映射。
+
+以上均为建议，不构成授权。

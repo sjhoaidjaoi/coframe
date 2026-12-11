@@ -1,0 +1,205 @@
+{
+  "schema_version": "coframe.r002-r1-directed-repair-status/v1",
+  "generated_at_utc": "2026-12-10T05:05:58Z",
+  "project": "同幕 CoFrame 2.0",
+  "authorization_scope": "R00.2-R1 directed repair only",
+  "stage_status_unchanged": {
+    "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
+    "R00_2_AUTHORIZATION": "APPROVED",
+    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS",
+    "R00_2_5_AUTHORIZATION": "NOT_GRANTED",
+    "R01_AUTHORIZATION": "NOT_GRANTED",
+    "PHASE_08_AUTHORIZATION": "NOT_GRANTED",
+    "OLD_PHASE08_ROUTE_MAPPING": "UNVERIFIED"
+  },
+  "repair_status": "PENDING_OWNER_ACCEPTANCE",
+  "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+  "fixes": {
+    "R1-FIX-01": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/state-store.mjs",
+        "workbench/src/idempotency.mjs"
+      ],
+      "tests": [
+        "workbench/tests/legacy-migration.test.mjs"
+      ],
+      "evidence": "workbench/tests/legacy-migration.test.mjs: 10/10 PASS"
+    },
+    "R1-FIX-02": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/state-store.mjs",
+        "workbench/src/executor.mjs",
+        "workbench/bin/coframe-edit.mjs"
+      ],
+      "tests": [
+        "workbench/tests/revision-recovery.test.mjs"
+      ],
+      "evidence": "revision-recovery.test.mjs: 5/5 PASS; state byte/mtime unchanged"
+    },
+    "R1-FIX-03": {
+      "status": "PASS_WITH_BOUNDARY",
+      "code": [
+        "workbench/src/journal.mjs",
+        "workbench/src/executor.mjs"
+      ],
+      "tests": [
+        "workbench/tests/prepared-journal-conflict.test.mjs",
+        "workbench/tests/integration-r1.test.mjs"
+      ],
+      "evidence": "before/after/third-hash gates and manual preservation PASS",
+      "boundary": "Browser does not honor the project lock; sequential handoff only, with an irreducible final TOCTOU window."
+    },
+    "R1-FIX-04": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/journal.mjs"
+      ],
+      "tests": [
+        "workbench/tests/partial-append-repair.test.mjs"
+      ],
+      "evidence": "partial-append-repair.test.mjs: 6/6 PASS"
+    },
+    "R1-FIX-05": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/durable-fs.mjs",
+        "workbench/src/journal.mjs"
+      ],
+      "tests": [
+        "workbench/tests/torn-tail-repair.test.mjs"
+      ],
+      "evidence": "torn-tail-repair.test.mjs: 4/4 PASS"
+    },
+    "R1-FIX-06": {
+      "status": "PASS_WITH_BOUNDARY",
+      "code": [
+        "workbench/src/journal.mjs",
+        "workbench/src/executor.mjs",
+        "workbench/bin/coframe-edit.mjs"
+      ],
+      "tests": [
+        "workbench/tests/lock-race.test.mjs",
+        "workbench/tests/recover-locking.test.mjs",
+        "workbench/tests/concurrency.test.mjs"
+      ],
+      "evidence": "24-process contention, stale reclaim, apply/recover lock tests PASS",
+      "boundary": "Only same-host local workspaces are supported; no distributed shared lock."
+    },
+    "R1-FIX-07": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/journal.mjs",
+        "workbench/src/durable-fs.mjs"
+      ],
+      "tests": [
+        "workbench/tests/journal-security.test.mjs"
+      ],
+      "evidence": "journal-security.test.mjs: 6/6 PASS"
+    },
+    "R1-FIX-08": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/state-store.mjs",
+        "workbench/src/edit-state-hash.mjs"
+      ],
+      "tests": [
+        "workbench/tests/sidecar-schema-strict.test.mjs"
+      ],
+      "evidence": "sidecar-schema-strict.test.mjs: 5/5 PASS"
+    },
+    "R1-FIX-09": {
+      "status": "PASS",
+      "code": [
+        "workbench/src/idempotency.mjs",
+        "workbench/src/executor.mjs"
+      ],
+      "tests": [
+        "workbench/tests/replay-contract.test.mjs",
+        "workbench/tests/ledger-scale.test.mjs"
+      ],
+      "evidence": "replay-contract 3/3; ledger-scale 2/2; 100k benchmark recorded",
+      "boundary": "No persistent index implemented; ledger remains authoritative and append-only."
+    },
+    "R1-FIX-10": {
+      "status": "PASS_WITH_BOUNDARY",
+      "evidence": ".tools/r00.2-r1/repair-evidence/p1/p1-reaudit.json",
+      "boundary": "7 original non-CLOSED P1 records remain unchanged; render worker performance remains deferred."
+    },
+    "R1-FIX-11": {
+      "status": "PASS_WITH_BOUNDARY",
+      "evidence": ".tools/r00.2-r1/repair-evidence/supply-chain/",
+      "boundary": "REVIEW_READY is evidence completeness, not a legal compliance conclusion; dependency advisory scan is NOT_EVALUATED."
+    },
+    "R1-FIX-12": {
+      "status": "PASS",
+      "evidence": ".tools/r00.2-r1/repair-evidence/logs/package-extraction-delivery-final-npm-test.log; manifest 0 failures, 172/172 PASS, 0 skipped",
+      "boundary": "FreeCut full source and private/large media are not embedded; exact commit/worktree patch and bootstrap instructions are included."
+    }
+  },
+  "test_summary": {
+    "baseline_workbench": {
+      "status": "PASS",
+      "tests": 119,
+      "passed": 119,
+      "failed": 0
+    },
+    "npm_test": {
+      "status": "PASS",
+      "tests": 172,
+      "passed": 172,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/logs/npm-test-workbench-final.log"
+    },
+    "npm_test_integration": {
+      "status": "PASS",
+      "tests": 2,
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/logs/npm-run-test-integration.log"
+    },
+    "freecut_targeted": {
+      "status": "PASS",
+      "test_files": 6,
+      "tests": 80,
+      "passed": 80,
+      "failed": 0,
+      "exit_code": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/logs/freecut-targeted-80.log"
+    },
+    "real_media": {
+      "status": "PASS",
+      "assertions": 22,
+      "passed": 22,
+      "failed": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/media/render-change-verification-22.json"
+    },
+    "model_isolation": {
+      "status": "PASS",
+      "production_files": 605,
+      "forbidden_weight_count": 0,
+      "external_model_request_count": 0,
+      "evidence": ".tools/r00.2-r1/repair-evidence/logs/model-isolation-rerun.log"
+    }
+  },
+  "p1_status": "PASS_WITH_BOUNDARY",
+  "license_sbom_status": "REVIEW_READY",
+  "security_scan_status": "PASS_WITH_BOUNDARY",
+  "dependency_vulnerability_scan_status": "NOT_EVALUATED",
+  "real_power_loss_status": "NOT_RUN",
+  "freecut_full_suite_status": "NOT_RUN",
+  "git_operations_performed": {
+    "commit": false,
+    "push": false,
+    "reset": false,
+    "clean": false,
+    "stash": false,
+    "checkout": false,
+    "rebase": false
+  },
+  "freecut_upstream_modified_by_agent": false,
+  "next_action": "Owner independently reviews evidence and returns written acceptance. Do not start R00.2.5, R01 or Phase 08."
+}

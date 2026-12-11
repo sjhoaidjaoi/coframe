@@ -53,6 +53,8 @@
 | RISK-036 | GPLv3 静态 FFmpeg 的发行与编解码器许可 | 许可/媒体 | H/H/High | 构建含 `--enable-gpl --enable-version3 --enable-static --enable-libx264` | 当前仅内部使用；发行前完成 source offer、许可声明与专利审查 | Phase 14 公开发行门禁 | OPEN |
 | RISK-037 | Android Studio生成未提交Gradle toolchain配置 | Android/工程 | M/M/Medium | 已备份后移除 Java25 daemon 配置和额外 tooling 配置；JDK17 构建回归通过 | 保持 Wrapper/JDK17 基线；新工具链配置须有 ADR/回归证据 | Phase 02.0 Android 复检 | CLOSED |
 | RISK-038 | 真实素材拍摄者授权未逐文件明确 | 隐私/媒体 | H/H/High | 早期拍摄者授权未逐文件提供，正式导入被阻断；负责人随后逐文件确认 9/9，7 个唯一素材完成正式导入与验收 | manifest 三项授权齐备前不读取；历史阻塞证据保留 | Phase 02.1 真实素材门禁 | CLOSED（2026-12-02） |
+| RISK-039 | 命令层无法删除过渡，过渡撤销只能依赖 UI Ctrl+Z | R00.2.5-T01 | H/M/Medium | 上游 FreeCut 固定基线**已有** `removeTransition`（`edit-op-support.ts:29`、`edit-ops.ts:199-205,461`）；缺口在 CoFrame 命令层缺 planner，故返回 `UNSUPPORTED_OPERATION`（2026-12-11 更正原“上游无此能力”的记录） | 契约文档与验收记录显式标注；负责人决定是否授权在命令层补齐 planner | 负责人验收时确认边界接受；新实现需命令层测试 | OPEN |
+| RISK-040 | 撤销文本后空 overlay 轨残留 | R00.2.5-T01 | M/L/Low | 上游无 removeTrack；撤销 addText 只恢复 item 不删轨 | 记录为已知残留；后续可在 planAddText 复用空 overlay 轨（低风险改动） | T01 验收记录 §4 已知边界；复用实现需回归 | OPEN |
 
 ## 3. 阻断分类
 

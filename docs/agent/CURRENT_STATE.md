@@ -1,6 +1,167 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-10 10:20（Asia/Shanghai）
+最后更新：2026-12-11 19:20（Asia/Shanghai）— 工程整理与跨 Agent 文档体系同步
+
+## 000. 2026-12-11 19:20 工程整理、文档体系同步与安全清理（最新）
+
+**本次任务不是新功能开发**，未改动任何业务逻辑、FreeCut 上游、迁移或既有验收判定。
+
+- 新增文档体系：`docs/PROJECT_OVERVIEW.md`、`docs/PROJECT_STATUS.md`、`docs/FEATURE_MATRIX.md`、
+  `docs/ROADMAP.md`、`docs/NEXT_TASK.md`、`docs/AGENT_HANDOVER.md`、`docs/DEVELOPMENT_GUIDELINES.md`、
+  `docs/ARCHITECTURE.md`、`docs/PROJECT_PROGRESS_REPORT.md`、`docs/maintenance/CLEANUP_REPORT.md`、
+  `docs/maintenance/ENGINEERING_SYNC_20261211.md`、根目录 `CHANGELOG.md`。
+- `AGENTS.md`：状态块更新至 2026-12-11，新增 §2.1 当前开发策略、§2.2 文档映射、§9.1 多 Agent 长期协作要求。
+- 事实更正：`README.md` 过期阶段摘要；本文件旧代码块中的 `R00.2.5_AUTHORIZATION=NOT_GRANTED`；
+  `KNOWN_ISSUES.md` 中 T01 `IN_PROGRESS`；`TEST_ACCEPTANCE.md` 阶段状态表；
+  `removeTransition` 的“上游无此能力”误判（更正为“上游已有处理器、命令层缺 planner”，涉及
+  `t01-edit-command-contract.md`、`KNOWN_ISSUES.md`、`10-risk-register.md`、本文件、`TASKS.md`、`HANDOFF.md`；
+  证据见 `docs/maintenance/ENGINEERING_SYNC_20261211.md` §6）。
+- 安全清理：删除 `.mypy_cache/`、`.ruff_cache/`、`.tools/__pycache__/`（310 文件、33.83 MB）；
+  未删除任何源码/证据/素材/数据库；`.gitignore` 新增 `/*.zip`、`node_modules/`、`.pnpm-store/`、`*.tsbuildinfo`、`.eslintcache`。
+- 验证：`node --version` = `v24.22.2`；`node workbench/bin/coframe-edit.mjs --help` exit 0；
+  `tests/time.test.mjs` 10/10 PASS；全量套件本机 `BLOCKED`（沙箱 `spawn EPERM` + 共享 fixture 被前序测试清空）。
+  详见 `docs/maintenance/ENGINEERING_SYNC_20261211.md`。**不宣称阶段 PASS，不进入 T02。**
+- Git：本轮提交与推送结果见本节末尾维护记录（提交后追加）。
+
+## 000. 2026-12-11 18:50 R00.2.5-T01 工程完成（待负责人验收）
+
+```text
+R00_2_STAGE_STATUS             = PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1，非阶段全量）
+R00_2_R1_OWNER_ACCEPTANCE      = PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION          = APPROVED（仅 T01）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+R00_2_5_T01_ENGINEERING_STATUS = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE
+R01_AUTHORIZATION              = NOT_GRANTED
+PHASE_08_AUTHORIZATION         = NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING  = UNVERIFIED
+```
+
+- `addText` 与 `addTransition` 已通过真实 FreeCut headless 动作层执行，不是 mock：文本 rev 9→10（自动新建 overlay 轨），过渡 rev 10→11（crossfade 10 帧 @剪切点 45，startFrame 40），继续拖动 rev 11→12。
+- 产出 4 份真实 MP4（基线 / 仅文本 / 仅过渡 / 文本+过渡+拖动），全部 1920×1080、30fps、170 帧；`ffprobe` 4/4 一致，帧级 PSNR 证明效果真实可见且不是重复导出。
+- 测试：单元+契约 18/18 PASS，真实集成 1/1 PASS，全量 workbench **236/236 PASS**（T01 前 225）。
+- 交付文档：`docs/coframe-v2/t01-edit-command-contract.md`、`docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`、`R00.2.5-T01-status.json`、`R00.2.5-T01-evidence-index.json`。
+- 已知边界：**命令层无 `removeTransition` planner**（上游 `applyRemoveTransition` 已存在，2026-12-11 更正）故返回 `UNSUPPORTED_OPERATION`、过渡撤销只能 UI `Ctrl+Z`；命令层无 `removeTrack`（撤销 addText 后空 overlay 轨残留）、文本不参与画面过渡、关键字撤销不持久化。
+- 本任务**不宣布 PASS**：负责人看完 4 份 MP4 并把验收记录填为 PASS 之前，保持 `PENDING_OWNER_ACCEPTANCE`；不得启动 R00.2.5 其余子任务、R01 或 Phase 08。
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+- 依据负责人书面授权（任务书 m01105）：R00.2.1–R00.2.4 与 R00.2-R1 以 **PASS_WITH_SCOPE** 收口；有证据支持的验收项予以认可，缺少完整记录的人工验收项列为负责人批准延期，不伪造 PASS。
+- 收口签署文档：`docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md`（延期项 P-1..P-6，风险台账 D-1..D-6、RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN）。
+- **PASS_WITH_SCOPE ≠ 阶段全量通过**：仅覆盖 R00.2 已授权范围，不含 R00.2.5；R00.2.5 整体、R01、Phase 08 仍未授权。
+- R00.2.5-T01（addText + addTransition）已授权；截至 18:50 工程状态 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`（见顶部最新段）；R00.2.5 阶段状态 `IN_PROGRESS_NOT_PASS`。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
+
+## 000. 2026-12-11 17:50 R00.2-R1 负责人验收记录核对（最新）
+
+```text
+R00_2_STAGE_STATUS           = IN_PROGRESS_NOT_PASS（未改变）
+R00_2_R1_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE（未改变）
+R00_2_5 / R01 / PHASE_08     = NOT_GRANTED（未改变）
+R00_OLD_PHASE08_ROUTE_MAPPING = UNVERIFIED（未改变）
+```
+
+- 负责人已保存 `r002-owner-undo-7` 的 13 片段工程（两次联动分割 → 13；联动拖动末段 100→170；A2 三段 −6 dB）。
+- 只读核对（未改工程）：真实编辑器重开显示 `8s | 13 个片段 | 2 个媒体 | 缺失 0 个`，轨道 5/5/3，
+  A2 逐个选中均 `-6.0dB`；`saved-state-check.json` 12/12 PASS。
+- 空档归因：100–170（70 帧）由手动拖动产生；45、80 的源区间跳变为原始 7 片段工程固有，非程序空档。
+- 缺记录：撤销三次的计数序列（13→13→10→7，首次撤销只还原拖动）与重做序列（7→10→13→13）；播放/45 帧连续性/−6 dB 听感/拖动后 A1 跟随的书面观察。
+- 记录：`.tools/r00.2/owner-acceptance/07-acceptance/R00.2-R1-OWNER-ACCEPTANCE-RECORD-20261211-turn3.md`。
+- D-1…D-6 与 RISK-18/19/20/21-R1 均未关闭；本轮不宣布 PASS、不进入 R00.2.5。
+
+## 00. 2026-12-11 证据一致性补正
+
+```text
+R00_2_R1_EVIDENCE_ADDENDUM   = DONE（仅补证据与文档一致性，未改生产逻辑）
+R00_2_STAGE_STATUS           = IN_PROGRESS_NOT_PASS（未改变）
+R00_2_R1_OWNER_ACCEPTANCE    = PENDING_OWNER_ACCEPTANCE（未改变）
+R00_2_5 / R01 / PHASE_08     = NOT_GRANTED（未改变）
+R00_OLD_PHASE08_ROUTE_MAPPING = UNVERIFIED（未改变）
+```
+
+- 最后一次完整测试：`node --test --test-concurrency=1 "tests/*.test.mjs"` → **225/225 PASS，exit 0**，
+  日志 `.tools/r00.2-r1/repair-runs/20261211-evidence-addendum/workbench-tests-addendum.log`。
+- 新增 3 项测试（workspace root junction、`coframe` 目录 junction、RISK-22 重复 ledger/sidecar/非法顺序）；
+  `acceptance-closure.test.mjs` 由 12 项增至 15 项，全部通过。
+- 修正报告与源码不一致：RISK-18 实际符号、`coframe/journal`（单数）路径、RISK-20 实际 `historyAnchor` 字段、
+  RISK-19 确认串非认证属性；未修改生产逻辑或断言来让测试通过。
+- 交付 ZIP 外部核验：452013 字节，SHA256 `16ceb746…5e63`，141 条目 / 140 内容文件 / 140 manifest 行，
+  0 缺失 0 额外 0 哈希不符；ZIP 未重打包。
+- 证据：`docs/coframe-v2/acceptance/R00.2-R1-owner-acceptance-evidence-addendum.md` / `.json`。
+
+## 0. 本轮追加（2026-12-10，R00.2-R1 第二轮定向修复）
+
+```text
+R00_2_R1_SECOND_REVIEW          = NEEDS_FIX（第二轮审核发现六项缺陷）
+R00_2_R1_SECOND_REPAIR          = COMPLETED（工程范围）
+R00_2_R1_OWNER_ACCEPTANCE       = PENDING_OWNER_ACCEPTANCE
+R00_2_STAGE_STATUS              = IN_PROGRESS_NOT_PASS（未改变）
+R00_2_5_AUTHORIZATION           = NOT_GRANTED
+R01_AUTHORIZATION               = NOT_GRANTED
+PHASE_08_AUTHORIZATION          = NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING   = UNVERIFIED
+```
+
+六项缺陷（A01 v2 sidecar/ledger 历史一致性、A02 v1 迁移 revision 冲突、A03 损坏 ledger
+初始化 revision 0、B01 journal afterHash 一致性、C01 rename 锁降级、C02 64 MiB 账本追加限制）
+已在旧代码上逐项复现（27 项真实失败），修复后新增 38 项回归测试全部通过。
+
+本轮实测：
+
+```text
+workbench npm test              210/210 PASS（172 既有 + 38 新增），EXIT=0
+npm run test:integration        2/2 PASS，EXIT=0
+FreeCut 定向回归 6 文件          80/80 PASS，EXIT=0
+真实故障注入                    10/10 PASS，EXIT=0
+多进程幂等 / 24 进程锁竞争        5/5 + 5/5 PASS，EXIT=0
+真实媒体 22 项断言               22/22 PASS，EXIT=0
+静态安全扫描（21 文件）          PASS_WITH_BOUNDARY，0 finding
+P1 登记复核（160 条）            PASS_WITH_BOUNDARY，0 缺证据 closure
+许可证 / SBOM（601 包）          REVIEW_READY，0 缺失 license
+账本基准 1k/10k/100k             PASS
+模型合规隔离                     NOT_RUN（需 127.0.0.1:4174 服务）
+依赖漏洞 advisory 扫描           NOT_RUN（无 npm/PyPI 离线数据，未授权联网）
+FreeCut 全量 5,107               NOT_RUN（未授权）
+```
+
+本轮验收文档（**新增，未覆盖任何历史报告**）：
+
+- `docs/coframe-v2/acceptance/R00.2-R1-final-repair-report.md`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-repair-status.json`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-test-matrix.md`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-git-state.md`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-file-move-manifest.md`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-risk-register.md`
+- `docs/coframe-v2/acceptance/R00.2-R1-final-repair-package.md`
+- `docs/coframe-v2/acceptance/repair-artifacts/`（复现记录 + Agent D/E 独立意见）
+
+变更源码：`workbench/src/{state-store,journal,durable-fs,command-schema}.mjs`、
+`workbench/package.json`（`--test-concurrency=1`）、
+`scripts/r00_2_r1/reaudit_p1_registry.mjs`、
+`docs/acceptance/phase-03-1-2-4-deferred-issues.json`（+6 P1）。
+新增测试 6 个（38 项）。**未修改 FreeCut 上游**，**未执行任何 Git 写操作**。
+
+本轮新发现、需负责人决定的残余风险：RISK-18（junction 路径包含，`PENDING_MANUAL`，
+下一轮第一优先加固项）、RISK-19…RISK-24。详见 `R00.2-R1-final-risk-register.md`。
+
+审核包：仓库根 `CoFrame-R00.2-R1-final-repair-review.zip`，
+数值见 `.tools/r00.2-r1/repair-evidence/review-package/package-result-final.json`。
+
+**Agent 不宣布 R00.2 或 R00.2-R1 通过。**
+
+---
+
+以下为上一轮（第一轮 R00.2-R1 定向修复）记录，保留原文不改。
 
 ## 1. 当前阶段
 
@@ -14,6 +175,7 @@ R00.2.2=DONE
 R00.2.3=DONE
 R00.2.4=DONE（工程范围，等待负责人人工验收）
 R00.2-R1=DONE（工程范围，等待负责人人工验收；2026-12-10）
+R00_2_R1_REPAIR_STATUS=PENDING_OWNER_ACCEPTANCE
 R00.2.5_AUTHORIZATION=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
@@ -21,13 +183,19 @@ PHASE_08_AUTHORIZATION=NOT_GRANTED
 
 `R00.2.4=DONE` 只表示"六种工具已实现并通过真实测试"，**不表示 R00.2 阶段 PASS**。阶段结论需负责人按 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md` 人工确认。
 
+> **2026-12-11 19:20 状态同步（对上方历史代码块的更正）**：上方代码块是 2026-12-10 的历史快照，其
+> `R00.2.5_AUTHORIZATION=NOT_GRANTED` 已被后续书面授权取代。当前权威值见本文件顶部 `## 000` 段与
+> `docs/coframe-v2/acceptance/R00.2.5-T01-status.json`：`R00.2.5-T01_AUTHORIZATION=APPROVED`、
+> `R00_2_5_T01_ENGINEERING=DONE`、`R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE`、
+> 其余子任务与 R01/Phase 08 仍 `NOT_GRANTED`。
+
 ## 2. Git 状态
 
 | 项 | 实测 |
 | --- | --- |
 | 根仓库分支 | `main` |
 | 根仓库 HEAD | `3666415631fa69bd3626950915fa22d86ab11859` |
-| 根工作树 | DIRTY：Phase 03–07.1 未提交修改 + 本批 `workbench/`、`scripts/r00_2/`、`docs/` 新增 |
+| 根工作树 | DIRTY：R00.2-R1 定向修复修改，加上既有未提交成果；HEAD 未变 |
 | FreeCut 分支 | `main` |
 | FreeCut HEAD | `5ceeeb388eef5423640b7db157706274bf1b8165` |
 | FreeCut 工作树 | DIRTY：23 项（20 修改 + 3 新增），R00.1-R1 修复与模型隔离 |
@@ -91,11 +259,17 @@ UI 可见与续剪           PASS（7→10→7→10→10 条目，persisted，0 
 ### 5.1 R00.2-R1 定向修复实测（2026-12-10）
 
 ```text
-workbench 全量          119/119 PASS（12 文件），EXIT=0
+修改前 workbench 基线   119/119 PASS（12 文件），EXIT=0
+最终 workbench          172/172 PASS（`npm test`），EXIT=0
+真实 FreeCut 集成       2/2 PASS（`npm run test:integration`），EXIT=0
 FreeCut 定向回归        80/80 PASS（6 文件），EXIT=0
+故障注入                10/10 PASS（真实 process.exit(137)），EXIT=0
+多进程幂等/锁           5/5 PASS，EXIT=0
 模型合规隔离            PASS（605 文件 / 0 受限权重 / 0 外部请求），EXIT=0
-真实成片变化验证        PASS（22 项断言；三份真实 MP4）
+真实成片变化验证        22/22 PASS（三份真实 MP4）
+新解压目录复现          172/172 PASS，0 skipped
 导出 renderPath 实测    main-thread / WORKER_REQUIRES_MAIN_THREAD:audio-context
+R1-FIX-01…12            工程修复完成；整体等待负责人验收
 ```
 
 证据：`.tools/r00.2-r1/`（logs / evidence / artifacts / ui）。
@@ -120,7 +294,8 @@ FreeCut 定向回归        80/80 PASS（6 文件），EXIT=0
 
 - R00.2 授权范围等待负责人人工验收（`R00.2-manual-checklist.md`）；
 - R00.2-R1 工程范围已完成，等待负责人人工验收（`docs/coframe-v2/acceptance/R00.2-R1-acceptance.md`）；
-- `R00.2.5` 及之后、R01、Phase 08 均未授权；
+- R00.2-R1 定向修复 `R1-FIX-01`…`R1-FIX-12` 已完成并停在 `PENDING_OWNER_ACCEPTANCE`；
+- R00.2.5-T01 已授权并工程 `DONE`，等待负责人验收（`docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md`）；`R00.2.5` 其余子任务、R01、Phase 08 均未授权；
 - Phase 07.1 视觉验收仍未完成；
 - 根仓库与 FreeCut 大量未提交工作需要保护；
 - ~~侧车与 project.json 之间存在"写文档成功、写侧车失败"窗口，尚未实现 reconcile~~ → **R00.2-R1 已实现预写事务日志 + `reconcile` + `recover` 子命令**（真实进程终止测试 10/10）；
@@ -138,8 +313,8 @@ FreeCut 定向回归        80/80 PASS（6 文件），EXIT=0
 
 1. 按 `R00.2-manual-checklist.md` 完成人工验收；
 2. 给出 R00.2 授权范围结论（PASS / PASS_WITH_SCOPE / FAIL）；
-3. **复核 R00.2-R1 验收文档与 15 项门禁**（`docs/coframe-v2/acceptance/R00.2-R1-acceptance.md`、`R00.2-R1-status.json`）；
-4. 明确是否授权 R00.2.5（`addText`/`addTransition`/`setTransform`/批量事务/质量预检/素材分析接入）；
+3. **独立复核 R00.2-R1 定向修复报告、状态、测试矩阵、审核包与人工边界**（`R00.2-R1-repair-*`）；
+4. ~~明确是否授权 R00.2.5~~ → 已于 2026-12-11 授权 T01（`addText` + `addTransition`）；如需 `setTransform`/批量事务/质量预检/素材分析接入，仍需另行书面授权；
 5. 如需 R01 或 Phase 08，单独书面授权；
 6. 决定双路线正式映射；
 7. 决定 v1 侧车历史记录（`legacy-record-unverifiable`）的处置方式；

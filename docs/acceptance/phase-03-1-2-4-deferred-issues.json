@@ -3,7 +3,7 @@
     "general_project_risk_register": "docs/10-risk-register.md",
     "note": "That file remains the broad project risk matrix. This file is the canonical implementation defect, acceptance gap and technical-debt register from Phase 03.1.2.4 onward."
   },
-  "issue_count": 142,
+  "issue_count": 162,
   "issues": [
     {
       "affected_area": "Annotation completion, export and formal submission",
@@ -3717,9 +3717,592 @@
       "owner_deferral_requested": false,
       "planned_phase": "R00.2",
       "affected_area": "Browser export worker and audio mixing path"
+    },
+    {
+      "id": "R1-FIX-01",
+      "title": "v1 sidecar history was not fully imported into the idempotency ledger",
+      "severity": "P1",
+      "category": "LEGACY_MIGRATION",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "v1 sidecar history was not fully imported into the idempotency ledger",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/legacy-migration.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/state-store.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/legacy-migration.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/logs/npm-test-workbench.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/legacy-migration.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/logs/npm-test-workbench.log"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-02",
+      "title": "Missing sidecar could reset revision and recovery uncertainty was not a write gate",
+      "severity": "P1",
+      "category": "REVISION_RECOVERY",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Missing sidecar could reset revision and recovery uncertainty was not a write gate",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/revision-recovery.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/state-store.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/revision-recovery.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/logs/npm-test-workbench.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/revision-recovery.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/logs/npm-test-workbench.log"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-03",
+      "title": "Prepared journal recovery could overwrite a manual project save",
+      "severity": "P1",
+      "category": "MANUAL_EDIT_CONFLICT",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Prepared journal recovery could overwrite a manual project save",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/prepared-journal-conflict.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/journal.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/prepared-journal-conflict.test.mjs",
+        "workbench/tests/integration-r1.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/prepared-journal-conflict.test.mjs",
+        "workbench/tests/integration-r1.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-04",
+      "title": "Partial oplog and ledger appends were not detected by record key",
+      "severity": "P1",
+      "category": "APPEND_RECOVERY",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Partial oplog and ledger appends were not detected by record key",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/partial-append-repair.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/journal.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/partial-append-repair.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/partial-append-repair.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-05",
+      "title": "JSONL torn tails could be joined to a new append",
+      "severity": "P1",
+      "category": "JSONL_INTEGRITY",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "JSONL torn tails could be joined to a new append",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/torn-tail-repair.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/durable-fs.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/durable-fs.mjs",
+        "workbench/tests/torn-tail-repair.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/durable-fs.mjs",
+        "workbench/tests/torn-tail-repair.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-06",
+      "title": "Project lock publication, stale reclaim and CLI entry locking were incomplete",
+      "severity": "P1",
+      "category": "PROJECT_LOCK",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Project lock publication, stale reclaim and CLI entry locking were incomplete",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/lock-race.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/journal.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/lock-race.test.mjs",
+        "workbench/tests/recover-locking.test.mjs",
+        "workbench/tests/concurrency.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/lock-race.test.mjs",
+        "workbench/tests/recover-locking.test.mjs",
+        "workbench/tests/concurrency.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-07",
+      "title": "Journal schema and path containment allowed traversal/symlink risk",
+      "severity": "P1",
+      "category": "JOURNAL_SECURITY",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Journal schema and path containment allowed traversal/symlink risk",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/journal-security.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/journal.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/journal-security.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/journal-security.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-08",
+      "title": "v2 sidecar schema accepted structurally incomplete state",
+      "severity": "P1",
+      "category": "SIDECAR_SCHEMA",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "v2 sidecar schema accepted structurally incomplete state",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/sidecar-schema-strict.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/state-store.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/sidecar-schema-strict.test.mjs"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/sidecar-schema-strict.test.mjs"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-09",
+      "title": "Replay overwrote original EditResult fields and ledger lookup was repeated-filter based",
+      "severity": "P1",
+      "category": "REPLAY_AND_SCALE",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Replay overwrote original EditResult fields and ledger lookup was repeated-filter based",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in workbench/tests/replay-contract.test.mjs.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in workbench/src/idempotency.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "workbench/src/idempotency.mjs",
+        "workbench/tests/replay-contract.test.mjs",
+        "workbench/tests/ledger-scale.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/benchmark/ledger-benchmark.json"
+      ],
+      "closure_evidence": [
+        "workbench/src/idempotency.mjs",
+        "workbench/tests/replay-contract.test.mjs",
+        "workbench/tests/ledger-scale.test.mjs",
+        ".tools/r00.2-r1/repair-evidence/benchmark/ledger-benchmark.json"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-10",
+      "title": "P1 registry and render-path evidence required independent re-audit",
+      "severity": "P2",
+      "category": "EVIDENCE_REAUDIT",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "P1 registry and render-path evidence required independent re-audit",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in .tools/r00.2-r1/repair-evidence/p1/p1-reaudit.json.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in scripts/r00_2_r1/reaudit_p1_registry.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "scripts/r00_2_r1/reaudit_p1_registry.mjs",
+        ".tools/r00.2-r1/repair-evidence/p1/p1-reaudit.json"
+      ],
+      "closure_evidence": [
+        "scripts/r00_2_r1/reaudit_p1_registry.mjs",
+        ".tools/r00.2-r1/repair-evidence/p1/p1-reaudit.json"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-11",
+      "title": "License, SBOM and model-isolation evidence were incomplete",
+      "severity": "P2",
+      "category": "SUPPLY_CHAIN",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "License, SBOM and model-isolation evidence were incomplete",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in .tools/r00.2-r1/repair-evidence/supply-chain/third-party-licenses.json.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in scripts/r00_2_r1/generate_supply_chain.mjs; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "scripts/r00_2_r1/generate_supply_chain.mjs",
+        ".tools/r00.2-r1/repair-evidence/supply-chain/third-party-licenses.json",
+        ".tools/r00.2-r1/repair-evidence/supply-chain/freecut-sbom.cdx.json",
+        ".tools/r00.2-r1/repair-evidence/logs/model-isolation-rerun.log"
+      ],
+      "closure_evidence": [
+        "scripts/r00_2_r1/generate_supply_chain.mjs",
+        ".tools/r00.2-r1/repair-evidence/supply-chain/third-party-licenses.json",
+        ".tools/r00.2-r1/repair-evidence/supply-chain/freecut-sbom.cdx.json",
+        ".tools/r00.2-r1/repair-evidence/logs/model-isolation-rerun.log"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R1-FIX-12",
+      "title": "Prior review ZIP omitted required source dependencies and fixtures",
+      "severity": "P2",
+      "category": "REPRODUCIBILITY",
+      "discovered_stage": "R00.2-R1 independent technical review / directed repair",
+      "description": "Prior review ZIP omitted required source dependencies and fixtures",
+      "impact": "Could weaken R00.2-R1 data integrity, recovery, replay, security or review reproducibility before the fix.",
+      "reproduction": "Reproduce the corresponding focused scenario in .tools/r00.2-r1/repair-evidence/review-package/package-result.json.",
+      "root_cause": "The prior R00.2-R1 implementation did not enforce the directed repair contract end to end.",
+      "proposed_resolution": "Implemented and verified in scripts/r00_2_r1/package_repair_review.ps1; retain the evidence and owner-review boundary.",
+      "original_evidence_paths": [
+        "scripts/r00_2_r1/package_repair_review.ps1",
+        ".tools/r00.2-r1/repair-evidence/review-package/package-result.json",
+        ".tools/r00.2-r1/repair-evidence/logs/package-extraction-v2-npm-test.log"
+      ],
+      "closure_evidence": [
+        "scripts/r00_2_r1/package_repair_review.ps1",
+        ".tools/r00.2-r1/repair-evidence/review-package/package-result.json",
+        ".tools/r00.2-r1/repair-evidence/logs/package-extraction-v2-npm-test.log"
+      ],
+      "final_acceptance_criteria": "Focused regression passes, fail-closed paths remain fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer or review evidence"
+    },
+    {
+      "id": "R00.2-R1-SR-A01",
+      "title": "v2 sidecar history was trusted without checking the ledger, so executed commands were judged new again",
+      "severity": "P1",
+      "category": "HISTORY_CONSISTENCY",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "A schema-valid v2 sidecar was accepted as complete history. When the idempotency ledger was missing, empty or missing a claimed record, the already executed command was classified as new and was executed against the real FreeCut action layer a second time.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Write a valid v2 sidecar claiming one applied command at revision 1, delete idempotency.jsonl, then submit that exact command. Before the fix the FreeCut bridge was called again.",
+      "root_cause": "History completeness was inferred from schema validity alone. Ledger, op log and journal were never cross-checked against sidecar.appliedCommands before idempotency resolution.",
+      "proposed_resolution": "loadEditState now runs auditV2History: sidecar.appliedCommands are matched against the ledger by stable identity and fingerprint; missing verifiable records are restored by APPEND ONLY; any missing, unverifiable or contradictory source sets recoveryUnverified / recoveryConflict so the executor write gate refuses new edits. Verified replays still return before the gate.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/history-consistency.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/history-consistency.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/history-consistency.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/history-consistency.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "id": "R00.2-R1-SR-A02",
+      "title": "legacy v1 migration adopted the v1 sidecar revision and ignored higher op-log, ledger or journal revisions",
+      "severity": "P1",
+      "category": "MIGRATION_REVISION",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "Legacy migration used inspected.state.revision only. A higher revision in the op log, ledger or a committed journal was ignored, so a project reopened at a revision that never existed.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Write a v1 sidecar at revision 2 and op-log records up to revision 6, then load the state. Before the fix the migration completed at revision 2.",
+      "root_cause": "No cross-source revision audit existed before the migration marker was written; the code neither detected nor blocked a revision disagreement.",
+      "proposed_resolution": "legacyRevisionAudit inspects sidecar, op log, ledger and journal revisions plus per-record revisionBefore/revisionAfter, projectId and cross-source command agreement. Any disagreement raises MIGRATION_CONFLICT with a read-only report (errorCode legacyRevisionConflict) before the ledger import and before the v2 sidecar write. Neither the minimum nor the maximum is adopted, and the original v1 sidecar stays byte-identical.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/legacy-revision-conflict.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/legacy-revision-conflict.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/legacy-revision-conflict.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/legacy-revision-conflict.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "id": "R00.2-R1-SR-A03",
+      "title": "A damaged or empty ledger counted as \"no history\" and the project was re-initialized at revision 0",
+      "severity": "P1",
+      "category": "REVISION_INITIALIZATION",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "Recoverability was decided by counting successfully parsed records. A ledger file that existed but was damaged produced zero records, so the project was treated as brand new and initialized at revision 0.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Delete the sidecar, write a malformed terminated line into idempotency.jsonl, then load the state. Before the fix a revision-0 sidecar and a state-initialized op-log entry were written.",
+      "root_cause": "File existence and file state were not part of the decision; only parsed record counts were.",
+      "proposed_resolution": "classifyHistorySource classifies every source as absent / empty / torn / damaged / present from file state. Revision-0 initialization now requires that ALL sources are absent. Any damaged source throws STATE_CORRUPTED with read-only detail.sources, preserves the damaged bytes and writes no sidecar or op-log entry.",
+      "original_evidence_paths": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/corrupt-ledger-init.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/corrupt-ledger-init.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/state-store.mjs",
+        "workbench/tests/corrupt-ledger-init.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/corrupt-ledger-init.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "id": "R00.2-R1-SR-B01",
+      "title": "Journal recovery never verified the journal payload against its declared afterHash",
+      "severity": "P1",
+      "category": "JOURNAL_PRECONDITION",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "Recovery compared only the current project.json to the declared before/after hashes. A tampered or truncated project step inside the journal was written over the real project while recovery reported success, leaving a file that no longer matched the hash the journal promised.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Prepare a valid v2 journal, mutate steps[0].document while leaving projectHashAfter unchanged, then apply or reconcile. Before the fix the tampered document replaced project.json.",
+      "root_cause": "The journal was treated as trusted input. Its own document was never hashed, and journal-level versus step-level hashes, the sidecar revision association and the ledger commandId association were not checked.",
+      "proposed_resolution": "assertTransactionConsistency runs at the top of applyTransaction, before any target write, and requires exactly one project step, journal-level hashes equal to the step hashes, authoritativeEditStateHash(step.document) === step.projectHashAfter, sidecar projectId and revision matching the transaction, and ledger projectId and commandId matching the transaction. A failure is converted into one immutable conflict record while the original journal and project stay untouched.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/journal-afterhash.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/journal-afterhash.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/journal-afterhash.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/journal-afterhash.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "id": "R00.2-R1-SR-C01",
+      "title": "Project lock silently downgraded to a replacing rename when hard links were unavailable",
+      "severity": "P1",
+      "category": "PROJECT_LOCK",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "createCompleteFileExclusive fell back to fs.renameSync on EPERM/ENOTSUP/EXDEV. rename REPLACES an existing destination, so two independent processes could each publish a lock file and both believe they owned the project while the loser lock disappeared.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Force fs.linkSync to throw EPERM, create a competing lock inside the publish window, then acquire. Before the fix the competing lock was replaced and the caller believed it owned the project.",
+      "root_cause": "A non-atomic publish was used as a \"best effort\" fallback, so the mutual-exclusion guarantee depended on the filesystem.",
+      "proposed_resolution": "The rename fallback is removed. When no atomic create-if-absent primitive is available the acquisition throws LOCK_EXCLUSIVE_CREATE_UNSUPPORTED and leaves any existing lock byte-identical. The stale-reclaim guard and inode re-check are unchanged, apply/recover/migrate still share the same lock, and a different hostname is still never treated as a dead owner.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/lock-exclusive-create.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/lock-exclusive-create.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/lock-race.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/lock-exclusive-create.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/lock-exclusive-create.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/lock-race.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "id": "R00.2-R1-SR-C02",
+      "title": "Ledger append read the whole file to test for a trailing newline, so any ledger above 64 MiB could never be appended to",
+      "severity": "P1",
+      "category": "LEDGER_SCALE",
+      "discovered_stage": "R00.2-R1 second independent technical review / directed repair round 2",
+      "description": "appendGuarded read the entire append-only file through readRegularFile, whose default safety limit is 64 MiB, only to decide whether a newline separator was needed. A legitimate apply against a larger ledger failed with FILE_TOO_LARGE.",
+      "impact": "Before the fix this could re-execute an already-applied edit against the real FreeCut action layer, reopen a project at a revision that never existed, re-initialize a project with real history at revision 0, overwrite a manual edit from a tampered journal, allow two processes to believe they own the same project lock, or make any ledger above 64 MiB permanently unappendable.",
+      "reproduction": "Create a valid ledger larger than 64 MiB, then apply a transaction carrying a ledger step. Before the fix the append failed with FILE_TOO_LARGE instead of appending one record.",
+      "root_cause": "A whole-file read was used for a single-byte decision.",
+      "proposed_resolution": "appendNeedsNewlineSeparator / readFileTail read at most the final byte without loading the rest. Strict JSONL parsing, append-only semantics, duplicate-identity conflict detection and the absence of any truncation path are all preserved and covered by a real >64 MiB append test.",
+      "original_evidence_paths": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/ledger-large-append.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/ledger-large-append.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "closure_evidence": [
+        "workbench/src/journal.mjs",
+        "workbench/tests/ledger-large-append.test.mjs",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/per-file/ledger-large-append.log",
+        ".tools/r00.2-r1/repair-runs/second-review-repair/npm-test-full.log"
+      ],
+      "final_acceptance_criteria": "The focused regression reproduces the defect on the pre-fix source, passes on the fixed source, the fail-closed path stays fail-closed, and the owner independently accepts the evidence.",
+      "current_status": "CLOSED",
+      "blocks_phase_03_2_development": false,
+      "owner_authorization_status": "R00_2_R1_OWNER_ACCEPTANCE_PENDING",
+      "owner_deferral_requested": false,
+      "planned_phase": "R00.2-R1",
+      "affected_area": "CoFrame command/recovery control layer"
+    },
+    {
+      "category": "EDIT_COMMAND_COVERAGE",
+      "affected_area": "EditCommand/v1 addTransition inverse",
+      "planned_phase": "R00.2.5-T01",
+      "original_evidence_paths": [
+        "docs/coframe-v2/t01-edit-command-contract.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md",
+        "workbench/src/command-schema.mjs"
+      ],
+      "severity": "P2",
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T01",
+      "blocking_scope": "Add transition is reversible only by the editor hotkey undo; no removeTransition command exists in FreeCut upstream 0ce40f9.",
+      "reproduction": "applyCommand({type:\"removeTransition\",...}) on a project with a transition -> executor rejects with UNSUPPORTED_OPERATION and no state change.",
+      "id": "T01-TRANSITION-UNDO-01",
+      "description": "The command layer declares removeTransition as the inverse of addTransition, but FreeCut upstream exposes no removeTransition operation. A programmatic apply of removeTransition returns UNSUPPORTED_OPERATION.",
+      "root_cause": "Upstream edit bridge has addTransition only; src/headless/edit-ops has no removeTransition.",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "title": "Transition undo is only available through UI Ctrl+Z, not an edit command",
+      "closure_evidence": "workbench/tests/add-text-transition.test.mjs; workbench/tests/integration-t01.test.mjs (UNSUPPORTED_OPERATION assertion)",
+      "impact": "AI/command-driven rollback of a transition is impossible; only a human pressing Ctrl+Z can undo it in the editor.",
+      "proposed_resolution": "Either keep documenting UI-only undo, or add a CoFrame-side removeTransition that maps to a UI-level undo in a headless session (requires upstream change authorization).",
+      "current_status": "OPEN",
+      "final_acceptance_criteria": "Decide owner policy: accept UI-only undo or authorize an upstream/CoFrame-side removeTransition implementation with tests.",
+      "owner_deferral_requested": false
+    },
+    {
+      "category": "EDIT_STATE_HYGIENE",
+      "affected_area": "Timeline track list after text undo",
+      "planned_phase": "R00.2.5-T01",
+      "original_evidence_paths": [
+        "docs/coframe-v2/t01-edit-command-contract.md",
+        "workbench/src/op-plans.mjs"
+      ],
+      "severity": "P3",
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T01",
+      "blocking_scope": "FreeCut upstream has no removeTrack bridge operation; undo of addText restores items but not the track container.",
+      "reproduction": "applyCommand addText success -> applyCommand removeClip of that text item -> read project.timeline.tracks shows an empty text track.",
+      "id": "T01-OBSOLETE-OVERLAY-01",
+      "description": "Because the overlay track is created automatically on addText and upstream cannot delete tracks, undo leaves an empty text/overlay track in the project.",
+      "root_cause": "No removeTrack in FreeCut upstream addTrack-only bridge; planner does not reuse empty overlay tracks.",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "title": "Undoing addText leaves an empty overlay track behind",
+      "closure_evidence": "Docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md known limit 2",
+      "impact": "Cosmetic/structural residue in the timeline; a new addText may create another track instead of reusing the empty one.",
+      "proposed_resolution": "Reuse an existing empty overlay track in planAddText (CoFrame-side, low risk) or document as accepted residue.",
+      "current_status": "OPEN",
+      "final_acceptance_criteria": "Either empty track is reused on next addText (verified by test) or owner accepts residue.",
+      "owner_deferral_requested": false
     }
   ],
-  "last_updated_by_stage": "R00.2.1-R00.2.4 authorized scope execution",
+  "last_updated_by_stage": "R00.2.5-T01",
   "no_p0_statement": "Phase 06 repair and Phase 07 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
   "owner_approval_required_issue_ids": [
     "ALG-DISSOLVE-MOTION-01",
@@ -3822,15 +4405,23 @@
     "r00_2_authorized_scope": "R00.2.1 source-level fusion audit; R00.2.2 unified timeline contract; R00.2.3 edit command control layer; R00.2.4 first six real editing tools plus real MP4 export. R00.2.5 and later NOT authorized.",
     "r00_2_stage_status": "IN_PROGRESS_NOT_PASS",
     "r00_2_authorization_received_at": "2026-12-09",
-    "r00_2_authorization_source": "Owner written instruction: CoFrame 2.0 R00.1 final review and R00.2 formal start"
+    "r00_2_authorization_source": "Owner written instruction: CoFrame 2.0 R00.1 final review and R00.2 formal start",
+    "r00_2_r1_repair_authorization": "APPROVED",
+    "r00_2_r1_repair_status": "PENDING_OWNER_ACCEPTANCE",
+    "r00_2_r1_authorization_received_at": "2026-12-10",
+    "r00_2_r1_authorization_source": "Owner-provided CoFrame_R00.2-R1 directed repair task document",
+    "r00_2_r1_second_review_repair_authorization": "APPROVED",
+    "r00_2_r1_second_review_repair_status": "PENDING_OWNER_ACCEPTANCE",
+    "r00_2_r1_second_review_authorization_source": "Owner-provided R00.2-R1 second independent review directed repair task document"
   },
   "phase": "R00.2 authorized scope: fusion audit, unified timeline contract, edit command layer, first six real editing tools",
   "registry_role": "CANONICAL_MACHINE_READABLE_DEFECT_AND_DEBT_REGISTER_STARTING_WITH_FINAL_01",
   "schema_version": "coframe.unified-deferred-issues/v1",
   "severity_summary": {
-    "P1": 71,
-    "P2": 61,
-    "P3": 10
+    "P0": 0,
+    "P1": 86,
+    "P2": 65,
+    "P3": 11
   },
   "status_legend": {
     "CLOSED": "A reproduced defect or environment failure has a real fix and regression evidence, or the observed product impact was ruled out.",
@@ -3842,13 +4433,13 @@
     "RESOLVED_SCOPE_DETAIL": "Documentation detail corrected without changing historical evidence."
   },
   "status_summary": {
-    "CLOSED": 87,
-    "COVERED_BY_OTHER_EVIDENCE": 1,
+    "CLOSED": 105,
     "DEFERRED_NOT_CLOSED": 25,
+    "COVERED_BY_OTHER_EVIDENCE": 1,
+    "RESOLVED_SCOPE_DETAIL": 1,
+    "OPEN": 21,
     "NOT_RUN": 6,
-    "OPEN": 19,
-    "OPEN_PLANNED": 3,
-    "RESOLVED_SCOPE_DETAIL": 1
+    "OPEN_PLANNED": 3
   },
-  "updated_at": "2026-12-09"
+  "updated_at": "2026-12-11"
 }

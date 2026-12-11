@@ -3,6 +3,16 @@
   "generated_at_utc": "2026-12-10T02:18:58Z",
   "project": "同幕 CoFrame 2.0",
   "authorized_scope": "R00.2-R1 自主剪辑控制层可靠性定向修复",
+  "owner_acceptance": "PASS_WITH_SCOPE",
+  "status_updated_at": "2026-12-11",
+  "scope_signoff": {
+    "document": "docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md",
+    "signed_at": "2026-12-11",
+    "authorization_ref": "m01105",
+    "status": "PASS_WITH_SCOPE",
+    "scope": "R00.2-R1 authorized scope only; not a full stage PASS",
+    "note": "This file's stage_status_unchanged block preserves the 2026-12-10 state; the current owner acceptance is recorded by owner_acceptance and in R00.2-R1-acceptance-closure-status.json."
+  },
   "stage_status_unchanged": {
     "R00_1_STATUS": "PASS_WITH_APPROVED_SCOPE",
     "R00_2_AUTHORIZATION": "APPROVED",
@@ -42,15 +52,15 @@
     "REAL_RENDER_CHANGE_VERIFICATION_STATUS": "PASS",
     "MODEL_COMPLIANCE_STATUS": "PASS",
     "SECURITY_STATUS": "NOT_EVALUATED_THIS_ROUND",
-    "R00_2_R1_ENGINEERING_STATUS": "PENDING_MANUAL",
-    "R00_2_STAGE_STATUS": "IN_PROGRESS_NOT_PASS"
+    "R00_2_R1_ENGINEERING_STATUS": "PASS_WITH_SCOPE",
+    "R00_2_STAGE_STATUS": "PASS_WITH_SCOPE"
   },
   "gate_notes": {
     "PROJECT_WRITE_CONCURRENCY_STATUS": "CoFrame 命令进程之间的互斥已用真实独立子进程验证；FreeCut 浏览器编辑器不取锁，不在本门禁覆盖范围内。",
     "MANUAL_EDIT_CONFLICT_PROTECTION_STATUS": "提交前带外检测已实测拒绝并保留手动编辑；这是检测并拒绝，不是互斥；浏览器未保存编辑不在保护范围。",
     "CRASH_INJECTION_STATUS": "使用真实 process.exit(137) 与真实文件写入，不是真实断电测试。",
     "SECURITY_STATUS": "本轮未执行新增安全扫描；SEC-PROJECT-AUTH-01 仍为 Phase 08 延期。",
-    "R00_2_R1_ENGINEERING_STATUS": "工程完成，等待负责人人工验收；Agent 不得自封 PASS。"
+    "R00_2_R1_ENGINEERING_STATUS": "工程完成并经负责人 2026-12-11 以 PASS_WITH_SCOPE 范围收口；延期项见 R00.2-owner-scope-signoff.md 第 4 节。"
   },
   "test_results": [
     {

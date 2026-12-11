@@ -1,0 +1,64 @@
+# CoFrame 功能矩阵
+
+更新日期：2026-12-11
+状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
+优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
+
+> 规则：本表只记录已核实事实。“已实现”不等于“已验收”；`TESTED` 只代表自动化测试通过。
+
+## A. 剪辑工作台与基础编辑（V0.1 P0）
+
+| 功能 | 优先级 | 状态 | 实现路径 | 测试 | 验收 | 问题与后续 |
+| --- | --- | --- | --- | --- | --- | --- |
+| FreeCut 剪辑工作台 | P0 | PASS_WITH_SCOPE | `.tools/freecut-upstream/src/` | 真实 Chrome UI 自动化 | 分阶段验收 | 与后端项目模型未融合 |
+| 视频素材导入 | P0 | PASS_WITH_SCOPE | FreeCut 媒体库 + `backend/.../media/` | UI 自动化覆盖 | 分阶段 | 后端导入桥未实现 |
+| 时间线与多轨道 | P0 | PASS_WITH_SCOPE | FreeCut timeline + `workbench/src/timeline-v1.mjs` | 单测 + UI | 分阶段 | `CoFrameTimeline/v1` 仅只读投影 |
+| 播放与预览 | P0 | PASS_WITH_SCOPE | FreeCut preview | UI 自动化覆盖 | 分阶段 | 预览/导出全效果一致性未全量覆盖 |
+| 手动剪辑（分割/修剪/移动/删除/音量） | P0 | TESTED | `workbench/src/op-plans.mjs` | 236 项（含 6 项沙箱受限） | 工程完成 | 见 §D 命令层缺口 |
+| 撤销与重做 | P0 | PASS_WITH_SCOPE | FreeCut undo stack（唯一） | UI 自动化覆盖 | 分阶段 | 命令层**不**并入 UI 撤销栈（设计决定） |
+| 项目保存与重新打开 | P0 | PASS_WITH_SCOPE | FreeCut `project.json` + 侧车 `edit-state.json` | 刷新恢复 UI 验证 | 分阶段 | 无云端项目 |
+| 字幕与文本 | P0 | IMPLEMENTED | `addText` planner（overlay 轨） | 单测 + 真实成片 | T01 待负责人验收 | 仅单条文本创建，无样式/多段编辑 |
+| 转场 | P0 | IMPLEMENTED | `addTransition` planner（crossfade） | 单测 + 真实成片（PSNR 19.14dB@42） | T01 待负责人验收 | 仅 crossfade；无 removeTransition planner |
+| 音频处理 | P0 | IMPLEMENTED | FreeCut 音频 + `setVolume` | 单测 + UI 音量验证 | 分阶段 | 无混音/降噪/淡入淡出命令 |
+| 视频渲染与导出（MP4） | P0 | PASS_WITH_SCOPE | FreeCut WebCodecs 导出 + FFmpeg 渲染 | 4 份真实 1920×1080/30fps 成片 + ffprobe | 分阶段 | 长视频/低配设备未验证 |
+
+## B. AI 编辑与执行机制（V0.1 P0）
+
+| 功能 | 优先级 | 状态 | 实现路径 | 测试 | 验收 | 问题 |
+| --- | --- | --- | --- | --- | --- | --- |
+| AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner） | 236 项 | 工程完成 | 缺 batchEdit 等 |
+| AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 | 故障注入 | R00.2-R1 范围验收 | 锁不覆盖浏览器编辑器 |
+| AI 模型真实接入 | P0 | NOT_STARTED | — | NOT_RUN | — | 无 provider 抽象、无外发授权开关 |
+| 多模态素材理解 | P0 | IMPLEMENTED（后端） | `backend/.../analysis/` + `algorithms/cosense` | 阶段测试 | 分阶段 | 未接入工作台流程 |
+| 镜头边界识别 | P1 | IMPLEMENTED | `algorithms/src/coshot` | 阶段测试 | 分阶段 | 自然素材泛化未全量验证 |
+| 镜头质量评价 | P1 | IMPLEMENTED | `algorithms/src/coquality` | 阶段测试 | 分阶段 | 同上 |
+| AI 自动成片 | P0 | IMPLEMENTED（后端口径） | `storyopt` + `storyrender` + `autoedit` | 阶段测试 | 分阶段 | 未产出可编辑工作台时间线 |
+| AI 局部精修 | P0 | NOT_STARTED | DeltaEdit 仅设计 | NOT_RUN | — | 无产品化实现 |
+| 自主剪辑决策算法 | P2 | IMPLEMENTED | `algorithms/src/storyopt`（v0.3.2） | 阶段测试 | 分阶段 | 启发式近似，不证明最优 |
+
+## C. 拓展能力（原型之后）
+
+| 功能 | 优先级 | 状态 | 说明 |
+| --- | --- | --- | --- |
+| 参考作品理解 | P2 | NOT_STARTED | 无实现 |
+| 多人协同 | P2 | NOT_STARTED | Phase 08 未授权 |
+| 跨设备时空对齐 | P2 | IMPLEMENTED（算法） | `coalign` 已实现；产品化未做 |
+| Android 移动端 | P1 | IMPLEMENTED（骨架） | 构建/lint 历史通过；未接入统一时间线 |
+| 数据安全与异常恢复 | P0 | TESTED | journal/quarantine/幂等/锁；生产级对象存储未做 |
+| 批量编辑 | P0 | NOT_STARTED | 下一任务建议 T02 |
+| 工作台 ↔ 后端 HTTP API | P0 | NOT_STARTED | 当前无产品级桥 |
+
+## D. 命令层能力缺口（与上游能力对照）
+
+| 上游能力 | 命令层 planner | 结论 |
+| --- | --- | --- |
+| `removeTransition`（`edit-ops.ts:201-203,461`） | 无 | 可补，成本低；**不是**上游缺失 |
+| `setTransform` / `addEffect` | 无 | 可补 |
+| `removeTrack` | 无（上游也无） | 需上游配合，P3 |
+| 批量原子执行 | 无 | T02 建议实现 |
+
+## E. 统计口径（供 V0.1 完成度使用）
+
+- P0 条目总数：按本表 A+B+C 中标记 P0 的行统计。
+- “已完成”口径：状态 ∈ {`PASS`, `PASS_WITH_SCOPE`, `TESTED`} 且不属于待负责人验收项。
+- 该统计只反映**功能条目覆盖**，不代表代码行数或工作量完成度。

@@ -1,17 +1,19 @@
 {
   "schema_version": "coframe.r002-status/v1",
   "phase": "R00.2",
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-11",
   "authorization": {
     "r00_2_authorization": "APPROVED",
     "authorized_scope": [
       "R00.2.1 source-level fusion audit",
       "R00.2.2 unified timeline contract CoFrameTimeline/v1",
       "R00.2.3 structured edit command control layer EditCommand/v1",
-      "R00.2.4 first six real editing tools plus real MP4 export"
+      "R00.2.4 first six real editing tools plus real MP4 export",
+      "R00.2.5-T01 addText + addTransition (owner signoff m01105, 2026-12-11)"
     ],
     "not_authorized": [
-      "R00.2.5 and later sub-stages",
+      "R00.2.5 sub-tasks other than T01",
+      "R00.2.6 and later sub-stages",
       "R01",
       "Phase 08"
     ],
@@ -19,9 +21,11 @@
     "source": "Owner written instruction: CoFrame 2.0 R00.1 final review and R00.2 formal start",
     "r01_authorization": "NOT_GRANTED",
     "phase_08_authorization": "NOT_GRANTED",
-    "r00_2_5_authorization": "NOT_GRANTED"
+    "r00_2_5_authorization": "APPROVED",
+    "r00_2_5_t01_authorization": "APPROVED",
+    "r00_2_5_authorization_note": "Only R00.2.5-T01 (addText + addTransition) is authorized by owner signoff m01105; the rest of R00.2.5 remains not granted."
   },
-  "stage_status": "IN_PROGRESS_NOT_PASS",
+  "stage_status": "PASS_WITH_SCOPE",
   "sub_tasks": {
     "R00.2.1": {
       "status": "DONE",
@@ -74,8 +78,17 @@
   },
   "engineering_result": "PASS",
   "engineering_scope_note": "PASS covers only the R00.2 authorized scope. It is not a stage PASS.",
-  "owner_manual_acceptance": "PENDING",
+  "owner_manual_acceptance": "PASS_WITH_SCOPE",
   "owner_manual_acceptance_checklist": "docs/coframe-v2/acceptance/R00.2-manual-checklist.md",
+  "scope_signoff": {
+    "document": "docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md",
+    "signed_at": "2026-12-11",
+    "authorization_ref": "m01105",
+    "scope": "R00.2.1-R00.2.4 and R00.2-R1 (authorized scope only)",
+    "status": "PASS_WITH_SCOPE",
+    "deferred_acceptance_items": "see signoff section 4 (P-1..P-6)",
+    "stage_pass": false
+  },
   "test_report": "docs/coframe-v2/acceptance/R00.2-test-results.md",
   "evidence": {
     "logs": ".tools/r00.2/logs/",
@@ -109,12 +122,13 @@
     "Long-duration and large-scale timeline performance testing",
     "Real non-integer frame rate project export (29.97 / 23.976)",
     "Multi-writer concurrent edits on one project",
-    "addText / addTransition / setTransform / batch transaction",
+    "addText / addTransition / setTransform / batch transaction (addText + addTransition authorized as R00.2.5-T01)",
     "Subjective quality comparison against professional CapCut output",
     "Devices and players beyond the tested Chrome profile",
-    "Export worker main-thread fallback (R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01)"
+    "Export worker main-thread fallback (R002-R001-EXPORT-WORKER-MAINTHREAD-FALLBACK-01)",
+    "Owner-approved acceptance deferrals P-1..P-6 (undo/redo per-step counts, frame-45 listening, A1 observation, browser refresh record, -6 dB listening, 13-clip project vs sidecar divergence): see docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md section 4"
   ],
   "blocking_issues_found": 0,
-  "next_authorized_task": "None. R00.2.5, R01 and Phase 08 require explicit owner authorization.",
-  "boundary_statement": "This file records engineering completion of the R00.2 authorized scope. It does NOT declare R00.2 stage PASS, does NOT grant R00.2.5/R01/Phase 08, and does NOT replace owner manual acceptance."
+  "next_authorized_task": "R00.2.5-T01 addText + addTransition (authorized by m01105). R00.2.5 beyond T01, R01 and Phase 08 remain not granted.",
+  "boundary_statement": "PASS_WITH_SCOPE covers only the authorized R00.2.1-R00.2.4 and R00.2-R1 scope and does not include R00.2.5. It is not a full R00.2 stage PASS, does not grant R00.2.5 beyond T01, R01 or Phase 08, and does not replace deferred acceptance items recorded in the scope signoff."
 }

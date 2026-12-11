@@ -1,6 +1,41 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-09
+更新时间：2026-12-11（R00.2.5-T01 测试与验收追加）
+
+## 000. 2026-12-11 18:50 R00.2.5-T01 测试与验收
+
+| 项目 | 命令 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 命令契约单测 | `node --test workbench/tests/command-schema.test.mjs` | 8/8 PASS | `workbench/tests/command-schema.test.mjs` |
+| addText/addTransition 计划单测 | `node --test workbench/tests/add-text-transition.test.mjs` | 10/10 PASS | `workbench/tests/add-text-transition.test.mjs` |
+| 真实集成（真实 Chrome + 真实上游） | `node --test workbench/tests/integration-t01.test.mjs` | 1/1 PASS | `.tools/r00.2.5-t01/full-test.log` |
+| workbench 全量 | `node --test "tests/**/*.test.mjs"` | **236/236 PASS，exit 0** | `.tools/r00.2.5-t01/full-test.log` |
+| MP4 属性 | ffprobe 4/4 | 1920×1080 / 30fps / 170 帧 / h264+aac | `.tools/r00.2.5-t01/renders/media-probe.json` |
+| 帧级效果 | ffmpeg PSNR 对比 | PASS（帧 42 过渡差异 19.14 dB；文本帧与基线不同） | `.tools/r00.2.5-t01/renders/frame-psnr.json` |
+| 负责人人工验收 | 4 份 MP4 逐一观看 | **PENDING_OWNER_ACCEPTANCE** | `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` |
+
+- R00.2.5-T01 工程状态 `DONE`，负责人验收 `PENDING_OWNER_ACCEPTANCE`；**不宣布阶段 PASS**。
+- 未运行：FreeCut 全量 5107 测试（负责人此前明确不重跑）、Android/后端套件（T01 未触及）。
+- 测试数量变化：T01 前 225 → 236（+10 单元/契约，+1 集成）。无删除、无降低断言、无跳过。
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+- 依据负责人书面授权（任务书 m01105）：R00.2.1–R00.2.4 与 R00.2-R1 以 **PASS_WITH_SCOPE** 收口；已有真实测试与证据支持的项认可，缺少完整记录的人工验收项列为负责人批准延期（P-1..P-6），不得视为 PASS。
+- 收口签署与延期明细：`docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md`。
+- **PASS_WITH_SCOPE ≠ 阶段全量通过**：不改变“自动化 PASS ≠ 人工验收 ≠ 阶段 PASS”的原则，不包含 R00.2.5；R00.2.5 整体、R01、Phase 08 仍未授权。
+- R00.2.5-T01（addText + addTransition）已授权并已完成工程验证：单元 18/18、集成 1/1、全量 236/236 PASS；负责人验收 `PENDING_OWNER_ACCEPTANCE`（见顶部最新段）。
+- 风险 D-1..D-6、RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
 
 状态只使用：`PASS`、`FAIL`、`NOT_RUN`、`BLOCKED`、`PENDING_MANUAL`、`DEFERRED`。
 
@@ -76,7 +111,7 @@
 
 - R00.1：`PASS_WITH_APPROVED_SCOPE`（负责人条件授权；`OWNER_MANUAL_ACCEPTANCE=COMPLETED_BY_OWNER`）
 - R00.2：`IN_PROGRESS_NOT_PASS`（R00.2.1–R00.2.4 工程完成，阶段结论待人工）
-- R00.2.5：`NOT_GRANTED`
+- R00.2.5：阶段 `IN_PROGRESS_NOT_PASS`；仅 T01（`addText` + `addTransition`）已授权，工程 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`；其余子任务 `NOT_GRANTED`（2026-12-11 更新）
 - Phase 07：`OWNER_REVIEW_REQUIRED`
 - Phase 07.1：`OWNER_REVIEW_REQUIRED`
 - Phase 08：`NOT_GRANTED`
@@ -102,4 +137,35 @@
 - 只记录成功测试不合法。
 - 环境阻断写 `BLOCKED`，不可写 PASS。
 - 重跑必须保留首次失败和重跑原因。
+
+## 8. R00.2-R1 定向修复最终证据（2026-12-10）
+
+| 门禁 | 命令 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| workbench 全量 | `cd workbench && npm test` | 172/172 PASS，EXIT=0 | `.tools/r00.2-r1/repair-evidence/logs/npm-test-workbench.log` |
+| 真实集成 | `npm run test:integration` | 2/2 PASS，EXIT=0 | `.tools/r00.2-r1/repair-evidence/logs/npm-run-test-integration.log` |
+| FreeCut 定向 | 6 文件直接 Vitest | 80/80 PASS，EXIT=0 | `logs/freecut-targeted-80.log` |
+| 真实故障 | `node --test tests/fault-injection.test.mjs` | 10/10 PASS，EXIT=0 | `logs/fault-injection.log` |
+| 多进程 | `node --test tests/concurrency.test.mjs` | 5/5 PASS，EXIT=0 | `logs/concurrency-after-lock-fix.log` |
+| 真实媒体 | 三份原 MP4 独立副本 | 22/22 PASS，EXIT=0 | `media/render-change-verification-22.json` |
+| 模型隔离 | `verify_model_isolation.mjs` | PASS，605/0/0 | `logs/model-isolation-rerun.log` |
+| 新解压复现 | ZIP 解压后 `npm test` | 172/172 PASS，0 skipped | `logs/package-extraction-v2-npm-test.log` |
+| 静态安全 | `security_scan.mjs` | PASS_WITH_BOUNDARY，20 文件 / 0 finding | `security/static-security-scan.json` |
+| 依赖漏洞 | `npm audit` | NOT_EVALUATED | 未联网 |
+| P1 | `reaudit_p1_registry.mjs` | PASS_WITH_BOUNDARY，原 71 条单独复核 | `p1/p1-reaudit.json` |
+| 许可证/SBOM | `generate_supply_chain.mjs` | REVIEW_READY，601 依赖 | `supply-chain/` |
+
+最终整体：`PENDING_OWNER_ACCEPTANCE`。R00.2 阶段仍为 `IN_PROGRESS_NOT_PASS`。
+
+## 9. 2026-12-11 第三轮：7 片段工程“完整撤销”验收的只读产物核对
+
+- 性质：**产物核对 + 真实编辑器无头加载核对**，不替代负责人人工验收；未执行分割/拖动/撤销/重做/保存。
+- 命令：`node .tools\r00.2\owner-acceptance\tools\verify-saved-state.mjs`
+- 结果：**12/12 PASS**；标题栏 `1920x1080 | 30 fps | 8s | 13 个片段 | 2 个媒体 | 缺失 0 个`；
+  轨道 `V1 5 / A1 5 / A2 3`；A2 三段逐个选中显示 `-6.0dB`；DOM 条目与 `project.json` 完全一致。
+- 证据：`.tools/r00.2/owner-acceptance/06-review/evidence-turn3/saved-state-check.json`（含截图）。
+- 结构：分割点 30、100；联动拖动使末段 100→170；时间线唯一空档 100–170 由手动拖动产生；
+  45、80 的源区间跳变为原始 7 片段工程固有。
+- 记录：`.tools/r00.2/owner-acceptance/07-acceptance/R00.2-R1-OWNER-ACCEPTANCE-RECORD-20261211-turn3.md`。
+- 未完成：撤销序列 13→13→10→7、重做序列 7→10→13→13 的过程计数，以及播放/45 帧连续性/−6 dB 听感/A1 跟随的书面观察 → `PENDING_MANUAL`。
 

@@ -1,6 +1,42 @@
 # CoFrame 研发路线与门禁
 
-更新日期：2026-12-09
+更新日期：2026-12-11（R00.2 范围收口与 R00.2.5-T01 启动追加；路线顺序与本文件旧 phase 映射表均未改变）
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+- 依据负责人书面授权（任务书 m01105）：R00.2.1–R00.2.4 与 R00.2-R1 以 **PASS_WITH_SCOPE** 收口；缺少完整记录的人工验收项列为负责人批准延期，不伪造 PASS。
+- 收口签署：`docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md`。
+- **PASS_WITH_SCOPE ≠ 阶段全量通过**：仅覆盖已授权范围，不含 R00.2.5；R00.2.5 整体、R01、Phase 08 仍未授权。
+- R00.2.5-T01（addText + addTransition）已授权并完成工程验证（`DONE`），负责人验收 `PENDING_OWNER_ACCEPTANCE`；R00.2.5 阶段状态 `IN_PROGRESS_NOT_PASS`，其余子任务仍未授权。
+- 本文件旧 phase 映射表**不作修改**，旧映射关系仍标注为 `R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED`。
+- 风险 D-1..D-6、RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
+
+## 0. 2026-12-11 门禁现状（未改变）
+
+```text
+R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
+R00_2_AUTHORIZATION=APPROVED
+R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_R1_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_AUTHORIZATION=NOT_GRANTED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
+
+本轮只做 R00.2-R1 证据一致性补正（225/225 PASS、新增 3 项测试、ZIP 外部核验），
+**没有**改变任何阶段顺序、映射或授权；R00.2.5 / R01 / Phase 08 均未启动。
 
 ## 1. 路线来源
 
@@ -56,6 +92,7 @@ R00_2_1=DONE
 R00_2_2=DONE
 R00_2_3=DONE
 R00_2_4=DONE（工程范围，待人工验收）
+R00_2_R1_REPAIR_STATUS=PENDING_OWNER_ACCEPTANCE
 R00_2_5_AUTHORIZATION=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
@@ -77,6 +114,7 @@ R00.2 授权范围（阶段未 PASS）：
 - R00.2.2 `CoFrameTimeline/v1` 只读投影 + ADR-014；
 - R00.2.3 `EditCommand/v1` + revision 侧车 + verify-before-commit；
 - R00.2.4 六种真实工具 + 真实 MP4 导出 + 真实 UI 续剪验证。
+- R00.2-R1 定向修复 R1-FIX-01…12 已完成工程与证据，等待负责人独立验收。
 - 待负责人按 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md` 确认。
 
 ## 5. R00.2.5 / R01 疑似范围

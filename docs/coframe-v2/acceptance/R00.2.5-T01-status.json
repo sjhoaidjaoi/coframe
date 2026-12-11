@@ -1,0 +1,100 @@
+{
+  "schema_version": "coframe.r0025-t01-status/v1",
+  "task": "R00.2.5-T01 addText + addTransition",
+  "updated_at": "2026-12-11",
+  "authorization": {
+    "source": "Owner written instruction m01105 (2026-12-11)",
+    "scope": "R00.2.5-T01 only: addText and addTransition through EditCommand/v1",
+    "r00_2_5_t01_authorization": "APPROVED",
+    "other_r00_2_5_sub_tasks": "NOT_GRANTED",
+    "r01_authorization": "NOT_GRANTED",
+    "phase_08_authorization": "NOT_GRANTED"
+  },
+  "engineering_status": "DONE",
+  "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+  "stage_status_unchanged": true,
+  "stage_status_declared": "NOT_DECLARED_BY_THIS_TASK",
+  "deliverables": [
+    "workbench/src/command-schema.mjs",
+    "workbench/src/op-plans.mjs",
+    "workbench/tests/add-text-transition.test.mjs",
+    "workbench/tests/integration-t01.test.mjs",
+    "workbench/README.md",
+    "docs/coframe-v2/t01-edit-command-contract.md",
+    "docs/coframe-v2/edit-command-protocol.md",
+    "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md"
+  ],
+  "operation_types": [
+    "addClip",
+    "moveClip",
+    "splitClip",
+    "trimClip",
+    "removeClip",
+    "setVolume",
+    "addText",
+    "addTransition"
+  ],
+  "real_execution": {
+    "workspaces": [
+      ".tools/r00.2.5-t01/evidence (addText rev 9->10, addTransition rev 10->11, moveClip rev 11->12)",
+      ".tools/r00.2.5-t01/evidence-text (addText rev 9->10)",
+      ".tools/r00.2.5-t01/evidence-trans (addTransition rev 9->10)"
+    ],
+    "upstream": "real FreeCut headless action layer (src/headless/edit-ops.ts), not mocked",
+    "transition": "crossfade 10 frames at cut 45, startFrame 40, alignment 0.5; left/right clips unchanged",
+    "text": "text-t01-addtext-001 at frame 10, 60 frames, on a new overlay track (order -1)"
+  },
+  "renders": [
+    {
+      "path": ".tools/r00.2.5-t01/renders/baseline-7clip-notext-notrans.mp4",
+      "bytes": 4968953,
+      "sha256": "83143c4c1a53cee582d3c1e6dd3ca876a7912c4b0b1225709ef8eb3c6e34b6f6",
+      "note": "7-clip baseline, no text, no transition"
+    },
+    {
+      "path": ".tools/r00.2.5-t01/renders/text-only-7clip.mp4",
+      "bytes": 5015372,
+      "sha256": "ad3328ce3843ac4251d14f4866d3af057aa3f4f5f6ebf33a2d26e17c76cff838",
+      "note": "text only"
+    },
+    {
+      "path": ".tools/r00.2.5-t01/renders/transition-only-7clip.mp4",
+      "bytes": 5003520,
+      "sha256": "fdc9ae638fb9c58addda0016f5dcdd93c278e2acebeb1a667821e86333e66014",
+      "note": "crossfade only"
+    },
+    {
+      "path": ".tools/r00.2.5-t01/renders/combined-text-transition-continued.mp4",
+      "bytes": 5020711,
+      "sha256": "684e69ad320956214079dbf1ac99d1c2d9d4bca387dede77855e079acbae10e2",
+      "note": "text (moved to frame 60) plus transition"
+    }
+  ],
+  "media_probe": {
+    "path": ".tools/r00.2.5-t01/renders/media-probe.json",
+    "result": "4/4 PASS: 1920x1080, 30/1 fps, 170 frames, 5.666667 s, h264 + aac"
+  },
+  "frame_verification": {
+    "path": ".tools/r00.2.5-t01/renders/frame-psnr.json",
+    "result": "PASS (by interpretation): frame 6 identical; frame 42 transition differs most (19.14 dB); text frames differ from baseline; combined vs baseline still differs at frame 75 after the moved text"
+  },
+  "tests": {
+    "unit_and_contract": "18/18 PASS (command-schema 8 + add-text-transition 10)",
+    "integration_t01": "1/1 PASS (real Chrome, real upstream, idempotent replay, duplicate refusal, stale revision, reload)",
+    "full_workbench_suite": "236/236 PASS (was 225 before T01; +11 tests)",
+    "full_suite_log": ".tools/r00.2.5-t01/full-test.log",
+    "not_run": [
+      "FreeCut full 5107-test suite (owner previously instructed not to rerun)",
+      "Android / backend suites (unchanged by T01)"
+    ]
+  },
+  "manual_acceptance_checklist": "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md",
+  "known_limits": [
+    "removeTransition is not available in the upstream headless action layer; the command layer rejects it with UNSUPPORTED_OPERATION and transition undo is UI-only (Ctrl+Z) until owner verifies in the browser",
+    "removeTrack is not available; undoing addText leaves an empty overlay track",
+    "text and audio clips cannot participate in a visual transition",
+    "keyboard undo history is in-memory and resets after reload (R00.2-R1 addendum)"
+  ],
+  "evidence_index": "docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json",
+  "next_step": "Owner reviews the four MP4 renders and the acceptance record; no further R00.2.5-T01 code change is pending unless a FAIL is reported."
+}

@@ -78,5 +78,12 @@ tmp/
 # Local review/release artifacts and raw test logs
 /*-review.zip
 /*-acceptance.zip
+/*.zip
 docs/acceptance/evidence/**/*junit*.xml
 !docs/acceptance/evidence/**/*.redacted.junit.xml
+
+# Node / JS tooling (workbench, .tools 内的上游仓库仍需各自安装)
+node_modules/
+.pnpm-store/
+*.tsbuildinfo
+.eslintcache

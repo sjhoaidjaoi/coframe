@@ -1,6 +1,66 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-09
+更新日期：2026-12-11（R00.2.5-T01 边界登记追加）
+
+## 000. 2026-12-11 18:51 R00.2.5-T01 新增边界（已登记，非本轮修复）
+
+权威登记 `docs/acceptance/phase-03-1-2-4-deferred-issues.json` 由 160 条增至 **162 条**
+（`P0=0 / P1=86 / P2=65 / P3=11`；`OPEN` 21）。新增：
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `T01-TRANSITION-UNDO-01` | P2 | **命令层无 `removeTransition` planner**（上游 `edit-ops.ts:199-205,461` 已有 `applyRemoveTransition`；`op-plans.mjs` 的 `PLANNERS` 未注册），故 `removeTransition` 返回 `UNSUPPORTED_OPERATION`，过渡撤销只能 UI `Ctrl+Z`。2026-12-11 已更正“上游无此能力”的错误表述 | OPEN |
+| `T01-OBSOLETE-OVERLAY-01` | P3 | 上游无 `removeTrack`，撤销 `addText` 后空 overlay 轨残留 | OPEN |
+
+其余 T01 已知边界（不单独立项，写入验收记录 §4）：关键字撤销不持久化（承接 R00.2-R1 addendum）；文本/音频不参与画面过渡；过渡跨切点居中、受两侧 handle 限制；同一对片段仅允许一个过渡。以上均**不影响** T01 已声明范围的工程结论，但负责人验收时需知悉。
+
+## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
+
+- 依据负责人书面授权（任务书 m01105）：R00.2.1–R00.2.4 与 R00.2-R1 以 **PASS_WITH_SCOPE** 收口；缺少完整记录的人工验收项列为负责人批准延期（P-1..P-6），不伪造 PASS。
+- **PASS_WITH_SCOPE ≠ 阶段全量通过**：仅覆盖已授权范围，不含 R00.2.5；R00.2.5 整体、R01、Phase 08 仍未授权。
+- R00.2.5-T01（addText + addTransition）已授权，工程状态 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`（2026-12-11 18:50 更新；本行早先写作 `IN_PROGRESS`，属当时快照）；R00.2.5 阶段状态 `IN_PROGRESS_NOT_PASS`，其余子任务 `NOT_GRANTED`。
+- **本文件风险台账不因收口关闭**：D-1..D-6、RISK-18-R1、RISK-19、RISK-20-R1、RISK-21-R1、RISK-23-R1 均保持 OPEN，处置与证据引用见 `docs/coframe-v2/acceptance/R00.2-owner-scope-signoff.md` 第 5 节。
+
+```text
+R00_2_STAGE_STATUS=PASS_WITH_SCOPE
+R00_2_R1_OWNER_ACCEPTANCE=PASS_WITH_SCOPE
+R00_2_5_AUTHORIZATION=APPROVED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+R00_2_5_T01_AUTHORIZATION=APPROVED
+R01_AUTHORIZATION=NOT_GRANTED
+PHASE_08_AUTHORIZATION=NOT_GRANTED
+R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
+```
+
+## 0. 本轮追加（2026-12-10，R00.2-R1 第二轮）
+
+权威登记现为 **160 条**：`P0=0 / P1=86 / P2=64 / P3=10`。
+本轮新增 6 条 P1（`R00.2-R1-SR-A01`、`-A02`、`-A03`、`-B01`、`-C01`、`-C02`），状态 `CLOSED`，
+每条含生产代码路径、回归测试路径与本次运行日志。登记脚本
+`scripts/r00_2_r1/register_second_review_repairs.mjs`（幂等追加）。
+
+复核结果（`reaudit_p1_registry.mjs`）：`registryConsistent=true`、
+`closedWithoutEvidenceCount=0`、`closedWithUnresolvedDeclaredPathsCount=0`；
+P1 总数 86 = 原始 71 + 定向修复 15（上一轮 `R1-FIX-*` 9 + 本轮 `R00.2-R1-SR-*` 6）；
+原始 71 条状态未变：`CLOSED 64 / DEFERRED_NOT_CLOSED 5 / OPEN 1 / OPEN_PLANNED 1`。
+
+本轮**新发现、未修复、需负责人决定**的风险（详见
+[R00.2-R1-final-risk-register.md](../coframe-v2/acceptance/R00.2-R1-final-risk-register.md)）：
+
+| ID | 简述 | 状态 |
+| --- | --- | --- |
+| RISK-18 | 路径包含判定依赖 `isSymbolicLink()`；Windows junction 在文件系统虚拟化环境下不被识别，可越界写入（正常 Windows 语义下会被 `SYMLINK_REJECTED` 正确拒绝）。建议下一轮改用 `fs.realpathSync` 包含性比较 | PENDING_MANUAL（下一轮第一优先加固项） |
+| RISK-19 | A01 的 `recoveryUnverified` 门禁单向粘性，无自动/人工解除接口 | DEFERRED |
+| RISK-20 | A01 历史交叉校验窗口为 200 条（`APPLIED_HISTORY_LIMIT`），ledger 无哈希链锚点 | DEFERRED |
+| RISK-21 | oplog torn tail 被归类为 `damaged`，比文档宣称更严格；`JSONL_TORN_TAIL_UNVERIFIABLE` 分支对 oplog 成为死代码 | DEFERRED |
+| RISK-22 | journal step 顺序未约束，`[ledger, sidecar, project]` 顺序会先写再冲突（需已能写 journal 目录） | DEFERRED |
+| RISK-23 | 仅篡改 journal 哈希字段时抛 `JOURNAL_SCHEMA_INVALID`，不产生 conflict 记录（工程仍被阻断） | DEFERRED |
+| RISK-24 | `workbench/src/state-store-r0024.mjs` 是修复前逻辑副本，全仓库无引用；若被 import 会重新引入 A02/A03 | PENDING_MANUAL（是否删除由负责人决定） |
+
+本轮已处理并关闭：
+- 测试文件并行执行竞争真实 fixture（`integration-six-ops` 改写 `.tools/r00.2/workspace`，
+  `edit-state-hash` 读取同一文件）→ `package.json` 增加 `--test-concurrency=1`。
+  未修改任何测试文件、未降低断言。
 
 ## 1. 唯一机器登记
 
@@ -11,12 +71,12 @@
 当前汇总（以 JSON 的 `issues` 数组为唯一事实，本表由脚本重算）：
 
 ```text
-issues=142
+issues=160
 P0=0
-P1=71
-P2=61
+P1=86
+P2=64
 P3=10
-CLOSED=87
+CLOSED=105
 OPEN=19
 COVERED_BY_OTHER_EVIDENCE=1
 NOT_RUN=6
@@ -25,7 +85,9 @@ OPEN_PLANNED=3
 RESOLVED_SCOPE_DETAIL=1
 ```
 
-历史漂移说明：2026-12-09 复核发现 JSON 的 `issue_count` 字段曾为 132，而 `issues` 数组实际为 141、`severity_summary`/`status_summary` 合计也为 141。已修正为"数组长度即 `issue_count`"，并由脚本保证三者一致。任何文档提缺陷数量时以 JSON 为准。
+2026-12-10 先追加 `R1-FIX-01` 至 `R1-FIX-12`（9 条 P1、3 条 P2），随后追加
+`R00.2-R1-SR-*` 6 条 P1（第二次独立审核六项缺陷）。原 71 条 P1 仍可单独审计：
+64 CLOSED + 7 非 CLOSED。任何文档提缺陷数量时以 JSON 数组为准。
 
 本文件只提供导航和当前重点，不能替代 JSON 中的复现、证据、负责人授权和状态。
 
@@ -80,6 +142,12 @@ RESOLVED_SCOPE_DETAIL=1
 
 - R00.2 授权范围与旧 Phase 08 的映射：`UNVERIFIED`（R00.1 已收口，映射问题未解决）。
 - Phase 03 总体状态文件存在 OWNER_REVIEW_REQUIRED 与后续 PASS_WITH_APPROVED_SCOPE 的日期冲突，待负责人统一说明。
+
+## 4.1 本轮已修复但等待负责人整体验收
+
+- `R1-FIX-01`…`R1-FIX-09`：迁移、revision、journal、append、torn-tail、锁、schema、replay/scale。
+- `R1-FIX-10`…`R1-FIX-12`：P1 复核、许可证/SBOM/隔离证据、完整复现包。
+- 统一状态：`PENDING_OWNER_ACCEPTANCE`；不是阶段 PASS。
 
 ## 5. 长期高风险债务
 

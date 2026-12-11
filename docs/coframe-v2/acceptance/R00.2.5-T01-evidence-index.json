@@ -1,0 +1,83 @@
+{
+  "base_project_sha256": "df369fc6f8fc0da498b9d0ae302594b1cca5b5846f55b8afa043156ac51d8696",
+  "generated_at": "2026-12-11T18:49:11.5414640+08:00",
+  "artifacts": [
+    {
+      "sha256": "83143c4c1a53cee582d3c1e6dd3ca876a7912c4b0b1225709ef8eb3c6e34b6f6",
+      "bytes": 4968953,
+      "path": ".tools/r00.2.5-t01/renders/baseline-7clip-notext-notrans.mp4"
+    },
+    {
+      "sha256": "ad3328ce3843ac4251d14f4866d3af057aa3f4f5f6ebf33a2d26e17c76cff838",
+      "bytes": 5015372,
+      "path": ".tools/r00.2.5-t01/renders/text-only-7clip.mp4"
+    },
+    {
+      "sha256": "fdc9ae638fb9c58addda0016f5dcdd93c278e2acebeb1a667821e86333e66014",
+      "bytes": 5003520,
+      "path": ".tools/r00.2.5-t01/renders/transition-only-7clip.mp4"
+    },
+    {
+      "sha256": "684e69ad320956214079dbf1ac99d1c2d9d4bca387dede77855e079acbae10e2",
+      "bytes": 5020711,
+      "path": ".tools/r00.2.5-t01/renders/combined-text-transition-continued.mp4"
+    },
+    {
+      "sha256": "59c233b6416a6fbd4f4fe195c2694c4ddd7b49aadcaa85e60f7dd2ca9c51c19f",
+      "bytes": 1024,
+      "path": ".tools/r00.2.5-t01/renders/media-probe.json"
+    },
+    {
+      "sha256": "b5fa48ebba058e7456fdb4e7226461102f339c3083a37851e3579ed2091ab628",
+      "bytes": 3827,
+      "path": ".tools/r00.2.5-t01/renders/frame-psnr.json"
+    },
+    {
+      "sha256": "43d56ab9f27b0211c5228961dc79f04fea2d15c2f69034287a3246a724f9bba9",
+      "bytes": 454,
+      "path": ".tools/r00.2.5-t01/cmd-addtext.json"
+    },
+    {
+      "sha256": "237562662544439fc0e24e768086b918b2737dbeed0120fe4fd7af871a6f14be",
+      "bytes": 578,
+      "path": ".tools/r00.2.5-t01/cmd-addtrans.json"
+    },
+    {
+      "sha256": "20dda034172d1f80480d89dad670d9ef202a8fe00d4347cd71bb0f94a82cb08a",
+      "bytes": 524,
+      "path": ".tools/r00.2.5-t01/cmd-addtrans2.json"
+    },
+    {
+      "sha256": "ab8e6408c1c20a2f4e23f3716694c3a5d135ad16dd789c56bd6ca6aef6012163",
+      "bytes": 525,
+      "path": ".tools/r00.2.5-t01/cmd-addtrans-solo.json"
+    },
+    {
+      "sha256": "3e50cf977569f3655aec53d8ffbff60f094ab2aae319c758e08c8bbb49cf3df8",
+      "bytes": 394,
+      "path": ".tools/r00.2.5-t01/cmd-continue.json"
+    },
+    {
+      "sha256": "0f21f24958e1fa2f029345f9695cbc269c8b879e13d913e79896605de042c6d5",
+      "bytes": 6326,
+      "path": ".tools/r00.2.5-t01/evidence/projects/r002-owner-undo-7/project.json"
+    },
+    {
+      "sha256": "317da5df4cd57a115d14262da9eed668be3bcd32520b9676dc9469826706870e",
+      "bytes": 5926,
+      "path": ".tools/r00.2.5-t01/evidence-text/projects/r002-owner-undo-7/project.json"
+    },
+    {
+      "sha256": "839c2879d93139da14ff720e557ec248ae11e0e33feee5628d57ff77f7f27d3b",
+      "bytes": 5681,
+      "path": ".tools/r00.2.5-t01/evidence-trans/projects/r002-owner-undo-7/project.json"
+    },
+    {
+      "sha256": "fcf4368a557c740ef71c9f0ece9b141f4209f8dcb2091d9d111c5487999bb6fe",
+      "bytes": 19523,
+      "path": ".tools/r00.2.5-t01/full-test.log"
+    }
+  ],
+  "schema_version": "coframe.r0025-t01-evidence/v1",
+  "task": "R00.2.5-T01"
+}

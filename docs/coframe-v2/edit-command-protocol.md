@@ -264,9 +264,23 @@
 ## 10. 明确不在本协议范围
 
 - 批量事务（`batchEdit`）与跨命令回滚；
-- `addText`、`addTransition`、`setTransform`、`addEffect`；
+- `setTransform`、`addEffect`、`removeTransition`（R00.2.5-T01 只新增 `addText` 与 `addTransition`，见 §11）；
 - 质量预检与自动返修；
 - 素材理解结果注入（CoDirector/CoEdit 语义层）；
 - 对外公开 HTTP API（当前只有本地 CLI 与 Node 入口）。
 
 这些属于 R00.2.5 之后，需负责人另行授权。
+
+## 11. R00.2.5-T01 增量（2026-12-11）
+
+在 m01105 授权范围内，`operationType` 从 6 个扩展为 8 个：
+
+```text
+addClip, moveClip, splitClip, trimClip, removeClip, setVolume, addText, addTransition
+```
+
+`addText` 与 `addTransition` 的参数约束、放置语义、上游真实行为、逆操作边界和测试证据，统一见独立契约：
+
+- `docs/coframe-v2/t01-edit-command-contract.md`
+
+本协议的 §1–§9（信封、修订、幂等、事务、错误模型）继续完全适用，不因新增两个操作而改变。

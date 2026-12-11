@@ -5,6 +5,44 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-11 — V0.1-PRE-01 产品化立项与文档冻结
+
+### 新增（产品与引擎）
+
+- `docs/V0.1_PRODUCT_SPEC.md`：V0.1 产品需求冻结（用户群、场景、九步流程、F-01..F-16、锁定语义、
+  延期项、AI 能力要求、时间线与保存、导出、AC-01..AC-10 验收标准）。
+- `docs/V0.1_AI_EDITING_ENGINE.md`：AI 剪辑引擎方案（L0 素材分析 → L9 人工审核分层、
+  “LLM 理解规划 + 自主算法约束 + 真实命令层执行”混合架构、10 个新契约、失败降级、MVP-01..06 实施顺序）。
+- `docs/V0.1_EVALUATION_PLAN.md`：成片质量评测（12 套真实素材、D1–D11 维度、盲评与 ICC、
+  60 条修改任务、门槛与防作弊）。
+- `docs/V0.1_ALGORITHM_REUSE.md`：算法复用表（13 个模块的路径/输入输出/入口/依赖/测试/复用判断/价值）。
+- `docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md`：开源采用四分类（已采用 / 已用依赖 /
+  候选集成 / 仅参考）、许可证兼容性、保留方式与待决策项。
+- `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`：T01 人工验收指南（4 份 MP4 绝对路径、
+  哈希复核、5 张预览图、V-01..V-08 判定表）；**未改变任何验收结论**。
+
+### 更新（导航与状态）
+
+- `README.md`：整体重写为 13 节产品级 README（含“AI 闭环尚未打通”的明确声明、真实状态、架构、
+  开源致谢、本地运行、许可证）。
+- `docs/ROADMAP.md`：改为 MVP-00（需求/开源治理/验收准备）→ MVP-01（原子批量）→ MVP-02（模型接入）→
+  MVP-03（理解整合）→ MVP-04（自主剪辑引擎）→ MVP-05（审核/局部修改）→ MVP-06（质量复核/闭环）→
+  V0.1 → V0.2 → V1.0，每阶段含输入/输出/测试/验收。
+- `docs/PROJECT_STATUS.md`、`docs/FEATURE_MATRIX.md`（新增 §F AI 引擎能力表）、`docs/NEXT_TASK.md`
+  （T02 纳入锁定校验 + Codex 提示词）、`docs/AGENT_HANDOVER.md`、`docs/agent/{CURRENT_STATE,TASKS,HANDOFF}.md`：
+  同步本次交付与门禁（T01 仍待负责人验收）。
+
+### 未变更
+
+- 业务源码、FreeCut 上游、数据库迁移、`EditCommand/v1` 契约、`CoFrameTimeline/v1` schema 均未改动。
+- 未新增任何第三方依赖。
+- 未修改任何历史验收结论；T01 仍为 `PENDING_OWNER_ACCEPTANCE`。
+
+### 已知限制
+
+- GitHub About/Topics 未更新：`gh` 已安装但未登录（`gh auth status` 失败），需认证后手动执行。
+- 端到端 AI 剪辑闭环仍不存在；L3（storyopt）与 L6（命令层）有真实实现，其余层为设计或未接入。
+
 ## [未发布] 2026-12-11 — 工程整理与跨 Agent 文档体系同步
 
 ### 新增（文档体系）

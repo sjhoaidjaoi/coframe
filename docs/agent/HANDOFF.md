@@ -1,5 +1,29 @@
 # CoFrame 当前跨 Agent 交接
 
+## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（最新）
+
+```text
+R00_2_5_T01_ENGINEERING_STATUS = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（唯一门禁，未改变）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS
+R00_2_5_REMAINING_SUBTASKS     = NOT_GRANTED
+R01_AUTHORIZATION              = NOT_GRANTED
+PHASE_08_AUTHORIZATION         = NOT_GRANTED
+MVP_00_DOCS                    = DONE
+GITHUB_ABOUT_UPDATE            = NOT_DONE（gh 未登录）
+```
+
+- 本轮只做文档与仓库介绍：产品规格、AI 引擎方案、评测方案、算法复用表、开源采用与致谢、
+  README 重写、路线图改为 MVP-00..06、T01 人工验收指南。**未动业务源码，未改任何验收结论。**
+- 必读新文档（顺序）：`docs/V0.1_PRODUCT_SPEC.md` → `docs/V0.1_AI_EDITING_ENGINE.md` →
+  `docs/V0.1_EVALUATION_PLAN.md` → `docs/V0.1_ALGORITHM_REUSE.md` →
+  `docs/OPEN_SOURCE_ADOPTION.md` → `THIRD_PARTY_NOTICES.md`。
+- 负责人当前唯一要做的事：按 `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`
+  观看 4 份 MP4（`.tools/r00.2.5-t01/renders/`，哈希已复核），填写 `R00.2.5-T01-acceptance.md` 结论。
+- **下一位 Agent 的第一个任务**：无（等负责人 T01 结论）。若负责人 PASS 并书面授权 T02，按
+  `docs/NEXT_TASK.md` §13/§14 的提示词执行（含锁定校验）；未授权前只能做 §0 的非代码准备。
+- 明确禁止：代填 PASS、提交 FreeCut 上游修改、把“规划中的 AI 能力”写成已完成。
+
 ## 000. 2026-12-11 18:50 R00.2.5-T01 工程完成（待负责人验收）
 
 ```text

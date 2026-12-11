@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-11
+更新日期：2026-12-11（V0.1-PRE-01 增补 §F AI 剪辑引擎能力表；原表事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -47,6 +47,7 @@
 | 数据安全与异常恢复 | P0 | TESTED | journal/quarantine/幂等/锁；生产级对象存储未做 |
 | 批量编辑 | P0 | NOT_STARTED | 下一任务建议 T02 |
 | 工作台 ↔ 后端 HTTP API | P0 | NOT_STARTED | 当前无产品级桥 |
+| 9:16 竖屏导出预设 | P0 | NOT_STARTED | FreeCut 侧未验证，V0.1 必测 |
 
 ## D. 命令层能力缺口（与上游能力对照）
 
@@ -62,3 +63,25 @@
 - P0 条目总数：按本表 A+B+C 中标记 P0 的行统计。
 - “已完成”口径：状态 ∈ {`PASS`, `PASS_WITH_SCOPE`, `TESTED`} 且不属于待负责人验收项。
 - 该统计只反映**功能条目覆盖**，不代表代码行数或工作量完成度。
+
+## F. V0.1 AI 剪辑引擎能力（2026-12-11 新增）
+
+对应 [V0.1 AI 剪辑引擎](V0.1_AI_EDITING_ENGINE.md) 的 L0–L9 分层。
+状态严格区分“算法已存在”与“已接入产品闭环”。
+
+| 层 | 能力 | 优先级 | 状态 | 已有实现 | 缺口 | 所属里程碑 |
+| --- | --- | --- | --- | --- | --- | --- |
+| L0 | 素材分析产物统一落库 | P0 | NOT_STARTED | `algorithms/*` 可单独运行 | 无 `AnalysisBundle/v1`、无 Worker 编排、无工作台展示 | MVP-03 |
+| L1 | 创作意图解析 | P0 | NOT_STARTED | 无 | 无模型网关、无外发授权开关 | MVP-02 |
+| L2 | 候选镜头打分 | P0 | NOT_STARTED | 质量/音频/镜头特征可算 | 无统一特征装配与排序服务 | MVP-04 |
+| L3 | 叙事规划 | P0 | IMPLEMENTED（算法）/ 未接入 | `storyopt v0.3.2` | 无 `StoryPlan/v1`、无模板与 LLM 软先验 | MVP-04 |
+| L4 | 节奏/音乐/字幕排布 | P0 | NOT_STARTED | 音频特征可用 | 无节拍吸附、无字幕排布规则 | MVP-04 |
+| L5 | 时间线编译 | P0 | NOT_STARTED | `storyrender` 可出渲染计划 | 无 `EditCommandBatch/v1` 编译链 | MVP-04 |
+| L6 | 命令层执行 | P0 | TESTED | `executor.mjs` 8 操作 | 缺批量与锁定校验 | MVP-01 |
+| L7 | 自动质量复核 | P0 | NOT_STARTED | 渲染/ffprobe 可用 | 无 QC 检查器 | MVP-06 |
+| L8 | 局部重规划 | P0 | NOT_STARTED | `deltaedit` 仅算法包 | 无产品化 | MVP-05 |
+| L9 | 人工审核与锁定 | P0 | NOT_STARTED | 无 | 无审核视图、无 `LockSet` | MVP-05 |
+| — | 评测集与盲评流程 | P0 | NOT_STARTED | 评测工具包 `evaluation/` | 测试集未采集、无基线 | MVP-04/06 |
+
+> 结论（截至 2026-12-11）：**端到端 AI 剪辑闭环不存在**。L3 与 L6 有真实实现，
+> 其余层为设计或未接入。不得对外表述为“AI 自动剪辑已完成”。

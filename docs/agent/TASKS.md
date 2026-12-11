@@ -1,6 +1,28 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-11（R00.2.5-T01 工程完成，待负责人验收）
+更新日期：2026-12-11（V0.1-PRE-01 文档冻结完成；T01 仍待负责人验收）
+
+## 000. 2026-12-11 19:50 V0.1-PRE-01（产品化立项与文档冻结）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | MVP-00（产品需求、开源治理、当前验收准备） |
+| 状态 | `DONE`（文档交付完成，等待负责人确认文档口径） |
+| 允许范围 | `docs/V0.1_*.md`、`docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md`、`README.md`、`docs/ROADMAP.md`、`docs/PROJECT_STATUS.md`、`docs/FEATURE_MATRIX.md`、`docs/NEXT_TASK.md`、`docs/AGENT_HANDOVER.md`、`docs/agent/*`、`CHANGELOG.md`、`docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`、`.gitignore`（如需） |
+| 禁止范围 | 任何业务源码、FreeCut 上游、测试断言、数据库、既有验收结论、新依赖 |
+| 结果 | 产出 6 份新文档 + 重写 README/ROADMAP + 更新 6 份状态文档 + T01 人工验收指南；4 份 MP4 哈希与证据索引一致；5 张预览图生成；`gh` 未登录 → About 只能输出待办 |
+| 未完成 | GitHub About/Topics 更新（无认证）；业务能力（属 MVP-01..06，未授权） |
+| 证据 | 本次 Git 提交；`docs/V0.1_PRODUCT_SPEC.md` 等；`.tools/r00.2.5-t01/renders/` |
+| 下一步 | 负责人观看 4 份 MP4 → 给出 T01 结论 → 书面授权 T02 |
+
+```text
+R00_2_5_T01_OWNER_ACCEPTANCE   = PENDING_OWNER_ACCEPTANCE（未改变）
+R00_2_5_STAGE_STATUS           = IN_PROGRESS_NOT_PASS（未改变）
+R00_2_5_REMAINING_SUBTASKS     = NOT_GRANTED
+R01_AUTHORIZATION              = NOT_GRANTED
+PHASE_08_AUTHORIZATION         = NOT_GRANTED
+MVP_00_DOCS                    = DONE
+```
 
 ## 000. 2026-12-11 18:50 R00.2.5-T01（addText + addTransition）
 

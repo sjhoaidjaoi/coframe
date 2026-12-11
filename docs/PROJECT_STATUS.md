@@ -1,6 +1,6 @@
 # CoFrame 项目当前状态（单一事实入口）
 
-- 最近更新：2026-12-11（Asia/Shanghai），工程整理与研发状态同步任务
+- 最近更新：2026-12-11（Asia/Shanghai），V0.1-PRE-01 产品化立项与文档冻结任务
 - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
 - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
 
@@ -45,6 +45,7 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 3. **R00.2.5-T01 addText + addTransition**（2026-12-11 18:49）：命令层、planner、真实 FreeCut 执行与真实 ffprobe 证据全部完成；4 份真实 MP4 成片；测试 18/18、集成 1/1、全量 236/236。
 4. **MVP 原型优先路线图**（2026-12-11）：`docs/coframe-v2/mvp-prototype-roadmap.md` 与 T02 提示词。
 5. **本次工程整理与文档同步**（2026-12-11，本任务）：缓存清理、`.gitignore` 复核、跨 Agent 文档补齐。
+6. **V0.1-PRE-01 产品化立项与文档冻结**（2026-12-11）：产品需求、AI 剪辑引擎方案、评测方案、算法复用表、开源采用与致谢、README 重写、T01 人工验收指南、路线图改为 MVP-00..06。全部为文档与仓库介绍更新，**未修改业务源码**。
 
 ## 4. 当前正在开发的任务
 
@@ -54,6 +55,7 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 
 - **仅** R00.2.5-T01（`addText` + `addTransition`），已完成，等待负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` 验收。
 - 允许的维护性工作：文档维护、缺陷登记、本次已获授权的仓库整理与 GitHub 同步。
+- **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
 - 不允许：R00.2.5 其余子任务、R01、Phase 08+，除非负责人另行书面授权。
 
 ## 6. 已完成的功能（已实现且有真实证据）
@@ -79,6 +81,16 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 6. 参考作品理解、多人协同、跨设备时空对齐的产品化接入。
 7. 工作台 ↔ 后端的统一项目模型与 HTTP API。
 8. 面向用户的产品化导入/保存/导出体验与质量预检。
+9. **自主 AI 剪辑引擎**（候选选择 → 叙事规划 → `TimelinePlan` → `EditCommandBatch/v1`）：仅完成方案设计，代码未实现。
+10. **片段锁定语义**（`LockSet` + `LOCKED_RANGE_CONFLICT`）：规格已冻结，命令层与 UI 均未实现。
+11. **V0.1 评测基线**：测试集与盲评流程已定义，尚未采集与执行。
+12. **9:16 导出预设**：FreeCut 侧能力未验证，V0.1 必测。
+
+## 7.1 V0.1 新增文档（本任务产出，2026-12-11）
+
+`docs/V0.1_PRODUCT_SPEC.md`、`docs/V0.1_AI_EDITING_ENGINE.md`、`docs/V0.1_EVALUATION_PLAN.md`、
+`docs/V0.1_ALGORITHM_REUSE.md`、`docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md`、
+`docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`，以及重写的 `README.md`、`docs/ROADMAP.md`。
 
 ## 8. 自动化测试结果（2026-12-11 本次实测）
 
@@ -95,7 +107,7 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 
 - R00.1：负责人已完成人工验收（`COMPLETED_BY_OWNER`）。
 - R00.2 / R00.2-R1：负责人按批准范围验收（`PASS_WITH_SCOPE`），延期项 P-1..P-6、风险 D-1..D-6 与 RISK-18-R1/19/20-R1/21-R1/23-R1 保持 OPEN。
-- R00.2.5-T01：`PENDING_OWNER_ACCEPTANCE`，验收清单 `R00.2.5-T01-acceptance.md`。
+- R00.2.5-T01：`PENDING_OWNER_ACCEPTANCE`，验收清单 `R00.2.5-T01-acceptance.md`；**可直接给负责人看的人工验收指南**为 `R00.2.5-T01-owner-review-guide.md`（含 4 份 MP4 绝对路径、哈希核对、判定表）。本次未修改任何验收结论。
 - Phase 03 存在历史口径冲突：阶段总体 `OWNER_REVIEW_REQUIRED`，子阶段有 `PASS_WITH_APPROVED_SCOPE`。本次任务不修改、不升级任何历史结论。
 
 ## 10. 未解决的问题与延期风险
@@ -108,6 +120,7 @@ V0.1 前必须处理的高优先项：
 2. `removeTransition` 能力误判：上游实际存在该处理器，真实缺口在命令层 planner（本次已更正文档，见 `docs/maintenance/ENGINEERING_SYNC_20261211.md`）。
 3. R00.2 延期项 P-1..P-6 与 D-1..D-6 仍 OPEN。
 4. 两套路线（Phase 00–14 与 R00.x）映射未获负责人书面确认。
+5. V0.1 产品化层面（本任务记录，非新缺陷）：AI 剪辑引擎未实现、锁定语义未实现、真实模型接入未实现、评测基线未建立；这些是 MVP-02..06 的工作内容，不阻塞 T01。
 
 ## 11. 当前项目运行方式
 
@@ -124,8 +137,13 @@ python -m uvicorn coframe_backend.main:app --reload
 
 ## 12. 下一步建议
 
-1. 负责人先按 `R00.2.5-T01-acceptance.md` 完成 T01 验收（这是当前唯一门禁）。
-2. 验收通过并书面授权后，执行 T02 `batchEdit` 原子批量 + 全量回滚（见 `docs/NEXT_TASK.md`）。
-3. 同步决策 R00.x 与旧 Phase 路线的正式映射。
+**当前唯一门禁仍是 T01 人工验收**，产品策略调整不改变门禁。
+
+1. 负责人按 `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md` 观看 4 份 MP4 并填写结论
+   （`R00.2.5-T01-acceptance.md` 结论区由负责人确认，Agent 不得代填）。
+2. T01 PASS 后，由负责人**书面授权 T02**（`batchEdit` 原子批量 + 全量回滚，建议同时纳入锁定校验）。
+3. T02 授权前可并行推进的**非代码**事项：V0.1 测试集选材清单、盲评人员与流程准备、模型外发授权口径确认。
+4. 决策 R00.x 与旧 Phase 路线的正式映射（仍 `UNVERIFIED`）。
+5. MVP 顺序见 `docs/ROADMAP.md`；下一任务的完整提示词见 `docs/NEXT_TASK.md`。
 
 以上均为建议，不构成授权。

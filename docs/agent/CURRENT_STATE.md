@@ -1,8 +1,35 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-11 19:20（Asia/Shanghai）— 工程整理与跨 Agent 文档体系同步
+最后更新：2026-12-11 19:50（Asia/Shanghai）— V0.1-PRE-01 产品化立项与文档冻结
 
-## 000. 2026-12-11 19:20 工程整理、文档体系同步与安全清理（最新）
+## 000. 2026-12-11 19:50 V0.1-PRE-01 产品化文档冻结（最新）
+
+**本次不是功能开发**：只新增/更新文档、README、开源致谢与 T01 验收材料；
+未修改任何业务源码、FreeCut 上游、数据库或既有验收判定。
+
+- 新增产品文档：
+  - `docs/V0.1_PRODUCT_SPEC.md`（用户群/场景/九步流程/F-01..F-16/锁定语义/延期表/AI 能力/保存/导出/AC-01..AC-10）
+  - `docs/V0.1_AI_EDITING_ENGINE.md`（L0–L9 分层、混合架构三硬规则、10 个新契约、MVP-01..06 实施顺序）
+  - `docs/V0.1_EVALUATION_PLAN.md`（12 套测试集、D1–D11 维度、盲评与修改成功率门槛）
+  - `docs/V0.1_ALGORITHM_REUSE.md`（13 个模块的路径/输入输出/入口/测试/复用判断）
+  - `docs/OPEN_SOURCE_ADOPTION.md`、根 `THIRD_PARTY_NOTICES.md`（A 已采用 / B 已用依赖 / C 候选 / D 仅参考四分类）
+  - `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`（4 份 MP4 绝对路径、哈希核对、V-01..V-08 判定表）
+- 重写：`README.md`（13 节，含真实状态与“闭环未打通”声明）、`docs/ROADMAP.md`（MVP-00..06 → V0.1 → V0.2 → V1.0，
+  每阶段含输入/输出/测试/验收）。
+- 更新：`docs/PROJECT_STATUS.md`、`docs/FEATURE_MATRIX.md`（新增 §F AI 引擎能力表）、
+  `docs/NEXT_TASK.md`（T02 纳入锁定校验 + Codex 提示词）、`docs/AGENT_HANDOVER.md`、本文件、`TASKS.md`、`HANDOFF.md`、`CHANGELOG.md`。
+- 关键事实（未改变）：
+  - **T01 仍是唯一门禁**：`R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE`，本次**未**改验收结论。
+  - T02 `batchEdit`、R00.2.5 其余子任务、R01、Phase 08 **均未授权**。
+  - 端到端 AI 剪辑闭环**仍不存在**（算法层 L3/L6 有实现，其余为设计或未接入）。
+- 4 份 MP4 已核实仍存在且与证据索引哈希一致（`.tools/r00.2.5-t01/renders/`），
+  已生成 5 张预览图（`docs/coframe-v2/acceptance/evidence-t01-preview/`）作为查看辅助。
+- 开源核验：FFmpeg 为本机 GPLv3 构建（`--enable-gpl --enable-version3`）；FreeCut MIT（未复制入库）；
+  mediabunny MPL-2.0；PySceneDetect 仅评测基线。**未新增任何依赖**。
+- GitHub：`gh` 已安装但**未登录**，About/Topics 无法由 CLI 更新；待办已写入 `docs/OPEN_SOURCE_ADOPTION.md` 与最终报告。
+- 本次未运行新的自动化测试（无代码改动）；引用历史测试记录时均标注为历史。
+
+## 000. 2026-12-11 19:20 工程整理、文档体系同步与安全清理
 
 **本次任务不是新功能开发**，未改动任何业务逻辑、FreeCut 上游、迁移或既有验收判定。
 

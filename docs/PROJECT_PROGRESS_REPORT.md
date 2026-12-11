@@ -6,6 +6,61 @@
 
 ---
 
+## 0. 2026-12-11 19:50 增补：V0.1-PRE-01 产品化立项
+
+本节为**增量增补**，下方 1–14 节原文保留（历史事实不覆盖）。
+
+### 0.1 本次产出（全部为文档，无业务代码改动）
+
+| 交付物 | 路径 | 作用 |
+| --- | --- | --- |
+| V0.1 产品需求 | `docs/V0.1_PRODUCT_SPEC.md` | 冻结用户群、场景、F-01..F-16、锁定语义、AC-01..AC-10 |
+| AI 剪辑引擎方案 | `docs/V0.1_AI_EDITING_ENGINE.md` | L0–L9 分层 + 混合架构 + 10 契约 + 实施顺序 |
+| 评测方案 | `docs/V0.1_EVALUATION_PLAN.md` | 12 套素材、D1–D11、盲评、修改成功率 |
+| 算法复用表 | `docs/V0.1_ALGORITHM_REUSE.md` | 13 模块复用判断，禁止重复造轮子 |
+| 开源采用 | `docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md` | 四分类、许可证、致谢 |
+| README | `README.md` | 13 节产品级说明 + 真实状态声明 |
+| 路线图 | `docs/ROADMAP.md` | MVP-00..06 → V0.1 → V0.2 → V1.0 |
+| T01 人工验收指南 | `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md` | 4 份 MP4 路径/哈希/判定表 |
+| Codex 提示词 | `docs/NEXT_TASK.md` §14 | T02 授权后可直接使用 |
+
+### 0.2 业务能力结论（必须按此表述）
+
+- **AI 自动剪辑闭环不存在**：L6 命令层（8 操作，TESTED）与 L3 storyopt（算法）有真实实现；
+  L0/L1/L2/L4/L5/L7/L8/L9 为设计或未接入。
+- **锁定语义不存在**：规格已冻结（`LockSet` + `LOCKED_RANGE_CONFLICT`），代码未实现。
+- **真实模型接入不存在**：无 provider 抽象、无外发授权开关。
+- 当前可真实演示的只有：工作台手动剪辑/保存/预览/导出、命令层 8 操作、T01 的字幕与转场成片。
+
+### 0.3 门禁状态（未变）
+
+```text
+R00_2_5_T01_OWNER_ACCEPTANCE = PENDING_OWNER_ACCEPTANCE   ← 唯一门禁
+R00_2_5_REMAINING_SUBTASKS   = NOT_GRANTED
+R01 / PHASE_08               = NOT_GRANTED
+MVP_00_DOCS                  = DONE
+```
+
+4 份 MP4 已复核存在且哈希与 `R00.2.5-T01-evidence-index.json` 一致；
+新增 5 张预览图（`docs/coframe-v2/acceptance/evidence-t01-preview/`），**不能替代观看视频**。
+
+### 0.4 开源与合规
+
+- FFmpeg 本机构建实测含 `--enable-gpl --enable-version3`（GPLv3+），独立进程调用，分发义务仍 OPEN。
+- FreeCut MIT、commit `5ceeeb3`，隔离在 `.tools/`，未复制源码入库、未修改。
+- mediabunny 1.54.0 MPL-2.0；PySceneDetect 0.7.3 BSD-3 仅作评测基线。
+- 本次**未新增依赖**；GPL 项目（OpenShot）仅 Reference Only。
+- CoFrame 自身许可证仍 pending，需负责人决定。
+
+### 0.5 下一步（按优先级）
+
+1. 负责人观看 4 份 MP4 → 填写 T01 结论（当前唯一门禁）。
+2. PASS 后书面授权 T02（`batchEdit` + 锁定校验）。
+3. 授权前可做：V0.1 测试集选材清单（不导入、不外发）。
+4. 决策 R00.x ↔ 旧 Phase 映射；决策 CoFrame 许可证与 FFmpeg 分发口径。
+
+---
+
 ## 1. 项目基本信息
 
 - **项目名称**：同幕 CoFrame

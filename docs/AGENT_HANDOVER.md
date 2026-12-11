@@ -1,8 +1,13 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-11
+更新日期：2026-12-11（V0.1-PRE-01 产品化文档冻结后更新）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
+
+> **本次（V0.1-PRE-01）只新增/更新文档与仓库介绍，未修改任何业务源码，未改变任何验收结论。**
+> 新增：`docs/V0.1_PRODUCT_SPEC.md`、`V0.1_AI_EDITING_ENGINE.md`、`V0.1_EVALUATION_PLAN.md`、
+> `V0.1_ALGORITHM_REUSE.md`、`docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md`、
+> `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md`；重写 `README.md` 与 `docs/ROADMAP.md`。
 
 ## 1. 项目一句话
 
@@ -45,10 +50,11 @@
 1. `batchEdit` 原子批量（T02 建议）。
 2. AI 模型真实接入层 + 剪辑助手。
 3. 素材理解接入工作台。
-4. StoryOpt 输出 → 可编辑工作台时间线。
-5. DeltaEdit 局部精修产品化。
+4. StoryOpt 输出 → 可编辑工作台时间线（**AI 剪辑引擎整体未实现**，见 `docs/V0.1_AI_EDITING_ENGINE.md`）。
+5. DeltaEdit 局部精修产品化 + 片段锁定（`LockSet`/`LOCKED_RANGE_CONFLICT` 均未实现）。
 6. 工作台 ↔ 后端统一项目模型与 HTTP API。
 7. 参考作品理解、多人协同、Android 端到端。
+8. 9:16 导出预设未验证；V0.1 评测集与盲评未建立。
 
 ## 7. 关键技术决策（不要推翻）
 
@@ -66,7 +72,13 @@
 | Agent 强制入口 | `AGENTS.md` |
 | 当前状态 | `docs/agent/CURRENT_STATE.md`、`docs/PROJECT_STATUS.md` |
 | 功能矩阵 | `docs/FEATURE_MATRIX.md` |
-| 路线 | `docs/ROADMAP.md`、`docs/coframe-v2/mvp-prototype-roadmap.md` |
+| 路线 | `docs/ROADMAP.md`（当前 MVP-00..06）、`docs/coframe-v2/mvp-prototype-roadmap.md`（历史编号） |
+| 产品规格 | `docs/V0.1_PRODUCT_SPEC.md` |
+| AI 引擎方案 | `docs/V0.1_AI_EDITING_ENGINE.md` |
+| 评测方案 | `docs/V0.1_EVALUATION_PLAN.md` |
+| 算法复用 | `docs/V0.1_ALGORITHM_REUSE.md` |
+| 开源合规 | `docs/OPEN_SOURCE_ADOPTION.md`、`THIRD_PARTY_NOTICES.md` |
+| T01 人工验收 | `docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md` |
 | 下一任务建议 | `docs/NEXT_TASK.md` |
 | 架构 | `docs/ARCHITECTURE.md`、`docs/agent/ARCHITECTURE.md` |
 | 规范 | `docs/DEVELOPMENT_GUIDELINES.md`、`docs/agent/DEVELOPMENT_RULES.md` |

@@ -4495,7 +4495,7 @@
       "id": "T02-R2-ACL-01",
       "severity": "P2",
       "title": "No OS-level isolation of the owner key for same-account processes on Windows",
-      "description": "The owner key lives outside the repository with a protected DACL (owner + SYSTEM + Administrators, inheritance disabled), but any process running as the same Windows user (including Codex) can still read it. The parent Desktop directory keeps an inherited Everyone:FullControl ACE.",
+      "description": "The owner key lives outside the repository with the directory not yet created (so no protected DACL was measured), but any process running as the same Windows user (including Codex) can still read it. The parent Desktop directory keeps an inherited Everyone:FullControl ACE.",
       "root_cause": "The prototype has no service account, DPAPI scope or hardware-backed key store; a user-scoped file cannot exclude same-user processes.",
       "impact": "A compromised or untrusted same-user process could sign recovery grants. Local prototype threat model only.",
       "reproduction": "icacls <owner key dir>; run a process as the same user and read the key file.",

@@ -31,7 +31,7 @@ MAIN_MERGE                      = NOT_GRANTED
   `coframe/recovery-audit.jsonl`（started/succeeded/rejected/failed，含恢复前后状态）。诊断 CLI 保持只读，不再输出可复制的授权串。
 - Windows 权限边界：实测 `Everyone | FullControl` 存在于用户目录/桌面/仓库，且仓库有 `CodexSandboxUsers | Modify`；
   `chmod 0600` 仅 best-effort，因此记录为 `LOCAL_TRUSTED_OPERATOR_ONLY`，不宣称 OS 级隔离、不宣称 Codex 进程读不到 key。
-  证据 `.tools/r00.2.5-t02-r2/logs/windows-acl.txt`，说明 `docs/coframe-v2/security/windows-owner-key-acl.md`。本机当前无 owner key 文件。
+  证据 `.tools/r00.2.5-t02-r2/windows-acl.txt`，说明 `docs/coframe-v2/security/windows-owner-key-acl.md`。本机当前无 owner key 文件。
 - 测试：`node --test --test-reporter=tap workbench/tests/*.test.mjs` → **271/271 PASS，0 fail、0 skip，exit 0，57921.3843 ms**，
   日志 `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`。R1 的 259/259 日志保留未改。
   新增 11 项 `recovery-authorization.test.mjs` + 1 项 batch-edit 授权测试；`real-process-crash.test.mjs` 仍用真实子进程

@@ -13,7 +13,7 @@
 | 负责人人工验收 | T01 `PASS_WITH_NOTES`（4 份视频）；T02-R1 `PASS_WITH_NOTES`（5 份视频 + 真实工作台 10 步操作）；日期 2026-12-12 |
 | 结果 | 删除固定字符串恢复凭据；AI CLI `recover`/`migrate` fail-closed；owner 控制台 HMAC-SHA256 授权（plan 摘要 + 单次 nonce + TTL）；追加式恢复审计；只读诊断；Windows ACL 实测记为 `LOCAL_TRUSTED_OPERATOR_ONLY`；全量 **271/271 PASS**（0 skip，exit 0，57921.3843 ms） |
 | 未完成 | 独立复核（负责人 + ChatGPT）；OS 级 key 隔离未实现；素材库仍 `DATASET_BLOCKED` |
-| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`（revision R2）、`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`、`.tools/r00.2.5-t02-r2/logs/windows-acl.txt`、`.tools/CoFrame-T02-R2-review-package.zip` |
+| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`（revision R2）、`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`、`.tools/r00.2.5-t02-r2/windows-acl.txt`、`.tools/CoFrame-T02-R2-review-package.zip` |
 | 下一步 | 负责人与 ChatGPT 独立复核；复核通过后才讨论 R00.2.5 收口。MVP-02 仍需另行书面授权 |
 
 ```text

@@ -31,7 +31,7 @@ MAIN_MERGE                      = NOT_GRANTED
     `coframe-recover.mjs` 保持只读诊断，不再输出可直接复制的授权串。
   - Windows ACL 实测：用户目录/桌面/仓库存在 `Everyone FullControl`，仓库另有 `CodexSandboxUsers Modify`；
     记为 `LOCAL_TRUSTED_OPERATOR_ONLY`，不宣称 OS 级隔离。证据
-    `.tools/r00.2.5-t02-r2/logs/windows-acl.txt`、`docs/coframe-v2/security/windows-owner-key-acl.md`。
+    `.tools/r00.2.5-t02-r2/windows-acl.txt`、`docs/coframe-v2/security/windows-owner-key-acl.md`。
 - 未提交/待提交文件：`workbench/src/{recovery-authorization,executor,command-schema}.mjs`、
   `workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`、
   `workbench/tests/{recovery-authorization,real-process-crash,batch-edit,trusted-authority,recover-locking,fault-injection}.test.mjs`、

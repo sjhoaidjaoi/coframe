@@ -15,10 +15,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { appendFileDurable, assertContained } from '../src/durable-fs.mjs';
 import { EditCommandExecutor, FaultInjectionError, readCommandFile } from '../src/executor.mjs';
 import { createAiPrincipal } from '../src/principal.mjs';
-import { editStateDir, readOpLog } from '../src/state-store.mjs';
+import { readOpLog } from '../src/state-store.mjs';
 import { toTimelineV1 } from '../src/timeline-v1.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
 
@@ -162,45 +161,51 @@ async function applyCommands(args) {
   return results.some((result) => resultView(result).result?.status === 'rejected') ? 2 : 0;
 }
 
-const OWNER_CONFIRMATION_PHRASE = 'RESTORE-VERIFIED-HISTORY';
-
-async function recoverProject(args) {
-  const workspace = path.resolve(requireArg(args, 'workspace'));
-  const projectId = requireArg(args, 'project');
-  // RISK-19: recovery is a WRITE, so it is a separate explicit step. There is no
-  // "clear recoveryUnverified" switch: the owner must name a recovery source and
-  // repeat the exact confirmation phrase, and the authorization itself becomes an
-  // append-only audit record next to the sidecar.
-  if (args['owner-confirm'] !== OWNER_CONFIRMATION_PHRASE) {
-    throw new UsageError(
-      `recover writes state and requires --owner-confirm ${OWNER_CONFIRMATION_PHRASE} plus --operator <name> and --reason <text>; run coframe-recover.mjs diagnose first`,
-    );
-  }
-  const operator = typeof args.operator === 'string' ? args.operator.trim() : '';
-  const reason = typeof args.reason === 'string' ? args.reason.trim() : '';
-  if (!operator || !reason) throw new UsageError('recover requires non-empty --operator and --reason');
-  const stateDir = editStateDir(workspace, projectId);
-  if (!fs.existsSync(stateDir)) throw new UsageError('project state directory does not exist; run coframe-recover.mjs diagnose first');
-  const authorizationFile = path.join(stateDir, 'recovery-authorizations.jsonl');
-  assertContained(workspace, authorizationFile);
-  const authorization = {
-    schemaVersion: 'coframe.recovery-authorization/v1',
-    action: 'recover',
-    projectId,
-    operator,
-    reason,
-    confirmationPhrase: OWNER_CONFIRMATION_PHRASE,
+/**
+ * R00.2.5-T02-R2: recovery and migration are owner-only writes and are NOT
+ * reachable from this AI/automation entry.
+ *
+ * T02-R1 gated `recover` behind a fixed confirmation string, which is not
+ * authentication: the string is public and the AI entry could reproduce it.
+ * The fixed string is gone. Recovery now requires a signed, single-use owner
+ * grant verified by the executor, and that grant can only be produced by
+ * `coframe-owner-console.mjs recover` with the owner key.
+ *
+ * This entry fails closed before touching the workspace: it does not write an
+ * authorization record, a journal, a sidecar or a project file.
+ */
+function refuseWriteAction(action, code, message) {
+  const payload = {
+    schemaVersion: 'coframe.command-refused/v1',
+    status: 'rejected',
+    command: action,
+    code,
+    message,
     at: new Date().toISOString(),
   };
-  appendFileDurable(workspace, authorizationFile, `${JSON.stringify(authorization)}\n`);
-  const executor = new EditCommandExecutor({
-    workspaceRoot: workspace,
-    freecutRoot: path.resolve(args['freecut-root'] ?? DEFAULT_FREECUT_ROOT),
-    lock: { waitMs: args['lock-wait'] ? Number(args['lock-wait']) : 0 },
-  });
-  const report = await executor.recover(projectId);
-  print(report, true);
-  return 0;
+  print(payload, true);
+  console.error(`[rejected] ${action} -> ${code}`);
+  console.error(message);
+  return 2;
+}
+
+function refuseRecovery() {
+  return refuseWriteAction(
+    'recover',
+    'RECOVERY_REQUIRES_OWNER',
+    'recover writes state and is only available through the trusted owner console with an owner-signed grant: ' +
+      'node workbench/bin/coframe-owner-console.mjs recover --workspace <dir> --project <id> --operator <name> ' +
+      '--reason <text> --key <owner-key-file>. This AI entry refuses recovery writes.',
+  );
+}
+
+function refuseMigration() {
+  return refuseWriteAction(
+    'migrate',
+    'MIGRATION_NOT_SUPPORTED',
+    'migrate has no independent implementation and is not mapped onto recover; this AI entry refuses it. ' +
+      'Legacy history migration only happens inside an owner-authorized recover.',
+  );
 }
 
 async function main() {
@@ -214,7 +219,8 @@ async function main() {
   if (command === 'state' || command === 'timeline' || command === 'oplog') {
     return readOnly(command, args);
   }
-  if (command === 'recover' || command === 'migrate') return recoverProject(args);
+  if (command === 'recover') return refuseRecovery();
+  if (command === 'migrate') return refuseMigration();
   if (command === 'apply' || command === 'run') return applyCommands(args);
   throw new UsageError(`unknown command "${command}"`);
 }

@@ -151,6 +151,15 @@ export const ERROR_CODES = Object.freeze({
   SOURCE_NOT_AUTHORIZED: 'SOURCE_NOT_AUTHORIZED',
   OWNER_GRANT_REQUIRED: 'OWNER_GRANT_REQUIRED',
   OWNER_GRANT_INVALID: 'OWNER_GRANT_INVALID',
+  // R00.2.5-T02-R2: recovery is a separate, owner-only write. The AI entry and
+  // any automation principal are refused outright (fail-closed), and a recovery
+  // grant that is missing, expired, replayed, signed by another key, or bound to
+  // a different workspace/project/plan is refused as invalid.
+  RECOVERY_REQUIRES_OWNER: 'RECOVERY_REQUIRES_OWNER',
+  RECOVERY_GRANT_INVALID: 'RECOVERY_GRANT_INVALID',
+  // `migrate` has no independent implementation yet; it must not be silently
+  // mapped onto `recover`.
+  MIGRATION_NOT_SUPPORTED: 'MIGRATION_NOT_SUPPORTED',
 });
 
 const ITEM_ID = /^[A-Za-z0-9._:-]{1,128}$/;

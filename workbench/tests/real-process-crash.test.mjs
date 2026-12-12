@@ -6,12 +6,14 @@
  *   1. a batch enters the transaction (journal prepared) and the child process
  *      DIES with `--fault-at after-journal --fault-mode exit` (exit code 137),
  *   2. a fresh `coframe-recover.mjs diagnose` reports the prepared transaction,
- *   3. a fresh `coframe-edit.mjs recover` (owner-confirmed write) restores a
- *      complete committed state,
- *   4. retrying the same batch in another fresh process replays idempotently,
- *   5. the owner console binds a real human identity and locks a clip,
- *   6. a fresh process reads the persisted LockSet back,
- *   7. an AI-principal process is refused on the locked clip, and a forged
+ *   3. the AI entry (`coframe-edit.mjs recover|migrate`) is refused and writes
+ *      nothing,
+ *   4. a fresh `coframe-owner-console.mjs recover` (owner-signed single-use
+ *      grant) restores a complete committed state,
+ *   5. retrying the same batch in another fresh process replays idempotently,
+ *   6. the owner console binds a real human identity and locks a clip,
+ *   7. a fresh process reads the persisted LockSet back,
+ *   8. an AI-principal process is refused on the locked clip, and a forged
  *      human unlock payload is refused too.
  */
 import assert from 'node:assert/strict';
@@ -41,7 +43,6 @@ const SKIP =
 
 const PROJECT_ID = 'p1';
 const VIDEO = 'm-video';
-const OWNER_CONFIRMATION_PHRASE = 'RESTORE-VERIFIED-HISTORY';
 
 function node(args) {
   const result = spawnSync(process.execPath, args, {
@@ -154,14 +155,42 @@ test('R00.2.5-T02-R1: a real child process death mid-transaction recovers in a f
     const diagnosisText = JSON.stringify(diagnosis);
     assert.match(diagnosisText, /batch-real-crash|journal/i);
 
-    // 5. A fresh owner-confirmed write process recovers the whole transaction.
-    const recover = node([
+    // 4b. R00.2.5-T02-R2: the AI entry must fail closed. `recover` and `migrate`
+    // are owner-only writes; the AI CLI refuses both before touching any file.
+    const journalBefore = fs.readFileSync(batchJournals[0].file, 'utf8');
+    const aiRecover = node([
       EDIT, 'recover',
       '--workspace', ws.root,
       '--project', PROJECT_ID,
       '--operator', 'owner',
-      '--reason', 'T02-R1 real process crash recovery',
-      '--owner-confirm', OWNER_CONFIRMATION_PHRASE,
+      '--reason', 'AI must not recover',
+      '--owner-confirm', 'RESTORE-VERIFIED-HISTORY',
+    ]);
+    assert.equal(aiRecover.status, 2, `AI recover must be refused: ${JSON.stringify(aiRecover)}`);
+    assert.match(aiRecover.stdout, /RECOVERY_REQUIRES_OWNER/);
+    const aiMigrate = node([
+      EDIT, 'migrate',
+      '--workspace', ws.root,
+      '--project', PROJECT_ID,
+      '--operator', 'owner',
+      '--reason', 'AI must not migrate',
+    ]);
+    assert.equal(aiMigrate.status, 2, `AI migrate must be refused: ${JSON.stringify(aiMigrate)}`);
+    assert.match(aiMigrate.stdout, /MIGRATION_NOT_SUPPORTED/);
+    assert.equal(fs.readFileSync(batchJournals[0].file, 'utf8'), journalBefore, 'a refused recovery wrote no journal');
+    assert.equal(readStateFile(ws.root, PROJECT_ID).revision, revision, 'a refused recovery changed no revision');
+
+    // 5. A fresh owner process signs a single-use grant over the live plan and
+    // recovers the whole transaction.
+    const initKey = node([CONSOLE, 'init-key', '--key', keyFile]);
+    assert.equal(initKey.status, 0, `init-key failed: ${JSON.stringify(initKey)}`);
+    const recover = node([
+      CONSOLE, 'recover',
+      '--workspace', ws.root,
+      '--project', PROJECT_ID,
+      '--operator', 'owner',
+      '--reason', 'T02-R2 real process crash recovery',
+      '--key', keyFile,
     ]);
     assert.equal(recover.status, 0, `recover failed: ${JSON.stringify(recover)}`);
     const recoveredState = readStateFile(ws.root, PROJECT_ID);
@@ -173,7 +202,8 @@ test('R00.2.5-T02-R1: a real child process death mid-transaction recovers in a f
     const recoveredJournal = JSON.parse(fs.readFileSync(batchJournals[0].file, 'utf8'));
     assert.notEqual(recoveredJournal.state, 'prepared', 'recovery retired the prepared journal');
     assert.equal(recoveredJournal.revisionAfter, revision + 1);
-    assert.ok(fs.existsSync(path.join(stateDir, 'recovery-authorizations.jsonl')));
+    assert.ok(fs.existsSync(path.join(stateDir, 'recovery-audit.jsonl')), 'recovery audit was appended');
+    assert.ok(fs.existsSync(path.join(stateDir, 'recovery-nonces.jsonl')), 'grant nonce was consumed');
 
     // 6. Retrying the same batch in a fresh process is an idempotent replay.
     const retry = node([EDIT, 'apply', '--workspace', ws.root, '--command', cmdFile]);
@@ -186,9 +216,8 @@ test('R00.2.5-T02-R1: a real child process death mid-transaction recovers in a f
       'no duplicated text after the replay',
     );
 
-    // 7. The trusted owner console locks a clip in its own process.
-    const initKey = node([CONSOLE, 'init-key', '--key', keyFile]);
-    assert.equal(initKey.status, 0, `init-key failed: ${JSON.stringify(initKey)}`);
+    // 7. The trusted owner console locks a clip in its own process (the key was
+    // created for the recovery step above).
     const lockFile = path.join(ws.root, 'cmd-owner-lock.json');
     fs.writeFileSync(
       lockFile,

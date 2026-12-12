@@ -9,6 +9,10 @@
  *                                  every command with an HMAC grant, appends an
  *                                  audit line)
  *
+ * R00.2.5-T02-R2: this is also the only entry that may perform a recovery write
+ * (`recover`), because only it can mint the owner-signed, single-use, plan-bound
+ * recovery grant that the executor verifies.
+ *
  * The AI pipeline must never be given this CLI, the owner key, or a way to
  * invoke it on the owner's behalf. The trust assumption is documented in
  * `workbench/src/principal.mjs` and `docs/coframe-v2/edit-command-protocol.md`.
@@ -27,6 +31,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EditCommandExecutor, readCommandFile } from '../src/executor.mjs';
 import { buildResult, validateCommand } from '../src/command-schema.mjs';
+import {
+  buildRecoveryPlan,
+  createRecoveryGrant,
+  recoveryPlanDigest,
+} from '../src/recovery-authorization.mjs';
 import {
   createOwnerPrincipal,
   generateOwnerKey,
@@ -141,6 +150,80 @@ async function applyCommands(args) {
   return anyRejected ? 2 : 0;
 }
 
+/**
+ * R00.2.5-T02-R2: the only entry that may perform a recovery write.
+ *
+ * The grant is minted here, from the recovery plan computed at this moment, and
+ * is bound to action + workspace + projectId + plan digest + nonce + expiry. The
+ * executor re-computes the plan under the project lock and refuses if anything
+ * changed between this plan read and the write. The owner key never leaves this
+ * process: only the keyId, nonce and plan digest are printed.
+ */
+async function recoverProject(args) {
+  const workspace = path.resolve(requireArg(args, 'workspace'));
+  const projectId = requireArg(args, 'project');
+  const operator = requireArg(args, 'operator');
+  const reason = requireArg(args, 'reason');
+  const keyPath = requireArg(args, 'key');
+  const { key, keyId } = loadOwnerKey(keyPath, { repoRoot: REPO_ROOT });
+  const principal = createOwnerPrincipal({ actor: operator, key, keyId });
+
+  const plan = buildRecoveryPlan(workspace, projectId);
+  const planDigest = recoveryPlanDigest(plan);
+  if (typeof args['plan-digest'] === 'string' && args['plan-digest'] !== planDigest) {
+    console.error(`[rejected] recover -> RECOVERY_GRANT_INVALID: plan digest mismatch (expected ${args['plan-digest']}, current ${planDigest})`);
+    return 2;
+  }
+  const ttlSeconds = args['ttl-seconds'] === undefined ? 300 : Number(args['ttl-seconds']);
+  if (!Number.isFinite(ttlSeconds) || ttlSeconds <= 0) throw new UsageError('--ttl-seconds must be a positive number');
+  const grant = createRecoveryGrant({ principal, plan, operator, ttlMs: ttlSeconds * 1000 });
+  console.error(
+    `[owner] recover project=${projectId} operator=${operator} keyId=${keyId} plan=${planDigest} expiresAt=${grant.expiresAt} reason=${JSON.stringify(reason)}`,
+  );
+
+  const executor = new EditCommandExecutor({
+    workspaceRoot: workspace,
+    freecutRoot: path.resolve(args['freecut-root'] ?? DEFAULT_FREECUT_ROOT),
+    lock: { waitMs: args['lock-wait'] ? Number(args['lock-wait']) : 0 },
+    principal,
+  });
+  let report;
+  try {
+    report = await executor.recover(projectId, { authorization: grant, reason });
+  } catch (error) {
+    if (typeof error?.code === 'string' && (error.code.startsWith('RECOVERY_') || error.code === 'OWNER_GRANT_REQUIRED')) {
+      console.error(`[rejected] recover -> ${error.code}: ${error.message}`);
+      return 2;
+    }
+    throw error;
+  }
+  console.log(
+    JSON.stringify(
+      {
+        ...report,
+        schemaVersion: 'coframe.recovery-result/v1',
+        planDigest,
+        grant: {
+          schemaVersion: grant.schemaVersion,
+          action: grant.action,
+          operator: grant.operator,
+          keyId: grant.keyId,
+          workspace: grant.workspace,
+          projectId: grant.projectId,
+          recoveryPlanDigest: grant.recoveryPlanDigest,
+          issuedAt: grant.issuedAt,
+          expiresAt: grant.expiresAt,
+          nonce: grant.nonce,
+        },
+        report,
+      },
+      null,
+      2,
+    ),
+  );
+  return 0;
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const command = args._[0];
@@ -151,7 +234,9 @@ async function main() {
         '  init-key --key <path outside the repository>',
         '  apply --workspace <dir> --command <cmd.json> --operator <name> --reason <text> --key <path> [--build]',
         '  apply --workspace <dir> --commands <list.json> --operator <name> --reason <text> --key <path>',
+        '  recover --workspace <dir> --project <id> --operator <name> --reason <text> --key <path> [--plan-digest <sha256:...>] [--ttl-seconds 300]',
         '',
+        'recover is owner-only and requires the owner key; coframe-edit.mjs refuses it.',
         'Never expose this entry, or the owner key, to the AI pipeline.',
       ].join('\n'),
     );
@@ -159,6 +244,7 @@ async function main() {
   }
   if (command === 'init-key') return initKey(args);
   if (command === 'apply') return applyCommands(args);
+  if (command === 'recover') return recoverProject(args);
   throw new UsageError(`unknown command "${command}"`);
 }
 

@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
- * RISK-19: READ-ONLY recovery diagnosis for a CoFrame project.
+ * RISK-19: READ-ONLY recovery diagnosis for a CoFrame project (R00.2.5-T02-R2).
  *
- * This command never writes. It inspects every history source, exports the raw
- * evidence paths, lists the records that cannot be verified, and prints the
- * owner-facing recovery plan. A write recovery is only performed by
- * `coframe-edit.mjs recover`, which requires an explicit owner confirmation
- * phrase and appends an immutable authorization record.
+ * This command NEVER writes project state, journals, the op log or the sidecar.
+ * It inspects every history source, exports the raw evidence paths, lists the
+ * records that cannot be verified, and prints a recovery plan plus the digest of
+ * the exact bytes that an authorized recovery would act on.
+ *
+ * Since T02-R2 the diagnosis also never prints a copy-pasteable authorization
+ * string: recovery requires an owner-signed, single-use grant that only
+ * `coframe-owner-console.mjs recover` can mint with the owner key. `coframe-edit.mjs`
+ * (the AI entry) refuses `recover` and `migrate` outright.
  *
  * Usage:
  *   node workbench/bin/coframe-recover.mjs diagnose --workspace <dir> --project <id> [--json <file>]
@@ -21,10 +25,9 @@ import { listJournals } from '../src/journal.mjs';
 // from state-store.mjs made this CLI fail with a SyntaxError before it could
 // diagnose anything (found by the real-process crash test).
 import { readLedgerDetailed } from '../src/idempotency.mjs';
+import { buildRecoveryPlan, recoveryPlanDigest } from '../src/recovery-authorization.mjs';
 import { readOpLogStrict, readStateSummary } from '../src/state-store.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
-
-const OWNER_CONFIRMATION_PHRASE = 'RESTORE-VERIFIED-HISTORY';
 
 class UsageError extends Error {}
 
@@ -99,6 +102,9 @@ function diagnose(workspace, projectId) {
     summary.requiresRecovery === true ||
     summary.recoveryConflict === true ||
     summary.recoveryUnverified === true;
+  // Diagnostic evidence only. The plan digest binds the exact bytes a recovery
+  // would act on; it is not an authorization and cannot be used as one.
+  const plan = buildRecoveryPlan(workspace, projectId);
   return {
     schemaVersion: 'coframe.recovery-diagnosis/v1',
     generatedAt: new Date().toISOString(),
@@ -118,15 +124,35 @@ function diagnose(workspace, projectId) {
     },
     sources,
     unverifiable: sources.ledger.unverifiable,
+    recoveryPlan: {
+      schemaVersion: plan.schemaVersion,
+      action: plan.action,
+      workspace: plan.workspace,
+      projectId: plan.projectId,
+      planDigest: recoveryPlanDigest(plan),
+      files: {
+        project: plan.project,
+        state: plan.state,
+        oplog: plan.oplog,
+        ledger: plan.ledger,
+      },
+      journals: plan.journals,
+    },
+    authorization: {
+      ownerOnly: true,
+      aiEntryRefusal: 'coframe-edit.mjs refuses recover and migrate (RECOVERY_REQUIRES_OWNER / MIGRATION_NOT_SUPPORTED)',
+      grantSchema: 'coframe.recovery-grant/v1',
+      requiredEntry: 'node workbench/bin/coframe-owner-console.mjs recover --workspace <dir> --project <id> --operator <owner> --reason <text> --key <owner-key-file>',
+      note: 'No fixed confirmation string exists. The owner console signs a single-use grant bound to this plan digest; the executor recomputes the digest under the project lock.',
+    },
     plan: {
-      ownerConfirmationPhrase: OWNER_CONFIRMATION_PHRASE,
       steps: [
         '1. Copy projects/<id>/ (project.json, coframe/, journals/) to an offline backup and record SHA256 of every file.',
-        '2. Run `node workbench/bin/coframe-recover.mjs diagnose --workspace <dir> --project <id>` and archive the JSON.',
+        '2. Run `node workbench/bin/coframe-recover.mjs diagnose --workspace <dir> --project <id> --json <file>` and archive the JSON.',
         '3. Review every source marked damaged/torn/unverifiable; decide which sources are authoritative.',
         '4. If a torn op-log tail is present, keep the original file; it is only truncated when the journal proves the exact missing record.',
-        '5. Only when every history source is verifiable: run `node workbench/bin/coframe-edit.mjs recover --workspace <dir> --project <id> --owner-confirm RESTORE-VERIFIED-HISTORY --operator <name> --reason <text>`.',
-        '6. The recovery appends a state-recovered op-log record and an immutable authorization record; it never rewrites or deletes history.',
+        '5. Only when every history source is verifiable: run `node workbench/bin/coframe-owner-console.mjs recover --workspace <dir> --project <id> --operator <name> --reason <text> --key <owner-key-file>` with the owner key. Pass --plan-digest <digest> to refuse if the plan changed since this diagnosis.',
+        '6. The recovery appends a state-recovered op-log record and an append-only recovery audit record (coframe/recovery-audit.jsonl); it never rewrites or deletes history.',
         '7. If any source stays unverifiable, keep the project read-only. No administrative unlock exists.',
       ],
     },

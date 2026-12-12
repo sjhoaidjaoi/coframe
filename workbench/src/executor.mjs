@@ -65,6 +65,16 @@ import {
 } from './journal.mjs';
 import { planCommand } from './op-plans.mjs';
 import {
+  RecoveryAuthorizationError,
+  appendRecoveryAudit,
+  buildRecoveryPlan,
+  consumeRecoveryNonce,
+  isRecoveryNonceUsed,
+  recoveryGrantDigest,
+  recoveryPlanDigest,
+  verifyRecoveryGrant,
+} from './recovery-authorization.mjs';
+import {
   EditStateError,
   appendOpLog,
   loadEditState,
@@ -171,23 +181,108 @@ export class EditCommandExecutor {
   }
 
   /**
-   * Lock-protected recovery/migration entry. Reconcile first, then load the
-   * state so a valid legacy sidecar is migrated and a damaged state is recovered
-   * under the same lock.
+   * Lock-protected, owner-authorized recovery entry (R00.2.5-T02-R2).
+   *
+   * Recovery is the only write that can resolve a damaged/legacy history, so it
+   * is deliberately NOT reachable from the AI entry and NOT gated by a fixed
+   * confirmation string. The caller must be the trusted owner principal and must
+   * present a grant signed over the live recovery plan; the nonce is consumed
+   * under the same project lock, then the attempt, outcome and state transition
+   * are appended to `coframe/recovery-audit.jsonl`.
    */
-  async recover(projectId) {
+  async recover(projectId, { authorization = null, reason = 'explicit-recover' } = {}) {
+    if (!this.#principal || this.#principal.channel !== 'owner' || !this.#principal.key) {
+      throw new RecoveryAuthorizationError(
+        ERROR_CODES.RECOVERY_REQUIRES_OWNER,
+        'recovery is an owner-only write; the AI entry and automation principals cannot recover or migrate',
+      );
+    }
     const lock = await acquireProjectLock(this.#workspaceRoot, projectId, {
       commandId: 'recover',
       ...this.#lockOptions,
     });
+    let plan = null;
+    let planDigest = null;
     try {
-      const report = reconcileLocked(this.#workspaceRoot, projectId, {
-        faultHook: (point) => this.#fault(point),
+      plan = buildRecoveryPlan(this.#workspaceRoot, projectId);
+      planDigest = recoveryPlanDigest(plan);
+      const beforeState = {
+        revision: plan.projectRevision,
+        stateFile: plan.state.exists ? 'present' : 'missing',
+        journals: plan.journals.length,
+      };
+      const nonce = typeof authorization?.nonce === 'string' ? authorization.nonce : null;
+      const verification = verifyRecoveryGrant({
+        principal: this.#principal,
+        plan,
+        grant: authorization,
+        workspaceRoot: this.#workspaceRoot,
+        projectId,
+        now: this.#now(),
+        nonceAlreadyUsed: nonce !== null && isRecoveryNonceUsed(this.#workspaceRoot, projectId, nonce),
       });
-      const document = loadProjectDocument(this.#workspaceRoot, projectId);
-      const loaded = loadEditState(this.#workspaceRoot, projectId, document.project, {
-        reason: 'explicit-recover',
-        faultHook: (point) => this.#fault(point),
+      const auditBase = {
+        type: 'recovery',
+        result: null,
+        operator: typeof authorization?.operator === 'string' ? authorization.operator : this.#principal.actor,
+        keyId: this.#principal.keyId,
+        nonce,
+        grantDigest: recoveryGrantDigest(authorization),
+        planDigest,
+        reason,
+        beforeState,
+        afterState: null,
+        failureReason: null,
+      };
+      if (!verification.ok) {
+        this.#appendRecoveryAuditSafely(projectId, {
+          ...auditBase,
+          result: 'rejected',
+          failureReason: `${verification.code}: ${verification.message}`,
+        });
+        throw new RecoveryAuthorizationError(verification.code, verification.message, {
+          planDigest,
+          grantDigest: auditBase.grantDigest,
+        });
+      }
+      // Single use: consume the nonce before any recovery write. A crash after
+      // this point burns the grant instead of leaving it replayable.
+      consumeRecoveryNonce(this.#workspaceRoot, projectId, authorization, { at: new Date().toISOString() });
+      this.#appendRecoveryAuditSafely(projectId, {
+        ...auditBase,
+        grantDigest: verification.grantDigest,
+        result: 'started',
+      });
+      let report;
+      let loaded;
+      try {
+        report = reconcileLocked(this.#workspaceRoot, projectId, {
+          faultHook: (point) => this.#fault(point),
+        });
+        const document = loadProjectDocument(this.#workspaceRoot, projectId);
+        loaded = loadEditState(this.#workspaceRoot, projectId, document.project, {
+          reason: 'explicit-recover',
+          faultHook: (point) => this.#fault(point),
+        });
+      } catch (error) {
+        this.#appendRecoveryAuditSafely(projectId, {
+          ...auditBase,
+          grantDigest: verification.grantDigest,
+          result: 'failed',
+          failureReason: `${error.code ?? error.name ?? 'ERROR'}: ${error.message}`,
+        });
+        throw error;
+      }
+      const afterState = {
+        revision: loaded.state.revision,
+        status: loaded.state.recoveryUnverified ? 'recovery-unverified' : 'ok',
+        recoveryConflict: loaded.state.recoveryConflict ?? false,
+      };
+      appendRecoveryAudit(this.#workspaceRoot, projectId, {
+        ...auditBase,
+        grantDigest: verification.grantDigest,
+        result: 'succeeded',
+        afterState,
       });
       return {
         ...report,
@@ -198,9 +293,26 @@ export class EditCommandExecutor {
         legacyHistoryUnverifiable: loaded.state.legacyHistoryUnverifiable ?? false,
         recoveryConflict: loaded.state.recoveryConflict ?? false,
         migrationConflict: loaded.state.migrationConflict ?? false,
+        authorization: {
+          action: authorization.action,
+          operator: authorization.operator,
+          keyId: authorization.keyId,
+          nonce: authorization.nonce,
+          planDigest: verification.planDigest,
+          grantDigest: verification.grantDigest,
+        },
       };
     } finally {
       releaseProjectLock(this.#workspaceRoot, projectId, lock.token);
+    }
+  }
+
+  #appendRecoveryAuditSafely(projectId, record) {
+    try {
+      appendRecoveryAudit(this.#workspaceRoot, projectId, record);
+    } catch {
+      // Never let an audit append mask the authorization decision. The recovery
+      // path itself uses the strict append below for the success record.
     }
   }
 

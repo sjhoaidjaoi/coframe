@@ -22,6 +22,7 @@ import { createWorkspace, makeCommand, readLines, readStateFile } from './helper
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '..', '..');
 const CLI = path.join(REPO_ROOT, 'workbench', 'bin', 'coframe-edit.mjs');
+const CONSOLE = path.join(REPO_ROOT, 'workbench', 'bin', 'coframe-owner-console.mjs');
 const FREECUT_ROOT = process.env.COFRAME_FREECUT_ROOT ?? path.join(REPO_ROOT, '.tools', 'freecut-upstream');
 const SKIP = process.env.COFRAME_SKIP_INTEGRATION === '1';
 
@@ -75,16 +76,37 @@ function applyWithFault(root, file, point) {
 }
 
 function recover(root, projectId) {
-  // RISK-19: recovery is a controlled owner action; the CLI refuses to write
-  // state without an explicit owner confirmation phrase, operator and reason.
-  return runCli([
-    'recover',
-    '--workspace', root,
-    '--project', projectId,
-    '--owner-confirm', 'RESTORE-VERIFIED-HISTORY',
-    '--operator', 'fault-injection-test',
-    '--reason', 'recover after injected process exit',
-  ]);
+  // R00.2.5-T02-R2: recovery is an owner-only write. The AI entry
+  // (`coframe-edit.mjs recover`) refuses it; a real owner key signs a
+  // single-use grant through the owner console. The key is test-local.
+  const keyFile = path.join(root, 'owner-test.key');
+  if (!fs.existsSync(keyFile)) {
+    const init = spawnSync(process.execPath, [CONSOLE, 'init-key', '--key', keyFile], {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    });
+    assert.equal(init.status, 0, init.stderr);
+  }
+  const result = spawnSync(
+    process.execPath,
+    [
+      CONSOLE,
+      'recover',
+      '--workspace', root,
+      '--project', projectId,
+      '--operator', 'fault-injection-test',
+      '--reason', 'recover after injected process exit',
+      '--key', keyFile,
+    ],
+    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
+  );
+  let parsed = null;
+  try {
+    parsed = JSON.parse(result.stdout);
+  } catch {
+    parsed = null;
+  }
+  return { status: result.status, stdout: result.stdout, stderr: result.stderr, parsed };
 }
 
 function applyNormally(root, file) {

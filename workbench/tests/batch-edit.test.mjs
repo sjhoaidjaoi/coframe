@@ -14,6 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { BATCH_MAX_OPERATIONS, COMMAND_SCHEMA_VERSION, ERROR_CODES, validateCommand } from '../src/command-schema.mjs';
 import { EditCommandExecutor, FaultInjectionError } from '../src/executor.mjs';
 import { FreeCutBridge } from '../src/freecut-bridge.mjs';
+import { createOwnerPrincipal, generateOwnerKey } from '../src/principal.mjs';
+import { buildRecoveryPlan, createRecoveryGrant } from '../src/recovery-authorization.mjs';
 import { toTimelineV1 } from '../src/timeline-v1.mjs';
 import { loadProjectDocument } from '../src/workspace.mjs';
 import { createWorkspace, readLines, readStateFile } from './helpers/workspace.mjs';
@@ -520,7 +522,17 @@ test('R00.2.5-T02: a crash after the journal is recovered exactly once', { skip:
     assert.equal(toTimelineV1(projectMid).clips.filter((clip) => clip.kind === 'text').length, 0);
 
     // Recovery applies the whole transaction, then a retry replays.
-    await executor.recover(PROJECT_ID);
+    // R00.2.5-T02-R2: recovery is owner-only; the AI executor above can no longer
+    // perform it, so this test signs a single-use owner grant like the console.
+    const owner = createOwnerPrincipal({ actor: 'owner-batch-recovery', key: generateOwnerKey() });
+    const ownerExecutor = new EditCommandExecutor({
+      workspaceRoot: ws.root,
+      freecutRoot: FREECUT_ROOT,
+      bridge,
+      principal: owner,
+    });
+    const plan = buildRecoveryPlan(ws.root, PROJECT_ID);
+    await ownerExecutor.recover(PROJECT_ID, { authorization: createRecoveryGrant({ principal: owner, plan }) });
     const project = loadProjectDocument(ws.root, PROJECT_ID).project;
     assert.equal(toTimelineV1(project).clips.filter((clip) => clip.kind === 'text').length, 2);
     assert.equal(project.timeline.transitions.length, 1);

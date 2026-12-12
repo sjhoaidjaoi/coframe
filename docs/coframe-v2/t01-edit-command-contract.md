@@ -1,6 +1,6 @@
 # R00.2.5-T01 编辑命令契约：`addText` 与 `addTransition`
 
-- 状态：工程实现 DONE，负责人人工验收 PENDING_OWNER_ACCEPTANCE
+- 状态：工程实现 DONE，负责人人工验收 `PASS_WITH_NOTES`（2026-12-12 观看 4 份视频；非高清成片验收）
 - 授权来源：负责人书面指令 m01105（2026-12-11），仅授权 R00.2.5-T01
 - 命令协议版本：`coframe.edit-command/v1`（见 `docs/coframe-v2/edit-command-protocol.md`）
 - 结果协议版本：`coframe.edit-result/v1`

@@ -1,7 +1,11 @@
 {
   "schema_version": "coframe.r002-status/v1",
   "phase": "R00.2",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
+  "r00_2_5_status": "IN_PROGRESS_NOT_PASS",
+  "r00_2_5_owner_manual_acceptance_2026_12_12": "PASS_WITH_NOTES",
+  "r00_2_5_t02_r2_recovery_auth": "DONE",
+  "r00_2_5_note": "R00.2.5-T01/T02 engineering is DONE and the owner's 2026-12-12 manual acceptance (4 T01 videos, 5 T02-R1 videos, real workbench walkthrough) is PASS_WITH_NOTES, not PASS. T02-R2 (owner-HMAC recovery authorization, AI recover/migrate fail-closed, read-only diagnostics, Windows ACL assessment) is DONE on fix/r00.2.5-t02-r2-recovery-auth. R00.2.5 overall remains IN_PROGRESS_NOT_PASS pending independent review; MVP-02 is NOT_GRANTED.",
   "authorization": {
     "r00_2_authorization": "APPROVED",
     "authorized_scope": [
@@ -25,7 +29,7 @@
     "r00_2_5_authorization": "APPROVED",
     "r00_2_5_t01_authorization": "APPROVED",
     "r00_2_5_t02_authorization": "APPROVED",
-    "r00_2_5_authorization_note": "R00.2.5-T01 (addText + addTransition) authorized by owner signoff m01105. R00.2.5-T02 (batchEdit + LockSet minimum + HEBTU-Campus-V1 standard media library) authorized by the owner's 2026-12-11 T02 task sheet. That sheet's T01 owner-acceptance gate carries no explicit sign-off text, so T01 owner acceptance stays PENDING_OWNER_ACCEPTANCE, T02 owner acceptance is PENDING_OWNER_ACCEPTANCE, and no stage PASS is claimed."
+    "r00_2_5_authorization_note": "R00.2.5-T01 (addText + addTransition) authorized by owner signoff m01105. R00.2.5-T02 (batchEdit + LockSet minimum + HEBTU-Campus-V1 standard media library) authorized by the owner's 2026-12-11 T02 task sheet. That sheet's T01 owner-acceptance gate carries no explicit sign-off text, so T01/T02 owner acceptance stood PENDING_OWNER_ACCEPTANCE and no stage PASS was claimed. On 2026-12-12 the owner completed the manual acceptance (PASS_WITH_NOTES) and authorized R00.2.5-T02-R2, which is DONE; R00.2.5 overall remains IN_PROGRESS_NOT_PASS pending independent review."
   },
   "stage_status": "PASS_WITH_SCOPE",
   "sub_tasks": {
@@ -79,19 +83,22 @@
     },
     "R00.2.5-T01": {
       "status": "ENGINEERING_DONE",
-      "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+      "owner_acceptance": "PASS_WITH_NOTES",
+      "owner_acceptance_date": "2026-12-12",
       "deliverable": "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md",
       "status_json": "docs/coframe-v2/acceptance/R00.2.5-T01-status.json",
-      "summary": "addText + addTransition on top of EditCommand/v1; 4 real renders produced from old street footage. Owner has not signed off in writing and has separately judged the old footage too low-quality to remain the product-level showcase, so T01 stays PENDING_OWNER_ACCEPTANCE."
+      "summary": "addText + addTransition on top of EditCommand/v1; 4 real renders produced from old street footage. On 2026-12-12 the owner watched all four videos and confirmed playback/picture, subtitles (position/timing), crossfade, and the text+transition combination, including post-combination continuity: PASS_WITH_NOTES. Note retained: original footage quality is poor, so this is not an HD finished-cut acceptance. Earlier state was PENDING_OWNER_ACCEPTANCE and is superseded, not deleted."
     },
     "R00.2.5-T02": {
       "status": "ENGINEERING_DONE",
-      "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+      "owner_acceptance": "PASS_WITH_NOTES",
+      "owner_acceptance_date": "2026-12-12",
+      "r2_recovery_authorization": "DONE",
       "dataset": "DATASET_BLOCKED",
       "deliverable": "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
       "status_json": "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
       "dataset_record": "docs/acceptance/HEBTU-Campus-V1.md",
-      "summary": "batchEdit atomic transactions (max 200 ops, no nesting, batchId identity, single preflight, commit-only-at-end, rollback with journal evidence, pre-commit revision+hash re-check) and the human-only LockSet minimum (lockItems/unlockItems, LOCKED_RANGE_CONFLICT, persistence in edit-state.json, AI force rejected). 13 new tests; full workbench suite 249/249. HEBTU-Campus-V1 library scaffolded with a real quality-check tool but zero admitted assets, so E-01..E-05 HD acceptance renders are BLOCKED rather than faked."
+      "summary": "batchEdit atomic transactions (max 200 ops, no nesting, batchId identity, single preflight, commit-only-at-end, rollback with journal evidence, pre-commit revision+hash re-check) and the human-only LockSet minimum (lockItems/unlockItems, LOCKED_RANGE_CONFLICT, persistence in edit-state.json, AI force rejected). R2: AI CLI recover/migrate fail-closed, owner-HMAC single-use recovery authorization bound to workspace/projectId/plan digest/action with TTL and nonce, read-only recovery diagnostics, append-only recovery audit; full workbench suite 271/271. HEBTU-Campus-V1 remains DATASET_BLOCKED (5 originals, all below 1080p, 3 with third-party watermark, 0 admitted); the owner accepted the 720p renders for local functional acceptance only on 2026-12-12 (PASS_WITH_NOTES, not HD quality acceptance)."
     }
   },
   "engineering_result": "PASS",

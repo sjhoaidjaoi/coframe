@@ -1,40 +1,47 @@
 {
   "schema_version": "coframe.r0025-t02-status/v1",
-  "revision": "R00.2.5-T02-R1",
-  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders",
-  "updated_at": "2026-12-11",
+  "revision": "R00.2.5-T02-R2",
+  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders + R2 owner-HMAC recovery authorization",
+  "updated_at": "2026-12-12",
   "git": {
-    "branch": "feat/r00.2.5-t02",
-    "base_commit": "eca1e00f0c901338210dbc6f7465a656d1bf76c7",
-    "commit": "4d7225b16a919655fab9d9568ab2aa34698fdbeb",
-    "pushed_at": "2026-12-11T22:24:19+08:00",
-    "remote": "origin/feat/r00.2.5-t02",
-    "push_result": "success (eca1e00..4d7225b)"
+    "branch": "fix/r00.2.5-t02-r2-recovery-auth",
+    "base_commit": "8786e2fca72df4aaf3da94f948643b276e1901e2",
+    "commit": null,
+    "pushed_at": null,
+    "remote": "origin/fix/r00.2.5-t02-r2-recovery-auth",
+    "push_result": "PENDING_PUSH",
+    "note": "commit/push fields are filled from the real git state after the push; until then null means not yet recorded, not PASS"
   },
   "authorization": {
-    "source": "Owner written instruction (CoFrame V0.1 R00.2.5-T02-R1 task sheet, 2026-12-11)",
-    "scope": "Task A dataset intake; Task B trusted human authority; Task C batchEdit rollback/idempotency evidence; Task D real-process crash recovery; Task E real workbench closed loop; Task F five HD acceptance renders; Task G/H/I tests + docs; Task J git sync",
+    "source": "Owner written instruction (CoFrame R00.2.5-T02-R2 task sheet, 2026-12-12)",
+    "scope": "Task A record owner manual acceptance; Task B fix recovery authorization; Task C docs/tests sync; Task D commit/push + review package",
     "r00_2_5_t02_authorization": "APPROVED",
-    "t01_owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
-    "gate_note": "The R1 task sheet instructs the agent to verify a previously claimed T01 owner confirmation. No written owner confirmation exists in the repository (the claim only appears in a handover summary), so T01 remains PENDING_OWNER_ACCEPTANCE and no stage PASS is claimed.",
+    "r2_recovery_auth_authorization": "APPROVED (2026-12-12)",
+    "t01_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
+    "t02_r1_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "other_r00_2_5_sub_tasks": "NOT_GRANTED",
+    "mvp_02": "NOT_STARTED / NOT_GRANTED",
+    "main_merge": "NOT_GRANTED",
     "r01_authorization": "NOT_GRANTED",
     "phase_08_authorization": "NOT_GRANTED"
   },
   "status": {
-    "task_a_dataset": "PENDING_MANUAL",
+    "task_a_dataset": "DATASET_BLOCKED",
     "task_b_trusted_human_authority": "DONE",
     "task_c_batch_edit": "DONE",
     "task_c_lock_set": "DONE",
     "task_d_real_process_crash": "DONE",
     "task_e_workbench_closed_loop": "DONE",
-    "task_f_acceptance_renders": "PENDING_MANUAL",
-    "task_g_tests": "PASS",
+    "task_f_acceptance_renders": "PASS_WITH_NOTES (owner watched all 5 on 2026-12-12; 720p functional-only)",
+    "r2_recovery_authorization": "DONE",
+    "r2_windows_acl": "ASSESSED (LOCAL_TRUSTED_OPERATOR_ONLY, no OS-level isolation claim)",
+    "task_g_tests": "PASS (271/271, exit 0)",
     "task_h_docs": "DONE",
     "engineering_status": "DONE",
-    "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+    "owner_acceptance": "PASS_WITH_NOTES (T01 + T02-R1, owner, 2026-12-12)",
     "stage_status_unchanged": true,
-    "stage_status_declared": "NOT_DECLARED_BY_THIS_TASK"
+    "stage_status_declared": "IN_PROGRESS_NOT_PASS",
+    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the T02-R2 security fix."
   },
   "task_a_dataset": {
     "library_id": "HEBTU-Campus-V1",
@@ -60,7 +67,36 @@
       "0 of 5 originals reaches 1920x1080, so 0 of 8 required admitted assets exist",
       "3 of 5 originals carry a third-party Douyin overlay and were excluded from all acceptance renders"
     ],
-    "owner_decision_needed": "Either accept 720p/960x544 candidate footage as a functional-test-only substitute (recorded as an explicit exception) or supply >=8 clean 1080p HEBTU clips."
+    "owner_decision_needed": "RESOLVED 2026-12-12: owner accepts the 720p batch for local functional acceptance only; the library stays DATASET_BLOCKED and 1080p clips are still required for any product-quality / HD acceptance. No asset is admitted to the formal library by this decision."
+  },
+  "task_r2_recovery_authorization": {
+    "problem": "workbench/bin/coframe-edit.mjs accepted the fixed string RESTORE-VERIFIED-HISTORY plus operator/reason fields as the only authority for recover, and mapped migrate onto the same recover path. Any caller able to build that JSON could rewrite committed state, so the fixed string was a public secret, not an authorization.",
+    "threat_model": "A local process (including the AI entry) that can write request JSON must not be able to restore history by fabricating actor/operator/human/force fields or by replaying a previous request.",
+    "before": {
+      "ai_cli_recover": "ALLOWED with RESTORE-VERIFIED-HISTORY",
+      "ai_cli_migrate": "mapped to recover",
+      "authority": "fixed string + payload fields",
+      "plan_binding": "none",
+      "replay_protection": "none",
+      "audit": "owner-authorizations.jsonl command records only"
+    },
+    "after": {
+      "ai_cli_recover": "REFUSED fail-closed: RECOVERY_REQUIRES_OWNER (exit 2), refused before planning and before taking the project lock",
+      "ai_cli_migrate": "REFUSED: MIGRATION_NOT_SUPPORTED, no mapping to recover",
+      "authority": "owner HMAC-SHA256 grant coframe.recovery-grant/v1 over canonical JSON {schemaVersion, action, operator, keyId, workspace, projectId, recoveryPlanDigest, issuedAt, expiresAt, nonce, signature}; only workbench/bin/coframe-owner-console.mjs can produce it",
+      "plan_binding": "executor recomputes the real recovery plan digest inside the project lock and refuses on mismatch (plan tampering invalidates old grants)",
+      "replay_protection": "nonce appended to coframe/recovery-nonces.jsonl and consumed before recovery; reuse refused incl. a re-signed grant",
+      "expiry": "default 300 s, max 3600 s, 60 s clock skew allowance",
+      "audit": "coframe/recovery-audit.jsonl append-only: event started|succeeded|rejected|failed, operator, at, projectId, workspace, keyId, grantDigest, recoveryPlanDigest, beforeState, afterState, result, reason"
+    },
+    "modules": [
+      "workbench/src/recovery-authorization.mjs (new): canonicalJson/sha256Hex, computeRecoveryPlanDigest, createRecoveryGrant with owner key, verifyRecoveryGrant, recoveryAuditPath/appendRecoveryAudit, rejection error",
+      "workbench/src/executor.mjs: recover(projectId, options) requires options.principal; principal.channel !== 'owner' throws RECOVERY_REQUIRES_OWNER via buildResult before touching disk; grant verified after lock acquisition, then executeRecovery; audit written for started/succeeded/failed",
+      "workbench/bin/coframe-edit.mjs: recover/migrate explicitly refused; fixed phrase constant removed",
+      "workbench/bin/coframe-owner-console.mjs: new `recover` subcommand (owner key required, issues one-time grant and invokes executor)"
+    ],
+    "tests": "workbench/tests/recovery-authorization.test.mjs (11 tests: AI recover refused, AI migrate refused and not mapped, refusals change no files/journal/revision, wrong key, expired grant, tampered plan digest, wrong workspace, wrong projectId, reused nonce (incl. re-signed), correct owner grant recovers + audit appended + project reopens, batch replay no duplicate edit, LockSet survives restart); workbench/tests/real-process-crash.test.mjs now recovers through the owner console as a real subprocess after the 137 crash",
+    "windows_acl": "LOCAL_TRUSTED_OPERATOR_ONLY: key path %USERPROFILE%\\.coframe\\owner-key.json; measured ACL shows Everyone FullControl on the user profile/Desktop and repo plus a CodexSandboxUsers ACE, so chmod 0600 is best-effort only and a same-account process can read the key. No OS-level isolation is claimed. Details: docs/coframe-v2/security/windows-owner-key-acl.md"
   },
   "task_b_trusted_human_authority": {
     "problem": "Before R1 any caller could claim human authority by writing source.kind=human / source.actor / force / overrideReason / lockedBy into the command JSON, and lock-set accepted those fields without an independent boundary.",
@@ -118,7 +154,10 @@
     "result": "real child exit code 137 recorded; recover run in a fresh independent process restored the committed state; no partial batch result; replay of the same batch executes once; LockSet read back by the new process; lock protection still enforced after restart"
   },
   "task_e_acceptance_renders": {
-    "state": "PENDING_MANUAL",
+    "state": "PASS_WITH_NOTES",
+    "owner_watched_all": true,
+    "owner_acceptance_date": "2026-12-12",
+    "owner_notes": "720p or lower source footage, part carrying Douyin watermarks; accepted for local functional acceptance only, not as HD/product-quality showcase. DATASET_BLOCKED unchanged.",
     "canvas": "1280x720 (limited by the only clean 720p source clip 2121391a; upscaling was explicitly rejected)",
     "encoder": "h264 yuvj420p, 30/1 fps, aac 48 kHz stereo audio",
     "render_pipeline": "real workbench export UI (no direct FFmpeg concat); the export worker fell back to the main-thread renderer on this machine, recorded as renderWorkerFallbackObserved",
@@ -136,6 +175,28 @@
       "the heb03 crossfade blends two adjacent segments of the same source shot; the transition exists in the project and render but is visually subtle"
     ]
   },
+  "owner_manual_acceptance_2026_12_12": {
+    "conclusion": "PASS_WITH_NOTES",
+    "not_upgraded": "PASS_WITH_NOTES is not upgraded to PASS; stage R00.2.5 remains IN_PROGRESS_NOT_PASS",
+    "t01": {
+      "videos": ["baseline-7clip-notext-notrans.mp4", "text-only-7clip.mp4", "transition-only-7clip.mp4", "combined-text-transition-continued.mp4"],
+      "scope_passed": ["playback and picture check", "text overlay display", "text position and timing", "crossfade transition", "combined text + transition", "picture continuity after combined edit"],
+      "notes": "source footage quality is poor; this is not an HD master-quality acceptance and no professional-editor output quality is claimed",
+      "record": "docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md §11"
+    },
+    "t02_r1": {
+      "videos": ["HEBTU-01-baseline.mp4", "HEBTU-02-text.mp4", "HEBTU-03-transition.mp4", "HEBTU-04-batch-edit.mp4", "HEBTU-05-locked-edit.mp4"],
+      "scope_passed": ["playback and picture check", "text overlay effect", "transition effect", "batchEdit render", "locked edit project result"],
+      "notes": "all 5 campus originals are 720p or lower and some carry Douyin watermarks; not 1080p; DATASET_BLOCKED retained; 720p accepted for local functional acceptance only",
+      "record": "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md §5"
+    },
+    "workbench_manual": {
+      "project": "heb04-batch-edit",
+      "steps": ["open project", "play video", "drag playhead", "inspect timeline", "inspect text and transition", "manual edit", "save project", "refresh page and reopen project", "check saved edit state", "export MP4"],
+      "conclusion": "PASS_WITH_NOTES"
+    },
+    "evidence_boundary": "Only what the owner stated is recorded; no per-frame findings, timestamps or extra evaluations are invented, and no historical test log or risk record was deleted."
+  },
   "tests": {
     "commands": [
       "node --test --test-reporter=tap workbench/tests/*.test.mjs",
@@ -143,19 +204,25 @@
       "node scripts/r00_2/build_t02_r1_workspace.mjs --reset",
       "node scripts/r00_2/render_t02_r1_acceptance.mjs"
     ],
-    "totals": { "tests": 259, "pass": 259, "fail": 0, "cancelled": 0, "skipped": 0, "duration_ms": 56190.942, "exit_code": 0 },
-    "log": ".tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log",
-    "new_tests": { "trusted_authority": 8, "crash_real_process": 1, "batch_rollback_evidence": "extended in batch-edit.test.mjs", "lock_race": "hardened with a readiness barrier" },
+    "totals": { "tests": 271, "pass": 271, "fail": 0, "cancelled": 0, "skipped": 0, "duration_ms": 57921.3843, "exit_code": 0 },
+    "environment": { "node": "v24.22.2", "platform": "win32 x64", "host": "LAPTOP-78BR211V", "at": "2026-12-12T18:31:24+08:00" },
+    "log": ".tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log",
+    "r1_log_kept": ".tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log",
+    "new_tests": { "recovery_authorization": 11, "trusted_authority": 8, "crash_real_process": 1, "batch_rollback_evidence": "extended in batch-edit.test.mjs", "lock_race": "hardened with a readiness barrier" },
+    "delta_vs_r1": "+12 net: 11 new recovery-authorization tests + 1 batch-edit authorization test; real-process-crash test additionally asserts the AI recover refusal",
     "run_history": [
       { "when": "2026-12-11 22:00", "result": "258/259, 1 fail: integration-six-ops claimed source.kind=human from the AI executor", "action": "test fixed to declare kind=ai" },
       { "when": "2026-12-11 22:09", "result": "218 pass / 41 skip: hash fixture missing", "action": "regenerated fixture via integration-six-ops" },
       { "when": "2026-12-11 22:11", "result": "258/259, 1 fail: lock-race 'two reclaimers' both ACQUIRED", "action": "root cause found: contender script was built by joining lines with '' so the added // barrier comment swallowed the rest of the one-line program; fixed to join with newline and synchronised both contenders on a readiness barrier" },
-      { "when": "2026-12-11 22:15", "result": "259/259 pass, 0 skip, exit 0, 56190.942 ms", "action": "recorded as the R1 evidence run" }
+      { "when": "2026-12-11 22:15", "result": "259/259 pass, 0 skip, exit 0, 56190.942 ms", "action": "recorded as the R1 evidence run" },
+      { "when": "2026-12-12 18:20", "result": "266/271, 5 fail, exit 1; all 3 CLI-refusal tests failed with spawn EPERM, plus 2 assertion fixes", "action": "EPERM was the DSH sandbox blocking child-process spawn/piped stdio, not a product bug; assertion fixes: refused attempt is intentionally audited (assert byte-identical project.json instead of whole tree), nonce-replay uses a fresh grant reusing the nonce because plan digest is checked before nonce" },
+      { "when": "2026-12-12 18:27", "result": "271/271 pass, 0 skip, exit 0, 57921.3843 ms", "action": "rerun outside the sandbox (danger-full-access) after the same code, recorded as the R2 evidence run" }
     ],
     "not_run": [
       "FreeCut 5107-test upstream suite (owner previously instructed not to rerun)",
-      "Android and backend suites (unchanged by T02)",
-      "1080p media quality checks (no 1080p footage exists)"
+      "Android and backend suites (unchanged by T02-R2)",
+      "1080p media quality checks (no 1080p footage exists)",
+      "scripts/check_docs.ps1 targets check_phase00_docs.ps1; run separately: PASS (293 -> 294 files, 3 sections, 27/27 required docs + 2/2 changelog entries)"
     ]
   },
   "known_limits": [
@@ -165,7 +232,11 @@
     "lock UI (lock button, lock highlighting, natural-language unlock) is not implemented",
     "the export worker fell back to the main-thread renderer on this machine (renderWorkerFallbackObserved), so worker-path export is still unverified on this hardware",
     "lock-race remains an intermittent-risk area: the barrier removes the observed timing flake, but the risk record stays open until repeated runs are stable",
-    "output canvas is 720p because the only clean clip is 720p; upscaling was rejected"
+    "output canvas is 720p because the only clean clip is 720p; upscaling was rejected",
+    "LOCAL_TRUSTED_OPERATOR_ONLY: measured Windows ACL gives Everyone FullControl on the profile/Desktop and the repo, plus a CodexSandboxUsers ACE; chmod 0600 is best-effort, so recovery authority protects against callers that do not hold the key, not against a same-account process that can read it",
+    "the owner key is created by the owner console and never stored in the repo; losing it means no new recovery grant can be issued (backup is an operational owner task, not automated)",
+    "the grant nonce is consumed before recovery runs, so a crashed recovery needs a new grant (intentional: no silent replay)",
+    "migrate is not implemented at all; the AI CLI and the owner console both return MIGRATION_NOT_SUPPORTED instead of mapping to recover"
   ],
-  "next_step": "Owner reviews the five renders, the dataset record and the T02 evidence, decides whether to accept 720p footage as a functional-test exception or supply 1080p clips, and only then decides about MVP-02."
+  "next_step": "Owner + independent reviewer inspect the T02-R2 diff, the recovery-authorization tests and the review package. Only after that review may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized."
 }

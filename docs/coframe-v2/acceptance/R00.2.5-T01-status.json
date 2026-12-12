@@ -1,7 +1,7 @@
 {
   "schema_version": "coframe.r0025-t01-status/v1",
   "task": "R00.2.5-T01 addText + addTransition",
-  "updated_at": "2026-12-11",
+  "updated_at": "2026-12-12",
   "authorization": {
     "source": "Owner written instruction m01105 (2026-12-11)",
     "scope": "R00.2.5-T01 only: addText and addTransition through EditCommand/v1",
@@ -11,11 +11,13 @@
     "phase_08_authorization": "NOT_GRANTED"
   },
   "engineering_status": "DONE",
-  "owner_acceptance": "PENDING_OWNER_ACCEPTANCE",
+  "owner_acceptance": "PASS_WITH_NOTES",
+  "owner_acceptance_date": "2026-12-12",
+  "owner_acceptance_scope": "Owner watched all four T01 renders and confirmed: baseline playback/picture, subtitle display, subtitle position and timing, crossfade transition, text+transition combination, and post-combination continuity — all passed.",
   "owner_acceptance_notes": [
-    "No written per-item owner confirmation of the eight T01 checklist items exists in the repository or in the 2026-12-11 T02 task sheet.",
-    "The owner has stated that the old acceptance footage looks too low-quality to remain the product-level showcase. That is a footage-quality judgement, not proof that addText or addTransition are broken; the two must not be conflated.",
-    "T01 will be re-verified on HEBTU-Campus-V1 renders once a licensed asset set exists (see docs/acceptance/HEBTU-Campus-V1.md)."
+    "Conclusion is PASS_WITH_NOTES; it must not be upgraded to PASS.",
+    "Note retained: the original footage quality is not good, so this is not an HD finished-cut acceptance and does not establish professional-editor-level output quality.",
+    "Historical 2026-12-11 state was PENDING_OWNER_ACCEPTANCE (no written owner confirmation existed then); that record is superseded by the owner's 2026-12-12 confirmation, not deleted."
   ],
   "stage_status_unchanged": true,
   "stage_status_declared": "NOT_DECLARED_BY_THIS_TASK",
@@ -101,5 +103,5 @@
     "keyboard undo history is in-memory and resets after reload (R00.2-R1 addendum)"
   ],
   "evidence_index": "docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json",
-  "next_step": "Owner reviews the four MP4 renders and the acceptance record; no further R00.2.5-T01 code change is pending unless a FAIL is reported."
+  "next_step": "Independent review (owner + ChatGPT) of T01/T02-R2; no further R00.2.5-T01 code change is pending unless a FAIL is reported. R00.2.5 stage remains IN_PROGRESS_NOT_PASS."
 }

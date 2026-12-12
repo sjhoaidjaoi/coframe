@@ -8,7 +8,7 @@
 - `EditCommand/v1` 结构化命令协议；
 - revision 侧车、幂等索引、append-only 操作日志；
 - 严格 schema 的 v1 历史迁移、不可重放 tombstone 和无上限幂等账本；
-- 项目锁、预写事务 journal、人工修改冲突保护与受锁 `recover`/`migrate`；
+- 项目锁、预写事务 journal、人工修改冲突保护；恢复写操作只经 owner-HMAC 一次性授权（AI CLI `recover`/`migrate` fail-closed）；
 - 八种真实剪辑工具：`addClip` / `moveClip` / `splitClip` / `trimClip` / `removeClip` / `setVolume` / `addText` / `addTransition`（后两者为 R00.2.5-T01）；
 - 开发者命令行入口。
 
@@ -53,9 +53,15 @@ node workbench/bin/coframe-edit.mjs timeline --workspace <dir> --project <id>
 # 只读：查看最近操作日志
 node workbench/bin/coframe-edit.mjs oplog    --workspace <dir> --project <id> --limit 20
 
-# 受项目锁保护：先 reconcile journal，再恢复/迁移 sidecar
-node workbench/bin/coframe-edit.mjs recover  --workspace <dir> --project <id>
-node workbench/bin/coframe-edit.mjs migrate  --workspace <dir> --project <id>
+# 只读恢复诊断：检查 journal / project.json / edit-state.json 与恢复计划，输出风险与建议（永不写盘）
+node workbench/bin/coframe-recover.mjs --workspace <dir> --project <id>
+
+# 恢复写操作（仅 owner）：签发一次性 HMAC 授权并执行恢复，审计追加写入工程 sidecar
+node workbench/bin/coframe-owner-console.mjs recover --workspace <dir> --project <id> --reason "<原因>" --ttl-seconds 300
+
+# AI CLI 的 recover / migrate 已被拒绝（fail-closed），migrate 未实现
+# node workbench/bin/coframe-edit.mjs recover ...  → RECOVERY_OWNER_INTERACTION_REQUIRED
+# node workbench/bin/coframe-edit.mjs migrate ...  → MIGRATE_NOT_SUPPORTED
 
 # 执行单条命令
 node workbench/bin/coframe-edit.mjs apply --workspace <dir> --command <cmd.json> --build
@@ -171,7 +177,7 @@ node workbench/bin/coframe-edit.mjs apply --workspace <dir> --command cmd-add.js
 | `TRANSITION_HANDLE_INSUFFICIENT` | 片段真实素材余量不足以覆盖过渡 | 缩短 `durationInFrames` 或换用有足够句柄的片段 |
 | `TRANSITION_EXISTS` | 同一对片段已有过渡 | 先由 UI 删除旧过渡，或换一对片段 |
 | `DUPLICATE_COMMAND` | 复用 `idempotencyKey` 但内容不同 | 换新键；同内容重放应保持键不变 |
-| `RECOVERY_REQUIRED` | sidecar 只能从未验证历史恢复，或需要先 reconcile | 运行受锁 `recover`，由负责人核验不确定历史 |
+| `RECOVERY_REQUIRED` | sidecar 只能从未验证历史恢复，或需要先 reconcile | 由 owner 运行 `coframe-owner-console.mjs recover`（AI CLI 调用会被拒绝） |
 | `OWNER_REVIEW_REQUIRED` | 人工 project 与 AI journal 目标冲突，或迁移身份冲突 | 停止 AI 写入，保留双方证据并交负责人处理 |
 | `LOCK_OWNER_HOST_UNKNOWN` | 锁来自另一主机 | 当前版本只支持同机本地工作区；不要共享盘并发写 |
 | `MEDIA_NOT_FOUND` | `mediaId` 不在媒体库 | 先确认 `media/<id>/metadata.json` 存在 |

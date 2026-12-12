@@ -5,6 +5,44 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-12 — R00.2.5-T02-R2 恢复权限安全修复、负责人验收归档与独立审核包
+
+分支 `fix/r00.2.5-t02-r2-recovery-auth`（基线 `8786e2fca72df4aaf3da94f948643b276e1901e2`）；
+真实提交/推送 SHA 见 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json -> git`。未合并 `main`，未强推，未改写历史。
+
+### 安全（恢复权限）
+
+- 删除 `workbench/bin/coframe-edit.mjs` 中的固定确认字符串 `RESTORE-VERIFIED-HISTORY`；AI CLI 的 `recover` 与 `migrate`
+  在规划、加锁、写 journal 之前直接 `fail-closed`（`RECOVERY_OWNER_INTERACTION_REQUIRED`），修改 JSON/伪造
+  `actor|operator|human|force` 均无效；`migrate` 不再映射为 `recover`，明确返回不支持。
+- 新增 `workbench/src/recovery-authorization.mjs`：owner HMAC-SHA256 一次性恢复授权，绑定 `schemaVersion`、`action`、
+  `operator`、`keyId`、`workspace`、`projectId`、`recoveryPlanDigest`、`issuedAt`、`expiresAt`、`nonce`、`signature`；
+  恢复前重新计算实际 plan 摘要，摘要/workspace/projectId/action 不符、过期、重复 nonce、错误 keyId 全部拒绝。
+- `workbench/src/executor.mjs`：`recover(projectId)` 只能由 `caller: "owner-console"` 发起并携带通过校验的授权；
+  `workbench/bin/coframe-owner-console.mjs` 新增 `recover` 子命令（`--workspace/--timestamp/--ttl-seconds`），
+  恢复审计追加写入 `recovery-audit.jsonl`（含授权摘要与恢复前后状态，失败也记录）。
+- `workbench/bin/coframe-recover.mjs` 严格只读：不再输出可直接复制的确认字符串，输出 `nextAction` 与 owner 控制台命令。
+
+### 测试
+
+- 新增 `workbench/tests/recovery-authorization.test.mjs`（11 项：AI recover/migrate 拒绝且不写项目/journal/revision、
+  错误 key、过期、plan 篡改、错误 workspace/projectId、nonce 重放、正确授权恢复、审计追加、恢复后重开）。
+- 适配 `real-process-crash`（fresh-process 恢复改经 owner 控制台，仍保留退出码 137）、`batch-edit`（owner 授权）、
+  `trusted-authority`（固定字符串不再授予 owner 权限）、`recover-locking`、`fault-injection`（真实 owner key 签发授权）。
+- 全量 **271/271 PASS，0 skip，exit 0，57921.3843 ms**，Node v24.22.2，
+  日志 `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log` 与 `...-184210.log`（两次独立全量 271/271）；`scripts/check_docs.ps1` PASS（295 个 Markdown，exit 0）。
+
+### 文档与验收
+
+- 负责人 2026-12-12 人工验收正式归档：T01 4 份视频、T02-R1 5 份视频、真实工作台 10 步操作，结论 `PASS_WITH_NOTES`
+  （不升级 PASS，不虚构逐帧结果）；R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`。
+- `R00.2.5-T01-acceptance.md`、`R00.2.5-T02-acceptance.md`、`R00.2.5-T02-status.json`（revision R2）及
+  `AGENTS.md`、`docs/PROJECT_STATUS.md`、`docs/AGENT_HANDOVER.md`、`docs/agent/{CURRENT_STATE,HANDOFF,TASKS}.md`、
+  `docs/FEATURE_MATRIX.md`、`docs/ROADMAP.md`、`docs/NEXT_TASK.md`、`docs/ARCHITECTURE.md`、`README.md` 同步。
+- 新增 `docs/coframe-v2/security/windows-owner-key-acl.md`：Windows ACL 实测记录，安全假设记为
+  `LOCAL_TRUSTED_OPERATOR_ONLY`（同账户进程无 OS 级隔离，不虚构生产级隔离）。
+- 素材库 `HEBTU-Campus-V1` 仍 `DATASET_BLOCKED`；5 份 720p 成片为本地功能验收件，非高清演示件。
+
 ## [未发布] 2026-12-11 — R00.2.5-T02-R1 可信人类权限、真实崩溃恢复与 720p 验收渲染
 
 分支 `feat/r00.2.5-t02`（HEAD `eca1e00`），R1 成果在当前工作树（未提交）。

@@ -1,6 +1,6 @@
 # CoFrame 真实系统架构
 
-更新日期：2026-12-10
+更新日期：2026-12-12（补充 R00.2 命令层与恢复权限事实；历史章节未改写）
 
 本文件区分“仓库中已存在的实现”和“规划中的融合目标”。仅有设计文件和目录名不代表功能已验证。
 
@@ -204,4 +204,17 @@ Android / Web / Desktop
 - `android/app/`
 - `.tools/freecut-upstream/src/`
 - `.tools/freecut-upstream/headless/`
+
+## 12. R00.2 命令层与恢复权限（2026-12-12 补充）
+
+- 命令层：`workbench/src/{command-schema,op-plans,executor}.mjs`（8 单操作 + `batchEdit`），
+  事务与状态：`{journal,idempotency,state-store,durable-fs,lock-set}.mjs`；
+  权限：`principal.mjs`（ai|owner 双通道 + owner-grant）、`recovery-authorization.mjs`（恢复一次性授权）。
+- 入口：`workbench/bin/coframe-edit.mjs`（AI CLI，普通编辑 + batchEdit；`recover`/`migrate` fail-closed）、
+  `workbench/bin/coframe-owner-console.mjs`（owner 管理：apply/init-key/recover）、
+  `workbench/bin/coframe-recover.mjs`（只读恢复诊断）。
+- 权威契约见 `docs/coframe-v2/edit-command-protocol.md`（含 §9.2/§9.3 权限与恢复授权）与
+  `docs/adr/014-freecut-single-source-of-truth-and-timeline-contract.md`。
+- 安全边界：owner key 在仓库外，`LOCAL_TRUSTED_OPERATOR_ONLY`；同账户进程无 OS 级隔离，
+  实测见 `docs/coframe-v2/security/windows-owner-key-acl.md`。
 

@@ -6,7 +6,29 @@
 
 ---
 
-## 0. 2026-12-11 22:15 增补：R00.2.5-T02-R1 结果（本节最新）
+## 0R2. 2026-12-12 18:45 增补：R00.2.5-T02-R2 结果（本节最新）
+
+R2 完成恢复权限安全修复并把负责人 2026-12-12 的人工验收正式归档；工程 `DONE`，全部 271/271 测试 PASS（exit 0），
+R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`，未进入 MVP-02，未合并 `main`。
+
+| 项目 | 结果 | 证据 |
+| --- | --- | --- |
+| 负责人 T01 人工验收（4 份视频） | **`PASS_WITH_NOTES`**（原素材画质受限，不升级 PASS） | `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` §11 |
+| 负责人 T02-R1 人工验收（5 份视频 + 真实工作台 10 步操作） | **`PASS_WITH_NOTES`** | `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` §11 |
+| 恢复漏洞 | 固定字符串 `RESTORE-VERIFIED-HISTORY` 删除；AI CLI `recover`/`migrate` 规划前 fail-closed；`migrate` 明确拒绝 | `workbench/bin/coframe-edit.mjs`；`workbench/tests/recovery-authorization.test.mjs` |
+| Owner 授权 | HMAC-SHA256 一次性授权，绑定 workspace/projectId/action/plan 摘要/nonce/TTL；恢复前重算 plan 摘要；审计追加 | `workbench/src/recovery-authorization.mjs`；`bin/coframe-owner-console.mjs recover` |
+| 恢复诊断 | `bin/coframe-recover.mjs` 严格只读，不再输出可复制授权字符串 | 同文件 |
+| Windows ACL | 实测：同账户进程仍可读 owner key；仓库/桌面含 `Everyone:FullControl` 继承；记为 `LOCAL_TRUSTED_OPERATOR_ONLY`，不宣称 OS 级隔离 | `docs/coframe-v2/security/windows-owner-key-acl.md` |
+| 测试 | **271/271 PASS，0 skip，exit 0**；两次独立全量（57921.3843 ms / 61965.905 ms）；真实子进程崩溃恢复保留 exit 137 | `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`、`...-184210.log` |
+| 文档 | `AGENTS.md`、`docs/PROJECT_STATUS.md`、`AGENT_HANDOVER`、`agent/{CURRENT_STATE,HANDOFF,TASKS,TEST_ACCEPTANCE,KNOWN_ISSUES}`、`FEATURE_MATRIX`、`ROADMAP`、`NEXT_TASK`、`ARCHITECTURE`、`README`、`CHANGELOG`、缺陷登记 JSON 已同步 | 见审核包 `FILE-INVENTORY.md` |
+| 素材 | `HEBTU-Campus-V1` **`DATASET_BLOCKED`**（5 份原件 389.26 s，0 份 1080p，3 份抖音水印，0/8 入库） | `docs/acceptance/HEBTU-Campus-V1.md` |
+| Git | 分支 `fix/r00.2.5-t02-r2-recovery-auth`（基线 `8786e2f`）；提交/推送 SHA 见状态 JSON `git` 与审核包 `GIT-STATE.md` | — |
+| 审核包 | `.tools/CoFrame-T02-R2-review-package.zip`（含 SHA-256、FILE-INVENTORY、GIT-STATE、MISSING-FILES） | 包内 `PACKAGE-INDEX.md` |
+| 下一阶段 | 负责人 + ChatGPT 独立复核 R2；MVP-02 需另行书面授权（当前 `NOT_GRANTED`） | `docs/NEXT_TASK.md` |
+
+历史增补（2026-12-11 T02-R1 及更早）保持原样，不改写。
+
+## 0. 2026-12-11 22:15 增补：R00.2.5-T02-R1 结果（历史）
 
 R1 覆盖七项负责人评审问题，工程 `DONE`、负责人验收 `PENDING_OWNER_ACCEPTANCE`；未宣布阶段 PASS，
 未进入 MVP-02。全量测试 **259/259 PASS，0 skip，exit 0，56190.942 ms**

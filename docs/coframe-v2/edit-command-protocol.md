@@ -278,6 +278,39 @@ channel = owner（workbench/bin/coframe-owner-console.mjs 使用 owner key 签�
 
 `trusted-authority.test.mjs`（8 项）与 `real-process-crash.test.mjs`（1 项）覆盖上述边界；人工真实验收仍以负责人书面确认为准。
 
+### 9.3 恢复写操作授权（R00.2.5-T02-R2）
+
+`recover` / `migrate` **不是**普通编辑命令，AI 通道不得调用：
+
+```text
+workbench/bin/coframe-edit.mjs     recover|migrate → RECOVERY_OWNER_INTERACTION_REQUIRED（在任何规划/加锁/写 journal 之前）
+                                   migrate 未实现 → MIGRATE_NOT_SUPPORTED（不再映射为 recover）
+workbench/bin/coframe-recover.mjs  严格只读诊断：journal / project.json / edit-state.json / 恢复计划 / 风险建议
+                                   （永不写盘，不再输出可直接复制的授权字符串）
+workbench/bin/coframe-owner-console.mjs recover
+                                   唯一恢复写入口：校验 owner key → 重算恢复计划摘要 → 签发一次性授权 →
+                                   executor.recover(projectId, { caller: "owner-console", authorization })
+```
+
+授权信封 `coframe.recovery-auth/v1`（`workbench/src/recovery-authorization.mjs`）至少含：
+
+```json
+{ "schemaVersion": "coframe.recovery-auth/v1", "action": "recover", "operator": "owner",
+  "keyId": "…", "workspace": "…", "projectId": "…", "recoveryPlanDigest": "sha256:…",
+  "issuedAt": "…", "expiresAt": "…", "nonce": "…", "signature": "hmac-sha256:…" }
+```
+
+- 签名覆盖上述除 `signature` 外的全部字段；恢复前**重新计算实际计划摘要**，与授权中的 `recoveryPlanDigest` 不一致即拒绝（`RECOVERY_PLAN_CHANGED`）。
+- `workspace` / `projectId` / `action` 任一不符即拒绝；`expiresAt` 到期拒绝；`nonce` 单次消费（`recovery-grants.json`），重放拒绝。
+- 错误 keyId / 错误 owner key / 缺失授权 → `OWNER_AUTHORIZATION_REQUIRED` / `RECOVERY_AUTHORIZATION_INVALID`。
+- 审计追加写入工程 sidecar `recovery-audit.jsonl`：操作人、时间、projectId、workspace、keyId、授权摘要、计划摘要、
+  恢复前/后状态、结果、失败原因；**成功与失败都写**，不删除历史 journal/oplog。
+- 安全假设：owner key 在仓库外（`%USERPROFILE%\.coframe\owner-key.json`），但同账户进程在 OS 层仍可读取，
+  记为 `LOCAL_TRUSTED_OPERATOR_ONLY`（见 `docs/coframe-v2/security/windows-owner-key-acl.md`）。
+
+`recovery-authorization.test.mjs`（11 项）覆盖：AI recover/migrate 拒绝且不改工程、错误 key、过期、计划篡改、
+错误 workspace/projectId、nonce 重放、正确授权恢复、审计追加、恢复后重开。
+
 ## 10. 明确不在本协议范围
 
 - `setTransform`、`addEffect`、`removeTransition`（R00.2.5-T01 只新增 `addText` 与 `addTransition`，见 §11）；

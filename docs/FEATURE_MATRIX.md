@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-11（R00.2.5-T02-R1 增补可信人类权限、真实进程崩溃恢复与 720p 本地验收成片；原表事实未改动）
+更新日期：2026-12-12（R00.2.5-T02-R2 增补 owner-HMAC 恢复授权与负责人验收状态；原表事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -14,16 +14,17 @@
 | 视频素材导入 | P0 | PASS_WITH_SCOPE | FreeCut 媒体库 + `backend/.../media/` | UI 自动化覆盖 | 分阶段 | 后端导入桥未实现 |
 | 时间线与多轨道 | P0 | PASS_WITH_SCOPE | FreeCut timeline + `workbench/src/timeline-v1.mjs` | 单测 + UI | 分阶段 | `CoFrameTimeline/v1` 仅只读投影 |
 | 播放与预览 | P0 | PASS_WITH_SCOPE | FreeCut preview | UI 自动化覆盖 | 分阶段 | 预览/导出全效果一致性未全量覆盖 |
-| 手动剪辑（分割/修剪/移动/删除/音量） | P0 | TESTED | `workbench/src/op-plans.mjs` | 259 项 | 工程完成 | 见 §D 命令层缺口 |
-| 原子批量编辑（`batchEdit`） | P0 | TESTED | `command-schema.mjs` + `executor.mjs` + `op-plans.mjs` | `tests/batch-edit.test.mjs` 6 项（R1 增加回滚字节/业务态断言）；全量 259 | T02 待负责人验收 | 上限 200 条；失败整批回滚；`@opId.clipIds.N` 跨操作引用；R1 `sourcePassThrough` 阻断伪造 authority 字段 |
-| 片段/区间锁定（`lockItems`/`unlockItems`） | P0 | TESTED | `workbench/src/lock-set.mjs` | `tests/lock-protection.test.mjs` 7 项 | T02 待负责人验收 | 锁定/解锁与 force 覆盖需已验证 owner-grant；无锁定 UI（留 MVP-05）；浏览器人工编辑不持锁 |
+| 手动剪辑（分割/修剪/移动/删除/音量） | P0 | TESTED | `workbench/src/op-plans.mjs` | 271 项 | 工程完成 | 见 §D 命令层缺口 |
+| 原子批量编辑（`batchEdit`） | P0 | TESTED | `command-schema.mjs` + `executor.mjs` + `op-plans.mjs` | `tests/batch-edit.test.mjs` 7 项（R1 回滚字节/业务态断言 + R2 授权拒绝）；全量 271 | 负责人 2026-12-12 人工验收 `PASS_WITH_NOTES` | 上限 200 条；失败整批回滚；`@opId.clipIds.N` 跨操作引用；`sourcePassThrough` 阻断伪造 authority 字段 |
+| 片段/区间锁定（`lockItems`/`unlockItems`） | P0 | TESTED | `workbench/src/lock-set.mjs` | `tests/lock-protection.test.mjs` 7 项 | 负责人 2026-12-12 人工验收 `PASS_WITH_NOTES` | 锁定/解锁与 force 覆盖需已验证 owner-grant；无锁定 UI（留 MVP-05）；浏览器人工编辑不持锁 |
 | 撤销与重做 | P0 | PASS_WITH_SCOPE | FreeCut undo stack（唯一） | UI 自动化覆盖 | 分阶段 | 命令层**不**并入 UI 撤销栈（设计决定） |
 | 项目保存与重新打开 | P0 | PASS_WITH_SCOPE | FreeCut `project.json` + 侧车 `edit-state.json` | 刷新恢复 UI 验证 | 分阶段 | 无云端项目 |
-| 字幕与文本 | P0 | IMPLEMENTED | `addText` planner（overlay 轨） | 单测 + 真实成片 | T01 待负责人验收 | 仅单条文本创建，无样式/多段编辑 |
-| 转场 | P0 | IMPLEMENTED | `addTransition` planner（crossfade） | 单测 + 真实成片（PSNR 19.14dB@42） | T01 待负责人验收 | 仅 crossfade；无 removeTransition planner |
+| 字幕与文本 | P0 | IMPLEMENTED | `addText` planner（overlay 轨） | 单测 + 真实成片 | 负责人 2026-12-12 `PASS_WITH_NOTES` | 仅单条文本创建，无样式/多段编辑 |
+| 转场 | P0 | IMPLEMENTED | `addTransition` planner（crossfade） | 单测 + 真实成片（PSNR 19.14dB@42） | 负责人 2026-12-12 `PASS_WITH_NOTES` | 仅 crossfade；无 removeTransition planner |
 | 音频处理 | P0 | IMPLEMENTED | FreeCut 音频 + `setVolume` | 单测 + UI 音量验证 | 分阶段 | 无混音/降噪/淡入淡出命令 |
 | 视频渲染与导出（MP4） | P0 | PASS_WITH_SCOPE | FreeCut WebCodecs 导出 + FFmpeg 渲染 | 4 份真实 1920×1080/30fps 成片 + ffprobe | 分阶段 | 长视频/低配设备未验证 |
-| 五份 720p 本地验收成片（T02-R1） | P0 | TESTED | `media_data/acceptance/HEBTU-Campus-V1/renders/`（真实工作台 UI 导出） | ffprobe 5/5：1280×720 / h264 yuvj420p / 30fps / aac | `PENDING_MANUAL` | 仅本地功能验收，非产品级画质展示；导出 worker 回退主线程（`renderWorkerFallbackObserved`） |
+| 五份 720p 功能验收成片（T02-R1） | P0 | TESTED | `media_data/acceptance/HEBTU-Campus-V1/renders/`（真实工作台 UI 导出） | ffprobe 5/5：1280×720 / h264 yuvj420p / 30fps / aac | `PASS_WITH_NOTES`（负责人 2026-12-12 观看） | 仅本地功能验收，非产品级画质展示；导出 worker 回退主线程（`renderWorkerFallbackObserved`） |
+| 恢复写操作授权（owner HMAC） | P0 | TESTED | `workbench/src/recovery-authorization.mjs`、`executor.mjs`、`bin/coframe-owner-console.mjs` | `tests/recovery-authorization.test.mjs` 11 项 | 工程完成，待独立复核 | AI CLI `recover`/`migrate` fail-closed；授权绑定 plan 摘要/workspace/projectId/action/nonce/TTL；追加审计；仅 `LOCAL_TRUSTED_OPERATOR_ONLY` |
 
 ## B. AI 编辑与执行机制（V0.1 P0）
 

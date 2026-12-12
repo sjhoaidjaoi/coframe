@@ -1,6 +1,6 @@
 # CoFrame 开发规范（原型优先版）
 
-更新日期：2026-12-11
+更新日期：2026-12-12（R00.2.5-T02-R2：恢复写操作 owner 授权与安全假设要求）
 适用范围：所有 Agent、模型、贡献者与新会话。
 与 `docs/agent/DEVELOPMENT_RULES.md` 的关系：后者是既有技术规范全文，本文件在其上叠加 **2026-12-11 原型优先策略**，两者冲突时以本文件的策略条款 + 最新负责人书面指令为准；技术边界条款两者一致。
 
@@ -117,3 +117,13 @@
 6. 未经授权不得外发或送第三方模型：不把原始素材、关键帧、转写或位置发给外部服务。
 7. 画质检测工具 `tools/media-quality-check.mjs` 只输出 `PASS_CANDIDATE` / `REVIEW_REQUIRED` / `FAILED`，
    **永不自动入库**；入库仍需人工确认。
+
+## 14. 权限与密钥安全规范（2026-12-12 新增）
+
+1. 恢复/迁移等破坏性写操作只能经 owner 管理入口（`workbench/bin/coframe-owner-console.mjs`）执行；
+   AI CLI 必须 fail-closed，不得以固定确认字符串、请求字段或环境变量变通。
+2. owner key 只存仓库外用户目录，权限 0600 + Windows ACL 加固；不得进入 Git、日志、命令行明文、审核包或截图。
+3. 授权必须绑定 plan 摘要、workspace、projectId、action、nonce 与有效期；不得重复使用，不得跨工程复用。
+4. 任何“隔离”结论必须有操作系统级实测证据；没有证据时只能写 `LOCAL_TRUSTED_OPERATOR_ONLY`，
+   不得宣称 Codex 等同账户进程无法读取 owner key。
+5. 审计记录只追加不覆盖；不得为了恢复成功删除历史 journal 或 oplog。

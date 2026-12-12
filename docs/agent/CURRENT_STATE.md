@@ -1,8 +1,54 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-11 22:20（Asia/Shanghai）— R00.2.5-T02-R1 信任边界 + 真实进程崩溃恢复 + 5 份 720p 功能验收成片
+最后更新：2026-12-12 18:35（Asia/Shanghai）— R00.2.5-T02-R2 恢复权限安全修复 + 负责人 T01/T02-R1 人工验收归档
 
-## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（负责人待验收，素材库仍阻塞）
+## 000. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（负责人验收已归档；阶段仍不 PASS）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2-recovery-auth（基线 8786e2f）
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2
+R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE    = PASS_WITH_NOTES（负责人 2026-12-12 亲自观看 4 份视频）
+R00_2_5_T02_R1_OWNER_ACCEPTANCE = PASS_WITH_NOTES（负责人 2026-12-12 亲自观看 5 份视频 + 实际操作工作台）
+R00_2_5_T02_RECOVERY_AUTH       = DONE（owner HMAC + plan 绑定 + 单次 nonce + 追加审计；AI 入口 fail-closed）
+R00_2_5_T02_DATASET             = DATASET_BLOCKED（720p 仅限本地功能验收，不因人工验收升级）
+R00_2_5_T02_ACCEPTANCE_RENDERS  = PASS_WITH_NOTES（5 份 720p 功能验收，非高清演示件）
+R00_2_5_T02_TESTS               = PASS（271/271，0 skip，exit 0，57921.3843 ms）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 负责人人工验收（2026-12-12）已正式归档：T01 4 份视频 + T02-R1 5 份视频 + 真实工作台 10 步操作，结论均为
+  `PASS_WITH_NOTES`；记录见 `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` §11 与
+  `R00.2.5-T02-acceptance.md` §5，机器状态见 `R00.2.5-T02-status.json -> owner_manual_acceptance_2026_12_12`。
+  负责人明确：原始素材画质不理想 / 多为 720p 且部分带抖音水印，**不构成高清成片或专业剪辑质量验收**，不升级为 `PASS`。
+- R2 恢复权限修复：`workbench/bin/coframe-edit.mjs` 删除固定字符串 `RESTORE-VERIFIED-HISTORY`，AI CLI 的 `recover`/`migrate`
+  在拿锁前直接拒绝（`RECOVERY_REQUIRES_OWNER` / `MIGRATION_NOT_SUPPORTED`，退出码 2，不映射）；
+  恢复写操作只经 `workbench/bin/coframe-owner-console.mjs recover`，授权为 `coframe.recovery-grant/v1`
+  （HMAC-SHA256，绑定 action/operator/keyId/workspace/projectId/recoveryPlanDigest/issuedAt/expiresAt/nonce/signature），
+  锁内重算真实计划摘要、nonce 一次性、默认 300 s 有效期；`executor.recover` 写
+  `coframe/recovery-audit.jsonl`（started/succeeded/rejected/failed，含恢复前后状态）。诊断 CLI 保持只读，不再输出可复制的授权串。
+- Windows 权限边界：实测 `Everyone | FullControl` 存在于用户目录/桌面/仓库，且仓库有 `CodexSandboxUsers | Modify`；
+  `chmod 0600` 仅 best-effort，因此记录为 `LOCAL_TRUSTED_OPERATOR_ONLY`，不宣称 OS 级隔离、不宣称 Codex 进程读不到 key。
+  证据 `.tools/r00.2.5-t02-r2/logs/windows-acl.txt`，说明 `docs/coframe-v2/security/windows-owner-key-acl.md`。本机当前无 owner key 文件。
+- 测试：`node --test --test-reporter=tap workbench/tests/*.test.mjs` → **271/271 PASS，0 fail、0 skip，exit 0，57921.3843 ms**，
+  日志 `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`。R1 的 259/259 日志保留未改。
+  新增 11 项 `recovery-authorization.test.mjs` + 1 项 batch-edit 授权测试；`real-process-crash.test.mjs` 仍用真实子进程
+  （退出码 137 证据保留），恢复步骤改为通过 owner 控制台子进程执行。
+  真实重跑史：18:20 266/271（3 个 CLI 拒绝用例仅因 DSH 沙箱禁止 spawn/piped stdio 报 EPERM；另 2 个断言按“拒绝也要审计”和
+  “计划摘要先于 nonce 校验”修正，均未弱化），18:27 沙箱外同代码 271/271。
+- 文档同步：`AGENTS.md`、`PROJECT_STATUS`、`AGENT_HANDOVER`、`CURRENT_STATE`、`HANDOFF`、`TASKS`、`FEATURE_MATRIX`、`ROADMAP`、
+  `NEXT_TASK`、`TEST_ACCEPTANCE`、`KNOWN_ISSUES`、`CHANGELOG`、`PROJECT_PROGRESS_REPORT` 与验收文件；
+  T02 验收文档中未验证的 `workspace/OpenCutProjects/` 路径已按真实目录修正为 `workspace/projects/`。
+- Git：所有改动只在 `fix/r00.2.5-t02-r2-recovery-auth`；提交/推送后由状态 JSON 的 `git` 段与 `GIT-STATE.md` 记录真实 SHA。
+  未改 `main`、未强推、未改写历史。
+- 仍开放：同账户 ACL 隔离缺失（`LOCAL_TRUSTED_OPERATOR_ONLY`）、owner key 丢失即无法再签发恢复授权、
+  `removeTransition`/`removeTrack` 缺失、`moveClip` 不校验重叠、浏览器人工编辑不持项目锁、导出 worker 路径未验证、720p 画布限制。
+- 下一步：负责人与 ChatGPT 独立复核 R2 diff、测试与审核包；复核通过后才讨论 R00.2.5 收口，MVP-02 仍需另行书面授权。
+  **阶段不宣布 PASS。**
+
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（历史快照，已被 R2 段取代）
 
 ```text
 CURRENT_BRANCH                  = feat/r00.2.5-t02（HEAD 4d7225b，已推送 origin）

@@ -1,29 +1,26 @@
 # 下一阶段开发任务建议
 
-更新日期：2026-12-11（T02-R1 完成后修订：下一步为验收/素材决策/MVP-02 授权判断，不再提交新开发任务）
+更新日期：2026-12-12（T02-R2 完成并归档负责人人工验收后修订：下一步只剩独立复核与授权判断）
 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
-当前门禁：R00.2.5-T01 无负责人书面确认、T02-R1 待负责人验收；素材库 `DATASET_BLOCKED`；MVP-02 **未获授权**。
+当前门禁：R00.2.5-T02-R2 恢复权限修复待独立复核；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
 
-## 0. 当前下一步（2026-12-11 R1 修订，按顺序）
+## 0. 当前下一步（2026-12-12 R2 修订，按顺序）
 
-1. **负责人审阅五份 720p 验收成片**：`media_data/acceptance/HEBTU-Campus-V1/renders/` 下五份 MP4
-   （HEBTU-01..05，14.912–20.672 s，1280×720 h264/aac，SHA-256 见状态 JSON），确认功能链路与手动编辑闭环。
-   这些是**本地功能验收**材料，不是产品级画质展示，仍记 `PENDING_MANUAL`。
-2. **负责人决定素材例外或补拍**：HEBTU-Campus-V1 已收到 5 份真实原件（共 389.26 s；四份 1280×720、
-   一份 960×544；3 份带第三方抖音水印），0 份达 1920×1080、0/8 段正式入库，仍 `DATASET_BLOCKED`。
-   负责人需二选一：书面接受 720p 作为功能测试例外；或补 ≥8 段干净 1080p 校园素材
-   （解阻条件见 `docs/acceptance/HEBTU-Campus-V1.md`）。
-3. **负责人验收 T02-R1**：按 `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` 核对可信人类权限边界、
-   真实进程崩溃恢复、批次回滚字节证据与测试证据（**259/259，0 skip，exit 0，56190.942 ms**，
-   `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`）。
-4. **负责人签署 T01**：仓库内仍无负责人书面确认，此前声称的 `PASS_WITH_NOTES` 无证据支持；
-   T01 记 `PENDING_OWNER_ACCEPTANCE`。旧验收素材画质差属于素材质量判断，不等于 `addText`/`addTransition` 功能错误。
+1. **负责人与 ChatGPT 独立复核 R2**：审阅 `fix/r00.2.5-t02-r2-recovery-auth` 的 diff、`workbench/tests/recovery-authorization.test.mjs`
+   （11 项）、全量 **271/271** 日志（`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`）、Windows ACL 报告
+   （`docs/coframe-v2/security/windows-owner-key-acl.md`）与审核包 `.tools/CoFrame-T02-R2-review-package.zip`。
+2. **负责人决定 R00.2.5 是否收口**：人工验收（`PASS_WITH_NOTES`，2026-12-12）已归档，但阶段 PASS 只能由负责人书面确认；
+   素材库仍 `DATASET_BLOCKED`（5 份原件均低于 1080p，3 份带抖音水印），720p 仅作本地功能验收例外。
+3. **素材决策**：书面接受 720p 作为功能测试例外，或补 ≥8 段干净 1080p 校园素材
+   （解阻条件见 `docs/acceptance/HEBTU-Campus-V1.md`），再重做高清验收渲染。
+4. **MVP-02 授权判断**：只有在上述复核/决策完成、且负责人另行书面授权后，才可讨论 MVP-02
+   （一个真实多模态模型 + 复用素材理解算法 + 最小 API + 意图解析 → 结构化剪辑计划 → `batchEdit` → 可编辑工程 → 质量迭代）。
+   授权前唯一可做的是文档维护与素材授权路线调研（不导入、不处理、不外发）。
 
-**MVP-02 未获授权，不得开始。** 只有在上述审阅/验收完成、且负责人另行书面授权后，才可讨论 MVP-02：
-一个真实多模态模型接入，复用现有素材理解算法，最小工作台/后端 API，意图解析 → 结构化剪辑计划 →
-`batchEdit` → 真实可编辑工程 → 质量迭代。授权前唯一可做的是文档维护与素材授权路线调研（不导入、不处理、不外发）。
+**AI CLI 不能执行 `recover`/`migrate`**：恢复写操作只能由 owner 经 `workbench/bin/coframe-owner-console.mjs recover` 签发一次性授权完成；
+诊断只读入口为 `workbench/bin/coframe-recover.mjs`。
 
-> 说明：以下 §1–§14 是 T02 开工前的原始建议，T02 已按该范围执行完成（工程 `DONE`），
+> 说明：以下 §1–§14 是 T02 开工前的原始建议，T02（含 R1/R2）已按该范围执行完成（工程 `DONE`），
 > 本节保留作历史依据与验收对照，**不再**作为新的开发指令。
 
 ## 1. 建议任务（T02，已执行）

@@ -3,7 +3,7 @@
     "general_project_risk_register": "docs/10-risk-register.md",
     "note": "That file remains the broad project risk matrix. This file is the canonical implementation defect, acceptance gap and technical-debt register from Phase 03.1.2.4 onward."
   },
-  "issue_count": 168,
+  "issue_count": 172,
   "issues": [
     {
       "affected_area": "Annotation completion, export and formal submission",
@@ -4450,9 +4450,117 @@
       "current_status": "OPEN",
       "closure_evidence": ".tools/r00.2.5-t02/full-test.log",
       "final_acceptance_criteria": "Ten consecutive full runs without the flake, or an explicit owner deferral."
+    },
+    {
+      "category": "RECOVERY_AUTHORIZATION",
+      "affected_area": "workbench recovery path (src/executor.mjs, src/recovery-authorization.mjs, bin/coframe-edit.mjs, bin/coframe-owner-console.mjs, bin/coframe-recover.mjs)",
+      "planned_phase": "R00.2.5-T02-R2",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
+        "docs/coframe-v2/security/windows-owner-key-acl.md",
+        ".tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02-R2",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-R2-RECOVER-FIXED-01",
+      "severity": "P1",
+      "title": "Fixed confirmation string acted as the only recovery authorization; AI CLI could call recover/migrate",
+      "description": "workbench/bin/coframe-edit.mjs accepted recover when the request carried RESTORE-VERIFIED-HISTORY, and mapped migrate to recover. The string was a public constant, so any caller could authorize a history restore and AI callers could not be distinguished from the owner.",
+      "root_cause": "Recovery authorization was a hard-coded phrase plus actor/operator fields rather than a signature bound to the recovery plan.",
+      "impact": "An AI caller or any local script could restore verified history (rewriting project state) without owner intent.",
+      "reproduction": "`node workbench/bin/coframe-edit.mjs recover --project <p> --reason x` with the fixed phrase in the request JSON returned success.",
+      "blocking_scope": "Recovery/migration writes only; ordinary edit commands were unaffected.",
+      "proposed_resolution": "Removed the phrase; AI CLI recover/migrate now fail closed with RECOVERY_OWNER_INTERACTION_REQUIRED before planning or locking; migrate returns MIGRATE_NOT_SUPPORTED; owner-only HMAC-SHA256 one-time grants bound to workspace/projectId/action/recoveryPlanDigest/nonce/issuedAt/expiresAt; audit appended on success and failure.",
+      "current_status": "CLOSED",
+      "closure_evidence": "workbench/tests/recovery-authorization.test.mjs (11 cases); full suite 271/271 exit 0, logs .tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log",
+      "final_acceptance_criteria": "AI recover/migrate rejected without touching project.json, edit-state.json, journal or revision; owner grant required for any restore."
+    },
+    {
+      "category": "RECOVERY_AUTHORIZATION",
+      "affected_area": "workbench recovery path (src/executor.mjs, src/recovery-authorization.mjs, bin/coframe-edit.mjs, bin/coframe-owner-console.mjs, bin/coframe-recover.mjs)",
+      "planned_phase": "R00.2.5-T02-R2",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
+        "docs/coframe-v2/security/windows-owner-key-acl.md",
+        ".tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02-R2",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-R2-ACL-01",
+      "severity": "P2",
+      "title": "No OS-level isolation of the owner key for same-account processes on Windows",
+      "description": "The owner key lives outside the repository with a protected DACL (owner + SYSTEM + Administrators, inheritance disabled), but any process running as the same Windows user (including Codex) can still read it. The parent Desktop directory keeps an inherited Everyone:FullControl ACE.",
+      "root_cause": "The prototype has no service account, DPAPI scope or hardware-backed key store; a user-scoped file cannot exclude same-user processes.",
+      "impact": "A compromised or untrusted same-user process could sign recovery grants. Local prototype threat model only.",
+      "reproduction": "icacls <owner key dir>; run a process as the same user and read the key file.",
+      "blocking_scope": "Recovery authorization trust boundary in the local prototype.",
+      "proposed_resolution": "Documented as LOCAL_TRUSTED_OPERATOR_ONLY; evaluate a separate service account or DPAPI+biometric gate before MVP-02 production use.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/security/windows-owner-key-acl.md",
+      "final_acceptance_criteria": "Either an OS-level isolation mechanism with measured evidence, or an explicit owner decision to keep LOCAL_TRUSTED_OPERATOR_ONLY for the prototype."
+    },
+    {
+      "category": "RECOVERY_AUTHORIZATION",
+      "affected_area": "workbench recovery path (src/executor.mjs, src/recovery-authorization.mjs, bin/coframe-edit.mjs, bin/coframe-owner-console.mjs, bin/coframe-recover.mjs)",
+      "planned_phase": "R00.2.5-T02-R2",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
+        "docs/coframe-v2/security/windows-owner-key-acl.md",
+        ".tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02-R2",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-R2-KEYLOSS-01",
+      "severity": "P3",
+      "title": "Lost owner key blocks future recovery grants",
+      "description": "There is no key escrow or rotation path; deleting %USERPROFILE%\\.coframe\\owner-key.json makes existing grants and future signing impossible.",
+      "root_cause": "Single local key file, intentionally excluded from Git and review packages.",
+      "impact": "Owner must re-init the console and reconcile journals manually before the next recovery.",
+      "reproduction": "Remove the key file, then run coframe-owner-console.mjs recover.",
+      "blocking_scope": "Recovery operations only.",
+      "proposed_resolution": "Document a backup/rotation procedure; consider keyId rotation support in a later task.",
+      "current_status": "OPEN",
+      "closure_evidence": "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md (known limits)",
+      "final_acceptance_criteria": "Documented rotation/backup procedure reviewed by the owner."
+    },
+    {
+      "category": "RECOVERY_AUTHORIZATION",
+      "affected_area": "workbench recovery path (src/executor.mjs, src/recovery-authorization.mjs, bin/coframe-edit.mjs, bin/coframe-owner-console.mjs, bin/coframe-recover.mjs)",
+      "planned_phase": "R00.2.5-T02-R2",
+      "original_evidence_paths": [
+        "docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md",
+        "docs/coframe-v2/acceptance/R00.2.5-T02-status.json",
+        "docs/coframe-v2/security/windows-owner-key-acl.md",
+        ".tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log"
+      ],
+      "blocks_phase_03_2_development": false,
+      "discovered_stage": "R00.2.5-T02-R2",
+      "owner_authorization_status": "NOT_REQUIRED",
+      "owner_deferral_requested": false,
+      "id": "T02-R2-CRASH-DURING-RECOVER-01",
+      "severity": "P3",
+      "title": "A crash during recovery requires a newly signed grant",
+      "description": "The grant nonce is consumed before the restore executes, so a second crash during restore needs a fresh owner grant; the failed attempt is audited.",
+      "root_cause": "Single-use nonce is consumed up front to prevent replay.",
+      "impact": "Manual re-sign after repeated crashes; no data loss beyond the already-journaled restore.",
+      "reproduction": "Interrupt coframe-owner-console.mjs recover mid-restore, then rerun with the same grant.",
+      "blocking_scope": "Recovery retry ergonomics.",
+      "proposed_resolution": "Accept for the prototype; if needed later, allow a nonce re-issue flow bound to the same plan digest.",
+      "current_status": "OPEN",
+      "closure_evidence": "workbench/tests/recovery-authorization.test.mjs (nonce replay rejected)",
+      "final_acceptance_criteria": "Owner accepts the re-sign requirement, or a bounded re-issue flow is implemented and tested."
     }
   ],
-  "last_updated_by_stage": "R00.2.5-T02",
+  "last_updated_by_stage": "R00.2.5-T02-R2",
   "no_p0_statement": "Phase 06 repair and Phase 07 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
   "owner_approval_required_issue_ids": [
     "ALG-DISSOLVE-MOTION-01",
@@ -4569,9 +4677,9 @@
   "schema_version": "coframe.unified-deferred-issues/v1",
   "severity_summary": {
     "P0": 0,
-    "P1": 88,
-    "P2": 68,
-    "P3": 12
+    "P1": 89,
+    "P2": 69,
+    "P3": 14
   },
   "status_legend": {
     "CLOSED": "A reproduced defect or environment failure has a real fix and regression evidence, or the observed product impact was ruled out.",
@@ -4583,13 +4691,13 @@
     "RESOLVED_SCOPE_DETAIL": "Documentation detail corrected without changing historical evidence."
   },
   "status_summary": {
-    "CLOSED": 105,
+    "CLOSED": 106,
     "DEFERRED_NOT_CLOSED": 25,
     "COVERED_BY_OTHER_EVIDENCE": 1,
     "RESOLVED_SCOPE_DETAIL": 1,
-    "OPEN": 27,
+    "OPEN": 30,
     "NOT_RUN": 6,
     "OPEN_PLANNED": 3
   },
-  "updated_at": "2026-12-11"
+  "updated_at": "2026-12-12"
 }

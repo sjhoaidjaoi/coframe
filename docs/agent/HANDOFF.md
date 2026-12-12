@@ -1,6 +1,51 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（最新）
+## 000. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（最新）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2-recovery-auth（基线 8786e2f）
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2
+R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE    = PASS_WITH_NOTES（负责人 2026-12-12）
+R00_2_5_T02_R1_OWNER_ACCEPTANCE = PASS_WITH_NOTES（负责人 2026-12-12）
+R00_2_5_T02_RECOVERY_AUTH       = DONE（owner HMAC；AI recover/migrate fail-closed）
+R00_2_5_T02_DATASET             = DATASET_BLOCKED（720p 仅本地功能验收）
+R00_2_5_T02_ACCEPTANCE_RENDERS  = PASS_WITH_NOTES（5 份 720p 功能验收，非高清）
+R00_2_5_T02_TESTS               = PASS（271/271，0 skip，exit 0，57921.3843 ms）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 本次真实交付：
+  - 负责人人工验收归档：T01 4 份视频、T02-R1 5 份视频与真实工作台 10 步操作，结论均 `PASS_WITH_NOTES`；
+    记录在 `R00.2.5-T01-acceptance.md` §11、`R00.2.5-T02-acceptance.md` §5、`R00.2.5-T02-status.json`
+    `owner_manual_acceptance_2026_12_12`。没有代填逐帧结论、没有升级为 PASS、没有改动历史日志。
+  - 恢复权限修复：删除固定字符串 `RESTORE-VERIFIED-HISTORY`；AI CLI `recover`/`migrate` 在规划与锁之前拒绝
+    （`RECOVERY_REQUIRES_OWNER` / `MIGRATION_NOT_SUPPORTED`，exit 2）；恢复只经 owner 控制台
+    `coframe-owner-console.mjs recover` 签发 `coframe.recovery-grant/v1`（HMAC-SHA256，绑定
+    action/operator/keyId/workspace/projectId/recoveryPlanDigest/issuedAt/expiresAt/nonce/signature），
+    锁内重算计划摘要、nonce 单次、默认 300 s TTL；审计追加 `coframe/recovery-audit.jsonl`
+    （started/succeeded/rejected/failed + 恢复前后状态）。
+  - `workbench/src/recovery-authorization.mjs`（新）+ `executor.recover(projectId, { principal })`；
+    `coframe-recover.mjs` 保持只读诊断，不再输出可直接复制的授权串。
+  - Windows ACL 实测：用户目录/桌面/仓库存在 `Everyone FullControl`，仓库另有 `CodexSandboxUsers Modify`；
+    记为 `LOCAL_TRUSTED_OPERATOR_ONLY`，不宣称 OS 级隔离。证据
+    `.tools/r00.2.5-t02-r2/logs/windows-acl.txt`、`docs/coframe-v2/security/windows-owner-key-acl.md`。
+- 未提交/待提交文件：`workbench/src/{recovery-authorization,executor,command-schema}.mjs`、
+  `workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`、
+  `workbench/tests/{recovery-authorization,real-process-crash,batch-edit,trusted-authority,recover-locking,fault-injection}.test.mjs`、
+  `docs/coframe-v2/{acceptance/*,security/*,edit-command-protocol.md}`、`AGENTS.md`、`docs/*`、`CHANGELOG.md`。
+  提交与推送后以 `R00.2.5-T02-status.json -> git` 和审核包 `GIT-STATE.md` 为准。
+- 测试：`node --test --test-reporter=tap workbench/tests/*.test.mjs` → **271/271 PASS，0 skip，exit 0，57921.3843 ms**，
+  日志 `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`；`check_docs` PASS。真实崩溃用例仍用独立子进程
+  （退出码 137），未用 mock。
+- **下一位 Agent 的第一个任务**：无代码开发任务。等待负责人与 ChatGPT 独立复核 T02-R2 diff、测试和审核包
+  （`.tools/CoFrame-T02-R2-review-package.zip`）。复核前不得开始 MVP-02、不得合并 `main`。
+- 明确禁止：宣称 R00.2.5 阶段 PASS、把 `PASS_WITH_NOTES` 升级成 `PASS`、把 720p 当 1080p、把 owner key 或媒体放进仓库/审核包、
+  未经书面授权进入 MVP-02 及之后。
+
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1 工程完成（历史快照，已被 R2 段取代）
 
 ```text
 CURRENT_BRANCH                 = feat/r00.2.5-t02（HEAD 4d7225b，已推送 origin）

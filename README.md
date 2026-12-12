@@ -7,10 +7,10 @@ CoFrame 把旅行、校园活动、朋友聚会和日常 Vlog 的碎片素材，
 
 > **当前状态：产品研发阶段（V0.1 筹备中）。**
 > **尚未集成任何真实多模态 AI 模型**，因此当前**不存在 AI 自动专业剪辑能力**，也不存在“输入提示词就自动出成片”的可用版本。
-> 已具备的是：可运行的可视化剪辑工作台、结构化命令层（含可信人类权限与真实崩溃恢复）、
+> 已具备的是：可运行的可视化剪辑工作台、结构化命令层（含可信人类权限、owner-HMAC 恢复授权与真实崩溃恢复）、
 > 镜头/质量/音频/叙事算法，以及分阶段通过验收的渲染与导出能力。
-> 媒体库仪表盘下已有 **5 份 720p 本地验收成片**（`media_data/acceptance/HEBTU-Campus-V1/renders/`，
-> `PENDING_MANUAL`），仅用于功能验收，不是产品级画质展示。请勿把规划中的能力当作已完成。
+> 媒体库仪表盘下已有 **5 份 720p 本地功能验收成片**（`media_data/acceptance/HEBTU-Campus-V1/renders/`，
+> 负责人 2026-12-12 观看结论 `PASS_WITH_NOTES`），仅用于功能验收，不是产品级画质展示。请勿把规划中的能力当作已完成。
 >
 > 任何 Agent 接手前必须先读 [AGENTS.md](AGENTS.md)、[docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)、
 > [docs/AGENT_HANDOVER.md](docs/AGENT_HANDOVER.md)。
@@ -63,8 +63,8 @@ V0.1 的目标范围与验收标准见 [V0.1 产品规格](docs/V0.1_PRODUCT_SPE
 | 音频特征 | coaudio：响度、静音、语音活动、节拍、指纹 |
 | 语义与对齐 | cosense（视觉/语音契约）、coalign（跨设备时间对齐） |
 | 事件与叙事 | eventgraph、storyopt v0.3.2（约束求解 + 可解释输出） |
-| 渲染导出 | FFmpeg 9.1 + 工作台导出，1080p H.264/AAC；本机另有 5 份 720p 本地验收成片（`PENDING_MANUAL`） |
-| 测试与评测 | Python/Node/浏览器真实测试；workbench 259/259；镜头评测工具包 |
+| 渲染导出 | FFmpeg 9.1 + 工作台导出，1080p H.264/AAC；本机另有 5 份 720p 本地功能验收成片（负责人 2026-12-12 `PASS_WITH_NOTES`） |
+| 测试与评测 | Python/Node/浏览器真实测试；workbench 271/271；镜头评测工具包 |
 
 ### 规划中（尚未实现，见路线图）
 
@@ -103,31 +103,36 @@ AI 不是“提示词直出命令”，而是分层协作：
 > 当前命令层已有 LockSet 与 `LOCKED_RANGE_CONFLICT`（T02），但“锁定 UI + 自然语言局部修改”仍为 **NOT_STARTED**；
 > 浏览器人工编辑尚不持有项目锁。
 
-## 7. 当前实际研发状态（2026-12-11）
+## 7. 当前实际研发状态（2026-12-12）
 
 ```text
 R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
 R00_2_STATUS=PASS_WITH_SCOPE（仅 R00.2.1–R00.2.4 与 R00.2-R1）
 R00_2_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 R00_2_5_T01_ENGINEERING=DONE
-R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE（无负责人书面确认）
-R00_2_5_T02_ENGINEERING=DONE（R1）
-R00_2_5_T02_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_T01_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 4 份视频）
+R00_2_5_T02_ENGINEERING=DONE（R1 工程 + R2 恢复权限安全修复）
+R00_2_5_T02_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 5 份视频 + 实际操作工作台）
+R00_2_5_T02_R2_RECOVERY_AUTH=DONE（owner HMAC 一次性授权；AI recover/migrate fail-closed）
+R00_2_5_T02_R2_WINDOWS_ACL=ASSESSED（LOCAL_TRUSTED_OPERATOR_ONLY，不宣称 OS 级隔离）
 R00_2_5_T02_DATASET=DATASET_BLOCKED（5 份原件，0/8 段入库）
-R00_2_5_T02_ACCEPTANCE_RENDERS=PENDING_MANUAL（5 份 720p）
-R00_2_5_T02_TESTS=PASS（259/259）
+R00_2_5_T02_ACCEPTANCE_RENDERS=PASS_WITH_NOTES（5 份 720p 功能验收件，非高清）
+R00_2_5_T02_TESTS=PASS（271/271）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
+R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
 MVP_02_AUTHORIZATION=NOT_GRANTED
+MAIN_MERGE=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
 ```
 
-- **当前门禁**：负责人需审阅五份 720p 验收成片、决定 HEBTU-Campus-V1 素材例外（接受 720p 功能测试例外，
-  或补 ≥8 段干净 1080p），并验收 T02-R1；T01 仍需负责人独立书面签署（此前声称的 `PASS_WITH_NOTES` 无证据）。
-  素材库当前 `DATASET_BLOCKED`（5 份原件共 389.26 s，均低于 1920×1080，3 份带第三方抖音水印）。
-- T01/T02 验收前，**MVP-02 及之后阶段均未获授权**，不得开始模型接入或后续里程碑。
-- 测试：workbench 全量 **259/259 PASS**（0 skip，exit 0，56190.942 ms，
-  `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`）。
+- **当前门禁**：负责人与 ChatGPT 独立复核 R2 恢复权限修复、271/271 证据与审核包
+  `.tools/CoFrame-T02-R2-review-package.zip`；负责人人工验收已归档为 `PASS_WITH_NOTES`（不升级 PASS）。
+  素材库仍 `DATASET_BLOCKED`（5 份原件共 389.26 s，均低于 1920×1080，3 份带第三方抖音水印）。
+- **MVP-02 及之后阶段均未获授权**，不得开始模型接入或后续里程碑；不得合并 `main`。
+- 测试：workbench 全量 **271/271 PASS**（0 skip，exit 0，57921.3843 ms，
+  `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`）。
+- Windows ACL 实测记录：[windows-owner-key-acl.md](docs/coframe-v2/security/windows-owner-key-acl.md)。
 - 验收材料：[T01 人工验收指南](docs/coframe-v2/acceptance/R00.2.5-T01-owner-review-guide.md) ·
   [T01 验收报告](docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md) ·
   [T01 证据索引](docs/coframe-v2/acceptance/R00.2.5-T01-evidence-index.json) ·

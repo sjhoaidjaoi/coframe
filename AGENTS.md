@@ -19,7 +19,7 @@ CoFrame 面向朋友旅行、校园活动和朋友聚会，处理多人真实拍
 - 测试与验收：[TEST_ACCEPTANCE](docs/agent/TEST_ACCEPTANCE.md)
 - 当前阶段门禁：[ROADMAP](docs/agent/ROADMAP.md)
 
-截至 2026-12-11（与 `docs/coframe-v2/acceptance/*.json` 核对一致）：
+截至 2026-12-12（与 `docs/coframe-v2/acceptance/*.json` 核对一致）：
 
 ```text
 R00_1_STATUS=PASS_WITH_APPROVED_SCOPE
@@ -33,24 +33,28 @@ R00_2_4=DONE
 R00_2_R1=PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
 R00_2_5_AUTHORIZATION=APPROVED（T01: addText + addTransition；T02: batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库）
 R00_2_5_T01_ENGINEERING=DONE
-R00_2_5_T01_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE（仓库内无负责人书面确认；交接中声称的 PASS_WITH_NOTES 无证据支持）
-R00_2_5_T02_ENGINEERING=DONE
-R00_2_5_T02_OWNER_ACCEPTANCE=PENDING_OWNER_ACCEPTANCE
+R00_2_5_T01_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 4 份视频；画质保留说明）
+R00_2_5_T02_ENGINEERING=DONE（R1 工程 + R2 恢复权限安全修复）
+R00_2_5_T02_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 5 份视频 + 实际操作工作台）
 R00_2_5_T02_R1_TRUSTED_HUMAN_AUTHORITY=DONE（workbench/src/principal.mjs + workbench/bin/coframe-owner-console.mjs + 8 项定向测试）
 R00_2_5_T02_R1_REAL_PROCESS_CRASH=DONE（workbench/tests/real-process-crash.test.mjs，真实子进程退出码 137 + fresh-process recover）
+R00_2_5_T02_R2_RECOVERY_AUTH=DONE（owner HMAC 恢复授权 + plan 绑定 + 单次 nonce + 追加审计；AI recover/migrate fail-closed）
+R00_2_5_T02_R2_WINDOWS_ACL=ASSESSED（LOCAL_TRUSTED_OPERATOR_ONLY，不宣称 OS 级隔离）
 R00_2_5_T02_DATASET=DATASET_BLOCKED（HEBTU-Campus-V1 实际 5 份原件，总计 389.26 s；0 份达 1080p，0 段正式入库）
-R00_2_5_T02_ACCEPTANCE_RENDERS=PENDING_MANUAL（5 份 MP4 已用合格授权范围内的 720p 候选素材本地生成，清晰度未达素材标准）
-R00_2_5_T02_TESTS=PASS（259/259，0 skip，exit 0，56190.942 ms）
+R00_2_5_T02_ACCEPTANCE_RENDERS=PASS_WITH_NOTES（5 份 720p 功能验收成片，非高清演示件）
+R00_2_5_T02_TESTS=PASS（271/271，0 skip，exit 0，57921.3843 ms）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
 R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
+MVP_02=NOT_STARTED / NOT_GRANTED
+MAIN_MERGE=NOT_GRANTED
 R01_AUTHORIZATION=NOT_GRANTED
 PHASE_08_AUTHORIZATION=NOT_GRANTED
 R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 ```
 
-授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 R00.2.5-T02。**不得**进入 R00.2.5 其余子任务、R00.2.6 及之后、R01 或 Phase 08，除非负责人另行书面授权。
+授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 R00.2.5-T02（含 R2）。**不得**进入 R00.2.5 其余子任务、R00.2.6 及之后、R01 或 Phase 08，除非负责人另行书面授权；不得合并 `main`，不得强推。
 
-`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。R00.2.5-T02 的素材库为 `DATASET_BLOCKED`（真实收到 5 份原件，但均低于 1080p、其中 3 份带第三方抖音水印，0 段正式入库），5 份验收 MP4 已用许可范围内的 720p 候选素材本地生成并标记 `PENDING_MANUAL`，详见 `docs/acceptance/HEBTU-Campus-V1.md` 与 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`。
+`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。负责人 2026-12-12 的人工验收结论为 `PASS_WITH_NOTES`，覆盖 T01 4 份视频、T02-R1 5 份视频与真实工作台 10 步操作，**不得升级为 PASS**，也不改变 R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`。R00.2.5-T02 的素材库仍为 `DATASET_BLOCKED`（5 份原件均低于 1080p、其中 3 份带第三方抖音水印，0 段正式入库），720p 仅被负责人接受用于本地功能验收；详见 `docs/acceptance/HEBTU-Campus-V1.md` 与 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`。
 
 ## 2.0 长期标准素材集（2026-12-11 起）
 

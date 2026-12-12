@@ -1,6 +1,27 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-11（R00.2.5-T02-R1 测试与验收追加）
+更新时间：2026-12-12（R00.2.5-T02-R2 测试、恢复授权与负责人人工验收追加）
+
+## 000R2. 2026-12-12 18:31 R00.2.5-T02-R2 测试与验收
+
+| 项目 | 命令 / 方式 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| workbench 全量（37 个测试文件） | `node --test workbench/tests/*.test.mjs`（具备子进程权限的环境） | **271 tests / 271 pass / 0 fail / 0 skipped**，exit 0；两次独立全量：18:31:24 → 57921.3843 ms，18:42:10 → 61965.905 ms（Node v24.22.2） | `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`（第一次）、`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-184210.log`（第二次，最新） |
+| 新增：恢复写操作授权 | `workbench/tests/recovery-authorization.test.mjs`（11 项） | 含于 271/271：AI CLI `recover`/`migrate` 被拒且不改 project/edit-state/journal/revision；错误 key、过期、plan 篡改、错误 workspace/projectId、nonce 重放全拒；正确 owner 授权可恢复；审计追加；恢复后项目可重开 | 同日志；`workbench/src/recovery-authorization.mjs` |
+| 适配：真实进程崩溃 | `workbench/tests/real-process-crash.test.mjs`（1 项，多步断言） | 含于 271/271：子进程 `--fault-at after-journal --fault-mode exit` 退出码 **137**；fresh-process 恢复改经 owner 控制台签发授权；幂等重放只执行一次；LockSet 重启后仍有效 | 同日志 |
+| 适配：信任边界 | `workbench/tests/trusted-authority.test.mjs`（8 项） | 含于 271/271：固定字符串 `RESTORE-VERIFIED-HISTORY` 不再授予 owner 权限（改为 `OWNER_AUTHORIZATION_REQUIRED`），其余 7 项保持 | 同日志 |
+| 适配：批次回滚 | `workbench/tests/batch-edit.test.mjs`（7 项） | 含于 271/271：新增“AI batch 不触碰恢复写路径”断言；原字节/业务态回滚断言保留 | 同日志 |
+| 文档检查 | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_docs.ps1` | **PASS**（295 个 Markdown 文件，0 错误），exit 0 | `.tools/r00.2.5-t02-r2/logs/check-docs-20261212-184502.log`（全量文档更新后复检；首次 294 篇为 18:41 运行） |
+| 沙箱首跑（不计为 PASS） | 同一命令在 DSH workspace-write 沙箱内 | 266/271，5 项失败均为 `spawn EPERM`（沙箱禁止子进程管道），属环境阻断而非代码缺陷；该次输出未落盘，仅作过程记录，**不冒充测试证据** | 会话记录；提升权限后的两次全量日志见上一行 |
+
+负责人人工验收（2026-12-12，非自动化）：
+
+| 维度 | 结论 | 证据 |
+| --- | --- | --- |
+| T01 人工验收（4 份视频） | **`PASS_WITH_NOTES`**（画质保留说明，不升级 PASS） | `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` §11 |
+| T02-R1 人工验收（5 份视频 + 真实工作台 10 步操作） | **`PASS_WITH_NOTES`** | `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` §11 |
+| R00.2.5 阶段 | **`IN_PROGRESS_NOT_PASS`**（阶段 PASS 只能负责人书面确认） | `R00.2.5-T02-status.json` |
+| 素材库 HEBTU-Campus-V1 | **`DATASET_BLOCKED`**（5 份原件均低于 1080p） | `docs/acceptance/HEBTU-Campus-V1.md` |
 
 ## 000. 2026-12-11 22:20 R00.2.5-T02-R1 测试与验收
 

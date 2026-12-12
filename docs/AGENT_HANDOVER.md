@@ -1,17 +1,18 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-11（R00.2.5-T02-R1 工程完成后更新）
+更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复 + 负责人人工验收归档后更新）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
 
-> **本次（R00.2.5-T02-R1）改动**：可信人类权限边界（`workbench/src/principal.mjs`，ai|owner 双通道、
-> owner-grant HMAC + 120 s TTL、owner key 0600 且在仓库外）、`sourcePassThrough` 防伪造、真实子进程崩溃恢复、
-> 批次回滚字节/业务态证据、真实工作台闭环；5 份 720p 本地验收成片 `PENDING_MANUAL`；
-> HEBTU-Campus-V1 收到 5 份真实原件（389.26 s）但均低于 1080p，仍 `DATASET_BLOCKED`。
-> R1 成果目前在 `feat/r00.2.5-t02` 的**未提交工作树**（HEAD `eca1e00`）；未进入 MVP-02，未宣布任何阶段 PASS。
-> T01 负责人验收仍 `PENDING_OWNER_ACCEPTANCE`（无书面确认，此前声称的 `PASS_WITH_NOTES` 无证据）。
-> 权威文件：`docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`R00.2.5-T02-acceptance.md`、
-> `docs/acceptance/HEBTU-Campus-V1.md`。
+> **本次（R00.2.5-T02-R2）改动**：负责人 2026-12-12 亲自观看 T01 4 份、T02-R1 5 份视频并实际操作真实工作台，
+> 结论 `PASS_WITH_NOTES`，已正式归档（不升级为 PASS）；删除固定恢复字符串 `RESTORE-VERIFIED-HISTORY`，
+> AI CLI `recover`/`migrate` 在规划与加锁前 fail-closed，恢复写操作只经 owner 控制台 HMAC-SHA256 一次性授权
+> （绑定 plan 摘要/workspace/projectId/action/nonce/有效期），追加式恢复审计；Windows ACL 实测记为
+> `LOCAL_TRUSTED_OPERATOR_ONLY`；全量 271/271 PASS。
+> 成果在 `fix/r00.2.5-t02-r2-recovery-auth`（基线 `8786e2f`），真实提交/推送 SHA 见
+> `docs/coframe-v2/acceptance/R00.2.5-T02-status.json -> git`。未进入 MVP-02，未合并 `main`，未宣布任何阶段 PASS。
+> 权威文件：`docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`R00.2.5-T02-acceptance.md`、`R00.2.5-T01-acceptance.md`、
+> `docs/coframe-v2/security/windows-owner-key-acl.md`、`docs/acceptance/HEBTU-Campus-V1.md`。
 
 ## 1. 项目一句话
 
@@ -26,41 +27,42 @@
 ## 3. 当前开发阶段（必须记住的三句话）
 
 1. R00.2 已按批准范围收口（`PASS_WITH_SCOPE`），但**阶段全量结论仍是 `IN_PROGRESS_NOT_PASS`**。
-2. R00.2.5：T01（`addText` + `addTransition`）与 T02（`batchEdit` + LockSet + 可信人类权限 + 真实崩溃恢复 + 素材库）
-   工程均 `DONE`，负责人验收均为 `PENDING_OWNER_ACCEPTANCE`。T01 仓库内**没有**负责人书面确认，
-   此前声称的 `PASS_WITH_NOTES` 无证据，不得升级。
+2. R00.2.5：T01（`addText` + `addTransition`）与 T02-R2（`batchEdit` + LockSet + 可信人类权限 + 真实崩溃恢复 +
+   恢复权限修复 + 素材库）工程均 `DONE`；负责人 2026-12-12 人工验收结论为 `PASS_WITH_NOTES`（仅覆盖其观看与操作范围），
+   **不是** `PASS`，阶段仍 `IN_PROGRESS_NOT_PASS`，等待独立复核。
 3. T02 素材库 `DATASET_BLOCKED`（5 份真实原件 389.26 s，均低于 1080p、3 份带抖音水印，0/8 段入库）；
-   五份 720p 本地验收成片 `PENDING_MANUAL`。MVP-02、R01、Phase 08、R00.2.5 其余子任务均 `NOT_GRANTED`。
-   **不得**自行开始下一阶段。
+   5 份 720p 功能验收成片负责人已观看（`PASS_WITH_NOTES`，非高清演示件）。MVP-02、R01、Phase 08、
+   R00.2.5 其余子任务均 `NOT_GRANTED`，`main` 合并未授权。**不得**自行开始下一阶段。
 
 ## 4. 当前分支与基线
 
-- 分支：`feat/r00.2.5-t02`（跟踪 `origin/feat/r00.2.5-t02`）
-- 当前 HEAD：`eca1e00f0c901338210dbc6f7465a656d1bf76c7`；历史 T02 提交 `3261093`（命令层）、`9249dfe`（素材库+工具）、`f09343e`（.gitignore）、`94d25e0`（文档）已推送
-- R1 现状：`workbench/src/principal.mjs`、`workbench/bin/coframe-owner-console.mjs`、`workbench/tests/{trusted-authority,real-process-crash}.test.mjs`、`scripts/r00_2/{build_t02_r1_workspace,render_t02_r1_acceptance}.mjs` 及权限/回滚/锁测试改动仍在**未提交工作树**；验收渲染与 `.tools/r00.2.5-t02-r1/` 被 Git 忽略
+- 分支：`fix/r00.2.5-t02-r2-recovery-auth`（从 `origin/feat/r00.2.5-t02` 的 `8786e2f` 创建）
+- 当前 HEAD：R2 提交与推送后见 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json -> git` 与审核包 `GIT-STATE.md`；
+  本文件不写死易过期的 SHA。历史 T02 提交 `3261093`、`9249dfe`、`f09343e`、`94d25e0`、R1 `4d7225b` 均已推送
+- R2 改动：`workbench/src/{recovery-authorization,executor,command-schema}.mjs`、
+  `workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`、
+  `workbench/tests/{recovery-authorization,real-process-crash,batch-edit,trusted-authority,recover-locking,fault-injection}.test.mjs`、
+  `docs/coframe-v2/{acceptance/*,security/*,edit-command-protocol.md}`、`AGENTS.md`、`docs/*`；`.tools/` 证据与审核包被 Git 忽略
 - 远程：`https://github.com/sjhoaidjaoi/coframe.git`
 - FreeCut 上游：`.tools/freecut-upstream`（commit `5ceeeb38…`，**有未提交修改，禁止 reset/clean**）
-- T02-R1 改动文件：`workbench/src/{principal,command-schema,executor,idempotency,journal,lock-set}.mjs`、`workbench/bin/{coframe-edit,coframe-recover,coframe-owner-console}.mjs`、
-  `workbench/tests/{trusted-authority,real-process-crash,batch-edit,lock-protection,lock-race,integration-six-ops}.test.mjs`、
-  `scripts/r00_2/{build_t02_r1_workspace,render_t02_r1_acceptance}.mjs`、
-  `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`、`media_data/acceptance/HEBTU-Campus-V1/{quality-report.json,renders/}` 及状态/交接文档。
 
 ## 5. 已完成工作（摘要）
 
 | 领域 | 成果 | 证据 |
 | --- | --- | --- |
 | 工作台 | FreeCut 多轨时间线/预览/手动编辑/导出真实可用 | Chrome UI 自动化 |
-| 命令层 | `EditCommand/v1` 8 个 planner + `batchEdit` 原子批量 | `workbench/tests/`，259/259 |
+| 命令层 | `EditCommand/v1` 8 个 planner + `batchEdit` 原子批量 | `workbench/tests/`，271/271 |
 | 事务 | journal/quarantine/幂等/项目锁/只读 state | R00.2-R1 故障注入测试 |
 | 权限 | 可信人类权限边界：ai\|owner 双通道、owner-grant HMAC + 120 s TTL、owner key 0600 在仓库外 | `workbench/tests/trusted-authority.test.mjs`（8 项） |
-| 恢复 | 真实子进程崩溃恢复：exit 137 → fresh-process recover → 幂等重放 → LockSet 重启存活 | `workbench/tests/real-process-crash.test.mjs`（1 项） |
+| 恢复授权 | owner-HMAC 一次性授权（plan 摘要 + workspace/projectId 绑定 + nonce + TTL）；AI recover/migrate fail-closed | `workbench/tests/recovery-authorization.test.mjs`（11 项） |
+| 恢复 | 真实子进程崩溃恢复：exit 137 → fresh-process recover（R2 起经 owner 控制台）→ 幂等重放 → LockSet 重启存活 | `workbench/tests/real-process-crash.test.mjs`（1 项） |
 | 时间基 | 有理数帧率、微秒精度、只读投影 | `workbench/tests/time.test.mjs` |
 | 后端 | FastAPI + MySQL + Worker + 11 组路由 | 各 Phase 状态 JSON |
 | 算法 | coshot/cokey/coquality/coaudio/cosense/coalign/eventgraph/storyopt | `algorithms/src/`，阶段验收 |
 | Android | Kotlin/Compose 骨架 | 历史构建/lint 通过 |
 | T01 | addText/addTransition 真实执行 + 4 份真实 MP4 | `.tools/r00.2.5-t01/` |
-| T02 | batchEdit 原子批量 + 幂等 + LockSet 最小机制 + 可信权限 + 真实恢复 | `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log`（259/259） |
-| 渲染 | 5 份 720p 本地验收成片（真实工作台 UI 导出） | `media_data/acceptance/HEBTU-Campus-V1/renders/`，`PENDING_MANUAL` |
+| T02 | batchEdit 原子批量 + 幂等 + LockSet 最小机制 + 可信权限 + 恢复权限修复 + 真实恢复 | `.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`（271/271） |
+| 渲染 | 5 份 720p 功能验收成片（真实工作台 UI 导出，负责人 2026-12-12 已观看） | `media_data/acceptance/HEBTU-Campus-V1/renders/`，`PASS_WITH_NOTES` |
 | 素材库 | HEBTU-Campus-V1 收到 5 份真实原件（389.26 s），0 段达 1080p | `docs/acceptance/HEBTU-Campus-V1.md`，`DATASET_BLOCKED` |
 
 ## 6. 未完成工作（V0.1 缺口）
@@ -131,29 +133,34 @@ python -m uvicorn coframe_backend.main:app --reload
 
 ## 10. 已知问题与风险（Top）
 
-1. T01 与 T02-R1 均待负责人验收；T01 无书面确认（`PASS_WITH_NOTES` 无证据）；T02 素材库 `DATASET_BLOCKED`，
-   五份 720p 成片 `PENDING_MANUAL`。
+1. 负责人 T01/T02-R1 人工验收已完成并归档（`PASS_WITH_NOTES`，2026-12-12，范围见验收文件）；R2 恢复权限修复待独立复核；
+   素材库 `DATASET_BLOCKED`，720p 成片仅本地功能验收。
 2. `removeTransition` 曾被误记为“上游缺失”；上游**已有**处理器，缺的是命令层 planner（已更正）。
 3. R00.2 延期项 P-1..P-6、风险 D-1..D-6、RISK-18-R1/19/20-R1/21-R1/23-R1 仍 OPEN。
 4. Phase 03 历史口径冲突（总体 OWNER_REVIEW_REQUIRED vs 子阶段 PASS_WITH_APPROVED_SCOPE）未解决，禁止自行升级。
 5. 旧 Phase 路线与 R00.x 路线映射 `UNVERIFIED`。
-6. 沙箱内无法运行真实子进程测试，涉及 spawn 的用例记 BLOCKED 而非 FAIL（R1 的 259/259 在具备子进程权限的环境取得）。
-7. T02-R1 已知限制：`moveClip` 不校验片段重叠（既有缺口，未改）；浏览器人工编辑不持有项目锁
+6. 沙箱内无法运行真实子进程测试，涉及 spawn 的用例记 BLOCKED 而非 FAIL（271/271 在具备子进程权限的环境取得）。
+7. T02-R2 已知限制：`LOCAL_TRUSTED_OPERATOR_ONLY`（同账户进程可读 owner key，无 OS 级隔离）；owner key 丢失即无法再签发恢复授权；
+   nonce 在恢复前消费，恢复崩溃需重新签发；`migrate` 未实现（明确拒绝）。
+8. T02-R1 既有限制：`moveClip` 不校验片段重叠（未改）；浏览器人工编辑不持有项目锁
    （AI 与人工写入互斥为 MVP-05 硬前置）；lock-race 风险记录仍 OPEN（争用脚本注释吞行已修复，需重复运行确认稳定）；
    导出 worker 回退主线程（`renderWorkerFallbackObserved`）。
 
 ## 11. 当前授权范围
 
-- 已授权且已执行：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 T02（含 R1：`batchEdit` + LockSet + 可信人类权限 + 真实崩溃恢复 + 素材入库 + 验收渲染）。
-- 允许：T01/T02 的负责人验收准备、文档维护、缺陷登记、素材授权路线调研（不导入/不处理/不外发）。
-- 不允许：MVP-02、R00.2.5 其余子任务、R01、Phase 08+、FreeCut 上游修改、数据库迁移、commit/push。
+- 已授权且已执行：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 T02（含 R1 + R2：`batchEdit` + LockSet + 可信人类权限 +
+  真实崩溃恢复 + 恢复权限修复 + 素材入库 + 验收渲染 + 负责人验收归档）。
+- 允许：独立复核准备、文档维护、缺陷登记、素材授权路线调研（不导入/不处理/不外发）。
+- 不允许：MVP-02、R00.2.5 其余子任务、R01、Phase 08+、FreeCut 上游修改、数据库迁移、合并 `main`、强推。
 
 ## 12. 下一步
 
-1. 负责人审阅五份 720p 验收成片（`media_data/acceptance/HEBTU-Campus-V1/renders/`）与 T02-R1 证据（259/259）。
-2. 负责人决定 HEBTU-Campus-V1 素材例外：接受 720p 作为功能测试例外，或补 ≥8 段干净 1080p 素材。
-3. 负责人按 `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` 验收 T02-R1；T01 书面签署仍需独立完成。
-4. 以上完成后，由负责人决定是否书面授权 MVP-02（一个真实多模态模型 + 复用素材理解算法 + 最小 API + 意图解析 → 结构化剪辑计划 → batchEdit → 可编辑工程 → 质量迭代）；同时决策旧 Phase 路线与 R00.x 路线的正式映射。
+1. 负责人与 ChatGPT 独立复核 R2 diff、`recovery-authorization.test.mjs`、271/271 日志与审核包
+   `.tools/CoFrame-T02-R2-review-package.zip`。
+2. 复核通过后，由负责人决定 R00.2.5 是否收口；Agent 不得自行宣布阶段 PASS。
+3. 素材库：负责人补充 ≥8 段干净 1080p 校园素材后，再重做高清验收渲染；720p 不作为高清依据。
+4. MVP-02 仍需另行**书面授权**（一个真实多模态模型 + 复用素材理解算法 + 最小 API + 意图解析 → 结构化剪辑计划 →
+   batchEdit → 可编辑工程 → 质量迭代）；同时决策旧 Phase 路线与 R00.x 路线的正式映射。
 
 ## 13. 接手后必须执行的检查（按顺序）
 

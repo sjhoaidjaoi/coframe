@@ -1,6 +1,6 @@
 # CoFrame 项目概览
 
-更新日期：2026-12-11
+更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复与负责人人工验收归档）
 适用范围：产品背景、定位与边界。本文件回答“项目要做什么、为谁做、靠什么底座”；当前真实进度见 [PROJECT_STATUS](PROJECT_STATUS.md)，详细上下文见 [docs/agent/PROJECT_CONTEXT.md](agent/PROJECT_CONTEXT.md)。
 
 ## 1. 项目背景

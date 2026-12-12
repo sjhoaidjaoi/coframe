@@ -1,6 +1,20 @@
 # CoFrame 研发路线与门禁
 
-更新日期：2026-12-11（R00.2 范围收口与 R00.2.5-T01 启动追加；路线顺序与本文件旧 phase 映射表均未改变）
+更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复与负责人人工验收归档追加；路线顺序与本文件旧 phase 映射表均未改变）
+
+## 000R2. 2026-12-12 R00.2.5-T02-R2 与负责人人工验收归档
+
+- 负责人 2026-12-12 亲自观看 T01 4 份、T02-R1 5 份视频并实际操作真实工作台（打开/播放/拖动播放头/检查时间线/
+  检查字幕转场/手动编辑/保存/刷新重开/检查编辑状态/导出 MP4），结论 **`PASS_WITH_NOTES`**；
+  已写入 `R00.2.5-T01-acceptance.md`、`R00.2.5-T02-acceptance.md`、`R00.2.5-T02-status.json`（revision R2）。
+  **不升级为 PASS**，R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`。
+- T02-R2：删除固定恢复确认字符串，AI CLI `recover`/`migrate` 在规划前 fail-closed；owner HMAC-SHA256 一次性恢复授权
+  （绑定 plan 摘要/workspace/projectId/action/nonce/TTL + 追加审计）；`coframe-recover.mjs` 严格只读；
+  Windows ACL 实测记为 `LOCAL_TRUSTED_OPERATOR_ONLY`。全量 **271/271 PASS**。
+- 分支 `fix/r00.2.5-t02-r2-recovery-auth`（基线 `8786e2f`）；未合并 `main`，未强推。提交/推送 SHA 见状态 JSON `git`。
+- 素材库仍 `DATASET_BLOCKED`；720p 仅被负责人接受用于本地功能验收。MVP-02 / R01 / Phase 08 / R00.2.5 其余子任务
+  均 `NOT_GRANTED`，下一步为负责人与 ChatGPT 独立复核。
+- 以下 2026-12-11 各节为历史记录，保持原样（不覆盖、不改写）。
 
 ## 000. 2026-12-11 R00.2 范围收口与 R00.2.5-T01 启动
 

@@ -1,8 +1,43 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-11（R00.2.5-T02-R1 工程完成，待负责人验收；素材库仍 DATASET_BLOCKED）
+更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复完成；负责人人工验收已归档；阶段仍 IN_PROGRESS_NOT_PASS）
 
-## 000. 2026-12-11 22:20 R00.2.5-T02-R1（信任的人为权威 + 真实进程崩溃恢复 + 验收成片）
+## 000. 2026-12-12 18:35 R00.2.5-T02-R2（负责人验收归档 + 恢复权限安全修复）
+
+| 字段 | 内容 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T02-R2（负责人 2026-12-12 任务书授权） |
+| 状态 | `DONE_WAITING_INDEPENDENT_REVIEW`（工程与测试 `DONE`；负责人验收见下行；R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`） |
+| 允许范围 | `workbench/src/{recovery-authorization,executor,principal,journal,command-schema}.mjs`、`workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`、`workbench/tests/`、`docs/coframe-v2/{acceptance,security,edit-command-protocol.md}`、`docs/`、`AGENTS.md`、`CHANGELOG.md`、`.tools/` 证据与审核包 |
+| 禁止范围 | `main` 合并、强推、改写历史、MVP-02/R01/Phase 08、删除历史测试或弱化断言、把 owner key/媒体/数据库放入仓库或审核包、把 `PASS_WITH_NOTES` 升级为 `PASS` |
+| 负责人人工验收 | T01 `PASS_WITH_NOTES`（4 份视频）；T02-R1 `PASS_WITH_NOTES`（5 份视频 + 真实工作台 10 步操作）；日期 2026-12-12 |
+| 结果 | 删除固定字符串恢复凭据；AI CLI `recover`/`migrate` fail-closed；owner 控制台 HMAC-SHA256 授权（plan 摘要 + 单次 nonce + TTL）；追加式恢复审计；只读诊断；Windows ACL 实测记为 `LOCAL_TRUSTED_OPERATOR_ONLY`；全量 **271/271 PASS**（0 skip，exit 0，57921.3843 ms） |
+| 未完成 | 独立复核（负责人 + ChatGPT）；OS 级 key 隔离未实现；素材库仍 `DATASET_BLOCKED` |
+| 证据 | `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`（revision R2）、`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`、`.tools/r00.2.5-t02-r2/logs/windows-acl.txt`、`.tools/CoFrame-T02-R2-review-package.zip` |
+| 下一步 | 负责人与 ChatGPT 独立复核；复核通过后才讨论 R00.2.5 收口。MVP-02 仍需另行书面授权 |
+
+```text
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2
+R00_2_5_T02_ENGINEERING         = DONE
+R00_2_5_T01_OWNER_ACCEPTANCE    = PASS_WITH_NOTES（2026-12-12）
+R00_2_5_T02_R1_OWNER_ACCEPTANCE = PASS_WITH_NOTES（2026-12-12）
+R00_2_5_T02_RECOVERY_AUTH       = DONE
+R00_2_5_T02_DATASET             = DATASET_BLOCKED
+R00_2_5_T02_ACCEPTANCE_RENDERS  = PASS_WITH_NOTES（720p 仅本地功能验收）
+R00_2_5_T02_TESTS               = PASS（271/271）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+R00_2_5_REMAINING_SUBTASKS      = NOT_GRANTED
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 已解决缺陷：`coframe-edit.mjs` 曾以固定字符串 `RESTORE-VERIFIED-HISTORY` + 可伪造字段充当恢复授权，且 `migrate`
+  被映射到 `recover`；现 AI 入口在规划/加锁前拒绝，恢复只走 owner 控制台一次性 HMAC 授权。
+- 重跑史如实保留：18:20 266/271（3 个 CLI 用例仅因 DSH 沙箱禁止 spawn/管道 stdio 报 EPERM；2 个断言修正为
+  “拒绝也写审计”“计划摘要先于 nonce 校验”，未弱化断言），18:27 沙箱外同代码 271/271。
+- 未改历史 R1 日志、未删风险记录、未把 owner key 或媒体纳入版本库。
+
+## 000. 2026-12-11 22:20 R00.2.5-T02-R1（历史快照，已被 R2 段取代）
 
 | 字段 | 内容 |
 | --- | --- |

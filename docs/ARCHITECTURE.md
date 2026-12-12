@@ -1,6 +1,6 @@
 # CoFrame 架构（当前真实实现）
 
-更新日期：2026-12-11
+更新日期：2026-12-12（R00.2.5-T02-R2：恢复写操作 owner-HMAC 授权与 Windows ACL 安全假设）
 本文只描述**仓库中已存在并已核实**的结构。完整细节版见 [docs/agent/ARCHITECTURE.md](agent/ARCHITECTURE.md)；“计划中的架构”在本文件 §9 单列，不得当作现状。
 
 ## 1. 技术栈（实测）
@@ -62,6 +62,26 @@ media_data*/    本地媒体边界（Git 忽略）
 
 R00.2-R1 后提交链具备：严格 JSONL ledger、同机项目锁、v2 预写 journal、before/after 指纹、torn-tail quarantine、只读 state、PENDING owner 写入门禁。锁只覆盖 CoFrame 命令进程，浏览器编辑器不取锁，AI 与人工顺序交接。
 
+### 4.1 权限与恢复授权（T02-R1/R2）
+
+```text
+AI CLI（coframe-edit.mjs）           owner 管理入口（coframe-owner-console.mjs）
+  普通 8 命令 / batchEdit               普通命令（持有 owner key 时）
+  recover / migrate → RECOVERY_OWNER_INTERACTION_REQUIRED（规划前拒绝）   recover → 签发 owner-HMAC 授权并调用 executor.recover
+                                                        ↓
+                                  executor.recover(projectId) ← caller=owner-console 且授权校验通过
+                                                        ↓
+                  recovery-authorization.mjs：HMAC-SHA256(keyId 派生) + 重算 plan 摘要 + workspace/projectId/action 绑定
+                                              + nonce 单次消费（recovery-grants.json）+ TTL
+                                                        ↓
+                  journal.mjs 追加审计（成功/失败均写，含授权摘要与恢复前后状态）
+```
+
+- AI CLI 不能通过请求 JSON、`actor/operator/human/force` 字段或固定字符串获得恢复写权限；`migrate` 未实现，明确拒绝。
+- owner key 位于仓库外用户目录（`%USERPROFILE%\.coframe\owner-key.json`，0600 + Windows ACL 加固）；**不**进 Git、日志、命令行或审核 ZIP。
+- 安全假设：`LOCAL_TRUSTED_OPERATOR_ONLY` —— 同一 Windows 用户账户下的其他进程（含 Codex）在 OS 层面仍可读取该文件，
+  本原型不宣称 OS 级隔离，实测见 `docs/coframe-v2/security/windows-owner-key-acl.md`。
+
 ## 5. AI 模型层（当前事实）
 
 - **不存在**产品级模型接入层：没有 provider 抽象、没有 prompt 版本管理、没有私有素材外发开关。
@@ -71,9 +91,9 @@ R00.2-R1 后提交链具备：严格 JSONL ledger、同机项目锁、v2 预写 
 
 ## 6. AI 编辑工具层（当前事实）
 
-- `workbench/src/op-plans.mjs` 实现 8 个 planner：`addClip`、`splitClip`、`trimClip`、`moveClip`、`removeClip`、`setVolume`、`addText`、`addTransition`。
+- `workbench/src/op-plans.mjs` 实现 9 个 planner：`addClip`、`splitClip`、`trimClip`、`moveClip`、`removeClip`、`setVolume`、`addText`、`addTransition`、`batchEdit`（原子批量，上限 200 条）。
 - 每个 planner 输出上游 wire op，并由 `executor.mjs` 做后置校验；失败不写盘。
-- 尚无 `batchEdit`、`setTransform`、`addEffect`、`removeTransition`、`removeTrack` 的命令层 planner（上游 `removeTransition` 处理器**已存在**，缺的是命令层规划）。
+- 尚无 `setTransform`、`addEffect`、`removeTransition`、`removeTrack` 的命令层 planner（上游 `removeTransition` 处理器**已存在**，缺的是命令层规划）。
 - AI 输出目前**尚未**接入该层；该层是未来“AI → 命令”的落点。
 
 ## 7. 数据存储
@@ -115,7 +135,8 @@ Android / Web / Desktop → CoFrame Product API + 项目授权
 - `backend/src/coframe_backend/{media,analysis,alignment,eventgraph,storyopt,storyrender,autoedit,worker,db}/`
 - `contracts/src/coframe_contracts/`
 - `algorithms/src/`
-- `workbench/src/{command-schema,op-plans,executor,state-store,journal,idempotency,durable-fs,time,timeline-v1,edit-state-hash,freecut-bridge,workspace}.mjs`
+- `workbench/src/{command-schema,op-plans,executor,state-store,journal,idempotency,durable-fs,time,timeline-v1,edit-state-hash,freecut-bridge,workspace,principal,recovery-authorization,lock-set}.mjs`
+- `workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`（AI CLI / owner 管理入口 / 只读诊断）
 - `android/app/`
 - `.tools/freecut-upstream/{src,headless}/`
 

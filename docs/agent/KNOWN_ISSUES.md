@@ -1,6 +1,17 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-11（R00.2.5-T02-R1 信任边界、崩溃恢复与素材库事实更新）
+更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复、Windows ACL 实测与负责人验收归档）
+
+## 000R2. 2026-12-12 R00.2.5-T02-R2 缺陷变化
+
+| ID | 问题 | 状态 | 处理 / 后续 |
+| --- | --- | --- | --- |
+| T02-R2-RECOVER-FIXED-01 | 固定确认字符串 `RESTORE-VERIFIED-HISTORY` 曾被当作人工授权凭据；AI CLI 可调用 `recover`（`migrate` 被映射为 `recover`） | **FIXED**（2026-12-12） | 删除该字符串；AI CLI `recover`/`migrate` 在规划/加锁前 fail-closed；`migrate` 明确拒绝；恢复只经 owner 控制台 HMAC 一次性授权（plan 摘要 + workspace/projectId/action/nonce/TTL），审计追加 |
+| T02-R2-ACL-01 | 同账户进程（含 Codex）在 OS 层面仍可读取 owner key；仓库/桌面存在 `Everyone` 继承的 `FullControl` | **OPEN（接受）** | 记录为 `LOCAL_TRUSTED_OPERATOR_ONLY`；key 已用受保护 DACL + 仅本人访问；生产级隔离需独立账户/服务或 DPAPI+生物识别，列入 MVP-02 前置评估 |
+| T02-R2-KEYLOSS-01 | owner key 丢失后无法再签发恢复授权；`recovery-grants.json` 中未消费的旧 nonce 仍会在 separate nonce 下被 HMAC 拒绝 | **OPEN（接受）** | 文档写明恢复备份责任；丢失时由负责人重建 key 并人工核对 journal |
+| T02-R2-CRASH-DURING-RECOVER-01 | 恢复过程中再次崩溃时需重新签发授权（nonce 已消费） | **OPEN（接受）** | 恢复审计会记录失败；重跑 recover 重新签发即可，不影响幂等编辑重放 |
+
+历史条目（2026-12-11 及更早）保持原样，不删除、不改写。
 
 ## 000. 2026-12-11 22:20 R00.2.5-T02-R1 边界与已解决缺陷
 

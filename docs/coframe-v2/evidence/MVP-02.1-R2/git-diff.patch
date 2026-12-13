@@ -1,0 +1,1482 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 3398938..739f4b6 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -58,8 +58,9 @@ MVP_02_1_C_LOCAL_ANALYSIS=DONE
+ MVP_02_1_D_REAL_MODEL=BLOCKED_PENDING_OWNER_MODEL_DECISION
+ MVP_02_1_E_PERSISTENCE=DONE
+ MVP_02_1_F_WORKSPACE_UI=DONE
+-MVP_02_1_G_REGRESSION=ENGINEERING_PASS（382/382）/ MANUAL_PENDING
++MVP_02_1_G_REGRESSION=ENGINEERING_PASS（393/393）/ MANUAL_PENDING
+ MVP_02_1_R1_PROVIDER_SAFETY=DONE（缓存/关键帧路径、外发授权、严格语义契约、视觉证据镜头、外发状态审计）
++MVP_02_1_R2_IDENTITY_AND_REANALYSIS=DONE（缓存 projectId/assetId/sourceHash 与 manifest 绑定、重复语义分析证据 ID、A07 真实 Fetch 计数；11 项定向测试）
+ REAL_MODEL_TEST=NOT_RUN / BLOCKED
+ MVP_02_2_AND_LATER=NOT_GRANTED
+ MAIN_MERGE=NOT_GRANTED
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 0452bd8..6ff20c9 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -5,6 +5,44 @@
+ 
+ 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
+ 
++## [未发布] 2026-12-13 — MVP-02.1-R2 缓存身份绑定与重复语义分析修复
++
++分支 `fix/mvp-02.1-provider-safety-r1`（在 R1 修复分支追加，不新建分支）；R2 起点 `3ac6b9e102a41b4044c0a178d46e950097eee6f7`。
++只修复独立复核确认的缓存身份与重复分析问题，不重做 MVP-02.1，不进入 MVP-02.2，未调用真实模型，未合并 `main`。
++
++### 安全
++
++- 缓存命中现在绑定当前请求身份：`document.projectId/assetId/sourceHash` 必须与请求一致；manifest 的
++  `projectId/assetId/sourceHash` 同样校验。
++- manifest 的 `relativePath` 必须精确等于 `<sourceHash>/analysis.json`，解析路径必须等于预期 analysis 文件，
++  并执行词法包含与 realpath 包含检查。
++- 关键帧安全边界由可信请求身份决定，不再使用缓存文档自称的 `projectId/assetId`；读取前再次校验身份、
++  实际大小与 SHA-256。
++- 身份不一致返回 `STORE_IDENTITY_MISMATCH`，不读取其他项目素材，不向其他项目目录写入分析结果。
++
++### 修复
++
++- 模型证据 ID 改为 `ev-model-<runToken>-<shotId>`，`runToken` 由本次 `requestId` 派生；重复分析不再产生
++  `evidenceReferences contains duplicate ids`。
++- 合并前剔除旧 `model_observation` 证据，保留本地镜头/关键帧/质量/音频证据；本次未返回的镜头清除旧模型语义并
++  标记 `not_run`，不伪装成本轮新结果。
++- A07 的 `fetchCount` 改为在真实 Mock Fetch 入口累加，并校验发送图片均来自当前素材、外部 JPEG 未被读取或发送。
++
++### 测试
++
++- 新增 11 项：A10–A15（缓存身份/跨项目/跨素材）、B10–B14（连续分析/重复证据/部分覆盖/失败保留/重开再分析）。
++- `understanding-provider-safety.test.mjs` 现为 48 项；原 382 项全部保留。
++- 正式 `cd workbench && npm test`：**393/393 PASS，0 fail，0 skip，exit 0，194064.3078 ms**（Node v24.22.2，
++  Windows NT 10.0.26300.0）；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
++- 首轮全量 391/393，两条失败仅为旧测试仍断言固定证据 ID；修正断言后 393/393，未关闭重复证据检测。首轮日志保留。
++
++### 文档
++
++- 新增 `MVP-02.1-R2-REPAIR-REPORT.md`、`MVP-02.1-R2-status.json` 与 R2 证据目录。
++- 在基线 `66e29e4` 的临时工作树运行 `check_docs.ps1`：基线 18 条断链，当前 3 条，当前无新增；3 条均为
++  Phase 03 历史 ZIP 引用，记为历史文档债，不修改历史结论。
++- 同步状态入口与交接文档；历史 R1 的 382/382 记录保留。
++
+ ## [未发布] 2026-12-13 — MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
+ 
+ 分支 `fix/mvp-02.1-provider-safety-r1`；基线 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`（父 `a8e216af4...`）。
+diff --git a/docs/AGENT_HANDOVER.md b/docs/AGENT_HANDOVER.md
+index cbb8ed4..f7a7289 100644
+--- a/docs/AGENT_HANDOVER.md
++++ b/docs/AGENT_HANDOVER.md
+@@ -1,13 +1,17 @@
+ # CoFrame 跨 Agent 交接文档
+ 
+-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成；等待独立审核；真实模型 D 阶段等待负责人决策）
++更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成；等待独立审核；真实模型 D 阶段等待负责人决策）
+ 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
+ 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
+ 
+-> **本次（MVP-02.1-R1）改动**：在 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）修复 Provider 安全、缓存路径与语义契约；
++> **本次（MVP-02.1-R2）改动**：在 `fix/mvp-02.1-provider-safety-r1` 追加缓存身份绑定与重复语义分析修复；
++> 缓存 `projectId/assetId/sourceHash` 与 manifest/预期 analysis 路径绑定，关键帧边界由可信请求身份决定；
++> 模型证据 ID 改为按请求派生，重复分析不再产生重复 ID；A07 改为真实 Mock Fetch 计数；新增 11 项测试，原 382 项保留，全量 **393/393 PASS**。
++> `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，`REAL_MODEL_TEST=NOT_RUN`，`MAIN_MERGE=NOT_GRANTED`。
++
++> **MVP-02.1-R1 历史（保留）**：在 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）修复 Provider 安全、缓存路径与语义契约；
+ > 缓存命中复验、关键帧词法/realpath/链接/大小/SHA-256 安全读取、外发授权双字段绑定、完整语义字段严格验证、
+ > 全时长关键帧覆盖与视觉证据 shotId 限制、外发审计六态；新增 37 项测试，原 345 项保留，全量 **382/382 PASS**。
+-> `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，`REAL_MODEL_TEST=NOT_RUN`，`MAIN_MERGE=NOT_GRANTED`。
+ 
+ > **MVP-02.1 历史（保留）**：新增 `workbench/src/understanding/`、`coframe-understanding` CLI/只读服务与 5 个测试文件；
+ > `CoFrameClipUnderstanding/v1` 独立持久化，FFprobe/FFmpeg 本地分析，可替换 OpenAI-compatible Provider，默认外发关闭，
+@@ -67,7 +71,7 @@
+ | 领域 | 成果 | 证据 |
+ | --- | --- | --- |
+ | 工作台 | FreeCut 多轨时间线/预览/手动编辑/导出真实可用 | Chrome UI 自动化 |
+-| Provider 安全 R1 | 缓存复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId、六态外发审计 | `workbench/tests/understanding-*.test.mjs`，37 项；全量 382/382 |
++| Provider 安全 R1/R2 | 缓存复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId、六态外发审计；R2 缓存身份绑定、重复分析证据 ID、A07 真实 Fetch 计数 | `workbench/tests/understanding-*.test.mjs`，48 项；全量 393/393 |
+ | 命令层 | `EditCommand/v1` 8 个 planner + `batchEdit` 原子批量 | `workbench/tests/`，271/271 |
+ | 事务 | journal/quarantine/幂等/项目锁/只读 state | R00.2-R1 故障注入测试 |
+ | 权限 | 可信人类权限边界：ai\|owner 双通道、owner-grant HMAC + 120 s TTL、owner key 0600 在仓库外 | `workbench/tests/trusted-authority.test.mjs`（8 项） |
+@@ -166,13 +170,13 @@ python -m uvicorn coframe_backend.main:app --reload
+ ## 11. 当前授权范围
+ 
+ - 已授权且已执行：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 T02（含 R1 + R2 + R2.1 + R2.1-R1：`batchEdit` + LockSet + 可信人类权限 +
+-  真实崩溃恢复 + 恢复权限修复 + 素材入库 + 验收渲染 + 负责人验收归档），以及 MVP-02.1（含 R1 安全修复）。
++  真实崩溃恢复 + 恢复权限修复 + 素材入库 + 验收渲染 + 负责人验收归档），以及 MVP-02.1（含 R1 安全修复与 R2 定向修复）。
+ - 允许：独立复核准备、文档维护、缺陷登记、素材授权路线调研（不导入/不处理/不外发）。
+ - 不允许：MVP-02.2+、R00.2.5 其余子任务、R01、Phase 08+、FreeCut 上游修改、数据库迁移、合并 `main`、强推。
+ 
+ ## 12. 下一步
+ 
+-1. 负责人与 ChatGPT 独立审核 MVP-02.1-R1 diff、37 项定向测试、382/382 日志与审核包；审核前不得合并 `main`。
++1. 负责人与 ChatGPT 独立审核 MVP-02.1-R2 diff、11 项新增定向测试、393/393 日志与 R2 审核包；审核前不得合并 `main`。
+ 2. 审核通过后，负责人再决定 MVP-02.1-D 的模型/供应商/Key/素材/外发字段；`REAL_MODEL_TEST` 保持 `NOT_RUN`。
+ 3. 素材库：负责人补充 ≥8 段干净 1080p 校园素材后，再重做高清验收渲染；720p 不作为高清依据。
+ 4. MVP-02.2+ 仍需另行**书面授权**（自动成片、自然语言批量剪辑、多人协同等）；同时决策旧 Phase 路线与 R00.x 路线的正式映射。
+diff --git a/docs/FEATURE_MATRIX.md b/docs/FEATURE_MATRIX.md
+index 63b248f..f5e8ccc 100644
+--- a/docs/FEATURE_MATRIX.md
++++ b/docs/FEATURE_MATRIX.md
+@@ -33,9 +33,9 @@
+ | AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner）+ `batchEdit` | 259 项 | 工程完成 | 缺 `removeTransition` 等 planner；批量已补齐 |
+ | AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 + `principal.mjs` | 故障注入 + 真实子进程崩溃恢复 | R00.2-R1 / T02-R1 范围验收 | 锁不覆盖浏览器编辑器 |
+ | 可信人类权限边界 | P0 | TESTED | `workbench/src/principal.mjs`、`bin/coframe-owner-console.mjs`、`executor.mjs` | `tests/trusted-authority.test.mjs` 8 项 | T02 待负责人验收 | ai\|owner 双通道（默认 ai）；owner-grant 绑定命令摘要 + nonce + 120 s TTL；owner key 0600 且在仓库外 |
+-| AI 模型真实接入 | P0 | IN_PROGRESS（D BLOCKED） | `workbench/src/understanding/provider.mjs`、`bin/coframe-understanding.mjs` | R1 后 37 项安全/契约门禁；真实调用 NOT_RUN | 未验收 | Provider 可替换；无批准模型/Key/授权素材；默认外发关闭；授权必须同时覆盖 keyframes + prompt |
+-| 多模态素材理解 | P0 | IN_PROGRESS（本地闭环） | `workbench/src/understanding/` + `backend/.../analysis/` + `algorithms/cosense` | 33 + R1 37 项；全量 382/382 | 人工 PENDING | 本地镜头/关键帧/质量/音频已接入最小只读工作台；语义需 D |
+-| Provider 安全与语义契约 R1 | P0 | TESTED | `understanding/{contracts,provider,service,store,media-analyzer}.mjs` | A–E 37 项；全量 382/382 | 工程完成，待独立审核 | 缓存复验；关键帧词法/realpath/链接/大小/SHA-256；外发授权双字段；严格语义字段；全时长关键帧覆盖；视觉证据 shotId 限制；六态外发审计 |
++| AI 模型真实接入 | P0 | IN_PROGRESS（D BLOCKED） | `workbench/src/understanding/provider.mjs`、`bin/coframe-understanding.mjs` | R2 后 48 项安全/契约门禁；真实调用 NOT_RUN | 未验收 | Provider 可替换；无批准模型/Key/授权素材；默认外发关闭；授权必须同时覆盖 keyframes + prompt |
++| 多模态素材理解 | P0 | IN_PROGRESS（本地闭环） | `workbench/src/understanding/` + `backend/.../analysis/` + `algorithms/cosense` | 33 + 48 项；全量 393/393 | 人工 PENDING | 本地镜头/关键帧/质量/音频已接入最小只读工作台；语义需 D |
++| Provider 安全与语义契约 R1/R2 | P0 | TESTED | `understanding/{contracts,provider,service,store,media-analyzer}.mjs` | A–E + R2 A10–A15/B10–B14；全量 393/393 | 工程完成，待独立审核 | 缓存复验；关键帧词法/realpath/链接/大小/SHA-256；外发授权双字段；严格语义字段；全时长关键帧覆盖；视觉证据 shotId 限制；六态外发审计；R2 缓存身份绑定与重复分析证据 ID |
+ | 单视频理解结果持久化 | P0 | TESTED | `workbench/src/understanding/{contracts,store,service}.mjs` | 保存/重载/哈希失效/路径遍历/编辑态不变 | 工程完成 | 独立目录，不写 `edit-state.json`；无数据库迁移 |
+ | 理解结果最小工作台 | P0 | TESTED | `workbench/src/understanding/server.mjs` | Chrome 真实 UI + 服务端测试 | 人工 PENDING | 只读面板；未做时间线定位联动；未改 FreeCut 上游 |
+ | 镜头边界识别 | P1 | IMPLEMENTED | `algorithms/src/coshot` | 阶段测试 | 分阶段 | 自然素材泛化未全量验证 |
+diff --git a/docs/NEXT_TASK.md b/docs/NEXT_TASK.md
+index af4bc1e..c9ea9c4 100644
+--- a/docs/NEXT_TASK.md
++++ b/docs/NEXT_TASK.md
+@@ -1,16 +1,16 @@
+ # 下一阶段开发任务建议
+ 
+-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成：下一步是独立审核，不是继续写代码）
++更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成：下一步是独立审核，不是继续写代码）
+ 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
+-当前门禁：MVP-02.1-R1 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；D `BLOCKED_PENDING_OWNER_MODEL_DECISION`；`REAL_MODEL_TEST=NOT_RUN`；MVP-02.2+ **未授权**。
++当前门禁：MVP-02.1-R2 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；D `BLOCKED_PENDING_OWNER_MODEL_DECISION`；`REAL_MODEL_TEST=NOT_RUN`；MVP-02.2+ **未授权**。
+ 
+-## 00R1. 当前下一步（2026-12-13，按顺序）
++## 00R2. 当前下一步（2026-12-13，按顺序）
+ 
+-1. **负责人与 ChatGPT 独立审核 R1**：审阅 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）的 diff、
+-   A–E 37 项定向测试、全量 **382/382** 日志
+-   （`docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`）与审核 ZIP。
+-   重点核对：缓存命中契约复验、关键帧词法/realpath/链接/大小/SHA-256、Provider 读取前复核、
+-   外发授权 keyframes+prompt 双字段、严格语义字段、全时长关键帧覆盖与 shotId 证据限制、六态外发审计。
++1. **负责人与 ChatGPT 独立审核 R2**：审阅 `fix/mvp-02.1-provider-safety-r1` 的 R2 diff、
++   A10–A15/B10–B14 共 11 项定向测试、全量 **393/393** 日志
++   （`docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`）与 R2 审核 ZIP。
++   重点核对：缓存 `projectId/assetId/sourceHash` 与 manifest/预期路径绑定、跨项目/跨素材 Fetch=0、
++   重复分析证据 ID、部分镜头覆盖状态、失败保留本地分析与时间线、A07 真实 Fetch 计数。
+ 2. **审核通过后再处理 D**：负责人明确供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段；
+    未明确前不得发真实请求，`REAL_MODEL_TEST` 保持 `NOT_RUN`。
+ 3. **停止**：不进入 MVP-02.2、不合并 `main`、不强推、不关闭历史 OPEN 风险。
+diff --git a/docs/PROJECT_PROGRESS_REPORT.md b/docs/PROJECT_PROGRESS_REPORT.md
+index cacae78..25b2dbe 100644
+--- a/docs/PROJECT_PROGRESS_REPORT.md
++++ b/docs/PROJECT_PROGRESS_REPORT.md
+@@ -6,6 +6,34 @@
+ 
+ ---
+ 
++## 0R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份绑定与重复语义分析修复（本节最新）
++
++负责人 2026-12-13 任务书授权对 MVP-02.1 独立复核确认的两个问题进行最小修复；未重做 MVP-02.1，未进入 MVP-02.2，
++未调用真实模型，未外发真实视频/音频/关键帧，未合并 `main`。
++
++```text
++CURRENT_BRANCH              = fix/mvp-02.1-provider-safety-r1
++R2_START_COMMIT             = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
++MVP_02_1_R2_IDENTITY        = DONE
++MVP_02_1_STATUS             = IN_PROGRESS_NOT_PASS
++MVP_02_1_D_REAL_MODEL       = BLOCKED_PENDING_OWNER_MODEL_DECISION
++REAL_MODEL_TEST             = NOT_RUN / BLOCKED
++TESTS                       = 393/393 PASS（0 fail / 0 skip，exit 0，194064.3078 ms）
++```
++
++| 修复 | 结果 | 主要证据 |
++| --- | --- | --- |
++| A 缓存身份绑定 | 缓存命中校验 `document.projectId/assetId/sourceHash`；manifest 身份与预期 `<sourceHash>/analysis.json` 路径校验；关键帧边界由可信请求身份决定；不一致 `STORE_IDENTITY_MISMATCH` | `understanding-provider-safety.test.mjs` A10–A15 |
++| B 重复语义分析 | 模型证据 ID 按本次 `requestId` 派生；合并前剔除旧 `model_observation`；未返回镜头清除旧语义并 `not_run`；本地证据保留 | `understanding-service.test.mjs` B10–B14 |
++| C A07 证据 | `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析仅发送当前合法素材 | A07 |
++
++- 新增 11 项测试，原 382 项全部保留；正式 `cd workbench && npm test` → **393/393 PASS**；
++  Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志
++  `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
++- 首轮全量 391/393，两条失败仅为旧测试断言固定 `ev-model-shot-0001`；修正断言后 393/393，未关闭重复证据检测。
++- 基线 `66e29e4` 临时工作树 `check_docs.ps1` 为 18 条断链，当前 3 条，当前无新增；3 条均为 Phase 03 历史 ZIP 引用。
++- 下一步：负责人与 ChatGPT 独立审核 R2；审核前不得合并 `main`、不得进入 MVP-02.2；D 真实模型仍需负责人书面决策。
++
+ ## 0R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复（本节最新）
+ 
+ 负责人 2026-12-13 任务书授权对 MVP-02.1 独立复核发现的问题做定向修复；未重做 MVP-02.1，未进入 MVP-02.2，
+diff --git a/docs/PROJECT_STATUS.md b/docs/PROJECT_STATUS.md
+index 7094606..ab1b7fb 100644
+--- a/docs/PROJECT_STATUS.md
++++ b/docs/PROJECT_STATUS.md
+@@ -1,6 +1,6 @@
+ # CoFrame 项目当前状态（单一事实入口）
+ 
+-- 最近更新：2026-12-13（Asia/Shanghai），MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复完成；真实模型阶段仍等待负责人决策
++- 最近更新：2026-12-13（Asia/Shanghai），MVP-02.1-R2 缓存身份绑定与重复语义分析修复完成；真实模型阶段仍等待负责人决策
+ - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
+ - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
+ 
+@@ -11,8 +11,8 @@
+ | 产品名 | 同幕 CoFrame |
+ | 对外产品版本 | 尚无正式发布版本（V0.1 未发布） |
+ | 工程版本标识 | `workbench@0.2.0`（R00.2 命令控制层）；后端/算法沿用 Phase 03–07.1 基线 |
+-| 当前研发阶段 | MVP-02.1-R1 定向安全修复完成（A–G，全量 382/382）；真实模型阶段 D `BLOCKED_PENDING_OWNER_MODEL_DECISION`，没有真实外发；G 人工验收 `PENDING_MANUAL`；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库仍 `DATASET_BLOCKED` |
+-| 当前分支 / 基线 | `fix/mvp-02.1-provider-safety-r1`；HEAD `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`，直接父提交 `728a9eebaa8353677268e88e33a27088ab179250`；任务书所称“父提交 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`”实际是 HEAD~2，未 rebase/reset；R00.2.5 历史分支与审核记录保留未改写 |
++| 当前研发阶段 | MVP-02.1-R2 缓存身份与重复分析修复完成（全量 393/393）；真实模型阶段 D `BLOCKED_PENDING_OWNER_MODEL_DECISION`，没有真实外发；G 人工验收 `PENDING_MANUAL`；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库仍 `DATASET_BLOCKED` |
++| 当前分支 / 基线 | `fix/mvp-02.1-provider-safety-r1`；R1 起点 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`，R2 起点 `3ac6b9e102a41b4044c0a178d46e950097eee6f7`，R2 提交见 `docs/coframe-v2/evidence/MVP-02.1-R2/POST-COMMIT.md`；未 rebase/reset；R00.2.5 历史分支与审核记录保留未改写 |
+ | 远程仓库 | `https://github.com/sjhoaidjaoi/coframe.git` |
+ | FreeCut 固定上游 | `.tools/freecut-upstream`，commit `5ceeeb388eef5423640b7db157706274bf1b8165`（本地工作树有未提交修改，未被本次任务改动） |
+ 
+@@ -52,8 +52,9 @@ MVP_02_1_C_LOCAL_ANALYSIS       = DONE
+ MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+ MVP_02_1_E_PERSISTENCE          = DONE
+ MVP_02_1_F_WORKSPACE_UI         = DONE
+-MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（382/382）/ MANUAL_PENDING
++MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
+ MVP_02_1_R1_PROVIDER_SAFETY     = DONE（缓存/关键帧路径、外发授权、严格语义契约、视觉证据镜头、外发状态审计）
++MVP_02_1_R2_IDENTITY_AND_REANALYSIS = DONE（缓存身份绑定、重复语义分析、A07 真实 Fetch 计数）
+ REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+ MVP_02_2_AND_LATER              = NOT_GRANTED
+ MAIN_MERGE                      = NOT_GRANTED
+@@ -81,15 +82,16 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
+ 11. **R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复**（2026-12-13）：`buildRecoveryPlan()` 显式校验 `coframe/` 自身与关键路径祖先链，Junction/符号链接/非目录/realpath 不一致一律 `RECOVERY_PLAN_UNSAFE`，coframe 缺失且祖先安全时仍可恢复；`writeOwnerKey()`/`loadOwnerKey()` 最终组件始终 `lstat`，dangling symlink 与非普通文件拒绝，mkdir 前后复检并以 `wx` 独占创建。新增 A13–A18、C08–C15 共 14 项测试，全量 312/312（0 skip，exit 0）。
+ 12. **MVP-02.1 单视频理解闭环**（2026-12-13）：新增 `workbench/src/understanding/` 与 `coframe-understanding` CLI/本地服务；`CoFrameClipUnderstanding/v1` 持久化，FFprobe/FFmpeg 本地分析，可替换 OpenAI-compatible Provider，默认外发关闭，FreeCut 右侧最小只读面板；全量 345/345 PASS。真实模型 D `BLOCKED`，未伪造调用。
+ 13. **MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复**（2026-12-13）：缓存命中重新执行契约校验；关键帧统一词法 + realpath 包含、链接/Junction/普通文件/大小/SHA-256 检查，Provider 读取前复核；外发授权必须同时覆盖 keyframes + prompt，授权范围传入 Provider 并再次校验；语义结果要求完整版本化字段，显式 unknown 允许、缺字段/非法枚举拒绝；关键帧按全时长覆盖确定性选择，只接受实际发送过视觉证据的 shotId；外发审计区分 NOT_STARTED/PREPARED/REQUEST_DISPATCHED/RESPONSE_RECEIVED/FAILED_BEFORE_DISPATCH/OUTCOME_UNKNOWN。新增 A–E 共 37 项定向测试，全量 382/382 PASS（0 skip，exit 0）。
++14. **MVP-02.1-R2 缓存身份绑定与重复语义分析修复**（2026-12-13）：缓存 `projectId/assetId/sourceHash` 与当前请求、manifest、预期 analysis 路径绑定；关键帧安全边界改由可信请求身份决定，身份不一致返回 `STORE_IDENTITY_MISMATCH`；模型证据 ID 改为按本次请求 ID 派生，重复分析不再产生重复 ID；A07 改为真实 Mock Fetch 计数。新增 A10–A15、B10–B14 共 11 项测试，全量 393/393 PASS（0 skip，exit 0）。
+ 
+ ## 4. 当前正在开发的任务
+ 
+-MVP-02.1-R1 工程 A–G 已完成并回归 382/382；D 真实模型阶段停止，等待负责人选择供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段。未进行任何真实外发，`REAL_MODEL_TEST=NOT_RUN/BLOCKED`。G 人工验收未开始。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库 `DATASET_BLOCKED` 与历史 OPEN 风险保持原样；不得合并 `main`，不得进入 MVP-02.2。
++MVP-02.1-R2 工程修复已完成并回归 393/393；D 真实模型阶段停止，等待负责人选择供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段。未进行任何真实外发，`REAL_MODEL_TEST=NOT_RUN/BLOCKED`。G 人工验收未开始。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库 `DATASET_BLOCKED` 与历史 OPEN 风险保持原样；不得合并 `main`，不得进入 MVP-02.2。
+ 
+ ## 5. 当前已授权任务
+ 
+ - **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02-R2.1/R1**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库 + 恢复计划全量绑定/审计失败关闭/路径安全/父目录与 dangling 链接修复）工程与测试均完成；负责人人工验收结论已正式归档（`PASS_WITH_NOTES`，2026-12-12），2026-12-13 负责人确认 R00.2.5 阶段与 R2.1-R1 独立复核均为 `PASS_WITH_SCOPE`（仅限已确认范围）。
+-- **MVP-02.1**（2026-12-13 负责人任务书直接授权，含 R1 安全修复）：只做单视频本地理解、Provider 抽象、结构化契约、持久化、工作台最小展示与测试；明确禁止 MVP-02.2+、自动成片、自然语言批量剪辑、多人协同、Android、main 合并。
++- **MVP-02.1**（2026-12-13 负责人任务书直接授权，含 R1 安全修复与 R2 定向修复）：只做单视频本地理解、Provider 抽象、结构化契约、持久化、工作台最小展示与测试；明确禁止 MVP-02.2+、自动成片、自然语言批量剪辑、多人协同、Android、main 合并。
+ - 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（正式 1080p 素材仍需负责人提供）。
+ - **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
+ - 不允许：MVP-02.2+、R01、Phase 08+，除非负责人另行书面授权；不允许合并 `main`、强推或把本轮工程结果升级为阶段 PASS。
+@@ -143,7 +145,9 @@ MVP-02.1-R1 工程 A–G 已完成并回归 382/382；D 真实模型阶段停止
+ | R2 前序运行（如实记录） | 18:20 266/271：3 个 CLI 拒绝用例仅因 DSH 沙箱禁止子进程 spawn/管道 stdio 报 `EPERM`；另 2 个断言修正为“拒绝也要写审计”“计划摘要校验先于 nonce”，未弱化断言；18:27 沙箱外同代码 271/271 |
+ | **MVP-02.1 全量（2026-12-13）** | **PASS：345/345，0 fail / 0 skip，exit 0，315273.5309 ms**；`node --test --test-isolation=none --test-reporter=tap workbench/tests/*.test.mjs`；日志 `.tools/mvp-02.1/logs/full-suite-final.log`；新增 33 项含真实 Chrome UI 与真实 FFmpeg |
+ | **MVP-02.1-R1 全量（2026-12-13）** | **PASS：382/382，0 fail / 0 skip，exit 0，192778.0194 ms**；`cd workbench && npm test`；日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`；新增 37 项（A01–A09、B01–B09、C01–C09、D01–D05、E01–E05）；Node v24.22.2 / Windows NT 10.0.26300.0 |
+-| `scripts/check_docs.ps1`（实为 `check_phase00_docs.ps1`） | PASS：294 个 md、3 个必备章节、27/27 必备文档、2/2 changelog 入口 |
++| **MVP-02.1-R2 全量（2026-12-13）** | **PASS：393/393，0 fail / 0 skip，exit 0，194064.3078 ms**；`cd workbench && npm test`；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`；新增 11 项（A10–A15、B10–B14）；Node v24.22.2 / Windows NT 10.0.26300.0 |
++| `scripts/check_phase00_docs.ps1` | PASS：294 个 md、3 个必备章节、27/27 必备文档、2/2 changelog 入口 |
++| `scripts/check_docs.ps1`（R2 实测） | **FAIL：3 条历史 `BROKEN_LINK`**，均为 `docs/algorithms/phase-03/` 指向 `phase-03-1-1-5-r1-acceptance.zip`；基线 `66e29e4` 临时工作树为 18 条，当前无新增。不伪造 PASS，不修改历史结论 |
+ | R1 全量（历史，未改动） | 259/259 PASS，0 skip，exit 0，56190.942 ms；日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log` |
+ | 历史记录：R00.2.5-T02 全量 | 249/249 PASS（`.tools/r00.2.5-t02/full-test.log`） |
+ | 以下为 2026-12-11 早先记录（保留原文，非 R1 结果） | |
+@@ -175,7 +179,8 @@ V0.1 前必须处理的高优先项：
+ 4. 两套路线（Phase 00–14 与 R00.x）映射未获负责人书面确认。
+ 5. V0.1 产品化层面：AI 剪辑引擎未实现、锁定语义 UI 未实现、真实模型接入未实现、评测基线未建立；这些是 MVP-02..06 的工作内容。
+ 6. R00.2.5-T02-R2 的 Windows 权限边界为 `LOCAL_TRUSTED_OPERATOR_ONLY`：同账户进程可读 owner key，尚无 OS 级隔离。
+-7. MVP-02.1-R1 仍为 `IN_PROGRESS_NOT_PASS`：D 真实模型未运行，G 人工验收未开始；A03 在受限沙箱下因禁止创建符号链接而 skip，本轮正式全量在授权环境真实执行并通过，未用 mock 替代。
++7. MVP-02.1-R2 仍为 `IN_PROGRESS_NOT_PASS`：D 真实模型未运行，G 人工验收未开始；A03 在受限沙箱下因禁止创建符号链接而 skip，本轮正式全量在授权环境真实执行并通过，未用 mock 替代。
++8. `check_docs.ps1` 仍有 3 条 Phase 03 历史 ZIP 断链；R2 在基线 `66e29e4` 临时工作树对比确认无新增，记为历史文档债，不伪造 PASS。
+ 
+ ## 11. 当前项目运行方式
+ 
+@@ -192,9 +197,9 @@ python -m uvicorn coframe_backend.main:app --reload
+ 
+ ## 12. 下一步建议
+ 
+-**当前门禁是 MVP-02.1-R1 的负责人与 ChatGPT 独立审核**；通过后再处理 D 的负责人模型决策与素材外发授权，最后才是 G 人工验收。
++**当前门禁是 MVP-02.1-R2 的负责人与 ChatGPT 独立审核**；通过后再处理 D 的负责人模型决策与素材外发授权，最后才是 G 人工验收。
+ 
+-1. 负责人与 ChatGPT 独立审核 `fix/mvp-02.1-provider-safety-r1` 的 diff、A–E 37 项定向测试、382/382 全量日志与审核包；审核前不得合并 `main`。
++1. 负责人与 ChatGPT 独立审核 `fix/mvp-02.1-provider-safety-r1` 的 R2 diff、A10–A15/B10–B14 共 11 项定向测试、393/393 全量日志与 R2 审核包；审核前不得合并 `main`。
+ 2. 负责人按 `docs/coframe-v2/mvp-02.1/MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md` 明确供应商、模型 ID、端点、专用 Key、授权素材、允许外发字段、留存/费用/验收标准。
+ 3. 授权后只接入一个真实模型，复跑 Provider/语义/持久化/数据安全测试；真实证据只能来自实际调用，`REAL_MODEL_TEST` 不得提前写 PASS。
+ 4. 完成 D 后再做 G 人工验收：工作台展示、原时间线/手动剪辑/保存/导出回归；阶段 PASS 只能由负责人书面确认。
+diff --git a/docs/agent/CURRENT_STATE.md b/docs/agent/CURRENT_STATE.md
+index eb9a4d3..3cf1bfe 100644
+--- a/docs/agent/CURRENT_STATE.md
++++ b/docs/agent/CURRENT_STATE.md
+@@ -1,6 +1,32 @@
+ # CoFrame 当前开发状态
+ 
+-最后更新：2026-12-13 16:48（Asia/Shanghai）— MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复完成；等待独立审核
++最后更新：2026-12-13 19:55（Asia/Shanghai）— MVP-02.1-R2 缓存身份绑定与重复语义分析修复完成；等待独立审核
++
++## 000R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份与重复分析修复（最新；D 仍阻塞）
++
++```text
++CURRENT_BRANCH                  = fix/mvp-02.1-provider-safety-r1
++R2_START_COMMIT                 = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
++MVP_02_1_R2_IDENTITY            = DONE
++MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
++MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
++MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
++REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
++EXTERNAL_MODEL_ENABLED          = FALSE（默认）
++R00_2_5_STAGE_STATUS            = PASS_WITH_SCOPE
++R2_1_R1_INDEPENDENT_REVIEW      = PASS_WITH_SCOPE
++MVP_02_2_AND_LATER              = NOT_GRANTED
++MAIN_MERGE                      = NOT_GRANTED
++```
++
++- 修复 A：`loadLatestUnderstanding()` 校验 document/manifest 的 `projectId/assetId/sourceHash`，并要求 manifest `relativePath` 精确等于 `<sourceHash>/analysis.json`；`resolveVerifiedKeyframe()` 使用可信请求身份解析关键帧；身份不一致返回 `STORE_IDENTITY_MISMATCH`，不读取其他项目素材。
++- 修复 B：模型证据 ID 改为 `ev-model-<runToken>-<shotId>`，`runToken` 由本次 `requestId` 派生；合并前剔除旧 `model_observation`，未返回镜头清除旧语义并标记 `not_run`；本地镜头/关键帧/质量证据保留。
++- 修复 C：A07 的 `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0，安全重分析只发送当前合法素材。
++- 新增测试 11 项：A10–A15、B10–B14；原 382 项全部保留；`understanding-provider-safety.test.mjs` 现为 48 项。
++- 正式全量：`cd workbench && npm test` → **393/393 PASS，0 fail，0 skip，exit 0，194064.3078 ms**；Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
++- 基线 `66e29e4` 临时工作树 `check_docs.ps1` 为 18 条断链，当前 3 条，当前无新增；3 条均为 Phase 03 历史 ZIP 引用，记为历史文档债。
++- 仍开放：D 真实模型未获授权/未运行；G 人工验收未开始；历史 R00.2.5 OPEN 风险与 `DATASET_BLOCKED` 不因本轮关闭。
++- 下一步：负责人与 ChatGPT 独立审核 R2 diff、11 项新增测试、393/393 日志与审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
+ 
+ ## 000R1. 2026-12-13 16:48 MVP-02.1-R1 定向安全修复（最新；D 仍阻塞）
+ 
+diff --git a/docs/agent/HANDOFF.md b/docs/agent/HANDOFF.md
+index b1749e6..b6b09b2 100644
+--- a/docs/agent/HANDOFF.md
++++ b/docs/agent/HANDOFF.md
+@@ -1,13 +1,14 @@
+ # CoFrame 当前跨 Agent 交接
+ 
+-## 000R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全与语义契约修复（最新；等待独立审核）
++## 000R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份与重复语义分析修复（最新；等待独立审核）
+ 
+ ```text
+ CURRENT_BRANCH                  = fix/mvp-02.1-provider-safety-r1
+-BASE_COMMIT                     = 66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
+-MVP_02_1_R1_PROVIDER_SAFETY     = DONE
+-MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（381/381）/ MANUAL_PENDING
++R2_START_COMMIT                 = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
++MVP_02_1_R2_IDENTITY            = DONE
++MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
+ MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
++MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+ REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+ R00_2_5_STAGE_STATUS            = PASS_WITH_SCOPE
+ R2_1_R1_INDEPENDENT_REVIEW      = PASS_WITH_SCOPE
+@@ -15,12 +16,19 @@ MVP_02_2_AND_LATER              = NOT_GRANTED
+ MAIN_MERGE                      = NOT_GRANTED
+ ```
+ 
+-- 修复范围：缓存命中契约复验、关键帧词法/realpath/链接/大小/SHA-256 安全读取、Provider 读取前复核；外发授权必须同时覆盖 keyframes + prompt 且 Provider 二次校验；语义结果完整字段严格验证（显式 unknown 允许）；关键帧全时长确定性覆盖且只接受实际发送过视觉证据的 shotId；外发审计六态准确记录。
+-- 新增 36 项测试（A/B/C/D/E），原 345 项全部保留；正式全量 **381/381 PASS，0 fail/0 skip，exit 0，246217.8402 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-164328.log`。
+-- 交付：`docs/coframe-v2/mvp-02.1/MVP-02.1-R1-{REPAIR-REPORT,EXTERNAL-TRANSFER-AUDIT}.md`、`docs/coframe-v2/mvp-02.1/MVP-02.1-SINGLE-FRAME-SEMANTIC-LIMITS.md`、`docs/coframe-v2/acceptance/MVP-02.1-R1-{status.json,owner-signoff.md}`、算法复用审计修订、SHA256SUMS 与独立审核 ZIP。
+-- **下一位 Agent 的第一个任务**：只做独立审核，不开发。核对分支/基线、381/381 日志、A–E 36 项测试、外发审计与审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
++- 修复范围：缓存 `projectId/assetId/sourceHash` 与当前请求、manifest、预期 `analysis.json` 路径绑定；关键帧安全边界改由可信请求身份决定，身份不一致返回 `STORE_IDENTITY_MISMATCH`；模型证据 ID 按本次 `requestId` 派生，重复分析不再产生重复 ID；未返回镜头清除旧语义并 `not_run`；A07 改为真实 Mock Fetch 计数。
++- 新增 11 项测试（A10–A15、B10–B14），原 382 项全部保留；正式全量 **393/393 PASS，0 fail / 0 skip，exit 0，194064.3078 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
++- 交付：`docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md`、`docs/coframe-v2/acceptance/MVP-02.1-R2-status.json`、R2 证据目录、SHA256SUMS 与独立审核 ZIP。
++- 文档检查：基线 `66e29e4` 临时工作树 18 条断链，当前 3 条，无新增；3 条均为 Phase 03 历史 ZIP 引用，记为历史文档债，不伪造 PASS。
++- **下一位 Agent 的第一个任务**：只做独立审核，不开发。核对 R2 diff、393/393 日志、A10–A15/B10–B14 全部 11 项测试、缓存身份与重复分析证据、审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
+ - 明确禁止：真实模型外发、上传真实视频/音频/用户关键帧、伪造 `REAL_MODEL_TEST`、宣称阶段 PASS、关闭历史 OPEN 风险。
+ 
++## 000R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全与语义契约修复（历史）
++
++- R1 修复缓存契约复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId 与六态外发审计。
++- 新增 37 项测试，原 345 项保留；正式全量 **382/382 PASS，0 fail / 0 skip，exit 0，192778.0194 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`。
++- R1 历史记录保留，不再作为当前交接口径。
++
+ ## 000MVP. 2026-12-13 15:10 MVP-02.1 单视频理解闭环（最新；D 阶段阻塞）
+ 
+ ```text
+diff --git a/docs/agent/KNOWN_ISSUES.md b/docs/agent/KNOWN_ISSUES.md
+index d89518b..a6df127 100644
+--- a/docs/agent/KNOWN_ISSUES.md
++++ b/docs/agent/KNOWN_ISSUES.md
+@@ -1,6 +1,17 @@
+ # CoFrame 已知问题与技术债务
+ 
+-更新日期：2026-12-13（MVP-02.1-R1 安全修复；真实模型阶段阻塞）
++更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复；真实模型阶段阻塞）
++
++## 000R2. 2026-12-13 MVP-02.1-R2 缺陷变化
++
++| ID | 级别 | 内容 | 状态 |
++| --- | --- | --- | --- |
++| `MVP021R2-CACHE-IDENTITY-01` | P0 | 缓存命中只比较 `sourceHash`/`schemaVersion`，未绑定当前 `projectId/assetId`；manifest 也未校验身份与预期 analysis 路径，可能读取其他项目素材 | **FIXED**：document/manifest 身份校验 + 预期路径校验 + 可信身份关键帧解析；A10–A15 覆盖 |
++| `MVP021R2-DUP-EVIDENCE-01` | P0 | 模型证据 ID 固定为 `ev-model-<shotId>`，第二次语义分析产生重复 ID，契约验证失败 | **FIXED**：证据 ID 按本次 `requestId` 派生；合并前剔除旧 `model_observation`；B10–B14 覆盖 |
++| `MVP021R2-A07-COUNTER-01` | P1 | A07 的 `fetchCount` 未在真实 Mock Fetch 入口累加，永远为 0，不能作为安全证据 | **FIXED**：真实入口计数 + 发送图片来源/哈希校验 |
++| `MVP021R2-DOC-BROKEN-LINKS-01` | P3 | `check_docs.ps1` 仍有 3 条 Phase 03 历史 ZIP 断链；基线 `66e29e4` 为 18 条，当前无新增 | OPEN（历史文档债，不修改历史验收结论，不伪造 PASS） |
++
++以上不关闭任何 R00.2.5 历史风险；`LOCAL_TRUSTED_OPERATOR_ONLY`、`DATASET_BLOCKED`、KEYLOSS/CRASH/TOCTOU 等原状态不变。
+ 
+ ## 000R1. 2026-12-13 MVP-02.1-R1 缺陷变化与未关闭边界
+ 
+diff --git a/docs/agent/TASKS.md b/docs/agent/TASKS.md
+index dfd4afa..9b45bc3 100644
+--- a/docs/agent/TASKS.md
++++ b/docs/agent/TASKS.md
+@@ -1,6 +1,21 @@
+ # CoFrame 任务清单
+ 
+-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成；等待独立审核；真实模型阶段等待负责人决策）
++更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成；等待独立审核；真实模型阶段等待负责人决策）
++
++## 000R2. 2026-12-13 MVP-02.1-R2 缓存身份绑定与重复语义分析修复
++
++| 项 | 值 |
++| --- | --- |
++| 所属阶段 | MVP-02.1-R2（负责人 2026-12-13 任务书授权；只做定向修复，不重做 MVP-02.1） |
++| 分支 / 起点 | `fix/mvp-02.1-provider-safety-r1` / `3ac6b9e102a41b4044c0a178d46e950097eee6f7` |
++| 允许范围 | `workbench/src/understanding/{store,media-analyzer,service,provider,errors}.mjs`、`workbench/tests/understanding-*.test.mjs`、`docs/coframe-v2/{mvp-02.1,acceptance,evidence}/*`、状态文档、`CHANGELOG.md` |
++| A 缓存身份 | `DONE`：document/manifest `projectId/assetId/sourceHash` 与当前请求绑定；预期 `analysis.json` 路径校验；关键帧由可信请求身份解析；A10–A15 |
++| B 重复分析 | `DONE`：模型证据 ID 按本次 requestId 派生；旧 `model_observation` 剔除；未返回镜头清除旧语义并 `not_run`；本地证据保留；B10–B14 |
++| C A07 证据 | `DONE`：Fetch 计数在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析只发送当前合法素材 |
++| D 回归/文档 | `DONE`：全量 **393/393 PASS**（0 skip，exit 0，194064.3078 ms）；基线文档检查 18 条 vs 当前 3 条，无新增；状态入口同步 |
++| 未做 | 未调用真实模型、未外发真实素材、未改 FreeCut 上游/时间线/EditCommand/batchEdit/数据库/Android、未合并 main、未进入 MVP-02.2 |
++| 证据 | `docs/coframe-v2/evidence/MVP-02.1-R2/`、`docs/coframe-v2/acceptance/MVP-02.1-R2-status.json`、R2 审核 ZIP |
++| 下一步 | 负责人 + ChatGPT 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，不宣布阶段 PASS |
+ 
+ ## 000R1. 2026-12-13 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
+ 
+diff --git a/docs/agent/TEST_ACCEPTANCE.md b/docs/agent/TEST_ACCEPTANCE.md
+index bd863ad..7620fc3 100644
+--- a/docs/agent/TEST_ACCEPTANCE.md
++++ b/docs/agent/TEST_ACCEPTANCE.md
+@@ -1,6 +1,20 @@
+ # CoFrame 测试与验收记录
+ 
+-更新时间：2026-12-13（MVP-02.1-R1 安全修复测试追加）
++更新时间：2026-12-13（MVP-02.1-R2 缓存身份与重复分析测试追加）
++
++## 000R2. 2026-12-13 MVP-02.1-R2 定向测试与全量回归
++
++| 项 | 命令 / 文件 | 结果 | 证据 |
++| --- | --- | --- | --- |
++| 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **393 tests / 393 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T19:50:51.131+08:00 → 19:54:06.778+08:00；194064.3078 ms；Node v24.22.2，npm 11.19.1，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log` |
++| A 缓存身份绑定 | `understanding-provider-safety.test.mjs` | A10–A15 共 6 项：缓存 projectId 不一致、assetId 不一致、manifest 身份不一致、跨项目 Fetch=0、跨素材 Fetch=0、正常缓存/外发不受影响 | 同上 |
++| B 重复语义分析 | `understanding-service.test.mjs` | B10–B14 共 5 项：连续两次成功分析、同镜头重复分析无 ID 冲突、部分镜头覆盖状态、第二次失败保留本地分析与时间线、重开项目后可再分析 | 同上 |
++| A07 修正 | `understanding-provider-safety.test.mjs` | `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析只发送当前合法素材 | 同上 |
++| 回归 | 原有 382 项 | 全部保留并通过；393 = 382 + 11 | 同上 |
++
++结论：**工程回归 PASS；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；`REAL_MODEL_TEST=NOT_RUN/BLOCKED`；人工验收 `PENDING_MANUAL`。**
++未执行真实模型调用，未设置真实 API Key；所有 Provider 测试只使用 Mock Fetch/本地测试服务。
++首轮全量 391/393，两条失败仅为旧测试断言固定证据 ID；修正测试断言后 393/393，未关闭重复证据检测，首轮日志保留。
+ 
+ ## 000R1. 2026-12-13 MVP-02.1-R1 定向测试与全量回归
+ 
+diff --git a/docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md b/docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md
+new file mode 100644
+index 0000000..ed710c5
+--- /dev/null
++++ b/docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md
+@@ -0,0 +1,186 @@
++# MVP-02.1-R2 修复报告：缓存身份绑定与重复语义分析
++
++日期：2026-12-13（Asia/Shanghai）
++分支：`fix/mvp-02.1-provider-safety-r1`（在 R1 修复分支追加，不新建分支）
++R2 起点 HEAD：`3ac6b9e102a41b4044c0a178d46e950097eee6f7`
++R1 基线：`66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`
++范围：只修复独立复核发现的缓存身份绑定、重复语义分析、A07 计数器和文档基线对比；不重做 MVP-02.1，不进入 MVP-02.2。
++
++> 结论：R2 工程修复完成，`393/393` 全量回归通过。
++> `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，`REAL_MODEL_TEST=NOT_RUN`，`MAIN_MERGE=NOT_GRANTED`。
++> 未调用真实模型，未外发真实素材，未合并 `main`，未强推。
++
++## 1. 修复前问题
++
++| 编号 | 独立复核问题 | 风险 |
++| --- | --- | --- |
++| A | 缓存命中只比较 `sourceHash`/`schemaVersion`，未绑定当前请求的 `projectId`、`assetId`；manifest 也未校验身份与预期 analysis 路径 | 请求 `p1/clip-1` 可接受 `other-project/other-asset` 的缓存，并把其他项目关键帧交给 Provider |
++| B | 模型证据 ID 固定为 `ev-model-<shotId>`；第二次语义分析再次合并同一镜头时产生重复 ID | `validateUnderstanding()` 报 `evidenceReferences contains duplicate ids`，同一素材无法连续语义分析 |
++| C | A07 的 `fetchCount` 初始化为 0，但未在真实 Mock Fetch 入口累加 | 计数器永远为 0，不能证明恶意缓存没有触发外发 |
++| D | 未在 R1 基线 `66e29e4` 上对比 `check_docs.ps1` 的失败列表 | 无法区分历史文档债与 R2 新增断链 |
++
++## 2. 修复 A：缓存身份与实际请求绑定
++
++涉及：`workbench/src/understanding/store.mjs`、`media-analyzer.mjs`、`service.mjs`、`errors.mjs`。
++
++### 2.1 修复前
++
++- `loadLatestUnderstanding(workspaceRoot, projectId, assetId)` 只按 `projectId/assetId` 计算目录，读取 `latest.json` 后未校验其中的 `projectId/assetId`；`analysis.json` 也未重新校验身份。
++- `resolveVerifiedKeyframe()` 及 `keyframesForProvider()` 依赖缓存文档内部的 `projectId/assetId/sourceHash`，没有独立的可信请求身份。
++- `saveUnderstanding()` 未绑定预期身份，理论上可把分析结果写入与请求不一致的槽位。
++
++### 2.2 修复后
++
++- 新增 `STORE_IDENTITY_MISMATCH` 错误码。
++- 新增 `assertUnderstandingIdentity(document, expected, label)`：`projectId`、`assetId`、`sourceHash` 必须与当前请求完全一致，否则拒绝。
++- `loadLatestUnderstanding()`：
++  1. 校验 manifest 的 `projectId`、`assetId`；
++  2. 校验 `relativePath` 必须精确等于 `<sourceHash>/analysis.json`；
++  3. 校验解析后的文件必须等于 `roots.analysisFile(sourceHash)`；
++  4. 校验分析文件位于 understanding 根目录内，并通过 `realpath` 包含检查；
++  5. 完整执行 `validateUnderstanding()`；
++  6. 校验文档 `projectId`、`assetId`；
++  7. 校验文档 `sourceHash` 等于 manifest `sourceHash`。
++- `saveUnderstanding(workspaceRoot, document, expected)` 在写盘前执行同一身份校验；调用方必须传入当前请求身份。
++- `resolveVerifiedKeyframe(..., { identity })` 只使用可信请求身份解析路径，不再使用缓存文档自称的 `projectId/assetId`；解析后再次执行词法包含、realpath 包含、普通文件、实际大小与 SHA-256 校验。
++- `media-analyzer.mjs` 缓存命中时使用当前 `projectId/assetId/actualHash` 加载；身份不一致或关键帧不可用时 fail-closed，不把其他项目的结果当作本地结果。
++- `service.mjs` 在 Provider 派发前再次调用 `assertUnderstandingIdentity(localResult.document, identity, ...)`；成功/失败保存均使用当前请求身份。
++- 不向其他项目目录写入分析结果：所有保存路径由 `understandingRoots(projectId, assetId)` 与当前 `sourceHash` 派生，并由身份校验先行拦截。
++
++## 3. 修复 B：重复语义分析
++
++涉及：`workbench/src/understanding/provider.mjs`。
++
++### 3.1 修复前
++
++```js
++const modelEvidenceId = `ev-model-${segment.shotId}`;
++```
++
++同一素材第二次分析同一镜头时，`evidenceReferences` 中会再次出现相同 ID，`validateUnderstanding()` 拒绝重复证据，导致第二次分析失败。
++
++### 3.2 修复后
++
++- 模型证据 ID 改为 `ev-model-<runToken>-<shotId>`；`runToken` 由本次 `requestId` 派生（`sha256("semantic-request:" + requestId)` 前 16 位）。
++- 合并前从每个本地镜头的 `evidence` 中剔除旧的 `model_observation` 引用；本地镜头、关键帧、质量、音频等非模型证据保留。
++- 当前请求的模型证据重新写入；`evidenceById` 覆盖同名 ID，而不是追加重复项。
++- 本次未返回的镜头：
++  - 保留本地镜头/关键帧/质量证据；
++  - 清除旧模型语义（`description/scene/objects/actions/camera/creative` 置为明确的 unknown/null/空数组）；
++  - `semanticSource='not_run'`；
++  - 不把旧模型结果伪装成本轮新结果。
++- `semanticStatus/status` 由本轮实际返回的镜头数推导：全部返回 `complete`，部分返回 `partial`。
++- `provider.requestId`、`externalTransfer`、`evidenceReferences` 均对应当前分析结果。
++- 第二次分析失败时，服务层保留原有本地分析、项目文件和时间线；失败路径只记录 job/审计，不覆盖已保存的合法分析。
++
++## 4. 修复 C：A07 真实 Fetch 计数
++
++涉及：`workbench/tests/understanding-provider-safety.test.mjs`。
++
++- A07 现在通过真实 `createExternalProvider` + `fetchImpl` 执行；`fetchCount` 只在真实 Mock Fetch 入口累加。
++- 恶意缓存（`relativePath='../outside.jpg'`）被拒绝并重新本地分析；此后允许一次经过完整授权的合法请求。
++- 断言：
++  - `fetchCount === 1`；
++  - 实际发送的图片路径全部位于当前工作区；
++  - 发送图片的 SHA-256 全部来自当前文档的关键帧集合；
++  - 外部 JPEG 的字节/哈希从未出现在请求中。
++- 该测试不再使用“永远为 0 的计数器”作为安全证据。
++
++## 5. 新增定向测试
++
++| 组 | 测试 | 结果 |
++| --- | --- | --- |
++| A | A10 缓存 `projectId` 不一致拒绝 | PASS |
++| A | A11 缓存 `assetId` 不一致拒绝 | PASS |
++| A | A12 manifest 身份不一致拒绝 | PASS |
++| A | A13 跨项目恶意缓存 Fetch=0 | PASS |
++| A | A14 跨素材恶意缓存 Fetch=0 | PASS |
++| A | A15 正常缓存与正常外发不受影响 | PASS |
++| B | B10 同一视频连续两次成功语义分析 | PASS |
++| B | B11 同一镜头重复分析无证据 ID 冲突 | PASS |
++| B | B12 第二次部分分析覆盖状态正确 | PASS |
++| B | B13 第二次 Provider 失败保留本地分析与时间线 | PASS |
++| B | B14 保存并重开项目后仍可重新分析 | PASS |
++
++`understanding-provider-safety.test.mjs` 现为 48 项（R1 37 + R2 11），全部通过。
++
++## 6. 文档检查基线对比
++
++在独立临时 worktree 检出 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`，执行同一 `scripts/check_docs.ps1`：
++
++- 基线：FAIL，18 条 `BROKEN_LINK`；
++- 当前：FAIL，3 条 `BROKEN_LINK`；
++- 当前 3 条：
++  - `docs/algorithms/phase-03/coshot-baseline-failures.md` → `../../../phase-03-1-1-5-r1-acceptance.zip`（2 条）
++  - `docs/algorithms/phase-03/coshot-data-experiment.md` → `../../../phase-03-1-1-5-r1-acceptance.zip`（1 条）
++- 这 3 条在基线中同样存在；当前无新增失败。
++- 基线多出的 15 条主要因为临时 worktree 不包含未跟踪的 `.tools/` 证据文件；不是 R2 修复引入。
++
++结论：当前失败为**历史文档债**，不修改历史验收结论，不伪造 `check_docs.ps1` PASS。
++
++日志：
++
++- `docs/coframe-v2/evidence/MVP-02.1-R2/logs/check-docs-current-20261213-195032.log`
++- `docs/coframe-v2/evidence/MVP-02.1-R2/logs/check-docs-baseline-66e29e4-20261213-195032.log`
++
++## 7. 全量回归
++
++```text
++command      = cd workbench && npm test
++tests        = 393
++pass         = 393
++fail         = 0
++cancelled    = 0
++skipped      = 0
++todo_count   = 0
++exit_code    = 0
++duration_ms  = 194064.3078
++wall_ms      = 195647
++node         = v24.22.2
++npm          = 11.19.1
++platform     = Windows NT 10.0.26300.0
++started_at   = 2026-12-13T19:50:51.131+08:00
++finished_at  = 2026-12-13T19:54:06.778+08:00
++log          = docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log
++```
++
++说明：首轮全量在 19:46 得到 `391/393`，两条失败均为旧测试仍断言固定证据 ID `ev-model-shot-0001`；生产代码行为正确。已将断言改为“存在当前 `model_observation` 证据且被镜头引用”，未关闭重复证据检测，随后全量 `393/393`。首轮日志保留：
++
++`docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-194632.log`
++
++## 8. 单帧能力边界
++
++R2 不改变 `MVP-02.1-SINGLE-FRAME-SEMANTIC-LIMITS.md` 的结论：
++
++- 单张关键帧可支持场景、可见物体、构图和粗粒度景别；
++- 不能证明动作持续时间、动作连续性、摄像机运动、离屏事件；
++- 缺少时序证据的字段保持 `unknown`、空数组或明确不确定状态；
++- 不为了字段齐全伪造视频时序理解，不开发完整时序模型。
++
++## 9. Git 与交付
++
++- 分支：`fix/mvp-02.1-provider-safety-r1`
++- R2 起点：`3ac6b9e102a41b4044c0a178d46e950097eee6f7`
++- R2 提交：见 `docs/coframe-v2/evidence/MVP-02.1-R2/POST-COMMIT.md` 与 `git-proof.txt`
++- 远程：`PUSH_FAILED` 时如实记录，不声称远程分支已创建
++- 未执行：`reset`、`rebase`、强推、合并 `main`、真实模型请求、真实素材外发
++
++交付物：
++
++- `docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md`
++- `docs/coframe-v2/acceptance/MVP-02.1-R2-status.json`
++- `docs/coframe-v2/evidence/MVP-02.1-R2/`
++- `docs/coframe-v2/evidence/MVP-02.1-R2/CoFrame-MVP-02.1-R2-independent-review.zip`
++
++## 10. 停止状态
++
++```text
++R00_2_5_STAGE_STATUS = PASS_WITH_SCOPE
++MVP_02_1_STATUS      = IN_PROGRESS_NOT_PASS
++REAL_MODEL_TEST      = NOT_RUN
++MVP_02_1_D           = BLOCKED_PENDING_OWNER_MODEL_DECISION
++MVP_02_2             = NOT_GRANTED
++MAIN_MERGE           = NOT_GRANTED
++```
++
++完成最小修复后停止，等待负责人与 ChatGPT 独立审核；真实模型接入仍需负责人单独书面授权。
+diff --git a/workbench/src/understanding/errors.mjs b/workbench/src/understanding/errors.mjs
+index c788a39..452db42 100644
+--- a/workbench/src/understanding/errors.mjs
++++ b/workbench/src/understanding/errors.mjs
+@@ -51,4 +51,5 @@ export const ERROR_CODES = Object.freeze({
+   PROVIDER_RETRY_EXHAUSTED: 'PROVIDER_RETRY_EXHAUSTED',
+   STORE_WRITE_FAILED: 'STORE_WRITE_FAILED',
+   STORE_READ_FAILED: 'STORE_READ_FAILED',
++  STORE_IDENTITY_MISMATCH: 'STORE_IDENTITY_MISMATCH',
+ });
+diff --git a/workbench/src/understanding/media-analyzer.mjs b/workbench/src/understanding/media-analyzer.mjs
+index a859c4d..5451f8e 100644
+--- a/workbench/src/understanding/media-analyzer.mjs
++++ b/workbench/src/understanding/media-analyzer.mjs
+@@ -8,9 +8,9 @@
+  */
+ import fs from 'node:fs';
+ import path from 'node:path';
+-import { assertContained, ensureSafeDirectory, readRegularFile } from '../durable-fs.mjs';
++import { assertContained, ensureSafeDirectory } from '../durable-fs.mjs';
+ import { assertComponent, mediaExists, readMediaMetadata, workspacePaths } from '../workspace.mjs';
+-import { createLocalUnderstanding, validateUnderstanding } from './contracts.mjs';
++import { createLocalUnderstanding } from './contracts.mjs';
+ import { ERROR_CODES, UnderstandingError, isAbortError } from './errors.mjs';
+ import {
+   analyzeAudio,
+@@ -22,7 +22,13 @@ import {
+   probeMedia,
+   resolveToolPaths,
+ } from './ffmpeg.mjs';
+-import { analysisPaths, assertSafeKeyframeRelative, saveUnderstanding, writeJob } from './store.mjs';
++import {
++  analysisPaths,
++  assertSafeKeyframeRelative,
++  loadLatestUnderstanding,
++  saveUnderstanding,
++  writeJob,
++} from './store.mjs';
+ 
+ const MAX_VIDEO_BYTES = 8 * 1024 * 1024 * 1024;
+ const MAX_SHOTS = 120;
+@@ -223,12 +229,9 @@ export async function analyzeClip({
+   const paths = analysisPaths(root, projectId, assetId, sourceHash);
+   if (!force && fs.existsSync(paths.analysisFile)) {
+     try {
+-      const existing = validateUnderstanding(JSON.parse(readRegularFile(paths.analysisFile, {
+-        allowMissing: false,
+-        maxBytes: 16 * 1024 * 1024,
+-        label: 'cached understanding analysis',
+-      }).toString('utf8')));
+-      if (existing.sourceHash === sourceHash && existing.schemaVersion === 'CoFrameClipUnderstanding/v1') {
++      const loaded = loadLatestUnderstanding(root, projectId, assetId, { actualHash: sourceHash });
++      const existing = loaded?.document ?? null;
++      if (existing && existing.sourceHash === sourceHash && loaded.stale !== true) {
+         for (const segment of existing.sceneSegments) {
+           assertSafeKeyframeRelative(segment.keyframe.relativePath);
+         }
+@@ -244,8 +247,8 @@ export async function analyzeClip({
+       }
+     } catch (error) {
+       // A corrupt cache is not authority; fall through and regenerate. An
+-      // unsafe keyframe path, however, is a security rejection, not corruption.
+-      if (error?.code === ERROR_CODES.KEYFRAME_NOT_FOUND) throw error;
++      // identity mismatch or unsafe keyframe path is a security rejection.
++      if ([ERROR_CODES.KEYFRAME_NOT_FOUND, ERROR_CODES.STORE_IDENTITY_MISMATCH].includes(error?.code)) throw error;
+     }
+   }
+ 
+@@ -419,7 +422,7 @@ export async function analyzeClip({
+     createdAt,
+   });
+   report(onProgress, 'persist', PROGRESS_STAGES.persist, 'saving analysis');
+-  const saved = saveUnderstanding(root, document);
++  const saved = saveUnderstanding(root, document, { projectId, assetId, sourceHash });
+   writeJob(root, projectId, assetId, {
+     status: 'succeeded',
+     stage: 'complete',
+diff --git a/workbench/src/understanding/provider.mjs b/workbench/src/understanding/provider.mjs
+index a61635e..d4471ba 100644
+--- a/workbench/src/understanding/provider.mjs
++++ b/workbench/src/understanding/provider.mjs
+@@ -14,7 +14,7 @@ import path from 'node:path';
+ import { randomUUID } from 'node:crypto';
+ import { validateProviderOutput } from './contracts.mjs';
+ import { ERROR_CODES, UnderstandingError, isAbortError, understandingError } from './errors.mjs';
+-import { sha256Buffer } from '../durable-fs.mjs';
++import { sha256Buffer, sha256Text } from '../durable-fs.mjs';
+ 
+ const DEFAULT_CONFIG = Object.freeze({
+   provider: 'openai-compatible',
+@@ -528,19 +528,58 @@ export function createExternalProvider(config, {
+  * Merge validated model patches into the local document. Timestamps remain the
+  * local ones; model evidence is appended only to the shot it described.
+  */
++function modelEvidenceIdFor(runToken, shotId) {
++  const suffix = shotId.length > 96 ? sha256Text(shotId).slice(0, 24) : shotId;
++  return `ev-model-${runToken}-${suffix}`;
++}
++
++function unknownSemantics() {
++  return {
++    description: null,
++    scene: { setting: 'unknown', environment: null, confidence: 0 },
++    objects: [],
++    actions: [],
++    camera: {
++      shotSize: 'unknown',
++      angle: 'unknown',
++      movement: 'unknown',
++      stability: 'unknown',
++      confidence: 0,
++    },
++    creative: {
++      suitableForOpening: null,
++      containsKeyEvent: null,
++      suitableForEmotion: null,
++      suitableForTransition: null,
++      wasteFlags: [],
++      notes: null,
++      confidence: 0,
++    },
++    confidence: 0,
++  };
++}
++
+ export function mergeSemanticResult(local, validated, providerResult) {
+   const shotById = new Map(validated.segments.map((segment) => [segment.shotId, segment]));
+   const providerId = providerResult.providerId;
+   const modelId = providerResult.modelId;
+   const requestId = providerResult.requestId;
++  const runToken = sha256Text(`semantic-request:${requestId ?? 'missing'}`).slice(0, 16);
++  const evidenceById = new Map(local.evidenceReferences.map((ref) => [ref.id, ref]));
+   const observedAt = new Date().toISOString();
+   const segments = local.sceneSegments.map((segment) => {
+     const patch = shotById.get(segment.shotId);
++    const localEvidence = segment.evidence.filter((id) => evidenceById.get(id)?.type !== 'model_observation');
+     if (!patch) {
+-      return { ...segment, semanticSource: 'not_run' };
++      return {
++        ...segment,
++        ...unknownSemantics(),
++        semanticSource: 'not_run',
++        evidence: localEvidence,
++      };
+     }
+-    const modelEvidenceId = `ev-model-${segment.shotId}`;
+-    const evidence = [...segment.evidence, modelEvidenceId];
++    const modelEvidenceId = modelEvidenceIdFor(runToken, segment.shotId);
++    const evidence = [...localEvidence, modelEvidenceId];
+     return {
+       ...segment,
+       description: patch.description,
+@@ -563,7 +602,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
+   const modelEvidence = validated.segments.map((patch) => {
+     const localSegment = local.sceneSegments.find((segment) => segment.shotId === patch.shotId);
+     return {
+-      id: `ev-model-${patch.shotId}`,
++      id: modelEvidenceIdFor(runToken, patch.shotId),
+       type: 'model_observation',
+       assetId: local.assetId,
+       startMs: localSegment.startMs,
+@@ -574,6 +613,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
+       description: `model observation grounded to local shot ${patch.shotId}`,
+     };
+   });
++  for (const ref of modelEvidence) evidenceById.set(ref.id, ref);
+   const detectedObjects = [];
+   const actionDescriptions = [];
+   const cameraMovement = [];
+@@ -622,7 +662,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
+     detectedObjects,
+     actionDescriptions,
+     cameraMovement,
+-    evidenceReferences: [...local.evidenceReferences, ...modelEvidence],
++    evidenceReferences: [...evidenceById.values()],
+     confidence,
+     overallSummary: validated.overall.summary,
+     provider: {
+diff --git a/workbench/src/understanding/service.mjs b/workbench/src/understanding/service.mjs
+index 79b7548..a777528 100644
+--- a/workbench/src/understanding/service.mjs
++++ b/workbench/src/understanding/service.mjs
+@@ -17,18 +17,22 @@ import {
+   selectKeyframes,
+ } from './provider.mjs';
+ import {
++  assertUnderstandingIdentity,
+   loadLatestUnderstanding,
+   resolveVerifiedKeyframe,
+   saveUnderstanding,
+   writeJob,
+ } from './store.mjs';
+ 
+-function keyframesForProvider(document, workspaceRoot, config) {
++function keyframesForProvider(document, workspaceRoot, config, identity) {
+   const candidates = document.sceneSegments
+     .filter((segment) => segment.keyframe)
+     .map((segment) => ({ segment, shotId: segment.shotId, timeMs: segment.keyframe.timeMs }));
+   return selectKeyframes(candidates, config.maxKeyframes).map(({ segment }) => (
+-    resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes: config.maxImageBytes })
++    resolveVerifiedKeyframe(workspaceRoot, document, segment, {
++      maxBytes: config.maxImageBytes,
++      identity,
++    })
+   ));
+ }
+ 
+@@ -134,7 +138,13 @@ export async function analyzeSingleClip({
+     acceptedConsent = assertExternalConsent(config, consent);
+     provider = providerFactory(config, { env });
+     state = 'PREPARED';
+-    keyframes = keyframesForProvider(localResult.document, workspaceRoot, config);
++    const identity = {
++      projectId,
++      assetId,
++      sourceHash: localResult.document.sourceHash,
++    };
++    assertUnderstandingIdentity(localResult.document, identity, 'external request local analysis');
++    keyframes = keyframesForProvider(localResult.document, workspaceRoot, config, identity);
+     writeJob(workspaceRoot, projectId, assetId, {
+       status: 'running',
+       stage: 'semantic',
+@@ -165,7 +175,7 @@ export async function analyzeSingleClip({
+       usage: providerResult.usage,
+       outbound: providerResult.outbound,
+     });
+-    const saved = saveUnderstanding(workspaceRoot, validateUnderstanding(merged));
++    const saved = saveUnderstanding(workspaceRoot, validateUnderstanding(merged), identity);
+     writeJob(workspaceRoot, projectId, assetId, {
+       status: 'succeeded',
+       stage: 'complete',
+@@ -196,7 +206,11 @@ export async function analyzeSingleClip({
+           : (state === 'PREPARED' ? 'FAILED_BEFORE_DISPATCH' : 'NOT_STARTED'),
+       dispatched,
+     }));
+-    saveUnderstanding(workspaceRoot, failed);
++    saveUnderstanding(workspaceRoot, failed, {
++      projectId,
++      assetId,
++      sourceHash: localResult.document.sourceHash,
++    });
+     writeJob(workspaceRoot, projectId, assetId, {
+       status: isAbortError(error) ? 'cancelled' : 'failed',
+       stage: 'semantic',
+diff --git a/workbench/src/understanding/store.mjs b/workbench/src/understanding/store.mjs
+index 8718ddf..7acfdc8 100644
+--- a/workbench/src/understanding/store.mjs
++++ b/workbench/src/understanding/store.mjs
+@@ -12,6 +12,7 @@ import {
+   assertRealPathContained,
+   assertRegularFile,
+   ensureSafeDirectory,
++  pathsReferToSameLocation,
+   readRegularFile,
+   sha256Buffer,
+   writeFileAtomic,
+@@ -68,8 +69,38 @@ export function understandingRoots(workspaceRoot, projectId, assetId) {
+   };
+ }
+ 
+-export function saveUnderstanding(workspaceRoot, document) {
++/**
++ * The caller owns the trusted request identity. A document is never allowed to
++ * choose the project, asset or hash directory it is written into.
++ */
++export function assertUnderstandingIdentity(document, expected, label = 'understanding') {
++  if (!expected || typeof expected !== 'object') {
++    throw new UnderstandingError(ERROR_CODES.INVALID_ARGUMENT, `${label} requires a trusted identity`);
++  }
++  if (document?.projectId !== expected.projectId) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} projectId does not match the request`, {
++      expected: expected.projectId,
++      actual: document?.projectId ?? null,
++    });
++  }
++  if (document?.assetId !== expected.assetId) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} assetId does not match the request`, {
++      expected: expected.assetId,
++      actual: document?.assetId ?? null,
++    });
++  }
++  if (document?.sourceHash !== expected.sourceHash) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} sourceHash does not match the request`, {
++      expected: expected.sourceHash,
++      actual: document?.sourceHash ?? null,
++    });
++  }
++  return document;
++}
++
++export function saveUnderstanding(workspaceRoot, document, expected) {
+   const validated = validateUnderstanding(document);
++  assertUnderstandingIdentity(validated, expected, 'understanding document');
+   const roots = understandingRoots(workspaceRoot, validated.projectId, validated.assetId);
+   const directory = roots.analysisDir(validated.sourceHash);
+   ensureSafeDirectory(workspaceRoot, directory);
+@@ -108,8 +139,31 @@ export function loadLatestUnderstanding(workspaceRoot, projectId, assetId, { act
+   if (latest.schemaVersion !== SCHEMA_VERSION || !HASH.test(latest.sourceHash)) {
+     throw new UnderstandingError(ERROR_CODES.STORE_READ_FAILED, 'understanding manifest is not a v1 manifest');
+   }
+-  const file = path.resolve(roots.base, latest.relativePath ?? '');
++  if (latest.projectId !== projectId || latest.assetId !== assetId) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest belongs to another project or asset', {
++      expectedProjectId: projectId,
++      expectedAssetId: assetId,
++      projectId: latest.projectId ?? null,
++      assetId: latest.assetId ?? null,
++    });
++  }
++  const expectedRelativePath = path.join(latest.sourceHash, 'analysis.json').split(path.sep).join('/');
++  if (latest.relativePath !== expectedRelativePath) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest does not point at its own source hash file', {
++      expected: expectedRelativePath,
++      actual: latest.relativePath ?? null,
++    });
++  }
++  const file = roots.analysisFile(latest.sourceHash);
++  const resolved = path.resolve(roots.base, latest.relativePath ?? '');
++  if (!pathsReferToSameLocation(resolved, file)) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest points outside its analysis slot', {
++      expected: file,
++      actual: resolved,
++    });
++  }
+   assertContained(roots.base, file, 'analysis file');
++  assertRealPathContained(workspaceRoot, file, 'understanding analysis file');
+   const document = validateUnderstanding(JSON.parse(
+     readRegularFile(file, {
+       allowMissing: false,
+@@ -117,6 +171,20 @@ export function loadLatestUnderstanding(workspaceRoot, projectId, assetId, { act
+       label: 'understanding analysis',
+     }).toString('utf8'),
+   ));
++  if (document.projectId !== projectId || document.assetId !== assetId) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding document belongs to another project or asset', {
++      expectedProjectId: projectId,
++      expectedAssetId: assetId,
++      projectId: document.projectId,
++      assetId: document.assetId,
++    });
++  }
++  if (document.sourceHash !== latest.sourceHash) {
++    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding document sourceHash does not match its manifest', {
++      manifestSourceHash: latest.sourceHash,
++      documentSourceHash: document.sourceHash,
++    });
++  }
+   return {
+     document,
+     latest,
+@@ -252,16 +320,20 @@ export function readVerifiedKeyframe(frame, { maxBytes = 8 * 1024 * 1024 } = {})
+  * Build the provider-facing frame descriptor only after the cached document and
+  * the actual file agree on path, size and hash.
+  */
+-export function resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes = 8 * 1024 * 1024 } = {}) {
++export function resolveVerifiedKeyframe(workspaceRoot, document, segment, {
++  maxBytes = 8 * 1024 * 1024,
++  identity = null,
++} = {}) {
+   const keyframe = segment?.keyframe;
+   if (!keyframe) {
+     throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'shot has no keyframe');
+   }
++  assertUnderstandingIdentity(document, identity, 'keyframe document');
+   const file = resolveKeyframeFile(
+     workspaceRoot,
+-    document.projectId,
+-    document.assetId,
+-    document.sourceHash,
++    identity.projectId,
++    identity.assetId,
++    identity.sourceHash,
+     keyframe.relativePath,
+   );
+   const frame = {
+diff --git a/workbench/tests/understanding-contract.test.mjs b/workbench/tests/understanding-contract.test.mjs
+index f11c2e3..d82ae30 100644
+--- a/workbench/tests/understanding-contract.test.mjs
++++ b/workbench/tests/understanding-contract.test.mjs
+@@ -85,8 +85,11 @@ test('contract: merge binds every semantic claim to model evidence and local sho
+   assert.equal(merged.externalTransfer.bytes, 1329);
+   assert.equal(merged.sceneSegments[0].actions[0].startMs >= 0, true);
+   assert.equal(merged.sceneSegments[0].actions[0].endMs <= 1000, true);
+-  assert.ok(merged.sceneSegments[0].evidence.includes('ev-model-shot-0001'));
+-  assert.deepEqual(merged.sceneSegments[0].objects[0].evidence, ['ev-model-shot-0001']);
++  const modelEvidence = merged.evidenceReferences.find((ref) => ref.type === 'model_observation' && ref.shotId === 'shot-0001');
++  assert.ok(modelEvidence);
++  assert.match(modelEvidence.id, /^ev-model-.+-shot-0001$/);
++  assert.ok(merged.sceneSegments[0].evidence.includes(modelEvidence.id));
++  assert.deepEqual(merged.sceneSegments[0].objects[0].evidence, [modelEvidence.id]);
+   assert.equal(merged.sceneSegments[0].creative.notes, 'opinion only');
+ });
+ 
+diff --git a/workbench/tests/understanding-provider-safety.test.mjs b/workbench/tests/understanding-provider-safety.test.mjs
+index f34a76e..97cb3a7 100644
+--- a/workbench/tests/understanding-provider-safety.test.mjs
++++ b/workbench/tests/understanding-provider-safety.test.mjs
+@@ -14,9 +14,11 @@ import {
+ import { validateProviderOutput, validateUnderstanding } from '../src/understanding/contracts.mjs';
+ import {
+   analysisPaths,
++  loadLatestUnderstanding,
+   readVerifiedKeyframe,
+   resolveVerifiedKeyframe,
+   saveUnderstanding,
++  understandingRoots,
+ } from '../src/understanding/store.mjs';
+ import { analyzeClip } from '../src/understanding/media-analyzer.mjs';
+ import { analyzeSingleClip } from '../src/understanding/service.mjs';
+@@ -123,6 +125,31 @@ function writeMaliciousCache(workspace, mutate) {
+   return { sourceHash, document };
+ }
+ 
++function writeIdentityCache(workspace, { mutateDocument, mutateManifest } = {}) {
++  const sourceHash = sha256File(workspace.source);
++  const document = localDocument();
++  document.sourceHash = sourceHash;
++  mutateDocument?.(document);
++  const roots = understandingRoots(workspace.root, workspace.projectId, workspace.assetId);
++  const directory = roots.analysisDir(sourceHash);
++  fs.mkdirSync(path.join(directory, 'keyframes'), { recursive: true });
++  fs.writeFileSync(roots.analysisFile(sourceHash), JSON.stringify(document, null, 2));
++  const manifest = {
++    schemaVersion: 'CoFrameClipUnderstanding/v1',
++    projectId: workspace.projectId,
++    assetId: workspace.assetId,
++    sourceHash,
++    analysisVersion: document.analysisVersion,
++    status: document.status,
++    semanticStatus: document.semanticStatus,
++    relativePath: `${sourceHash}/analysis.json`,
++    updatedAt: document.updatedAt,
++  };
++  mutateManifest?.(manifest);
++  fs.writeFileSync(roots.latestFile, JSON.stringify(manifest, null, 2));
++  return { sourceHash, document, roots };
++}
++
+ // A. Cache and keyframe path safety -------------------------------------------------
+ 
+ test('A01: cached analysis with a traversing keyframe path is not trusted', async () => {
+@@ -154,6 +181,8 @@ test('A02: a keyframe path outside the understanding directory is rejected', ()
+     assert.throws(() => resolveVerifiedKeyframe(workspace.root, document, {
+       ...segment,
+       keyframe: { ...segment.keyframe, relativePath: '../outside.jpg' },
++    }, {
++      identity: { projectId: document.projectId, assetId: document.assetId, sourceHash: document.sourceHash },
+     }), (error) => error.code === 'KEYFRAME_NOT_FOUND');
+   } finally {
+     cleanupWorkspace(workspace);
+@@ -258,31 +287,34 @@ test('A07: malicious cache cannot send an external JPEG to a provider', async ()
+       document.sceneSegments[0].keyframe.relativePath = '../outside.jpg';
+     });
+     const external = path.join(workspace.root, 'outside.jpg');
+-    fs.copyFileSync(fixture('keyframe.jpg'), external);
++    fs.writeFileSync(external, Buffer.concat([fs.readFileSync(fixture('keyframe.jpg')), Buffer.from('external-copy')]));
+     let fetchCount = 0;
+     let receivedPaths = [];
+-    const fake = {
+-      id: 'openai-compatible',
+-      modelId: 'mock-vision-model',
+-      external: true,
+-      async analyze({ keyframes, onDispatch }) {
+-        onDispatch();
+-        receivedPaths = keyframes.map((frame) => frame.file);
+-        return {
+-          raw: providerPayload(),
+-          requestId: 'mock-request',
+-          latencyMs: 1,
+-          usage: null,
+-          stats: { requests: 1, retries: 0, successes: 1, failures: 0 },
+-          outbound: {
+-            dataTypes: ['keyframes', 'prompt'],
+-            keyframeIds: keyframes.map((frame) => frame.id),
+-            shotIds: keyframes.map((frame) => frame.shotId),
+-            imageBytes: keyframes.reduce((sum, frame) => sum + frame.expectedBytes, 0),
+-            purpose: 'single_clip_semantic_understanding',
+-          },
+-        };
+-      },
++    const sentHashes = [];
++    const providerFactory = (config, options) => {
++      const provider = createExternalProvider(config, {
++        ...options,
++        fetchImpl: async (url, init) => {
++          fetchCount += 1;
++          const body = JSON.parse(init.body);
++          for (const item of body.messages[0].content) {
++            if (item.type === 'image_url') {
++              sentHashes.push(HASH(Buffer.from(item.image_url.url.split(',')[1], 'base64')));
++            }
++          }
++          return new Response(JSON.stringify({
++            choices: [{ message: { content: JSON.stringify(providerPayload()) } }],
++          }), { status: 200, headers: { 'content-type': 'application/json' } });
++        },
++      });
++      const analyze = provider.analyze.bind(provider);
++      return {
++        ...provider,
++        analyze: async (args) => {
++          receivedPaths = args.keyframes.map((frame) => frame.file);
++          return analyze(args);
++        },
++      };
+     };
+     const result = await analyzeSingleClip({
+       workspaceRoot: workspace.root,
+@@ -291,16 +323,19 @@ test('A07: malicious cache cannot send an external JPEG to a provider', async ()
+       repoRoot: REPO_ROOT,
+       requestExternal: true,
+       consent: FULL_CONSENT,
+-      providerFactory: () => fake,
++      providerFactory,
+       env: baseEnv(),
+       tools,
+     });
+-    assert.equal(fetchCount, 0);
++    assert.equal(fetchCount, 1);
+     assert.equal(result.document.semanticStatus, 'complete');
+     assert.equal(receivedPaths.length > 0, true);
+     for (const file of receivedPaths) {
+       assert.equal(path.relative(workspace.root, file).startsWith('..'), false);
+     }
++    const legalHashes = new Set(result.document.sceneSegments.map((segment) => segment.keyframe.sha256));
++    assert.equal(sentHashes.length > 0, true);
++    for (const hash of sentHashes) assert.equal(legalHashes.has(hash), true);
+   } finally {
+     cleanupWorkspace(workspace);
+   }
+@@ -342,6 +377,11 @@ test('A09: a normal keyframe still reads', async () => {
+     });
+     const frame = resolveVerifiedKeyframe(workspace.root, result.document, result.document.sceneSegments[0], {
+       maxBytes: 2 * 1024 * 1024,
++      identity: {
++        projectId: result.document.projectId,
++        assetId: result.document.assetId,
++        sourceHash: result.document.sourceHash,
++      },
+     });
+     assert.equal(Buffer.isBuffer(frame.bytes), true);
+     assert.equal(frame.bytes.length, frame.expectedBytes);
+@@ -625,18 +665,24 @@ test('D05: maxKeyframes is respected', () => {
+ 
+ // E. Transfer audit state -----------------------------------------------------------
+ 
+-function fakeAnalyzer({ fail = null, onDispatch = null, outbound = null } = {}) {
++function fakeAnalyzer({
++  fail = null,
++  onDispatch = null,
++  outbound = null,
++  requestId = 'mock-request',
++  raw = providerPayload(),
++} = {}) {
+   return {
+     id: 'openai-compatible',
+     modelId: 'mock-vision-model',
+     external: true,
+     async analyze({ keyframes, onDispatch: dispatch }) {
+-      dispatch?.({ requestId: 'mock-request', dataTypes: ['keyframes', 'prompt'] });
++      dispatch?.({ requestId, dataTypes: ['keyframes', 'prompt'] });
+       onDispatch?.();
+       if (fail) throw fail;
+       return {
+-        raw: providerPayload(),
+-        requestId: 'mock-request',
++        raw,
++        requestId,
+         latencyMs: 1,
+         usage: null,
+         stats: { requests: 1, retries: 0, successes: 1, failures: 0 },
+@@ -672,7 +718,11 @@ test('E01: keyframe read failure before dispatch is FAILED_BEFORE_DISPATCH', asy
+     const sourceHash = sha256File(workspace.source);
+     const document = localDocument();
+     document.sourceHash = sourceHash;
+-    saveUnderstanding(workspace.root, document);
++    saveUnderstanding(workspace.root, document, {
++      projectId: document.projectId,
++      assetId: document.assetId,
++      sourceHash,
++    });
+     await assert.rejects(runService(workspace, () => fakeAnalyzer()), (error) => (
+       error.code === 'KEYFRAME_NOT_FOUND' || error.code === 'KEYFRAME_INTEGRITY'
+     ));
+@@ -758,3 +808,227 @@ test('E05: cancellation does not fabricate a successful transfer state', async (
+     cleanupWorkspace(workspace);
+   }
+ });
++
++// R2 A. Cache identity binding -------------------------------------------------------
++
++test('A10: a cached document from another project is rejected', async () => {
++  const workspace = makeWorkspace();
++  try {
++    writeIdentityCache(workspace, {
++      mutateDocument: (document) => {
++        document.projectId = 'other-project';
++      },
++    });
++    await assert.rejects(analyzeClip({
++      workspaceRoot: workspace.root,
++      projectId: workspace.projectId,
++      assetId: workspace.assetId,
++      repoRoot: REPO_ROOT,
++      tools,
++    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('A11: a cached document for another asset is rejected', async () => {
++  const workspace = makeWorkspace();
++  try {
++    writeIdentityCache(workspace, {
++      mutateDocument: (document) => {
++        document.assetId = 'other-asset';
++      },
++    });
++    await assert.rejects(analyzeClip({
++      workspaceRoot: workspace.root,
++      projectId: workspace.projectId,
++      assetId: workspace.assetId,
++      repoRoot: REPO_ROOT,
++      tools,
++    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('A12: a manifest for another project or asset is rejected', async () => {
++  const workspace = makeWorkspace();
++  try {
++    writeIdentityCache(workspace, {
++      mutateManifest: (manifest) => {
++        manifest.projectId = 'other-project';
++        manifest.assetId = 'other-asset';
++      },
++    });
++    await assert.rejects(analyzeClip({
++      workspaceRoot: workspace.root,
++      projectId: workspace.projectId,
++      assetId: workspace.assetId,
++      repoRoot: REPO_ROOT,
++      tools,
++    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('A13: a cross-project cache causes zero provider fetches', async () => {
++  const workspace = makeWorkspace();
++  try {
++    writeIdentityCache(workspace, {
++      mutateDocument: (document) => {
++        document.projectId = 'other-project';
++      },
++    });
++    let providerCalls = 0;
++    await assert.rejects(runService(workspace, () => {
++      providerCalls += 1;
++      return fakeAnalyzer();
++    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
++    assert.equal(providerCalls, 0);
++    assert.equal(fs.existsSync(path.join(workspace.root, 'projects', 'other-project')), false);
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('A14: a cross-asset cache causes zero provider fetches', async () => {
++  const workspace = makeWorkspace();
++  try {
++    writeIdentityCache(workspace, {
++      mutateDocument: (document) => {
++        document.assetId = 'other-asset';
++      },
++    });
++    let providerCalls = 0;
++    await assert.rejects(runService(workspace, () => {
++      providerCalls += 1;
++      return fakeAnalyzer();
++    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
++    assert.equal(providerCalls, 0);
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('A15: normal cache and normal external request remain unaffected', async () => {
++  const workspace = makeWorkspace();
++  try {
++    await analyzeClip({
++      workspaceRoot: workspace.root,
++      projectId: workspace.projectId,
++      assetId: workspace.assetId,
++      repoRoot: REPO_ROOT,
++      tools,
++    });
++    let fetchCount = 0;
++    const providerFactory = (config, options) => createExternalProvider(config, {
++      ...options,
++      fetchImpl: async () => {
++        fetchCount += 1;
++        return new Response(JSON.stringify({
++          choices: [{ message: { content: JSON.stringify(providerPayload()) } }],
++        }), { status: 200, headers: { 'content-type': 'application/json' } });
++      },
++    });
++    const result = await runService(workspace, providerFactory);
++    assert.equal(fetchCount, 1);
++    assert.equal(result.cached, true);
++    assert.equal(result.document.semanticStatus, 'complete');
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++// R2 B. Repeated semantic analysis ---------------------------------------------------
++
++function payloadForShots(shotIds) {
++  const base = providerPayload();
++  return {
++    ...base,
++    segments: shotIds.map((shotId) => ({ ...structuredClone(base.segments[0]), shotId })),
++  };
++}
++
++test('B10: the same clip can be semantically analyzed twice', async () => {
++  const workspace = makeWorkspace();
++  try {
++    const first = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-one' }));
++    const second = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-two' }));
++    assert.equal(first.document.semanticStatus, 'complete');
++    assert.equal(second.document.semanticStatus, 'complete');
++    assert.equal(new Set(second.document.evidenceReferences.map((ref) => ref.id)).size, second.document.evidenceReferences.length);
++    assert.equal(new Set(second.document.sceneSegments[0].evidence).size, second.document.sceneSegments[0].evidence.length);
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('B11: repeated merge does not create duplicate model evidence ids', () => {
++  const local = validateUnderstanding(localDocument());
++  const validated = validateProviderOutput(payload(), local, { allowedShotIds: ['shot-0001'] });
++  const first = validateUnderstanding(mergeSemanticResult(local, validated, providerResult()));
++  const second = validateUnderstanding(mergeSemanticResult(first, validated, providerResult()));
++  assert.equal(new Set(second.evidenceReferences.map((ref) => ref.id)).size, second.evidenceReferences.length);
++  assert.equal(new Set(second.sceneSegments[0].evidence).size, second.sceneSegments[0].evidence.length);
++  assert.equal(second.evidenceReferences.filter((ref) => ref.type === 'model_observation').length, 1);
++});
++
++test('B12: a second partial analysis clears stale model semantics for unsent shots', () => {
++  const local = validateUnderstanding(localDocument({ shots: 3 }));
++  const allShotIds = local.sceneSegments.map((segment) => segment.shotId);
++  const full = validateProviderOutput(payloadForShots(allShotIds), local, { allowedShotIds: allShotIds });
++  const first = validateUnderstanding(mergeSemanticResult(local, full, providerResult({
++    shotIds: allShotIds,
++    keyframeIds: local.sceneSegments.map((segment) => segment.keyframe.id),
++  })));
++  assert.equal(first.semanticStatus, 'complete');
++  const partial = validateProviderOutput(payloadForShots(['shot-0001']), first, { allowedShotIds: ['shot-0001'] });
++  const second = validateUnderstanding(mergeSemanticResult(first, partial, providerResult({ requestId: 'partial-two' })));
++  assert.equal(second.semanticStatus, 'partial');
++  assert.equal(second.sceneSegments[1].semanticSource, 'not_run');
++  assert.equal(second.sceneSegments[1].description, null);
++  assert.deepEqual(second.sceneSegments[1].objects, []);
++  const types = new Map(second.evidenceReferences.map((ref) => [ref.id, ref.type]));
++  for (const id of second.sceneSegments[1].evidence) assert.notEqual(types.get(id), 'model_observation');
++  assert.equal(second.sceneSegments[0].semanticSource, 'external_model');
++});
++
++test('B13: a second provider failure preserves local analysis and timeline', async () => {
++  const workspace = makeWorkspace();
++  try {
++    const first = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-ok' }));
++    const timeline = path.join(workspace.projectDir, 'coframe', 'timeline.json');
++    fs.mkdirSync(path.dirname(timeline), { recursive: true });
++    fs.writeFileSync(timeline, JSON.stringify({ schemaVersion: 'CoFrameTimeline/v1', revision: 7 }));
++    const timelineHash = sha256File(timeline);
++    const failing = {
++      id: 'openai-compatible',
++      modelId: 'mock-vision-model',
++      external: true,
++      async analyze() {
++        throw Object.assign(new Error('mock provider unavailable'), { code: 'PROVIDER_UNAVAILABLE' });
++      },
++    };
++    await assert.rejects(runService(workspace, () => failing), (error) => error.code === 'PROVIDER_UNAVAILABLE');
++    const loaded = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId).document;
++    assert.equal(loaded.sceneSegments[0].description, first.document.sceneSegments[0].description);
++    assert.equal(loaded.semanticStatus, 'failed');
++    assert.equal(sha256File(timeline), timelineHash);
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
++
++test('B14: a saved and reopened project can be analyzed again', async () => {
++  const workspace = makeWorkspace();
++  try {
++    await runService(workspace, () => fakeAnalyzer({ requestId: 'request-save' }));
++    const reopened = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId);
++    assert.equal(reopened.document.semanticStatus, 'complete');
++    const again = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-reopen' }));
++    assert.equal(again.document.semanticStatus, 'complete');
++  } finally {
++    cleanupWorkspace(workspace);
++  }
++});
+diff --git a/workbench/tests/understanding-service.test.mjs b/workbench/tests/understanding-service.test.mjs
+index 0fd50c2..2681c83 100644
+--- a/workbench/tests/understanding-service.test.mjs
++++ b/workbench/tests/understanding-service.test.mjs
+@@ -99,7 +99,9 @@ test('service: externally-authorized run persists a complete, evidence-bound res
+     const loaded = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId);
+     assert.equal(loaded.document.overallSummary, 'A short indoor scene.');
+     assert.equal(loaded.document.sceneSegments[0].objects[0].label, 'person');
+-    assert.equal(loaded.document.sceneSegments[0].evidence.includes('ev-model-shot-0001'), true);
++    const modelEvidence = loaded.document.evidenceReferences.find((ref) => ref.type === 'model_observation' && ref.shotId === loaded.document.sceneSegments[0].shotId);
++    assert.ok(modelEvidence);
++    assert.ok(loaded.document.sceneSegments[0].evidence.includes(modelEvidence.id));
+ 
+     const cached = await analyzeSingleClip({
+       workspaceRoot: workspace.root,
+diff --git a/workbench/tests/understanding-store-server.test.mjs b/workbench/tests/understanding-store-server.test.mjs
+index b2ab11a..f2b2234 100644
+--- a/workbench/tests/understanding-store-server.test.mjs
++++ b/workbench/tests/understanding-store-server.test.mjs
+@@ -64,7 +64,11 @@ test('store: a corrupt manifest fails closed instead of pretending there is no a
+   const workspace = makeWorkspace();
+   try {
+     const doc = validateUnderstanding(localDocument());
+-    saveUnderstanding(workspace.root, doc);
++    saveUnderstanding(workspace.root, doc, {
++      projectId: doc.projectId,
++      assetId: doc.assetId,
++      sourceHash: doc.sourceHash,
++    });
+     const latest = path.join(
+       workspace.root,
+       'projects',

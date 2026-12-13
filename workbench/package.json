@@ -9,6 +9,7 @@
   },
   "scripts": {
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "test:understanding": "node --test --test-isolation=none --test-concurrency=1 \"tests/understanding-*.test.mjs\"",
     "test:integration": "node --test --test-concurrency=1 tests/integration-*.test.mjs",
     "state": "node bin/coframe-edit.mjs state",
     "apply": "node bin/coframe-edit.mjs apply"

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同幕 CoFrame · 单视频理解</title>
+  <link rel="stylesheet" href="/understanding.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <strong>同幕 CoFrame</strong>
+        <span class="sub">MVP-02.1 · 单视频理解</span>
+      </div>
+    </div>
+    <div class="header-meta">
+      <span class="readonly-badge">只读分析</span>
+      <a id="freecut-link" class="text-link" href="#" target="_blank" rel="noreferrer">打开 FreeCut</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="editor-shell" aria-label="FreeCut 剪辑工作台">
+      <div class="editor-toolbar">
+        <div class="selector-group">
+          <label for="project-select">项目</label>
+          <select id="project-select"></select>
+        </div>
+        <div class="selector-group">
+          <label for="asset-select">素材</label>
+          <select id="asset-select"></select>
+        </div>
+        <button id="refresh-button" type="button" class="button secondary">刷新</button>
+        <span id="load-state" class="load-state" role="status"></span>
+      </div>
+      <div class="editor-frame-wrap">
+        <iframe id="freecut-frame" title="FreeCut 剪辑工作台" src="about:blank"></iframe>
+        <div id="editor-fallback" class="editor-fallback" hidden>
+          <p>FreeCut 开发服务器尚未启动。</p>
+          <code>pnpm --dir .tools/freecut-upstream run dev</code>
+          <p class="muted">启动后点击“刷新”。本面板不会修改时间线。</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="视频理解结果">
+      <div id="empty-state" class="empty-state">
+        <h2>单视频理解</h2>
+        <p>选择项目与素材，查看本地镜头分析和已授权的语义结果。</p>
+        <p class="muted">语义模型默认关闭。未授权时只展示本地可验证事实。</p>
+      </div>
+
+      <div id="analysis-view" hidden>
+        <section class="panel-section identity">
+          <div class="section-heading">
+            <h2 id="asset-title">素材</h2>
+            <span id="analysis-status" class="status-pill">未分析</span>
+          </div>
+          <dl class="facts">
+            <div><dt>时长</dt><dd id="fact-duration">—</dd></div>
+            <div><dt>分辨率</dt><dd id="fact-resolution">—</dd></div>
+            <div><dt>帧率</dt><dd id="fact-fps">—</dd></div>
+            <div><dt>音轨</dt><dd id="fact-audio">—</dd></div>
+          </dl>
+          <div id="stale-warning" class="warning" hidden>源视频哈希已变化，当前分析已失效，请重新分析。</div>
+          <div id="job-warning" class="warning" hidden></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>理解摘要</h2>
+          <p id="overall-summary" class="summary">—</p>
+          <div class="meta-grid">
+            <div><span>镜头</span><strong id="meta-shots">—</strong></div>
+            <div><span>置信度</span><strong id="meta-confidence">—</strong></div>
+            <div><span>模型</span><strong id="meta-provider">本地</strong></div>
+            <div><span>外发</span><strong id="meta-transfer">未发生</strong></div>
+          </div>
+          <p id="external-note" class="muted small"></p>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <h2>镜头与证据</h2>
+            <span id="shot-count" class="muted small"></span>
+          </div>
+          <div id="shots" class="shots"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>音频与本地质量</h2>
+          <div id="audio-summary" class="audio-summary muted">—</div>
+        </section>
+      </div>
+    </aside>
+  </main>
+  <script src="/understanding.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "provider": "openai-compatible",
+  "modelId": null,
+  "baseUrl": null,
+  "externalEnabled": false,
+  "requestTimeoutMs": 90000,
+  "maxRetries": 1,
+  "maxKeyframes": 6,
+  "maxImageBytes": 2097152,
+  "allowedDataTypes": [
+    "keyframes",
+    "prompt"
+  ]
+}

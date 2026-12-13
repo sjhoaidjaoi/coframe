@@ -58,6 +58,7 @@ thumbnails/
 *.wav
 *.m4a
 *.aac
+!workbench/tests/fixtures/*.mp4
 
 # Evaluation data and model weights
 datasets/

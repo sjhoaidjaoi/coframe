@@ -20,7 +20,8 @@
 | `git diff --check` | PASS，exit 0 |
 | `scripts/check_docs.ps1` | FAIL，exit 1；仅 3 条历史文档断链，未修改历史文档 |
 | `main` 合并 / 强推 | 未执行 |
-| 远程推送 | 未完成（凭据探测 `SEC_E_NO_CREDENTIALS`） |
+| 远程推送 | 未完成（代理/直连均连接失败；详见 `POST-COMMIT.md`） |
+| 本地提交 | `55d1564b980b517f1ce1f4f05909a754ce0e70f4` |
 
 ## 权威证据
 
@@ -29,6 +30,7 @@
 - `logs/check-docs-20261213-171154.log`：最终文档检查（含 3 条历史断链）
 - `git-status.txt`：最终工作树状态
 - `git-proof.txt`：分支、HEAD、父提交与远程信息
+- `POST-COMMIT.md`：本地提交号、推送失败记录与最终状态
 - `git-diff.patch`：22 个已跟踪修改 + 6 个新增交付文件（不含本证据目录）
 - `SHA256SUMS.txt`：证据与交付文件校验和
 - `CoFrame-MVP-02.1-R1-independent-review.zip`：独立审核包

@@ -10,7 +10,7 @@ f88b4b4ef61a465fdb507d9348f650dc72598ef3a640c3202bf996ba5963447d  docs/coframe-v
 8ff33829799d13828e9c4f3c94c898b49402540d56886329ae8eb2de364d969e  docs/coframe-v2/acceptance/MVP-02.1-R1-status.json
 cd840e48d3d94e09544f3f66bd26237da9cc17425596e87c54281a244c9c4299  docs/coframe-v2/acceptance/R00.2.5-T02-status.json
 2d38b02d990021acd43ad2611a54aa80c9f62462ed82e78e96a80e5f366c0cc6  docs/coframe-v2/evidence/MVP-02.1-R1/git-diff.patch
-244285bb635ce07355e763f0b32aa336870ecdbb076155b5c2422489aaf6c21a  docs/coframe-v2/evidence/MVP-02.1-R1/git-proof.txt
+3501025b7adf3ce2501597de05eb2f959ac5f91be394ced9add6edb050558853  docs/coframe-v2/evidence/MVP-02.1-R1/git-proof.txt
 145f924848b9fe8560942f1dd2465c14b9015f575acfebf60efaad9fbbe9587e  docs/coframe-v2/evidence/MVP-02.1-R1/git-status.txt
 435186180ba24761d8bc1be31f1260a3194bf645c90978a6fe5f246829d44e4c  docs/coframe-v2/evidence/MVP-02.1-R1/logs/check-docs-20261213-171154.log
 acfc297cbc3d18da9a6f22ce348bfcc8eab60872e9d93a8154eb33dc54ce6172  docs/coframe-v2/evidence/MVP-02.1-R1/logs/check-docs.log
@@ -19,7 +19,8 @@ b60188af7535b16de4c7ee81acf590d84c118a6844ed2b475ae41f58ff300334  docs/coframe-v
 fceb5b259e9939c55671ce59abf21aa6574665c62f9cd6edce1c46589fde1145  docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log
 9d6e7b75824ede217ca46f3b1898316eb9a8f3001ef17a672ad6ec8b2eb9e1eb  docs/coframe-v2/evidence/MVP-02.1-R1/logs/git-diff-check-20261213-171154.log
 5bc1399a70034dff67a052d09a1a4fc2a36d1e652fee85822cc42a4556ec692c  docs/coframe-v2/evidence/MVP-02.1-R1/logs/git-diff-check.log
-10e009f2e835691fd63a058d7ac783ce1880f7814b370b725b72788f459a3ee4  docs/coframe-v2/evidence/MVP-02.1-R1/README.md
+20c0982bacae5601901860ffa6d56acebd43d315d281b399477d74243366a962  docs/coframe-v2/evidence/MVP-02.1-R1/POST-COMMIT.md
+4b0eb31a3a55d7195e06878ecb70cd93a0ce351edf9c4fff45af358965ffe8db  docs/coframe-v2/evidence/MVP-02.1-R1/README.md
 2d4dce0ab411cf8284271c6d5ddfd1f4e92cff4a7ee4fa808aa4716f2a5b815f  docs/coframe-v2/mvp-02.1/MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md
 685701bf2b2be938e5a8caee38835a985b8d53461ad64a16581b504da3b04bd6  docs/coframe-v2/mvp-02.1/MVP-02.1-R1-EXTERNAL-TRANSFER-AUDIT.md
 2e39b79b11a4e42ef582701c98be2b412736501714875fe71307a18597cdda91  docs/coframe-v2/mvp-02.1/MVP-02.1-R1-REPAIR-REPORT.md

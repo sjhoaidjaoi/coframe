@@ -1,15 +1,26 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-13（R00.2.5-T02-R2.1 计划绑定、审计失败关闭与 Owner Key 路径测试追加）
+更新时间：2026-12-13（R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接测试追加）
 
-## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 测试
+## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 测试
+
+| 项 | 命令 / 文件 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **312 tests / 312 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T11:50:16.442+08:00 → 11:52:35.462+08:00；138031.561 ms（墙钟 139.02 s）；Node v24.22.2，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/full-suite-npm-test-20261213-115016.log` |
+| 新增：父目录安全 | `workbench/tests/recovery-plan-binding.test.mjs` | A13–A18 共 6 项：coframe Junction 拒绝、目录符号链接拒绝、父链接下全子文件 missing 仍拒绝、正常 coframe 计划、coframe 缺失仍可恢复、真实 executor 零外部写入 | 同上 |
+| 新增：Owner Key 最终组件 | `workbench/tests/owner-key-path-safety.test.mjs` | C08–C15 共 8 项：dangling 链接写入/读取拒绝且仓库内无文件、正常外部键、父 Junction、仓库内路径、大小写别名、正常签名授权、仅临时随机密钥 | 同上 |
+| 回归 | 原有 298 项 | 全部保留并通过；312 = 298 + 14 | 同上 |
+
+测试在真实 Windows 文件系统上执行：Junction 与目录符号链接真实创建，dangling 文件链接真实创建；C08/C09/A14 未使用跳过。Audit/Key 测试只使用临时目录与随机密钥。
+
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 测试（历史快照）
 
 | 项 | 命令 | 结果 | 证据 |
 | --- | --- | --- | --- |
 | 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **298 tests / 298 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T10:40:01.884+08:00 → 10:42:20.160+08:00；137572.5447 ms（墙钟 138276 ms）；Node v24.22.2，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/full-suite-npm-test-20261213-104220.log` |
 | 直接命令复核 | `node --test workbench/tests/*.test.mjs` | 298/298 pass，0 skip，exit 0；62029.533 ms | `.../logs/full-suite-node-test-20261213-103852.log` |
 | 新增：计划绑定 | `workbench/tests/recovery-plan-binding.test.mjs` | A01–A12 共 12 项：pending/report/backup 修改失效、存在性变化、journal 增删、排序确定、符号链接/非普通文件拒绝、正常恢复、篡改后零写入、旧授权不可复用 | 同上 |
-| 新增：审计失败关闭 | `workbench/tests/recovery-audit-failure.test.mjs` | B01–B09 共 9 项：审计不可写停止、started 失败不 reconcile、工程零写入、nonce 失败不恢复、failed 审计、succeeded 失败显式状态、异常不转 PASS、nonce 防重放、正常流程成功 | 同上 |
+| 新增：审计失败关闭 | `workbench/tests/recovery-audit-failure.test.mjs` | B01–B09 共 8 个测试（B01/B03 合并）：审计不可写停止、started 失败不 reconcile、工程零写入、nonce 失败不恢复、failed 审计、succeeded 失败显式状态、异常不转 PASS、nonce 防重放、正常流程成功 | 同上 |
 | 新增：Owner Key 路径 | `workbench/tests/owner-key-path-safety.test.mjs` | C01–C07 共 7 项：仓库内拒绝、仓库外允许、最终链接拒绝、父目录 Junction 拒绝、Windows 大小写、正常加载签名、write 不穿透父链接 | 同上 |
 | 文档检查 | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_docs.ps1` | PASS，exit 0，296 个 Markdown，0 failure | `.../logs/check-docs-20261213-104233.log` |
 

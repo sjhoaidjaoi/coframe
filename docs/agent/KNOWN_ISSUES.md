@@ -1,14 +1,22 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全）
+更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复）
+
+## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 缺陷变化
+
+| ID | 问题 | 状态 | 处理 / 后续 |
+| --- | --- | --- | --- |
+| T02-R2.1R1-COFRAME-PARENT-01 | `buildRecoveryPlan()` 未验证 `projects/<id>/coframe/` 自身：coframe 为 Junction/目录符号链接时，所有子文件被记录为 missing，而恢复写入仍可能跟随父目录写出项目外部 | **FIXED**（2026-12-13） | `assertPlanDirectoryPath()` 显式校验 coframe 自身与祖先链：符号链接/Junction/非目录/realpath 不一致 → `RECOVERY_PLAN_UNSAFE`；`readPlanFile()`/`listPlanDirectory()` 同样先校验祖先；coframe 缺失且祖先安全时保留 missing 语义；A13–A18（含真实 executor 零外部写入）覆盖 |
+| T02-R2.1R1-KEY-DANGLING-01 | `writeOwnerKey()` 用 `existsSync()` 判断最终文件是否为链接；dangling symlink 使 existsSync=false，随后 `writeFileSync()` 可跟随链接写入仓库内部 | **FIXED**（2026-12-13） | 最终组件始终 `lstat`：链接（含 dangling）、非普通文件一律拒绝；`loadOwnerKey()` 同规则；mkdir 前后各检查一次，缺失时 `wx` 独占创建；C08/C09 覆盖，拒绝后仓库内不产生 key 文件 |
+| T02-R2.1R1-ANCESTOR-TOCTOU-02 | 祖先链检查与真正 open/write 之间仍存在同一账户竞争窗口；锁内重算计划之后的非合作写入也不在本补丁范围 | **OPEN（接受）** | 属 `LOCAL_TRUSTED_OPERATOR_ONLY` 边界；执行恢复前必须关闭工作台项目编辑并确认无非合作写入者；需独立账户/OS 隔离才能关闭 |
 
 ## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 缺陷变化
 
 | ID | 问题 | 状态 | 处理 / 后续 |
 | --- | --- | --- | --- |
 | T02-R2.1-PLAN-01 | R2 计划未覆盖 `legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/`，签发后改动这些输入旧授权仍可能有效 | **FIXED**（2026-12-13） | `coframe.recovery-plan/v2` 覆盖全部恢复输入（存在性/类型/大小/SHA-256、journal 与备份集合），锁内重算，变化即拒绝；A01–A12 覆盖 |
-| T02-R2.1-AUDIT-01 | `#appendRecoveryAuditSafely()` 吞掉异常，started 失败仍可能执行恢复；succeeded 失败可被当普通成功 | **FIXED**（2026-12-13） | started 严格持久化，失败抛 `RECOVERY_AUDIT_FAILED` 且不调用 reconcile/loadEditState；succeeded 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`；B01–B09 覆盖 |
-| T02-R2.1-KEYPATH-01 | `path.resolve()` 不解析父目录链接，Junction 可把 Owner Key 实际落点放进仓库而词法检查通过 | **FIXED**（2026-12-13） | repoRoot/目标均 realpath，检查最终文件与最近存在祖先，拒绝链接/非普通文件，Windows 小写比较；C01–C07 覆盖 |
+| T02-R2.1-AUDIT-01 | `#appendRecoveryAuditSafely()` 吞掉异常，started 失败仍可能执行恢复；succeeded 失败可被当普通成功 | **FIXED**（2026-12-13） | started 严格持久化，失败抛 `RECOVERY_AUDIT_FAILED` 且不调用 reconcile/loadEditState；succeeded 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`；B01–B09（8 个测试，B01/B03 合并）覆盖 |
+| T02-R2.1-KEYPATH-01 | `path.resolve()` 不解析父目录链接，Junction 可把 Owner Key 实际落点放进仓库而词法检查通过 | **FIXED**（2026-12-13） | repoRoot/目标均 realpath，检查最终文件与最近存在祖先，拒绝链接/非普通文件，Windows 小写比较；C01–C07（7 个测试）覆盖 |
 | T02-R2.1-WS-01 | `normalizeWorkspace()` 名为 realpath 实为 `path.resolve()`，同一 workspace 可用路径别名绕过绑定 | **FIXED**（2026-12-13） | 统一 realpath + Windows 小写，plan/grant/verify/audit 共用 |
 | T02-R2-ACL-01 | 同账户进程仍可读取 owner key | **OPEN（接受）** | 仍为 `LOCAL_TRUSTED_OPERATOR_ONLY`；R2.1 只修路径绕过，不宣称 OS 级隔离 |
 | T02-R2-KEYLOSS-01 | owner key 丢失后无法再签发恢复授权 | **OPEN（接受）** | 恢复备份是负责人操作责任；未关闭 |

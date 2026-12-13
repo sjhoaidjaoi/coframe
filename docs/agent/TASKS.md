@@ -1,8 +1,21 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复完成；等待独立复核；阶段仍 IN_PROGRESS_NOT_PASS）
+更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁完成；等待独立复核；阶段仍 IN_PROGRESS_NOT_PASS）
 
-## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1（定向安全修复）
+## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1（父目录链接与 dangling Owner Key 链接修复）
+
+| 项 | 值 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T02-R2.1-R1（负责人 2026-12-13 任务书授权，只做两个安全问题的最小修复） |
+| 分支 | `fix/r00.2.5-t02-r2.1-r1-path-guard` |
+| 基线 | `66b9213a76e7350fa54e1725cb196af0854f9945`（R2.1 最终 HEAD，不修改原 R2.1 历史） |
+| 允许范围 | `workbench/src/{recovery-authorization,principal}.mjs`、`workbench/tests/{recovery-plan-binding,owner-key-path-safety}.test.mjs`、`docs/coframe-v2/{acceptance,evidence}/`、`docs/`、`CHANGELOG.md`、`.tools/` 审核包 |
+| 结果 | coframe 自身 + 关键路径祖先链检查（链接/Junction/非目录/realpath 不一致 fail-closed）；Owner Key 最终组件始终 lstat，dangling 链接拒绝；新增 14 项测试，全量 **312/312 PASS**（0 skip，exit 0，138031.561 ms） |
+| 未做 | 未开始 MVP-02、未合并 main、未强推、未修改 FreeCut 上游、未改变 EditCommand/Timeline/batchEdit 契约、未关闭历史风险、未创建真实 Owner Key |
+| 证据 | `R00.2.5-T02-R2.1-R1-report.md`、`R00.2.5-T02-status.json`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/`、`.tools/CoFrame-T02-R2.1-R1-review-package.zip` |
+| 下一步 | 负责人 + ChatGPT 独立复核；`R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`，阶段不宣布 PASS |
+
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1（历史快照，已被 R1 段取代）
 
 | 项 | 值 |
 | --- | --- |

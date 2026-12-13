@@ -1,8 +1,15 @@
 # CoFrame 研发路线与门禁
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复追加；路线顺序与本文件旧 phase 映射表均未改变）
+更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁追加；路线顺序与本文件旧 phase 映射表均未改变）
 
-## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 定向安全修复
+## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
+
+- `buildRecoveryPlan()` 显式校验 `coframe/` 自身与关键路径祖先链：链接/Junction/非目录/realpath 不一致 fail-closed；coframe 缺失且祖先安全时仍可恢复。
+- Owner Key 最终组件始终 `lstat`：dangling symlink 与非普通文件一律拒绝；不再以 `existsSync()` 判定链接。
+- 新增 A13–A18、C08–C15 共 14 项测试，全量 **312/312 PASS**（0 skip，exit 0）；分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`。
+- 只修安全缺陷，不改路线、不开始 R00.2.6、不合并 main、不升级阶段状态；R00.2.5 仍 `IN_PROGRESS_NOT_PASS`。
+
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 定向安全修复（历史快照，已被 R1 段取代）
 
 - 恢复计划 `coframe.recovery-plan/v2` 覆盖全部影响恢复的输入；签发后输入变化使旧授权失效。
 - `started` 审计失败即停止恢复（nonce 作废）；`succeeded` 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`。

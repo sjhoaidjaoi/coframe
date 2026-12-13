@@ -1,13 +1,14 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复后更新；等待独立复核）
+更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁后更新；等待独立复核）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
 
-> **本次（R00.2.5-T02-R2.1）改动**：恢复计划升级为 `coframe.recovery-plan/v2`，覆盖 legacy pending/report/backups、
-> journal 集合及关键输入的存在性/类型/大小/SHA-256；started/succeeded 审计失败关闭；Owner Key 与 workspace 使用 realpath
-> 并拒绝符号链接/Junction。新增 27 项测试，正式全量 **298/298 PASS**（0 skip，exit 0）。工程提交 `ad0ff32`。
-> 阶段仍 `IN_PROGRESS_NOT_PASS`，等待独立复核。
+> **本次（R00.2.5-T02-R2.1-R1）改动**：`buildRecoveryPlan()` 显式检查 `coframe/` 自身与关键路径祖先链，
+> Junction/符号链接/非目录/realpath 不一致 fail-closed，coframe 缺失但祖先安全时仍可恢复；Owner Key 最终组件始终
+> `lstat`，dangling symlink 与非普通文件一律拒绝，不再用 `existsSync()` 判定链接。新增 14 项测试，
+> 正式全量 **312/312 PASS**（0 skip，exit 0）。分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`，
+> 基线 `66b9213a76e7350fa54e1725cb196af0854f9945`。阶段仍 `IN_PROGRESS_NOT_PASS`，等待独立复核。
 
 > **R2 历史（保留）**：负责人 2026-12-12 亲自观看 T01 4 份、T02-R1 5 份视频并实际操作真实工作台，
 > 结论 `PASS_WITH_NOTES`，已正式归档（不升级为 PASS）；删除固定恢复字符串 `RESTORE-VERIFIED-HISTORY`，

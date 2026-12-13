@@ -1,6 +1,28 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（最新，等待独立复核）
+## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（最新，等待独立复核）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-r1-path-guard
+BASE_COMMIT                     = 66b9213a76e7350fa54e1725cb196af0854f9945（R2.1 最终 HEAD）
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2.1-R1
+R00_2_5_T02_R2_1_COFRAME_DIR    = DONE（coframe 自身 + 祖先链真实目录检查）
+R00_2_5_T02_R2_1_OWNER_KEY_LINK = DONE（lstat 判定；dangling 链接拒绝）
+R00_2_5_T02_TESTS               = PASS（312/312，0 skip，exit 0，138031.561 ms；新增 14）
+R2_1_INDEPENDENT_REVIEW         = BLOCKED_PENDING_R1_FIX
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 本次只做两个定向安全补丁：① `buildRecoveryPlan()` 显式检查 `coframe/` 自身与全部关键路径祖先链，Junction/符号链接/非目录/realpath 不一致一律失败关闭，coframe 缺失但祖先安全时仍合法；② `writeOwnerKey()`/`loadOwnerKey()` 始终 `lstat` 最终组件，dangling symlink 一律拒绝，不再用 `existsSync()` 判定链接。
+- 新增 A13–A18、C08–C15 共 14 项；原 298 项未删除、未弱化；正式 `cd workbench && npm test` **312/312 PASS**（0 skip，exit 0）。
+- 证据：`docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/`、`.tools/CoFrame-T02-R2.1-R1-review-package.zip`。
+- **下一位 Agent 的第一个任务**：只做独立复核，不开发。核对 R1 diff、312/312 日志、A13–A18/C08–C15 用例与审核包；复核前不得开始 MVP-02、不得合并 `main`、不得进入 R00.2.6。
+- 执行恢复前必须关闭工作台中的项目编辑，并确认没有其他非合作写入者；本补丁不消除同一账户窗口或锁内重算后的非合作写入，仍为 `LOCAL_TRUSTED_OPERATOR_ONLY`。
+- 明确禁止：宣称阶段 PASS、关闭 KEYLOSS/CRASH/TOCTOU/ACL 风险、把 720p 当 1080p、把 Owner Key 或媒体放入仓库/审核包。
+
+## 000R2.1. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（历史快照，已被 R1 段取代）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-plan-binding-audit

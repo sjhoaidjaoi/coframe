@@ -1,6 +1,6 @@
 # CoFrame 项目当前状态（单一事实入口）
 
-- 最近更新：2026-12-13（Asia/Shanghai），R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全修复；阶段仍未 PASS
+- 最近更新：2026-12-13（Asia/Shanghai），R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复；阶段仍未 PASS
 - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
 - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
 
@@ -11,8 +11,8 @@
 | 产品名 | 同幕 CoFrame |
 | 对外产品版本 | 尚无正式发布版本（V0.1 未发布） |
 | 工程版本标识 | `workbench@0.2.0`（R00.2 命令控制层）；后端/算法沿用 Phase 03–07.1 基线 |
-| 当前研发阶段 | R00.2 阶段已按批准范围收口（`PASS_WITH_SCOPE`）；R00.2.5-T01/T02-R1 负责人人工验收 `PASS_WITH_NOTES`（2026-12-12）；T02-R2.1 安全修复工程完成（27 项新测试，全量 298/298），等待负责人与 ChatGPT 独立复核；T02 素材库 `DATASET_BLOCKED`（720p 仅本地功能验收）；R00.2.5 阶段结论仍为 `IN_PROGRESS_NOT_PASS` |
-| 当前分支 / 基线 | `fix/r00.2.5-t02-r2.1-plan-binding-audit`；R2.1 基线 `b76574d532e312dbc746ba5b055d00b2f408032e`（已与 `git ls-remote` 核对），工程提交 `ad0ff32dac80c98eca887aa1d5a7586ea01c6530`；文档提交与推送状态见 `R00.2.5-T02-status.json -> git` 与审核包 `GIT-STATE.md` |
+| 当前研发阶段 | R00.2 阶段已按批准范围收口（`PASS_WITH_SCOPE`）；R00.2.5-T01/T02-R1 负责人人工验收 `PASS_WITH_NOTES`（2026-12-12）；T02-R2.1-R1 安全补丁工程完成（新增 14 项，全量 312/312），等待负责人与 ChatGPT 独立复核（`R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`）；T02 素材库 `DATASET_BLOCKED`（720p 仅本地功能验收）；R00.2.5 阶段结论仍为 `IN_PROGRESS_NOT_PASS` |
+| 当前分支 / 基线 | `fix/r00.2.5-t02-r2.1-r1-path-guard`；基线 `66b9213a76e7350fa54e1725cb196af0854f9945`（R2.1 最终 HEAD），工程提交见 `R00.2.5-T02-status.json -> git` 与审核包 `GIT-STATE.md`；原 R2.1 分支历史未改写 |
 | 远程仓库 | `https://github.com/sjhoaidjaoi/coframe.git` |
 | FreeCut 固定上游 | `.tools/freecut-upstream`，commit `5ceeeb388eef5423640b7db157706274bf1b8165`（本地工作树有未提交修改，未被本次任务改动） |
 
@@ -35,10 +35,13 @@ R00_2_5_T02_R2_RECOVERY_AUTH    = DONE（owner HMAC 恢复授权；AI recover/mi
 R00_2_5_T02_R2_1_PLAN_BINDING   = DONE（coframe.recovery-plan/v2 覆盖全部恢复输入，签发后任意关键输入变化即失效）
 R00_2_5_T02_R2_1_AUDIT          = DONE（started/succeeded 审计失败关闭；审计不完整显式返回）
 R00_2_5_T02_R2_1_OWNER_KEY_PATH = DONE（realpath + 最近存在祖先 + 符号链接/Junction 拒绝）
+R00_2_5_T02_R2_1_COFRAME_DIR    = DONE（coframe 自身 + 关键路径祖先链真实目录检查；缺失时保留合法恢复）
+R00_2_5_T02_R2_1_OWNER_KEY_LINK = DONE（最终组件始终 lstat；dangling symlink 与非普通文件拒绝）
 R00_2_5_T02_R2_WINDOWS_ACL      = ASSESSED（LOCAL_TRUSTED_OPERATOR_ONLY，不宣称 OS 级隔离）
 R00_2_5_T02_DATASET             = DATASET_BLOCKED（5 份真实原件共 389.26 s，0 份达 1080p，0 段正式入库；720p 仅本地功能验收）
 R00_2_5_T02_ACCEPTANCE_RENDERS  = PASS_WITH_NOTES（五份 720p 功能验收成片；非高清演示件）
-R00_2_5_T02_TESTS               = PASS（R2.1：298/298，0 skip，exit 0，137572.5447 ms；R2 271/271 保留为历史）
+R00_2_5_T02_TESTS               = PASS（R2.1-R1：312/312，0 skip，exit 0，138031.561 ms；R2.1 298/298、R2 271/271 保留为历史）
+R2_1_INDEPENDENT_REVIEW         = BLOCKED_PENDING_R1_FIX（R2.1 原 PASS_WITH_SCOPE 保留为工程历史结论）
 R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
 R00_2_5_REMAINING_SUBTASKS      = NOT_GRANTED
 MVP_02                          = NOT_STARTED / NOT_GRANTED
@@ -63,15 +66,16 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 7. **R00.2.5-T02 batchEdit + LockSet + 高清校园素材库**（2026-12-11）：原子批量编辑（≤200 条、禁嵌套、幂等、失败整批回滚）、人工锁定最小机制（item/range、冲突整批拒绝、持久化、当时声称 AI 不可伪造覆盖）、素材库 HEBTU-Campus-V1 骨架与画质检测工具；全量测试 249/249。素材库 `DATASET_BLOCKED`（0 段入库，5 条候选全部未授权未下载），E-01..E-05 高清成片 `BLOCKED`。（R1 复核发现当时仍可伪造 human/force，已由第 8 条修复。）
 8. **R00.2.5-T02-R1 可信权限、真实恢复与验收渲染**（2026-12-11）：HMAC-SHA256 可信负责人授权（`workbench/src/principal.mjs`：ai|owner 双通道、owner-grant 绑定 command digest + nonce + 120 s TTL、owner key 0600 且位于仓库外、审计 `owner-authorizations.jsonl`）、`sourcePassThrough` 阻断伪造权限字段、8 项可信授权测试、1 项真实子进程崩溃恢复测试（exit 137 + fresh-process recover + 幂等重放 + LockSet 重启存活）；批次回滚补字节/业务态证据，真实工作台开工程/手动删段/UI 导出闭环，五份 720p 本地验收成片；全量测试 259/259。素材库收到 5 份真实原件共 389.26 s，均低于 1080p 且 3 份带第三方抖音水印，仍 `DATASET_BLOCKED`。
 9. **R00.2.5-T02-R2 恢复权限安全修复 + 负责人验收归档**（2026-12-12）：负责人亲自观看 T01 4 份、T02-R1 5 份视频并完成真实工作台 10 步操作，结论均 `PASS_WITH_NOTES`（2026-12-12）；删除固定恢复字符串 `RESTORE-VERIFIED-HISTORY`，AI CLI `recover`/`migrate` 在规划与加锁前 fail-closed，恢复写操作只经 owner 控制台 HMAC-SHA256 一次性授权，恢复审计追加 `coframe/recovery-audit.jsonl`；`recovery-authorization.test.mjs` 11 项 + batch-edit 授权 1 项；全量测试 271/271。Windows ACL 实测存在 `Everyone FullControl` 与 `CodexSandboxUsers` ACE，记为 `LOCAL_TRUSTED_OPERATOR_ONLY`。
-10. **R00.2.5-T02-R2.1 恢复授权完整性、审计失败关闭与 Owner Key 路径安全**（2026-12-13）：恢复计划升级为 `coframe.recovery-plan/v2`，覆盖 `legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/`、journal 集合与关键输入的存在性/类型/大小/SHA-256；签发前与锁内各算一次，变化即拒绝。`started` 审计失败时 nonce 作废且不执行恢复；`succeeded` 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`。Owner Key 与 workspace 改为 realpath + 最近存在祖先 + 链接拒绝。新增 27 项测试，全量 298/298。
+10. **R00.2.5-T02-R2.1 恢复授权完整性、审计失败关闭与 Owner Key 路径安全**（2026-12-13，历史）：恢复计划升级为 `coframe.recovery-plan/v2`，覆盖 `legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/`、journal 集合与关键输入的存在性/类型/大小/SHA-256；签发前与锁内各算一次，变化即拒绝。`started` 审计失败时 nonce 作废且不执行恢复；`succeeded` 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`。Owner Key 与 workspace 改为 realpath + 最近存在祖先 + 链接拒绝。新增 27 项测试，全量 298/298。
+11. **R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复**（2026-12-13）：`buildRecoveryPlan()` 显式校验 `coframe/` 自身与关键路径祖先链，Junction/符号链接/非目录/realpath 不一致一律 `RECOVERY_PLAN_UNSAFE`，coframe 缺失且祖先安全时仍可恢复；`writeOwnerKey()`/`loadOwnerKey()` 最终组件始终 `lstat`，dangling symlink 与非普通文件拒绝，mkdir 前后复检并以 `wx` 独占创建。新增 A13–A18、C08–C15 共 14 项测试，全量 312/312（0 skip，exit 0）。
 
 ## 4. 当前正在开发的任务
 
-无。R00.2.5-T02-R2.1 已完成定向安全修复与回归（298/298），负责人 T01/T02-R1 人工验收为 `PASS_WITH_NOTES`（2026-12-12）；当前等待负责人与 ChatGPT 独立复核 R2.1。素材库 `DATASET_BLOCKED` 不因人工验收升级。MVP-02 未授权，不得开始；不得合并 `main`。
+无。R00.2.5-T02-R2.1-R1 已完成定向安全补丁与回归（312/312），负责人 T01/T02-R1 人工验收为 `PASS_WITH_NOTES`（2026-12-12）；当前等待负责人与 ChatGPT 独立复核 R1（`R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`）。素材库 `DATASET_BLOCKED` 不因人工验收升级。MVP-02 未授权，不得开始；不得合并 `main`。
 
 ## 5. 当前已授权任务
 
-- **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02-R2.1**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库 + 恢复计划全量绑定/审计失败关闭/路径安全）工程与测试均完成；负责人人工验收结论已正式归档（`PASS_WITH_NOTES`，2026-12-12）。R2.1 只修安全缺陷，不扩大功能范围。
+- **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02-R2.1/R1**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库 + 恢复计划全量绑定/审计失败关闭/路径安全/父目录与 dangling 链接修复）工程与测试均完成；负责人人工验收结论已正式归档（`PASS_WITH_NOTES`，2026-12-12）。R1 只修安全缺陷，不扩大功能范围。
 - 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（正式 1080p 素材仍需负责人提供）。
 - **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
 - 不允许：R00.2.5 其余子任务、MVP-02、R01、Phase 08+，除非负责人另行书面授权；不允许合并 `main` 或强推。

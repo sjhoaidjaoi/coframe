@@ -1,18 +1,19 @@
 {
   "schema_version": "coframe.r0025-t02-status/v1",
-  "revision": "R00.2.5-T02-R2.1",
-  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders + R2 owner-HMAC recovery authorization + R2.1 full recovery-plan binding, fail-closed recovery audit and Owner Key path safety",
+  "revision": "R00.2.5-T02-R2.1-R1",
+  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders + R2 owner-HMAC recovery authorization + R2.1 full recovery-plan binding, fail-closed recovery audit and Owner Key path safety + R2.1-R1 coframe parent-directory guard and dangling Owner Key link fix",
   "updated_at": "2026-12-13",
   "git": {
-    "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit",
-    "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e",
-    "commit": "ad0ff32dac80c98eca887aa1d5a7586ea01c6530",
-    "commit_scope": "R2.1 source + tests; documentation/status commits follow on the same branch and are recorded in the review package GIT-STATE.md",
-    "branch_head_at_first_push": "28c2eafb890d8d281dc52b3c470b0c0ecc9c8e58",
+    "branch": "fix/r00.2.5-t02-r2.1-r1-path-guard",
+    "base_commit": "66b9213a76e7350fa54e1725cb196af0854f9945",
+    "commit": "ab88546",
+    "commit_scope": "R1 source + tests commit; documentation/status commit follows on the same branch and is recorded in the review package GIT-STATE.md",
+    "branch_head_at_first_push": null,
     "pushed_at": null,
-    "remote": "origin/fix/r00.2.5-t02-r2.1-plan-binding-audit",
-    "push_result": "PUSHED",
-    "note": "base_commit b76574d was verified against git ls-remote --heads origin fix/r00.2.5-t02-r2-recovery-auth on 2026-12-13. commit is the real R2.1 engineering commit; the branch (head 28c2eaf) was pushed and the remote ref was verified with git ls-remote. pushed_at stays null because no reliable server-side push timestamp was recorded; null means not recorded, not PASS."
+    "remote": "origin/fix/r00.2.5-t02-r2.1-r1-path-guard",
+    "push_result": "PENDING_PUSH",
+    "note": "R1 was created from the R2.1 final HEAD 66b9213 (verified locally before branching). The R2.1 branch was not rewritten; its history is kept in r2_1_history. pushed_at stays null because no reliable server-side push timestamp was recorded; null means not recorded, not PASS.",
+    "r2_1_history": { "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit", "commit": "ad0ff32dac80c98eca887aa1d5a7586ea01c6530", "branch_head_at_first_push": "28c2eafb890d8d281dc52b3c470b0c0ecc9c8e58", "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e" }
   },
   "authorization": {
     "source": "Owner written instruction (CoFrame R00.2.5-T02-R2 task sheet, 2026-12-12)",
@@ -20,6 +21,7 @@
     "r00_2_5_t02_authorization": "APPROVED",
     "r2_recovery_auth_authorization": "APPROVED (2026-12-12)",
     "r2_1_plan_binding_audit_authorization": "APPROVED (2026-12-13 owner task sheet R00.2.5-T02-R2.1)",
+    "r2_1_r1_path_guard_authorization": "APPROVED (2026-12-13 owner task sheet R00.2.5-T02-R2.1-R1; only the two reproduced security defects)",
     "t01_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "t02_r1_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "other_r00_2_5_sub_tasks": "NOT_GRANTED",
@@ -40,15 +42,18 @@
     "r2_1_recovery_plan_binding": "DONE",
     "r2_1_audit_fail_closed": "DONE",
     "r2_1_owner_key_path_safety": "DONE",
+    "r2_1_r1_coframe_parent_directory_guard": "DONE (buildRecoveryPlan explicitly validates coframe itself and every existing ancestor; A13-A18)",
+    "r2_1_r1_owner_key_dangling_link": "DONE (loadOwnerKey/writeOwnerKey always lstat the final component; C08-C15)",
     "r2_1_workspace_realpath": "DONE",
     "r2_windows_acl": "ASSESSED (LOCAL_TRUSTED_OPERATOR_ONLY, no OS-level isolation claim)",
-    "task_g_tests": "PASS (R2.1: 298/298, 0 skip, exit 0; R2 run 271/271 kept as history)",
+    "task_g_tests": "PASS (R2.1-R1: 312/312, 0 skip, exit 0, 138031.561 ms; R2.1 298/298 and R2 271/271 kept as history)",
     "task_h_docs": "DONE",
-    "engineering_status": "DONE (R2.1 PASS_WITH_SCOPE: 27 new tests + all 271 prior tests pass; independent review pending)",
+    "engineering_status": "DONE (R2.1-R1 PASS_WITH_SCOPE: 14 new tests + all 298 prior tests pass; independent review pending)",
+    "r2_1_independent_review": "BLOCKED_PENDING_R1_FIX",
     "owner_acceptance": "PASS_WITH_NOTES (T01 + T02-R1, owner, 2026-12-12)",
     "stage_status_unchanged": true,
     "stage_status_declared": "IN_PROGRESS_NOT_PASS",
-    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the T02-R2.1 security fix. R2.1 does not upgrade the stage."
+    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the R1 security fix. R2.1-R1 does not upgrade the stage."
   },
   "task_a_dataset": {
     "library_id": "HEBTU-Campus-V1",
@@ -178,6 +183,50 @@
     "engineering_status": "PASS_WITH_SCOPE",
     "scope_note": "Scope is the local Windows engineering fix and regression; stage R00.2.5 remains IN_PROGRESS_NOT_PASS and independent review is pending."
   },
+  "task_r2_1_r1_path_guard": {
+    "authorization": "Owner task sheet CoFrame R00.2.5-T02-R2.1-R1 (2026-12-13)",
+    "branch": "fix/r00.2.5-t02-r2.1-r1-path-guard",
+    "base_commit": "66b9213a76e7350fa54e1725cb196af0854f9945",
+    "problems": [
+      "buildRecoveryPlan() never validated projects/<id>/coframe/ itself; a Junction or directory symlink at coframe made every child look missing, while the real recovery write could still follow the parent link outside the project",
+      "writeOwnerKey() used existsSync() to decide whether the final component was a symlink; a dangling symlink returns false for existsSync but true for lstat, so the owner key could be written through the link into the repository"
+    ],
+    "coframe_parent_guard": {
+      "functions": ["assertPlanAncestorChain()", "assertPlanDirectoryPath()"],
+      "rule": "every existing component from workspace root down to the target parent must be a real directory (lstat not a symlink, isDirectory true, realpath equals the lexical path); the coframe directory itself is checked explicitly by buildRecoveryPlan",
+      "missing_case": "a missing coframe or child is recorded as missing only after the nearest existing ancestor chain passes; a missing child can never skip the ancestor check",
+      "fail_closed": "symlink, junction/reparse, non-directory, realpath mismatch, unverifiable path -> RECOVERY_PLAN_UNSAFE; recovery does not continue",
+      "tests": "A13-A18 (6)"
+    },
+    "owner_key_dangling_guard": {
+      "functions": ["lstatOwnerKeyTarget()", "assertOwnerKeyFinalComponent()"],
+      "rule": "the final component is always lstat-ed; any symlink (dangling or not) and any non-regular file is refused by both loadOwnerKey() and writeOwnerKey(); a missing regular file may be created",
+      "write_order": "assertOwnerKeyOutsideRepo -> final-component lstat -> mkdir parent -> re-check final component and realpath -> exclusive wx create (never follows a link that appeared)",
+      "tests": "C08-C15 (8)"
+    },
+    "tests": {
+      "new_total": 14,
+      "files": {
+        "workbench/tests/recovery-plan-binding.test.mjs": "A13-A18 (6)",
+        "workbench/tests/owner-key-path-safety.test.mjs": "C08-C15 (8)"
+      },
+      "full_suite": { "tests": 312, "pass": 312, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0, "exit_code": 0, "duration_ms": 138031.561, "wall_ms": 139020, "command": "cd workbench && npm test", "node": "v24.22.2", "npm": "11.19.1", "platform": "Windows NT 10.0.26300.0", "shell": "PowerShell 7.7.1", "started_at": "2026-12-13T11:50:16.442+08:00", "finished_at": "2026-12-13T11:52:35.462+08:00", "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/full-suite-npm-test-20261213-115016.log" },
+      "environment_note": "the Node test runner spawns child processes and creates real filesystem links; under the workspace-write sandbox spawn fails with EPERM and link creation is denied, so the authoritative run used danger-full-access. All links were created for real; A14/C08/C09 were not skipped and no mock filesystem was used.",
+      "prior_r2_1_full_suite_kept": { "tests": 298, "pass": 298, "skipped": 0, "exit_code": 0, "duration_ms": 137572.5447, "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/full-suite-npm-test-20261213-104220.log" },
+      "docs_check": { "status": "PASS", "exit_code": 0, "markdown_files": 299, "required_files": 31, "failures": 0, "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/check-docs-20261213-115534.log", "first_run_note": "an earlier run at 2026-12-13T11:55:17 failed with UNDECLARED_PLACEHOLDER because the new R1 report contained the literal word 'todo' in a result row; the word was replaced with 'unimplemented' and the rerun above is PASS. The failed log is kept as evidence of that intermediate failure." },
+      "git_diff_check": { "status": "PASS", "exit_code": 0, "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/git-diff-check-20261213-115520.txt" }
+    },
+    "docs_sync": [
+      "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md (new)",
+      "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md (test-count correction + R1 note; PASS_WITH_SCOPE kept as history)",
+      ".tools/CoFrame-T02-R2.1-review-package/01-acceptance/BEFORE-AFTER.md (sorting/codes/return shape/counts/TOCTOU corrected; original R2.1 ZIP kept as historical evidence)",
+      "docs/PROJECT_STATUS.md, docs/agent/CURRENT_STATE.md, docs/agent/HANDOFF.md, docs/agent/KNOWN_ISSUES.md, docs/agent/TASKS.md, docs/agent/TEST_ACCEPTANCE.md, docs/agent/ROADMAP.md, docs/FEATURE_MATRIX.md, docs/AGENT_HANDOVER.md, docs/NEXT_TASK.md, CHANGELOG.md, docs/PROJECT_PROGRESS_REPORT.md"
+    ],
+    "report": "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md",
+    "engineering_status": "FIXED_ENGINEERING_PASS_WITH_SCOPE",
+    "independent_review": "BLOCKED_PENDING_R1_FIX",
+    "scope_note": "Only the two reproduced security defects were fixed. Stage R00.2.5 remains IN_PROGRESS_NOT_PASS; MVP-02 and main merge remain NOT_GRANTED."
+  },
   "task_b_trusted_human_authority": {
     "problem": "Before R1 any caller could claim human authority by writing source.kind=human / source.actor / force / overrideReason / lockedBy into the command JSON, and lock-set accepted those fields without an independent boundary.",
     "solution": [
@@ -278,7 +327,7 @@
     "evidence_boundary": "Only what the owner stated is recorded; no per-frame findings, timestamps or extra evaluations are invented, and no historical test log or risk record was deleted."
   },
   "tests": {
-    "totals_scope": "The totals/log below are the historical R2 run (2026-12-12). The current R2.1 result is task_r2_1_recovery_hardening.tests.full_suite (298/298).",
+    "totals_scope": "The totals/log below are the historical R2 run (2026-12-12). The current R2.1-R1 result is task_r2_1_r1_path_guard.tests.full_suite (312/312); the R2.1 result 298/298 is kept as history.",
     "commands": [
       "node --test --test-reporter=tap workbench/tests/*.test.mjs",
       "node tools/media-quality-check.mjs --library media_data/acceptance/HEBTU-Campus-V1 --previews --ffmpeg .tools/ffmpeg/9.1/bin/ffmpeg.exe --ffprobe .tools/ffmpeg/9.1/bin/ffprobe.exe",
@@ -303,7 +352,7 @@
       "FreeCut 5107-test upstream suite (owner previously instructed not to rerun)",
       "Android and backend suites (unchanged by T02-R2)",
       "1080p media quality checks (no 1080p footage exists)",
-      "scripts/check_docs.ps1 targets check_phase00_docs.ps1; R2.1 run: PASS (296 Markdown, 31 required files, 0 failure, exit 0)"
+      "scripts/check_docs.ps1 targets check_phase00_docs.ps1; R2.1 run: PASS (296 Markdown at run time, then 298 after doc sync, 0 failure, exit 0); the R2.1 status JSON originally recorded 296 while the final log showed 298, which R1 corrects by recording the final R2.1-R1 run number (see task_r2_1_r1_path_guard.tests.docs_check)"
     ]
   },
   "known_limits": [
@@ -317,8 +366,9 @@
     "LOCAL_TRUSTED_OPERATOR_ONLY: measured Windows ACL gives Everyone FullControl on the profile/Desktop and the repo, plus a CodexSandboxUsers ACE; chmod 0600 is best-effort, so recovery authority protects against callers that do not hold the key, not against a same-account process that can read it",
     "the owner key is created by the owner console and never stored in the repo; losing it means no new recovery grant can be issued (backup is an operational owner task, not automated)",
     "the grant nonce is consumed before recovery runs, so a crashed recovery needs a new grant (intentional: no silent replay). After R2.1, a failed started audit also consumes the nonce, deliberately invalidating the grant rather than recovering without an audit record",
-    "R2.1 owner-key checks close lexical/ancestor link bypasses but not the same-account TOCTOU window between check and open/write; LOCAL_TRUSTED_OPERATOR_ONLY still applies",
+    "R2.1-R1 closes parent-directory link bypasses (coframe itself and every existing ancestor) and dangling final-component link bypasses, but not the same-account TOCTOU window between check and open/write; LOCAL_TRUSTED_OPERATOR_ONLY still applies",
+    "R2.1-R1 plan checks cover input changes after grant issue and before the in-lock recomputation; a non-cooperating writer that changes files after the in-lock recomputation during the recovery write is still out of scope (T02-R2.1-TOCTOU-01 OPEN). Close the workbench project editing and ensure no other non-cooperating writer before running recovery",
     "migrate is not implemented at all; the AI CLI and the owner console both return MIGRATION_NOT_SUPPORTED instead of mapping to recover"
   ],
-  "next_step": "Owner + independent reviewer inspect the T02-R2.1 diff, the 27 new tests, the 298/298 full-suite logs and the review package. Only after that review may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized. R00.2.5 remains IN_PROGRESS_NOT_PASS."
+  "next_step": "Owner + independent reviewer inspect the T02-R2.1-R1 diff (base 66b9213), the 14 new tests, the 312/312 full-suite log and .tools/CoFrame-T02-R2.1-R1-review-package.zip. R2_1_INDEPENDENT_REVIEW is BLOCKED_PENDING_R1_FIX until that review. Only after it may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized. R00.2.5 remains IN_PROGRESS_NOT_PASS."
 }

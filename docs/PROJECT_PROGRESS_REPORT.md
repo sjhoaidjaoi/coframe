@@ -6,7 +6,21 @@
 
 ---
 
-## 0R2.1. 2026-12-13 10:45 增补：R00.2.5-T02-R2.1 安全修复结果（本节最新）
+## 0R2.1R1. 2026-12-13 11:55 增补：R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复（本节最新）
+
+R1 只修独立复核发现的两个新问题：`buildRecoveryPlan()` 不验证 `coframe/` 自身真实目录属性；`writeOwnerKey()` 用
+`existsSync()` 判断最终文件链接，dangling symlink 可被跟随写入仓库。
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| 父目录安全 | `assertPlanAncestorChain()`/`assertPlanDirectoryPath()`：coframe 自身与 root→父目录逐级校验；符号链接/Junction/非目录/realpath 不一致 → `RECOVERY_PLAN_UNSAFE`；coframe 缺失且祖先安全时仍可恢复 | `workbench/src/recovery-authorization.mjs`；A13–A18 |
+| Owner Key 最终组件 | 最终组件始终 `lstat`：dangling symlink、非普通文件一律拒绝；`loadOwnerKey()`/`writeOwnerKey()` 同规则；mkdir 前后复检，缺失时 `wx` 独占创建 | `workbench/src/principal.mjs`；C08–C15 |
+| 测试 | **312/312 PASS，0 skip，exit 0**；正式 `cd workbench && npm test` 138031.561 ms；新增 14 项（A13–A18、C08–C15），原 298 项全保留 | `docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/full-suite-npm-test-20261213-115016.log` |
+| Git | 分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`；基线 `66b9213`（R2.1 最终 HEAD）；未合并 main、未强推、未改写 R2.1 历史 | `R00.2.5-T02-status.json -> git`；审核包 `GIT-STATE.md` |
+| 审核包 | `.tools/CoFrame-T02-R2.1-R1-review-package.zip` | 包内 `PACKAGE-INDEX.md` |
+| 状态 | `R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`；R00.2.5 仍 `IN_PROGRESS_NOT_PASS`；MVP-02 `NOT_GRANTED`；MAIN_MERGE `NOT_GRANTED` | `docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md` |
+
+## 0R2.1H. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复结果（历史快照）
 
 R2.1 只修复独立审核发现的三个安全问题：恢复计划未覆盖全部恢复输入、恢复审计失败被吞掉、Owner Key 路径可被父目录链接绕过。
 

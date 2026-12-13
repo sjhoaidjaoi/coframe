@@ -1,0 +1,4 @@
+# command: pwsh -NoProfile -File scripts/check_docs.ps1
+# started: 2026-12-13T11:55:10.2264069+08:00
+# exit_code: 
+# finished: 2026-12-13T11:55:10.3093933+08:00

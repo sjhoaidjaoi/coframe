@@ -1,0 +1,16 @@
+# command: pwsh -NoProfile -File scripts/check_docs.ps1
+# started: 2026-12-13T11:55:34.6522634+08:00
+{
+  "checked_at_utc": "2026-12-13T03:55:37.4932903Z",
+  "mode": "Current",
+  "required_files": 31,
+  "markdown_files": 299,
+  "requirement_ids": 118,
+  "trace_ids": 118,
+  "mermaid_diagrams": 16.0,
+  "warnings": [],
+  "failures": [],
+  "status": "PASS"
+}
+# exit_code: 0
+# finished: 2026-12-13T11:55:37.6071878+08:00

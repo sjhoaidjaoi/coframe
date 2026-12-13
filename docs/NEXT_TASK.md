@@ -1,10 +1,23 @@
 # 下一阶段开发任务建议
 
-更新日期：2026-12-13（T02-R2.1 安全修复完成：下一步只剩独立复核与授权判断）
+更新日期：2026-12-13（T02-R2.1-R1 安全补丁完成：下一步只剩独立复核与授权判断）
 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
-当前门禁：R00.2.5-T02-R2.1 安全修复待独立复核；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
+当前门禁：R00.2.5-T02-R2.1-R1 待独立复核（`R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`）；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
 
-## 0R2.1. 当前下一步（2026-12-13，按顺序）
+## 0R2.1R1. 当前下一步（2026-12-13，按顺序）
+
+1. **负责人与 ChatGPT 独立复核 R1**：审阅 `fix/r00.2.5-t02-r2.1-r1-path-guard` 的 diff
+   （基线 `66b9213a76e7350fa54e1725cb196af0854f9945`）、14 项新增测试、全量 **312/312** 日志
+   （`docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/full-suite-npm-test-20261213-115016.log`）与
+   审核包 `.tools/CoFrame-T02-R2.1-R1-review-package.zip`。
+   重点核对：coframe 自身/祖先链检查是否覆盖全部恢复路径、coframe 缺失的合法恢复是否保留、
+   dangling symlink 是否在 load/write 都 fail-closed、外部目录是否零新增文件。
+2. **复核后再谈阶段收口**：只能由负责人书面确认 R00.2.5 是否关闭；不得由 Agent 自行升级 `IN_PROGRESS_NOT_PASS`。
+3. **MVP-02 仍需另行书面授权**；不得合并 `main`；不得开始 R00.2.6。
+
+> 以下 R2.1 及更早章节是历史建议与记录，保留不改；与 R1 冲突时以 R1 报告和实际代码为准。
+
+## 0R2.1. 2026-12-13 R2.1 修订（历史快照，已被 R1 段取代）
 
 1. **负责人与 ChatGPT 独立复核 R2.1**：审阅 `fix/r00.2.5-t02-r2.1-plan-binding-audit` 的 diff
    （工程提交 `ad0ff32`）、27 项新增测试、全量 **298/298** 日志与审核包 `.tools/CoFrame-T02-R2.1-review-package.zip`。

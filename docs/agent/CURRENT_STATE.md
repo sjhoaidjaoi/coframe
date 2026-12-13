@@ -1,8 +1,31 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-13 10:45（Asia/Shanghai）— R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全修复
+最后更新：2026-12-13 11:55（Asia/Shanghai）— R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
 
-## 000. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（等待独立复核；阶段仍不 PASS）
+## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（等待独立复核；阶段仍不 PASS）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-r1-path-guard
+BASE_COMMIT                     = 66b9213a76e7350fa54e1725cb196af0854f9945（R2.1 最终 HEAD）
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2.1-R1
+R00_2_5_T02_R2_1_COFRAME_DIR    = DONE（coframe 自身 + 祖先链真实目录检查；缺失时仍可记录 missing）
+R00_2_5_T02_R2_1_OWNER_KEY_LINK = DONE（lstat 判定最终组件；dangling 链接 fail-closed）
+R00_2_5_T02_TESTS               = PASS（312/312，0 skip，exit 0，138031.561 ms；新增 14）
+R2_1_INDEPENDENT_REVIEW         = BLOCKED_PENDING_R1_FIX（原结论保留；待 R1 审核包复核后更新）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 问题 A：`buildRecoveryPlan()` 原先不检查 `projects/<id>/coframe/` 自身；coframe 为 Junction/目录符号链接时计划把所有子文件记为 missing，恢复写入仍可能跟随父目录。R1 新增 `assertPlanDirectoryPath()`/`assertPlanAncestorChain()`，逐级校验 root→父目录：符号链接、Junction/reparse、非目录、realpath 与词法不一致一律 `RECOVERY_PLAN_UNSAFE`；`readPlanFile()`/`listPlanDirectory()` 也先校验祖先链。coframe 缺失且最近存在祖先安全时仍合法记录 missing。
+- 问题 B：`writeOwnerKey()` 用 `existsSync()` 判断最终文件链接，dangling symlink 被判为“不存在”后可能被 `writeFileSync()` 跟随写入仓库。R1 改为始终 `lstat`：最终组件只要 lstat 为链接（无论目标是否存在）即拒绝；`loadOwnerKey()` 使用同一规则；`writeOwnerKey()` 在 mkdir 前后各检查一次，不存在时以 `wx` 独占创建。
+- 测试：新增 A13–A18（6 项）与 C08–C15（8 项）共 14 项；原 298 项全部保留；正式 `cd workbench && npm test` 312/312，0 skip，exit 0，138031.561 ms。
+- 文档：修正 R2.1 审核包 `BEFORE-AFTER.md` 的排序算法（UTF-16 code unit）、审计错误码（`RECOVERY_AUDIT_FAILED`）、审计不完整返回结构、B/C 测试计数与 TOCTOU 表述；R2.1 原始审核记录保留。
+- 证据：`docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/`、`.tools/CoFrame-T02-R2.1-R1-review-package.zip`。
+- 仍开放：`LOCAL_TRUSTED_OPERATOR_ONLY`、`T02-R2-KEYLOSS-01`、`T02-R2-CRASH-DURING-RECOVER-01`、`T02-R2.1-TOCTOU-01`、`HEBTU-Campus-V1=DATASET_BLOCKED`、浏览器人工编辑不持项目锁。
+- 下一步：负责人与 ChatGPT 独立复核 R1；复核前不得开始 MVP-02、不得合并 `main`、不得进入 R00.2.6。**阶段不宣布 PASS。**
+
+## 000R2.1. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（历史快照，已被 R1 段取代）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-plan-binding-audit

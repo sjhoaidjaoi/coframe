@@ -5,7 +5,39 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
-## [未发布] 2026-12-13 — R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全
+## [未发布] 2026-12-13 — R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
+
+分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`；基线 `66b9213a76e7350fa54e1725cb196af0854f9945`（R2.1 最终 HEAD）。
+未合并 `main`，未强推，未改写 R2.1 历史。
+
+### 安全
+
+- `workbench/src/recovery-authorization.mjs`：新增 `assertPlanAncestorChain()` / `assertPlanDirectoryPath()`；
+  `buildRecoveryPlan()` 显式检查 `projects/<id>/coframe/` 自身为真实普通目录，`readPlanFile()` 与
+  `listPlanDirectory()` 先校验祖先链。符号链接、Junction/reparse、非目录、realpath 与词法不一致一律
+  `RECOVERY_PLAN_UNSAFE`；`coframe/` 缺失但最近存在祖先安全时仍允许记录 missing 并恢复。
+- `workbench/src/principal.mjs`：新增 `lstatOwnerKeyTarget()` / `assertOwnerKeyFinalComponent()`；
+  `loadOwnerKey()` 与 `writeOwnerKey()` 对最终组件始终执行 `lstat`，dangling symlink 与非普通文件一律拒绝；
+  删除以 `existsSync()` 判断链接的逻辑；`writeOwnerKey()` 在 mkdir 前后各检查一次，文件不存在时以 `wx` 独占创建。
+
+### 测试
+
+- `recovery-plan-binding.test.mjs` 新增 A13–A18（6 项）；`owner-key-path-safety.test.mjs` 新增 C08–C15（8 项）；
+  共新增 14 项，原 298 项全部保留。
+- 正式 `cd workbench && npm test`：**312/312 PASS，0 skip，exit 0，138031.561 ms**；
+  日志 `docs/coframe-v2/evidence/R00.2.5-T02-R2.1-R1/logs/full-suite-npm-test-20261213-115016.log`。
+- `scripts/check_docs.ps1` PASS（299 篇 Markdown，31 个必需文件，0 failure，exit 0，见证据日志）。
+
+### 文档
+
+- 修正 R2.1 审核包 `BEFORE-AFTER.md`：排序为 UTF-16 code unit、started 错误码为 `RECOVERY_AUDIT_FAILED`、
+  审计不完整返回结构改为实际 `status/code/audit/authorization` 字段、B01–B09 为 8 个测试、C01–C07 为 7 项、
+  TOCTOU 表述区分“签发后/锁内重算前”与“锁内重算后非合作写入”。
+- 新增 `docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md`；同步状态 JSON、PROJECT_STATUS、
+  CURRENT_STATE、HANDOFF、KNOWN_ISSUES、NEXT_TASK、TEST_ACCEPTANCE、ROADMAP、FEATURE_MATRIX；
+  R2.1 历史报告与审核记录保留，仅更正测试计数。
+
+## [未发布] 2026-12-13 — R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全（历史）
 
 分支 `fix/r00.2.5-t02-r2.1-plan-binding-audit`；基线 `b76574d532e312dbc746ba5b055d00b2f408032e`（远程实测一致）；
 工程提交 `ad0ff32dac80c98eca887aa1d5a7586ea01c6530`。未合并 `main`，未强推，未改写历史。

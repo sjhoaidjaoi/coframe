@@ -1,0 +1,19 @@
+✔ R2: the AI entry refuses recover and writes nothing (135.8786ms)
+✔ R2: the AI entry refuses migrate and does not map it onto recover (126.1333ms)
+✔ R2: a grant signed by a different owner key is refused (36.5552ms)
+✔ R2: an expired grant is refused (22.8187ms)
+✔ R2: changing the plan after issue invalidates the old grant (22.8716ms)
+✔ R2: a grant bound to a different workspace is refused (35.7624ms)
+✔ R2: a grant bound to a different projectId is refused (24.2438ms)
+✔ R2: a valid owner grant recovers, appends audit and the project reopens (59.8836ms)
+✔ R2: replaying a grant nonce is refused even by a freshly signed grant (66.5823ms)
+✔ R2: an owner grant missing entirely is refused (22.382ms)
+✔ R2: idempotent replay and a persisted LockSet are unaffected (2199.5745ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2895.6679

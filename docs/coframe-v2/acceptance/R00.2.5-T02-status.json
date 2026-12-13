@@ -7,11 +7,12 @@
     "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit",
     "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e",
     "commit": "ad0ff32dac80c98eca887aa1d5a7586ea01c6530",
-    "commit_scope": "R2.1 source + tests; documentation commit follows and is recorded in the review package GIT-STATE.md",
+    "commit_scope": "R2.1 source + tests; documentation/status commits follow on the same branch and are recorded in the review package GIT-STATE.md",
+    "branch_head_at_first_push": "28c2eafb890d8d281dc52b3c470b0c0ecc9c8e58",
     "pushed_at": null,
     "remote": "origin/fix/r00.2.5-t02-r2.1-plan-binding-audit",
-    "push_result": "PENDING_PUSH",
-    "note": "base_commit b76574d was verified against git ls-remote --heads origin fix/r00.2.5-t02-r2-recovery-auth on 2026-12-13. commit is the real R2.1 engineering commit. pushed_at stays null because no reliable push timestamp was recorded; null means not recorded, not PASS."
+    "push_result": "PUSHED",
+    "note": "base_commit b76574d was verified against git ls-remote --heads origin fix/r00.2.5-t02-r2-recovery-auth on 2026-12-13. commit is the real R2.1 engineering commit; the branch (head 28c2eaf) was pushed and the remote ref was verified with git ls-remote. pushed_at stays null because no reliable server-side push timestamp was recorded; null means not recorded, not PASS."
   },
   "authorization": {
     "source": "Owner written instruction (CoFrame R00.2.5-T02-R2 task sheet, 2026-12-12)",

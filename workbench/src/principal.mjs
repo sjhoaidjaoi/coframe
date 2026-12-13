@@ -249,28 +249,84 @@ export function generateOwnerKey() {
 }
 
 function isInside(parent, child) {
-  const relative = path.relative(parent, child);
-  return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
+  const inside = (from, to) => {
+    const relative = path.relative(from, to);
+    return relative === '' || (!relative.startsWith('..') && !path.isAbsolute(relative));
+  };
+  if (inside(parent, child)) return true;
+  // Windows paths are case-insensitive. `path.relative` usually handles this,
+  // but compare a case-folded pair as well so a differently-cased alias cannot
+  // slip past the check.
+  if (process.platform === 'win32') return inside(parent.toLowerCase(), child.toLowerCase());
+  return false;
+}
+
+/**
+ * Resolve a path to the place the filesystem would really put it.
+ *
+ * `path.resolve()` is purely lexical: it does not follow a symlink or a Windows
+ * junction in a parent directory. That is exactly the bypass this check must
+ * close, so every existing component is resolved with `realpath`, and missing
+ * trailing components are appended to the realpath of their nearest existing
+ * ancestor. For a not-yet-created key file this answers "where would the write
+ * really land?".
+ */
+function realTargetPath(target) {
+  const absolute = path.resolve(target);
+  let current = absolute;
+  const missing = [];
+  for (;;) {
+    try {
+      const real = fs.realpathSync.native(current);
+      return missing.length === 0 ? real : path.join(real, ...missing.reverse());
+    } catch (error) {
+      if (error.code !== 'ENOENT' && error.code !== 'ENOTDIR') {
+        throw new Error(`owner key path cannot be verified (${error.code ?? error.name}): ${target}`);
+      }
+      const parent = path.dirname(current);
+      if (parent === current) return absolute;
+      missing.push(path.basename(current));
+      current = parent;
+    }
+  }
+}
+
+function assertOwnerKeyOutsideRepo(file, { repoRoot } = {}) {
+  const target = path.resolve(file);
+  if (!repoRoot) return target;
+  let repoReal;
+  try {
+    repoReal = fs.realpathSync.native(path.resolve(repoRoot));
+  } catch (error) {
+    throw new Error(`owner key policy cannot be verified: repository root is unreadable (${error.code ?? error.name})`);
+  }
+  const targetReal = realTargetPath(target);
+  if (isInside(repoReal, targetReal)) {
+    throw new Error(`owner key must live outside the repository (refusing ${targetReal})`);
+  }
+  return target;
 }
 
 /**
  * Load the owner key from a file that must live outside the repository.
  *
  * Storing the key inside the repo would put it in front of every agent and in
- * reach of `git add`; both defeat the point. The path is resolved so a symlink
- * cannot be used to sneak the repo back in.
+ * reach of `git add`; both defeat the point. The repository root and the target
+ * are both canonicalized (realpath, including Windows junction targets) before
+ * the containment check, and the final file must be a real regular file rather
+ * than a link.
  */
 export function loadOwnerKey(file, { repoRoot, mustExist = true } = {}) {
-  const target = path.resolve(file);
-  if (repoRoot && isInside(path.resolve(repoRoot), target)) {
-    throw new Error(`owner key must live outside the repository (refusing ${target})`);
-  }
+  const target = assertOwnerKeyOutsideRepo(file, { repoRoot });
   if (!fs.existsSync(target)) {
     if (mustExist) throw new Error(`owner key file does not exist: ${target}; run \`coframe-owner-console.mjs init-key\``);
     return null;
   }
   const stat = fs.lstatSync(target);
   if (stat.isSymbolicLink() || !stat.isFile()) throw new Error(`owner key must be a regular file, not a link: ${target}`);
+  // Re-check the canonical path after the lstat: the target itself may be a
+  // link whose destination is inside the repository.
+  assertOwnerKeyOutsideRepo(target, { repoRoot });
   const parsed = JSON.parse(fs.readFileSync(target, 'utf8'));
   if (parsed?.schemaVersion !== OWNER_KEY_SCHEMA) throw new Error(`owner key file has an unexpected schema: ${target}`);
   const key = Buffer.from(String(parsed.key ?? ''), 'base64url');
@@ -279,11 +335,14 @@ export function loadOwnerKey(file, { repoRoot, mustExist = true } = {}) {
 }
 
 export function writeOwnerKey(file, key, { repoRoot, now = Date.now() } = {}) {
-  const target = path.resolve(file);
-  if (repoRoot && isInside(path.resolve(repoRoot), target)) {
-    throw new Error(`owner key must live outside the repository (refusing ${target})`);
-  }
+  const target = assertOwnerKeyOutsideRepo(file, { repoRoot });
   fs.mkdirSync(path.dirname(target), { recursive: true });
+  // The parent may have been created or replaced after the first check; resolve
+  // again before creating anything, and refuse a link at the final component.
+  assertOwnerKeyOutsideRepo(target, { repoRoot });
+  if (fs.existsSync(target) && fs.lstatSync(target).isSymbolicLink()) {
+    throw new Error(`owner key must be written to a regular file, not a link: ${target}`);
+  }
   const document = {
     schemaVersion: OWNER_KEY_SCHEMA,
     keyId: `owner-${randomBytes(4).toString('hex')}`,

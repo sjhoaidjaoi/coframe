@@ -157,6 +157,18 @@ export const ERROR_CODES = Object.freeze({
   // a different workspace/project/plan is refused as invalid.
   RECOVERY_REQUIRES_OWNER: 'RECOVERY_REQUIRES_OWNER',
   RECOVERY_GRANT_INVALID: 'RECOVERY_GRANT_INVALID',
+  // R00.2.5-T02-R2.1: the recovery plan itself cannot be described safely
+  // (a key input is a link/non-regular file, or its real path cannot be
+  // verified), the nonce could not be durably consumed, or a mandatory
+  // recovery audit record could not be persisted. In every case the recovery
+  // write must not start.
+  RECOVERY_PLAN_UNSAFE: 'RECOVERY_PLAN_UNSAFE',
+  RECOVERY_NONCE_UNRECORDED: 'RECOVERY_NONCE_UNRECORDED',
+  RECOVERY_AUDIT_FAILED: 'RECOVERY_AUDIT_FAILED',
+  // Recovery mutations already happened, but the final `succeeded` audit line
+  // is not durable. Reported as a structured, non-PASS result, never as an
+  // ordinary success.
+  RECOVERY_COMPLETED_AUDIT_INCOMPLETE: 'RECOVERY_COMPLETED_AUDIT_INCOMPLETE',
   // `migrate` has no independent implementation yet; it must not be silently
   // mapped onto `recover`.
   MIGRATION_NOT_SUPPORTED: 'MIGRATION_NOT_SUPPORTED',

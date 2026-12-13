@@ -197,6 +197,14 @@ async function recoverProject(args) {
     }
     throw error;
   }
+  const auditIncomplete = report?.status === 'recovery-completed-audit-incomplete';
+  if (auditIncomplete) {
+    // Distinct exit code: the recovery writes DID happen, but the audit trail
+    // did not. A caller must not confuse this with a clean success or a refusal.
+    console.error(
+      `[audit-incomplete] recover -> ${report.code}: recovery completed but the final audit record was not persisted; treat the result as unverified`,
+    );
+  }
   console.log(
     JSON.stringify(
       {
@@ -221,7 +229,7 @@ async function recoverProject(args) {
       2,
     ),
   );
-  return 0;
+  return auditIncomplete ? 3 : 0;
 }
 
 async function main() {

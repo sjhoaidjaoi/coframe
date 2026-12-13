@@ -85,6 +85,23 @@ import {
 import { toTimelineV1 } from './timeline-v1.mjs';
 import { computeMediaLinks, loadProjectDocument, mediaExists, readMediaMetadata } from './workspace.mjs';
 
+/**
+ * Fold any audit append failure (including an injected fault) into one
+ * explicit, phase-tagged error. Recovery must never mistake a missing audit
+ * record for success.
+ */
+function auditFailure(phase, error) {
+  if (error?.code === ERROR_CODES.RECOVERY_AUDIT_FAILED) return error;
+  return new RecoveryAuthorizationError(
+    ERROR_CODES.RECOVERY_AUDIT_FAILED,
+    `the recovery ${phase} audit record could not be persisted; recovery must not continue`,
+    {
+      phase,
+      causeCode: error?.code ?? error?.name ?? null,
+    },
+  );
+}
+
 /** Thrown by an injected fault. Never converted into a command result. */
 export class FaultInjectionError extends Error {
   constructor(point) {
@@ -189,6 +206,13 @@ export class EditCommandExecutor {
    * present a grant signed over the live recovery plan; the nonce is consumed
    * under the same project lock, then the attempt, outcome and state transition
    * are appended to `coframe/recovery-audit.jsonl`.
+   *
+   * Audit ordering is fail-closed (R2.1):
+   *   lock -> plan -> grant -> nonce -> strict "started" -> recovery writes.
+   * If "started" cannot be persisted, the recovery never starts even though the
+   * one-time nonce is already burned. If the recovery succeeds but "succeeded"
+   * cannot be persisted, the caller gets `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`
+   * instead of an unconditional success.
    */
   async recover(projectId, { authorization = null, reason = 'explicit-recover' } = {}) {
     if (!this.#principal || this.#principal.channel !== 'owner' || !this.#principal.key) {
@@ -248,11 +272,19 @@ export class EditCommandExecutor {
       // Single use: consume the nonce before any recovery write. A crash after
       // this point burns the grant instead of leaving it replayable.
       consumeRecoveryNonce(this.#workspaceRoot, projectId, authorization, { at: new Date().toISOString() });
-      this.#appendRecoveryAuditSafely(projectId, {
-        ...auditBase,
-        grantDigest: verification.grantDigest,
-        result: 'started',
-      });
+      // No reliable "started" record means no recovery write at all. This is
+      // deliberately after nonce consumption: losing the grant is acceptable,
+      // resuming without an audit trail is not.
+      try {
+        this.#fault('recovery-audit-started');
+        appendRecoveryAudit(this.#workspaceRoot, projectId, {
+          ...auditBase,
+          grantDigest: verification.grantDigest,
+          result: 'started',
+        });
+      } catch (error) {
+        throw auditFailure('started', error);
+      }
       let report;
       let loaded;
       try {
@@ -265,12 +297,25 @@ export class EditCommandExecutor {
           faultHook: (point) => this.#fault(point),
         });
       } catch (error) {
-        this.#appendRecoveryAuditSafely(projectId, {
-          ...auditBase,
-          grantDigest: verification.grantDigest,
-          result: 'failed',
-          failureReason: `${error.code ?? error.name ?? 'ERROR'}: ${error.message}`,
-        });
+        try {
+          this.#fault('recovery-audit-failed');
+          appendRecoveryAudit(this.#workspaceRoot, projectId, {
+            ...auditBase,
+            grantDigest: verification.grantDigest,
+            result: 'failed',
+            failureReason: `${error.code ?? error.name ?? 'ERROR'}: ${error.message}`,
+          });
+        } catch (auditError) {
+          throw new RecoveryAuthorizationError(
+            ERROR_CODES.RECOVERY_AUDIT_FAILED,
+            `recovery failed (${error.code ?? error.name ?? 'ERROR'}) and the failed audit record could not be persisted`,
+            {
+              phase: 'failed',
+              recoveryCode: error.code ?? error.name ?? null,
+              causeCode: auditError.code ?? auditError.name ?? null,
+            },
+          );
+        }
         throw error;
       }
       const afterState = {
@@ -278,13 +323,7 @@ export class EditCommandExecutor {
         status: loaded.state.recoveryUnverified ? 'recovery-unverified' : 'ok',
         recoveryConflict: loaded.state.recoveryConflict ?? false,
       };
-      appendRecoveryAudit(this.#workspaceRoot, projectId, {
-        ...auditBase,
-        grantDigest: verification.grantDigest,
-        result: 'succeeded',
-        afterState,
-      });
-      return {
+      const result = {
         ...report,
         revision: loaded.state.revision,
         recovered: report.recovered,
@@ -302,6 +341,37 @@ export class EditCommandExecutor {
           grantDigest: verification.grantDigest,
         },
       };
+      try {
+        this.#fault('recovery-audit-succeeded');
+        appendRecoveryAudit(this.#workspaceRoot, projectId, {
+          ...auditBase,
+          grantDigest: verification.grantDigest,
+          result: 'succeeded',
+          afterState,
+        });
+      } catch (error) {
+        // The recovery writes already happened. Never report this as a plain
+        // success: the caller must be able to tell an unrecorded success apart
+        // from a recovery that never ran.
+        return {
+          ...result,
+          status: 'recovery-completed-audit-incomplete',
+          code: ERROR_CODES.RECOVERY_COMPLETED_AUDIT_INCOMPLETE,
+          message:
+            'recovery completed, but the final audit record could not be persisted; treat the recovery as unverified',
+          audit: {
+            persisted: false,
+            phase: 'succeeded',
+            errorCode: error.code ?? error.name ?? null,
+            causeCode: error.details?.causeCode ?? null,
+          },
+          authorization: { ...result.authorization, auditComplete: false },
+        };
+      }
+      return {
+        ...result,
+        status: 'recovered',
+      };
     } finally {
       releaseProjectLock(this.#workspaceRoot, projectId, lock.token);
     }
@@ -311,8 +381,9 @@ export class EditCommandExecutor {
     try {
       appendRecoveryAudit(this.#workspaceRoot, projectId, record);
     } catch {
-      // Never let an audit append mask the authorization decision. The recovery
-      // path itself uses the strict append below for the success record.
+      // A rejected attempt has no recovery write to gate; do not let the audit
+      // append mask the authorization error. Started/failed/succeeded records
+      // above are strict and never use this helper.
     }
   }
 

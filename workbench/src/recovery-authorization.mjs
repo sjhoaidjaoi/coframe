@@ -37,11 +37,21 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { canonicalJson } from './timeline-v1.mjs';
 import { ERROR_CODES } from './command-schema.mjs';
-import { appendFileDurable } from './durable-fs.mjs';
+import {
+  appendFileDurable,
+  lstatOrNull,
+  pathsReferToSameLocation,
+  readRegularFile,
+  realPathOrNull,
+} from './durable-fs.mjs';
 import { workspacePaths } from './workspace.mjs';
 
 export const RECOVERY_ACTION = 'recover';
-export const RECOVERY_PLAN_SCHEMA_VERSION = 'coframe.recovery-plan/v1';
+/**
+ * R2.1: v2 covers every file whose bytes or existence can change the recovery
+ * decision/result, not just the four sidecars and the journal list.
+ */
+export const RECOVERY_PLAN_SCHEMA_VERSION = 'coframe.recovery-plan/v2';
 export const RECOVERY_GRANT_SCHEMA_VERSION = 'coframe.recovery-grant/v1';
 export const RECOVERY_AUDIT_SCHEMA_VERSION = 'coframe.recovery-audit/v1';
 export const RECOVERY_NONCE_SCHEMA_VERSION = 'coframe.recovery-nonce/v1';
@@ -51,6 +61,8 @@ export const MAX_RECOVERY_TTL_MS = 3_600_000;
 /** Tolerated clock skew for `issuedAt` in the future. */
 const MAX_CLOCK_SKEW_MS = 60_000;
 const NONCE_PATTERN = /^[A-Za-z0-9_-]{16,128}$/;
+const PLAN_INPUT_MAX_BYTES = 64 * 1024 * 1024;
+const NONCE_LOG_MAX_BYTES = 64 * 1024 * 1024;
 
 /** Error type whose `code` is a stable EditResult error code. */
 export class RecoveryAuthorizationError extends Error {
@@ -67,81 +79,249 @@ function isPlainObject(value) {
   return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
 }
 
+/**
+ * Canonical workspace identity used by grants and plans.
+ *
+ * `path.resolve()` only normalizes `..`/`.` lexically; it does not resolve a
+ * junction or a directory symlink. The R2 review found that the code claimed
+ * realpath normalization while it only lower-cased the lexical path. This
+ * function now asks the OS for the real path, so two aliases of the same
+ * workspace cannot be used to bypass grant binding. Windows comparisons are
+ * case-insensitive.
+ */
 export function normalizeWorkspace(workspaceRoot) {
   const resolved = path.resolve(workspaceRoot);
-  return process.platform === 'win32' ? resolved.toLowerCase() : resolved;
+  const real = realPathOrNull(resolved, 'workspace root');
+  if (real === null) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.PROJECT_NOT_FOUND,
+      `workspace root does not exist: ${resolved}`,
+      { workspace: resolved },
+    );
+  }
+  const stat = lstatOrNull(real);
+  if (!stat || !stat.isDirectory()) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.PROJECT_NOT_FOUND,
+      `workspace root is not a directory: ${resolved}`,
+      { workspace: resolved },
+    );
+  }
+  return process.platform === 'win32' ? real.toLowerCase() : real;
 }
 
 function sha256Hex(value) {
   return createHash('sha256').update(value).digest('hex');
 }
 
-function sha256File(file) {
-  let bytes;
-  try {
-    bytes = fs.readFileSync(file);
-  } catch (error) {
-    if (error.code === 'ENOENT') return { exists: false, bytes: 0, sha256: null };
-    throw error;
-  }
-  return { exists: true, bytes: bytes.length, sha256: `sha256:${sha256Hex(bytes)}` };
+function planUnsafe(message, details = {}) {
+  return new RecoveryAuthorizationError(ERROR_CODES.RECOVERY_PLAN_UNSAFE, message, details);
 }
 
-function listJournalDigests(coframeDir) {
-  const dir = path.join(coframeDir, 'journal');
+/** Deterministic code-unit ordering. Never rely on `readdir` order or locale. */
+function compareNames(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
+function planRoot(workspaceRoot) {
+  const resolved = path.resolve(workspaceRoot);
+  const real = realPathOrNull(resolved, 'workspace root');
+  if (real === null) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.PROJECT_NOT_FOUND,
+      `workspace root does not exist: ${resolved}`,
+    );
+  }
+  const stat = lstatOrNull(real);
+  if (!stat || !stat.isDirectory()) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.PROJECT_NOT_FOUND,
+      `workspace root is not a directory: ${resolved}`,
+    );
+  }
+  return real;
+}
+
+/**
+ * Describe one recovery input.
+ *
+ * A missing file is a legitimate plan state (recorded as `exists:false`). A
+ * link, a directory where a file is expected, or a path whose real target is
+ * different from its lexical path is refused: recovery must never read or write
+ * through an alias that the owner did not authorize.
+ */
+function readPlanFile(root, relativePath, label) {
+  const file = path.join(root, relativePath);
+  const planPath = relativePath.split(path.sep).join('/');
+  const stat = lstatOrNull(file);
+  if (!stat) {
+    return {
+      record: { file: planPath, exists: false, type: 'missing', bytes: 0, sha256: null },
+      bytes: null,
+    };
+  }
+  if (stat.isSymbolicLink()) {
+    throw planUnsafe(`${label} must not be a symbolic link`, { file: planPath });
+  }
+  if (!stat.isFile()) {
+    throw planUnsafe(`${label} must be a regular file`, { file: planPath });
+  }
+  const real = realPathOrNull(file, label);
+  if (real === null || !pathsReferToSameLocation(real, file)) {
+    throw planUnsafe(`${label} resolves through a link or reparse point`, { file: planPath, realPath: real });
+  }
+  let bytes;
+  try {
+    bytes = readRegularFile(file, {
+      allowMissing: false,
+      maxBytes: PLAN_INPUT_MAX_BYTES,
+      label,
+    });
+  } catch (error) {
+    throw planUnsafe(`${label} cannot be read for the recovery plan (${error.code ?? error.name})`, {
+      file: planPath,
+      causeCode: error.code ?? error.name ?? null,
+    });
+  }
+  return {
+    record: {
+      file: planPath,
+      exists: true,
+      type: 'file',
+      bytes: bytes.length,
+      sha256: `sha256:${sha256Hex(bytes)}`,
+    },
+    bytes,
+  };
+}
+
+function listPlanDirectory(root, relativePath, label, { include }) {
+  const dir = path.join(root, relativePath);
+  const planPath = relativePath.split(path.sep).join('/');
+  const stat = lstatOrNull(dir);
+  if (!stat) {
+    return {
+      dir: { file: planPath, exists: false, type: 'missing', entries: [] },
+    };
+  }
+  if (stat.isSymbolicLink()) {
+    throw planUnsafe(`${label} must not be a symbolic link`, { file: planPath });
+  }
+  if (!stat.isDirectory()) {
+    throw planUnsafe(`${label} must be a directory`, { file: planPath });
+  }
+  const real = realPathOrNull(dir, label);
+  if (real === null || !pathsReferToSameLocation(real, dir)) {
+    throw planUnsafe(`${label} resolves through a link or reparse point`, { file: planPath, realPath: real });
+  }
   let names;
   try {
-    names = fs.readdirSync(dir);
+    names = fs.readdirSync(dir).filter(include).sort(compareNames);
   } catch (error) {
-    if (error.code === 'ENOENT') return [];
-    throw error;
-  }
-  return names
-    .filter((name) => name.endsWith('.json'))
-    .sort()
-    .map((name) => {
-      const digest = sha256File(path.join(dir, name));
-      return { name, bytes: digest.bytes, sha256: digest.sha256 };
+    throw planUnsafe(`${label} cannot be listed (${error.code ?? error.name})`, {
+      file: planPath,
+      causeCode: error.code ?? error.name ?? null,
     });
+  }
+  const entries = names.map((name) => {
+    const child = path.join(relativePath, name);
+    return readPlanFile(root, child, `${label} entry`).record;
+  });
+  return {
+    dir: { file: planPath, exists: true, type: 'directory', entries },
+  };
 }
 
 /**
  * Read-only description of everything a recovery would act on.
  *
  * The digest of this plan is the authorization scope. It contains file content
- * hashes, so editing project.json, edit-state.json, the op log, the idempotency
- * ledger or any journal after a grant was issued invalidates that grant.
+ * hashes and existence/type information for every input the recovery path reads
+ * (see `state-store.mjs`): the project document, edit state, op log, idempotency
+ * ledger, journal inventory, and the legacy migration marker/report/backups.
+ *
+ * Deliberately excluded:
+ *  - `coframe/recovery-nonces.jsonl`: one-time grant replay state. It is read
+ *    and written by the authorization protocol itself (strictly, under the
+ *    project lock), not an input to the recovery decision. Including it would
+ *    make every issued grant change its own plan.
+ *  - `coframe/recovery-audit.jsonl`: recovery audit output. It is append-only
+ *    output, not an input, and is persisted with the strict append path.
+ *  - `coframe/project.lock` / lock metadata: coordination state, not recovery
+ *    input.
  */
 export function buildRecoveryPlan(workspaceRoot, projectId) {
-  const paths = workspacePaths(workspaceRoot);
+  const root = planRoot(workspaceRoot);
+  const paths = workspacePaths(root);
   const projectDir = paths.projectDir(projectId);
   const projectFile = paths.projectFile(projectId);
-  if (!fs.existsSync(projectDir) || !fs.existsSync(projectFile)) {
+  const projectDirStat = lstatOrNull(projectDir);
+  if (!projectDirStat) {
     throw new RecoveryAuthorizationError(
       ERROR_CODES.PROJECT_NOT_FOUND,
       `project "${projectId}" not found in workspace; there is no recovery plan to authorize`,
     );
   }
+  if (projectDirStat.isSymbolicLink() || !projectDirStat.isDirectory()) {
+    throw planUnsafe('project directory must be a real directory, not a link', {
+      file: path.relative(root, projectDir).split(path.sep).join('/'),
+    });
+  }
+  if (lstatOrNull(projectFile) === null) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.PROJECT_NOT_FOUND,
+      `project "${projectId}" has no project.json; there is no recovery plan to authorize`,
+    );
+  }
+  const relativeProjectDir = path.relative(root, projectDir).split(path.sep).join('/');
   const coframeDir = path.join(projectDir, 'coframe');
+  const coframeRelative = path.relative(root, coframeDir).split(path.sep).join('/');
+  const projectInput = readPlanFile(root, `${relativeProjectDir}/project.json`, 'project.json');
   let projectRevision = null;
   try {
-    const project = JSON.parse(fs.readFileSync(projectFile, 'utf8'));
+    const project = JSON.parse(projectInput.bytes.toString('utf8'));
     projectRevision = Number.isInteger(project?.revision) ? project.revision : null;
   } catch {
     // An unreadable project document is itself a recovery case; the digest still
     // binds its exact bytes, which is what authorization cares about.
   }
+  const journalDir = listPlanDirectory(root, `${coframeRelative}/journal`, 'journal directory', {
+    include: (name) => name.endsWith('.json'),
+  });
+  const legacyBackupDir = listPlanDirectory(
+    root,
+    `${coframeRelative}/legacy-backups`,
+    'legacy backup directory',
+    { include: () => true },
+  );
   return {
     schemaVersion: RECOVERY_PLAN_SCHEMA_VERSION,
     action: RECOVERY_ACTION,
-    workspace: normalizeWorkspace(workspaceRoot),
+    workspace: normalizeWorkspace(root),
     projectId,
     projectRevision,
-    project: { file: 'project.json', ...sha256File(projectFile) },
-    state: { file: 'coframe/edit-state.json', ...sha256File(path.join(coframeDir, 'edit-state.json')) },
-    oplog: { file: 'coframe/oplog.jsonl', ...sha256File(path.join(coframeDir, 'oplog.jsonl')) },
-    ledger: { file: 'coframe/idempotency.jsonl', ...sha256File(path.join(coframeDir, 'idempotency.jsonl')) },
-    journals: listJournalDigests(coframeDir),
+    project: projectInput.record,
+    state: readPlanFile(root, `${coframeRelative}/edit-state.json`, 'edit-state sidecar').record,
+    oplog: readPlanFile(root, `${coframeRelative}/oplog.jsonl`, 'op log').record,
+    ledger: readPlanFile(root, `${coframeRelative}/idempotency.jsonl`, 'idempotency ledger').record,
+    journals: journalDir.dir.entries,
+    journalDir: { file: journalDir.dir.file, exists: journalDir.dir.exists, type: journalDir.dir.type },
+    legacyPending: readPlanFile(
+      root,
+      `${coframeRelative}/legacy-migration-pending.json`,
+      'legacy migration pending marker',
+    ).record,
+    legacyReport: readPlanFile(
+      root,
+      `${coframeRelative}/legacy-migration-report.json`,
+      'legacy migration report',
+    ).record,
+    legacyBackups: legacyBackupDir.dir.entries,
+    legacyBackupDir: {
+      file: legacyBackupDir.dir.file,
+      exists: legacyBackupDir.dir.exists,
+      type: legacyBackupDir.dir.type,
+    },
   };
 }
 
@@ -200,6 +380,9 @@ export function createRecoveryGrant({
   }
   const person = operator ?? principal.actor;
   if (typeof person !== 'string' || person.length === 0) throw new Error('operator must be a non-empty string');
+  if (typeof plan.workspace !== 'string' || plan.workspace.length === 0) {
+    throw new Error('a recovery plan must carry a normalized workspace');
+  }
   const issuedAt = new Date(now).toISOString();
   const expiresAt = new Date(now + ttlMs).toISOString();
   const chosenNonce = nonce ?? randomBytes(18).toString('base64url');
@@ -209,7 +392,7 @@ export function createRecoveryGrant({
     action: RECOVERY_ACTION,
     operator: person,
     keyId: principal.keyId,
-    workspace: normalizeWorkspace(plan.workspace ?? ''),
+    workspace: normalizeWorkspace(plan.workspace),
     projectId: plan.projectId,
     recoveryPlanDigest: recoveryPlanDigest(plan),
     issuedAt,
@@ -265,7 +448,20 @@ export function verifyRecoveryGrant({
   if (issuedAt > now + MAX_CLOCK_SKEW_MS) return invalid('recovery grant issuedAt is in the future');
   if (expiresAt <= now) return invalid('recovery grant has expired');
   if (grant.keyId !== principal.keyId) return invalid('recovery grant was signed by a different owner key');
-  if (normalizeWorkspace(grant.workspace ?? '') !== normalizeWorkspace(workspaceRoot)) {
+  if (typeof grant.workspace !== 'string' || grant.workspace.length === 0) {
+    return invalid('recovery grant workspace is missing');
+  }
+  let grantWorkspace;
+  let liveWorkspace;
+  try {
+    grantWorkspace = normalizeWorkspace(grant.workspace);
+    liveWorkspace = normalizeWorkspace(workspaceRoot);
+  } catch {
+    // An unverifiable workspace (deleted, unreadable, reparse failure) can never
+    // be proven equal to the grant binding.
+    return invalid('recovery grant workspace cannot be verified');
+  }
+  if (grantWorkspace !== liveWorkspace) {
     return invalid('recovery grant is bound to a different workspace');
   }
   if (grant.projectId !== projectId || plan.projectId !== projectId) {
@@ -303,62 +499,152 @@ export function recoveryAuditPath(workspaceRoot, projectId) {
   return path.join(workspacePaths(workspaceRoot).projectDir(projectId), 'coframe', 'recovery-audit.jsonl');
 }
 
-/** Read-only replay check over the append-only nonce log. */
-export function isRecoveryNonceUsed(workspaceRoot, projectId, nonce) {
+/**
+ * Strict read of the append-only nonce log.
+ *
+ * The nonce log is authorization state, not a recovery input, so it is not part
+ * of the plan digest. It still gets its own fail-closed treatment: a link, a
+ * non-regular file, a malformed line, a foreign project id or a duplicate nonce
+ * makes replay impossible to prove and therefore refuses the grant.
+ */
+function readRecoveryNonceRecords(workspaceRoot, projectId) {
   const file = recoveryNoncePath(workspaceRoot, projectId);
-  let text;
+  let bytes;
   try {
-    text = fs.readFileSync(file, 'utf8');
+    bytes = readRegularFile(file, {
+      allowMissing: true,
+      maxBytes: NONCE_LOG_MAX_BYTES,
+      label: 'recovery nonce log',
+    });
   } catch (error) {
-    if (error.code === 'ENOENT') return false;
-    throw error;
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.RECOVERY_GRANT_INVALID,
+      `the recovery nonce log is unreadable; refusing to reuse an owner grant (${error.code ?? error.name})`,
+      { causeCode: error.code ?? error.name ?? null },
+    );
   }
-  for (const line of text.split('\n')) {
+  if (bytes === null) return [];
+  const records = [];
+  const seen = new Set();
+  for (const line of bytes.toString('utf8').split('\n')) {
     if (line.trim() === '') continue;
     let record;
     try {
       record = JSON.parse(line);
     } catch {
-      // Fail closed: an unreadable nonce log can never prove a nonce is unused.
       throw new RecoveryAuthorizationError(
         ERROR_CODES.RECOVERY_GRANT_INVALID,
-        'the recovery nonce log is unreadable; refusing to reuse an owner grant',
+        'the recovery nonce log contains an unreadable record; refusing to reuse an owner grant',
       );
     }
-    if (record?.nonce === nonce) return true;
+    if (
+      record?.schemaVersion !== RECOVERY_NONCE_SCHEMA_VERSION ||
+      record?.projectId !== projectId ||
+      typeof record?.nonce !== 'string' ||
+      !NONCE_PATTERN.test(record.nonce) ||
+      typeof record?.at !== 'string'
+    ) {
+      throw new RecoveryAuthorizationError(
+        ERROR_CODES.RECOVERY_GRANT_INVALID,
+        'the recovery nonce log contains an invalid record; refusing to reuse an owner grant',
+      );
+    }
+    if (seen.has(record.nonce)) {
+      throw new RecoveryAuthorizationError(
+        ERROR_CODES.RECOVERY_GRANT_INVALID,
+        'the recovery nonce log contains a duplicate nonce; refusing to reuse an owner grant',
+      );
+    }
+    seen.add(record.nonce);
+    records.push(record);
   }
-  return false;
+  return records;
+}
+
+/** Read-only replay check over the append-only nonce log. */
+export function isRecoveryNonceUsed(workspaceRoot, projectId, nonce) {
+  return readRecoveryNonceRecords(workspaceRoot, projectId).some((record) => record.nonce === nonce);
 }
 
 /** Consume one nonce. Append-only; history is never rewritten. */
 export function consumeRecoveryNonce(workspaceRoot, projectId, grant, { at = new Date().toISOString() } = {}) {
-  appendFileDurable(
-    workspaceRoot,
-    recoveryNoncePath(workspaceRoot, projectId),
-    `${JSON.stringify({
-      schemaVersion: RECOVERY_NONCE_SCHEMA_VERSION,
-      action: grant.action,
-      projectId,
-      keyId: grant.keyId,
-      nonce: grant.nonce,
-      grantDigest: grantDigest(grant),
-      at,
-    })}\n`,
-  );
+  if (
+    !isPlainObject(grant) ||
+    grant.action !== RECOVERY_ACTION ||
+    grant.projectId !== projectId ||
+    typeof grant.nonce !== 'string' ||
+    !NONCE_PATTERN.test(grant.nonce)
+  ) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.RECOVERY_GRANT_INVALID,
+      'a recovery nonce can only be consumed for a matching recovery grant',
+    );
+  }
+  // Re-check under the caller's project lock: the read-only verify happened
+  // earlier, and another process must not be able to squeeze a replay in.
+  if (isRecoveryNonceUsed(workspaceRoot, projectId, grant.nonce)) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.RECOVERY_GRANT_INVALID,
+      'recovery grant nonce was already used (replay refused)',
+    );
+  }
+  const record = {
+    schemaVersion: RECOVERY_NONCE_SCHEMA_VERSION,
+    action: grant.action,
+    projectId,
+    keyId: grant.keyId,
+    nonce: grant.nonce,
+    grantDigest: grantDigest(grant),
+    at,
+  };
+  try {
+    appendFileDurable(
+      workspaceRoot,
+      recoveryNoncePath(workspaceRoot, projectId),
+      `${JSON.stringify(record)}\n`,
+    );
+  } catch (error) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.RECOVERY_NONCE_UNRECORDED,
+      `the one-time recovery nonce could not be persisted; recovery must not start (${error.code ?? error.name})`,
+      { causeCode: error.code ?? error.name ?? null },
+    );
+  }
+  return record;
 }
 
-/** Append one recovery audit record. History is append-only and never rewritten. */
+/**
+ * Append one recovery audit record. History is append-only and never rewritten.
+ *
+ * The append is durable (fsync + directory fsync) and refuses a link or a
+ * non-regular target. A failure is surfaced as `RECOVERY_AUDIT_FAILED`; the
+ * caller decides whether the recovery may start (started), must stop (failed),
+ * or must report a completed-but-unrecorded recovery (succeeded).
+ */
 export function appendRecoveryAudit(workspaceRoot, projectId, record, { at = new Date().toISOString() } = {}) {
-  appendFileDurable(
-    workspaceRoot,
-    recoveryAuditPath(workspaceRoot, projectId),
-    `${JSON.stringify({
-      schemaVersion: RECOVERY_AUDIT_SCHEMA_VERSION,
-      action: RECOVERY_ACTION,
-      projectId,
-      workspace: normalizeWorkspace(workspaceRoot),
-      at,
-      ...record,
-    })}\n`,
-  );
+  const line = {
+    schemaVersion: RECOVERY_AUDIT_SCHEMA_VERSION,
+    action: RECOVERY_ACTION,
+    projectId,
+    workspace: normalizeWorkspace(workspaceRoot),
+    at,
+    ...record,
+  };
+  try {
+    appendFileDurable(
+      workspaceRoot,
+      recoveryAuditPath(workspaceRoot, projectId),
+      `${JSON.stringify(line)}\n`,
+    );
+  } catch (error) {
+    throw new RecoveryAuthorizationError(
+      ERROR_CODES.RECOVERY_AUDIT_FAILED,
+      `the recovery ${record?.result ?? 'audit'} record could not be persisted (${error.code ?? error.name})`,
+      {
+        phase: record?.result ?? null,
+        causeCode: error.code ?? error.name ?? null,
+      },
+    );
+  }
+  return line;
 }

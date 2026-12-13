@@ -12,6 +12,7 @@ import {
   assertRealPathContained,
   assertRegularFile,
   ensureSafeDirectory,
+  pathsReferToSameLocation,
   readRegularFile,
   sha256Buffer,
   writeFileAtomic,
@@ -68,8 +69,38 @@ export function understandingRoots(workspaceRoot, projectId, assetId) {
   };
 }
 
-export function saveUnderstanding(workspaceRoot, document) {
+/**
+ * The caller owns the trusted request identity. A document is never allowed to
+ * choose the project, asset or hash directory it is written into.
+ */
+export function assertUnderstandingIdentity(document, expected, label = 'understanding') {
+  if (!expected || typeof expected !== 'object') {
+    throw new UnderstandingError(ERROR_CODES.INVALID_ARGUMENT, `${label} requires a trusted identity`);
+  }
+  if (document?.projectId !== expected.projectId) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} projectId does not match the request`, {
+      expected: expected.projectId,
+      actual: document?.projectId ?? null,
+    });
+  }
+  if (document?.assetId !== expected.assetId) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} assetId does not match the request`, {
+      expected: expected.assetId,
+      actual: document?.assetId ?? null,
+    });
+  }
+  if (document?.sourceHash !== expected.sourceHash) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, `${label} sourceHash does not match the request`, {
+      expected: expected.sourceHash,
+      actual: document?.sourceHash ?? null,
+    });
+  }
+  return document;
+}
+
+export function saveUnderstanding(workspaceRoot, document, expected) {
   const validated = validateUnderstanding(document);
+  assertUnderstandingIdentity(validated, expected, 'understanding document');
   const roots = understandingRoots(workspaceRoot, validated.projectId, validated.assetId);
   const directory = roots.analysisDir(validated.sourceHash);
   ensureSafeDirectory(workspaceRoot, directory);
@@ -108,8 +139,31 @@ export function loadLatestUnderstanding(workspaceRoot, projectId, assetId, { act
   if (latest.schemaVersion !== SCHEMA_VERSION || !HASH.test(latest.sourceHash)) {
     throw new UnderstandingError(ERROR_CODES.STORE_READ_FAILED, 'understanding manifest is not a v1 manifest');
   }
-  const file = path.resolve(roots.base, latest.relativePath ?? '');
+  if (latest.projectId !== projectId || latest.assetId !== assetId) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest belongs to another project or asset', {
+      expectedProjectId: projectId,
+      expectedAssetId: assetId,
+      projectId: latest.projectId ?? null,
+      assetId: latest.assetId ?? null,
+    });
+  }
+  const expectedRelativePath = path.join(latest.sourceHash, 'analysis.json').split(path.sep).join('/');
+  if (latest.relativePath !== expectedRelativePath) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest does not point at its own source hash file', {
+      expected: expectedRelativePath,
+      actual: latest.relativePath ?? null,
+    });
+  }
+  const file = roots.analysisFile(latest.sourceHash);
+  const resolved = path.resolve(roots.base, latest.relativePath ?? '');
+  if (!pathsReferToSameLocation(resolved, file)) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding manifest points outside its analysis slot', {
+      expected: file,
+      actual: resolved,
+    });
+  }
   assertContained(roots.base, file, 'analysis file');
+  assertRealPathContained(workspaceRoot, file, 'understanding analysis file');
   const document = validateUnderstanding(JSON.parse(
     readRegularFile(file, {
       allowMissing: false,
@@ -117,6 +171,20 @@ export function loadLatestUnderstanding(workspaceRoot, projectId, assetId, { act
       label: 'understanding analysis',
     }).toString('utf8'),
   ));
+  if (document.projectId !== projectId || document.assetId !== assetId) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding document belongs to another project or asset', {
+      expectedProjectId: projectId,
+      expectedAssetId: assetId,
+      projectId: document.projectId,
+      assetId: document.assetId,
+    });
+  }
+  if (document.sourceHash !== latest.sourceHash) {
+    throw new UnderstandingError(ERROR_CODES.STORE_IDENTITY_MISMATCH, 'understanding document sourceHash does not match its manifest', {
+      manifestSourceHash: latest.sourceHash,
+      documentSourceHash: document.sourceHash,
+    });
+  }
   return {
     document,
     latest,
@@ -252,16 +320,20 @@ export function readVerifiedKeyframe(frame, { maxBytes = 8 * 1024 * 1024 } = {})
  * Build the provider-facing frame descriptor only after the cached document and
  * the actual file agree on path, size and hash.
  */
-export function resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes = 8 * 1024 * 1024 } = {}) {
+export function resolveVerifiedKeyframe(workspaceRoot, document, segment, {
+  maxBytes = 8 * 1024 * 1024,
+  identity = null,
+} = {}) {
   const keyframe = segment?.keyframe;
   if (!keyframe) {
     throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'shot has no keyframe');
   }
+  assertUnderstandingIdentity(document, identity, 'keyframe document');
   const file = resolveKeyframeFile(
     workspaceRoot,
-    document.projectId,
-    document.assetId,
-    document.sourceHash,
+    identity.projectId,
+    identity.assetId,
+    identity.sourceHash,
     keyframe.relativePath,
   );
   const frame = {

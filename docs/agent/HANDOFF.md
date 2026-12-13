@@ -1,13 +1,14 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全与语义契约修复（最新；等待独立审核）
+## 000R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份与重复语义分析修复（最新；等待独立审核）
 
 ```text
 CURRENT_BRANCH                  = fix/mvp-02.1-provider-safety-r1
-BASE_COMMIT                     = 66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
-MVP_02_1_R1_PROVIDER_SAFETY     = DONE
-MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（381/381）/ MANUAL_PENDING
+R2_START_COMMIT                 = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
+MVP_02_1_R2_IDENTITY            = DONE
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
 MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
+MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
 REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
 R00_2_5_STAGE_STATUS            = PASS_WITH_SCOPE
 R2_1_R1_INDEPENDENT_REVIEW      = PASS_WITH_SCOPE
@@ -15,11 +16,18 @@ MVP_02_2_AND_LATER              = NOT_GRANTED
 MAIN_MERGE                      = NOT_GRANTED
 ```
 
-- 修复范围：缓存命中契约复验、关键帧词法/realpath/链接/大小/SHA-256 安全读取、Provider 读取前复核；外发授权必须同时覆盖 keyframes + prompt 且 Provider 二次校验；语义结果完整字段严格验证（显式 unknown 允许）；关键帧全时长确定性覆盖且只接受实际发送过视觉证据的 shotId；外发审计六态准确记录。
-- 新增 36 项测试（A/B/C/D/E），原 345 项全部保留；正式全量 **381/381 PASS，0 fail/0 skip，exit 0，246217.8402 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-164328.log`。
-- 交付：`docs/coframe-v2/mvp-02.1/MVP-02.1-R1-{REPAIR-REPORT,EXTERNAL-TRANSFER-AUDIT}.md`、`docs/coframe-v2/mvp-02.1/MVP-02.1-SINGLE-FRAME-SEMANTIC-LIMITS.md`、`docs/coframe-v2/acceptance/MVP-02.1-R1-{status.json,owner-signoff.md}`、算法复用审计修订、SHA256SUMS 与独立审核 ZIP。
-- **下一位 Agent 的第一个任务**：只做独立审核，不开发。核对分支/基线、381/381 日志、A–E 36 项测试、外发审计与审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
+- 修复范围：缓存 `projectId/assetId/sourceHash` 与当前请求、manifest、预期 `analysis.json` 路径绑定；关键帧安全边界改由可信请求身份决定，身份不一致返回 `STORE_IDENTITY_MISMATCH`；模型证据 ID 按本次 `requestId` 派生，重复分析不再产生重复 ID；未返回镜头清除旧语义并 `not_run`；A07 改为真实 Mock Fetch 计数。
+- 新增 11 项测试（A10–A15、B10–B14），原 382 项全部保留；正式全量 **393/393 PASS，0 fail / 0 skip，exit 0，194064.3078 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
+- 交付：`docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md`、`docs/coframe-v2/acceptance/MVP-02.1-R2-status.json`、R2 证据目录、SHA256SUMS 与独立审核 ZIP。
+- 文档检查：基线 `66e29e4` 临时工作树 18 条断链，当前 3 条，无新增；3 条均为 Phase 03 历史 ZIP 引用，记为历史文档债，不伪造 PASS。
+- **下一位 Agent 的第一个任务**：只做独立审核，不开发。核对 R2 diff、393/393 日志、A10–A15/B10–B14 全部 11 项测试、缓存身份与重复分析证据、审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
 - 明确禁止：真实模型外发、上传真实视频/音频/用户关键帧、伪造 `REAL_MODEL_TEST`、宣称阶段 PASS、关闭历史 OPEN 风险。
+
+## 000R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全与语义契约修复（历史）
+
+- R1 修复缓存契约复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId 与六态外发审计。
+- 新增 37 项测试，原 345 项保留；正式全量 **382/382 PASS，0 fail / 0 skip，exit 0，192778.0194 ms**，日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`。
+- R1 历史记录保留，不再作为当前交接口径。
 
 ## 000MVP. 2026-12-13 15:10 MVP-02.1 单视频理解闭环（最新；D 阶段阻塞）
 

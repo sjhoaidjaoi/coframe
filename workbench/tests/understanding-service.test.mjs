@@ -99,7 +99,9 @@ test('service: externally-authorized run persists a complete, evidence-bound res
     const loaded = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId);
     assert.equal(loaded.document.overallSummary, 'A short indoor scene.');
     assert.equal(loaded.document.sceneSegments[0].objects[0].label, 'person');
-    assert.equal(loaded.document.sceneSegments[0].evidence.includes('ev-model-shot-0001'), true);
+    const modelEvidence = loaded.document.evidenceReferences.find((ref) => ref.type === 'model_observation' && ref.shotId === loaded.document.sceneSegments[0].shotId);
+    assert.ok(modelEvidence);
+    assert.ok(loaded.document.sceneSegments[0].evidence.includes(modelEvidence.id));
 
     const cached = await analyzeSingleClip({
       workspaceRoot: workspace.root,

@@ -1,6 +1,20 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-13（MVP-02.1-R1 安全修复测试追加）
+更新时间：2026-12-13（MVP-02.1-R2 缓存身份与重复分析测试追加）
+
+## 000R2. 2026-12-13 MVP-02.1-R2 定向测试与全量回归
+
+| 项 | 命令 / 文件 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **393 tests / 393 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T19:50:51.131+08:00 → 19:54:06.778+08:00；194064.3078 ms；Node v24.22.2，npm 11.19.1，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log` |
+| A 缓存身份绑定 | `understanding-provider-safety.test.mjs` | A10–A15 共 6 项：缓存 projectId 不一致、assetId 不一致、manifest 身份不一致、跨项目 Fetch=0、跨素材 Fetch=0、正常缓存/外发不受影响 | 同上 |
+| B 重复语义分析 | `understanding-service.test.mjs` | B10–B14 共 5 项：连续两次成功分析、同镜头重复分析无 ID 冲突、部分镜头覆盖状态、第二次失败保留本地分析与时间线、重开项目后可再分析 | 同上 |
+| A07 修正 | `understanding-provider-safety.test.mjs` | `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析只发送当前合法素材 | 同上 |
+| 回归 | 原有 382 项 | 全部保留并通过；393 = 382 + 11 | 同上 |
+
+结论：**工程回归 PASS；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；`REAL_MODEL_TEST=NOT_RUN/BLOCKED`；人工验收 `PENDING_MANUAL`。**
+未执行真实模型调用，未设置真实 API Key；所有 Provider 测试只使用 Mock Fetch/本地测试服务。
+首轮全量 391/393，两条失败仅为旧测试断言固定证据 ID；修正测试断言后 393/393，未关闭重复证据检测，首轮日志保留。
 
 ## 000R1. 2026-12-13 MVP-02.1-R1 定向测试与全量回归
 

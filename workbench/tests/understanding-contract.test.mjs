@@ -85,8 +85,11 @@ test('contract: merge binds every semantic claim to model evidence and local sho
   assert.equal(merged.externalTransfer.bytes, 1329);
   assert.equal(merged.sceneSegments[0].actions[0].startMs >= 0, true);
   assert.equal(merged.sceneSegments[0].actions[0].endMs <= 1000, true);
-  assert.ok(merged.sceneSegments[0].evidence.includes('ev-model-shot-0001'));
-  assert.deepEqual(merged.sceneSegments[0].objects[0].evidence, ['ev-model-shot-0001']);
+  const modelEvidence = merged.evidenceReferences.find((ref) => ref.type === 'model_observation' && ref.shotId === 'shot-0001');
+  assert.ok(modelEvidence);
+  assert.match(modelEvidence.id, /^ev-model-.+-shot-0001$/);
+  assert.ok(merged.sceneSegments[0].evidence.includes(modelEvidence.id));
+  assert.deepEqual(merged.sceneSegments[0].objects[0].evidence, [modelEvidence.id]);
   assert.equal(merged.sceneSegments[0].creative.notes, 'opinion only');
 });
 

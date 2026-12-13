@@ -14,9 +14,11 @@ import {
 import { validateProviderOutput, validateUnderstanding } from '../src/understanding/contracts.mjs';
 import {
   analysisPaths,
+  loadLatestUnderstanding,
   readVerifiedKeyframe,
   resolveVerifiedKeyframe,
   saveUnderstanding,
+  understandingRoots,
 } from '../src/understanding/store.mjs';
 import { analyzeClip } from '../src/understanding/media-analyzer.mjs';
 import { analyzeSingleClip } from '../src/understanding/service.mjs';
@@ -123,6 +125,31 @@ function writeMaliciousCache(workspace, mutate) {
   return { sourceHash, document };
 }
 
+function writeIdentityCache(workspace, { mutateDocument, mutateManifest } = {}) {
+  const sourceHash = sha256File(workspace.source);
+  const document = localDocument();
+  document.sourceHash = sourceHash;
+  mutateDocument?.(document);
+  const roots = understandingRoots(workspace.root, workspace.projectId, workspace.assetId);
+  const directory = roots.analysisDir(sourceHash);
+  fs.mkdirSync(path.join(directory, 'keyframes'), { recursive: true });
+  fs.writeFileSync(roots.analysisFile(sourceHash), JSON.stringify(document, null, 2));
+  const manifest = {
+    schemaVersion: 'CoFrameClipUnderstanding/v1',
+    projectId: workspace.projectId,
+    assetId: workspace.assetId,
+    sourceHash,
+    analysisVersion: document.analysisVersion,
+    status: document.status,
+    semanticStatus: document.semanticStatus,
+    relativePath: `${sourceHash}/analysis.json`,
+    updatedAt: document.updatedAt,
+  };
+  mutateManifest?.(manifest);
+  fs.writeFileSync(roots.latestFile, JSON.stringify(manifest, null, 2));
+  return { sourceHash, document, roots };
+}
+
 // A. Cache and keyframe path safety -------------------------------------------------
 
 test('A01: cached analysis with a traversing keyframe path is not trusted', async () => {
@@ -154,6 +181,8 @@ test('A02: a keyframe path outside the understanding directory is rejected', () 
     assert.throws(() => resolveVerifiedKeyframe(workspace.root, document, {
       ...segment,
       keyframe: { ...segment.keyframe, relativePath: '../outside.jpg' },
+    }, {
+      identity: { projectId: document.projectId, assetId: document.assetId, sourceHash: document.sourceHash },
     }), (error) => error.code === 'KEYFRAME_NOT_FOUND');
   } finally {
     cleanupWorkspace(workspace);
@@ -258,31 +287,34 @@ test('A07: malicious cache cannot send an external JPEG to a provider', async ()
       document.sceneSegments[0].keyframe.relativePath = '../outside.jpg';
     });
     const external = path.join(workspace.root, 'outside.jpg');
-    fs.copyFileSync(fixture('keyframe.jpg'), external);
+    fs.writeFileSync(external, Buffer.concat([fs.readFileSync(fixture('keyframe.jpg')), Buffer.from('external-copy')]));
     let fetchCount = 0;
     let receivedPaths = [];
-    const fake = {
-      id: 'openai-compatible',
-      modelId: 'mock-vision-model',
-      external: true,
-      async analyze({ keyframes, onDispatch }) {
-        onDispatch();
-        receivedPaths = keyframes.map((frame) => frame.file);
-        return {
-          raw: providerPayload(),
-          requestId: 'mock-request',
-          latencyMs: 1,
-          usage: null,
-          stats: { requests: 1, retries: 0, successes: 1, failures: 0 },
-          outbound: {
-            dataTypes: ['keyframes', 'prompt'],
-            keyframeIds: keyframes.map((frame) => frame.id),
-            shotIds: keyframes.map((frame) => frame.shotId),
-            imageBytes: keyframes.reduce((sum, frame) => sum + frame.expectedBytes, 0),
-            purpose: 'single_clip_semantic_understanding',
-          },
-        };
-      },
+    const sentHashes = [];
+    const providerFactory = (config, options) => {
+      const provider = createExternalProvider(config, {
+        ...options,
+        fetchImpl: async (url, init) => {
+          fetchCount += 1;
+          const body = JSON.parse(init.body);
+          for (const item of body.messages[0].content) {
+            if (item.type === 'image_url') {
+              sentHashes.push(HASH(Buffer.from(item.image_url.url.split(',')[1], 'base64')));
+            }
+          }
+          return new Response(JSON.stringify({
+            choices: [{ message: { content: JSON.stringify(providerPayload()) } }],
+          }), { status: 200, headers: { 'content-type': 'application/json' } });
+        },
+      });
+      const analyze = provider.analyze.bind(provider);
+      return {
+        ...provider,
+        analyze: async (args) => {
+          receivedPaths = args.keyframes.map((frame) => frame.file);
+          return analyze(args);
+        },
+      };
     };
     const result = await analyzeSingleClip({
       workspaceRoot: workspace.root,
@@ -291,16 +323,19 @@ test('A07: malicious cache cannot send an external JPEG to a provider', async ()
       repoRoot: REPO_ROOT,
       requestExternal: true,
       consent: FULL_CONSENT,
-      providerFactory: () => fake,
+      providerFactory,
       env: baseEnv(),
       tools,
     });
-    assert.equal(fetchCount, 0);
+    assert.equal(fetchCount, 1);
     assert.equal(result.document.semanticStatus, 'complete');
     assert.equal(receivedPaths.length > 0, true);
     for (const file of receivedPaths) {
       assert.equal(path.relative(workspace.root, file).startsWith('..'), false);
     }
+    const legalHashes = new Set(result.document.sceneSegments.map((segment) => segment.keyframe.sha256));
+    assert.equal(sentHashes.length > 0, true);
+    for (const hash of sentHashes) assert.equal(legalHashes.has(hash), true);
   } finally {
     cleanupWorkspace(workspace);
   }
@@ -342,6 +377,11 @@ test('A09: a normal keyframe still reads', async () => {
     });
     const frame = resolveVerifiedKeyframe(workspace.root, result.document, result.document.sceneSegments[0], {
       maxBytes: 2 * 1024 * 1024,
+      identity: {
+        projectId: result.document.projectId,
+        assetId: result.document.assetId,
+        sourceHash: result.document.sourceHash,
+      },
     });
     assert.equal(Buffer.isBuffer(frame.bytes), true);
     assert.equal(frame.bytes.length, frame.expectedBytes);
@@ -625,18 +665,24 @@ test('D05: maxKeyframes is respected', () => {
 
 // E. Transfer audit state -----------------------------------------------------------
 
-function fakeAnalyzer({ fail = null, onDispatch = null, outbound = null } = {}) {
+function fakeAnalyzer({
+  fail = null,
+  onDispatch = null,
+  outbound = null,
+  requestId = 'mock-request',
+  raw = providerPayload(),
+} = {}) {
   return {
     id: 'openai-compatible',
     modelId: 'mock-vision-model',
     external: true,
     async analyze({ keyframes, onDispatch: dispatch }) {
-      dispatch?.({ requestId: 'mock-request', dataTypes: ['keyframes', 'prompt'] });
+      dispatch?.({ requestId, dataTypes: ['keyframes', 'prompt'] });
       onDispatch?.();
       if (fail) throw fail;
       return {
-        raw: providerPayload(),
-        requestId: 'mock-request',
+        raw,
+        requestId,
         latencyMs: 1,
         usage: null,
         stats: { requests: 1, retries: 0, successes: 1, failures: 0 },
@@ -672,7 +718,11 @@ test('E01: keyframe read failure before dispatch is FAILED_BEFORE_DISPATCH', asy
     const sourceHash = sha256File(workspace.source);
     const document = localDocument();
     document.sourceHash = sourceHash;
-    saveUnderstanding(workspace.root, document);
+    saveUnderstanding(workspace.root, document, {
+      projectId: document.projectId,
+      assetId: document.assetId,
+      sourceHash,
+    });
     await assert.rejects(runService(workspace, () => fakeAnalyzer()), (error) => (
       error.code === 'KEYFRAME_NOT_FOUND' || error.code === 'KEYFRAME_INTEGRITY'
     ));
@@ -754,6 +804,230 @@ test('E05: cancellation does not fabricate a successful transfer state', async (
     ));
     assert.notEqual(loaded.externalTransfer.state, 'RESPONSE_RECEIVED');
     assert.notEqual(loaded.status, 'complete');
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+// R2 A. Cache identity binding -------------------------------------------------------
+
+test('A10: a cached document from another project is rejected', async () => {
+  const workspace = makeWorkspace();
+  try {
+    writeIdentityCache(workspace, {
+      mutateDocument: (document) => {
+        document.projectId = 'other-project';
+      },
+    });
+    await assert.rejects(analyzeClip({
+      workspaceRoot: workspace.root,
+      projectId: workspace.projectId,
+      assetId: workspace.assetId,
+      repoRoot: REPO_ROOT,
+      tools,
+    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('A11: a cached document for another asset is rejected', async () => {
+  const workspace = makeWorkspace();
+  try {
+    writeIdentityCache(workspace, {
+      mutateDocument: (document) => {
+        document.assetId = 'other-asset';
+      },
+    });
+    await assert.rejects(analyzeClip({
+      workspaceRoot: workspace.root,
+      projectId: workspace.projectId,
+      assetId: workspace.assetId,
+      repoRoot: REPO_ROOT,
+      tools,
+    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('A12: a manifest for another project or asset is rejected', async () => {
+  const workspace = makeWorkspace();
+  try {
+    writeIdentityCache(workspace, {
+      mutateManifest: (manifest) => {
+        manifest.projectId = 'other-project';
+        manifest.assetId = 'other-asset';
+      },
+    });
+    await assert.rejects(analyzeClip({
+      workspaceRoot: workspace.root,
+      projectId: workspace.projectId,
+      assetId: workspace.assetId,
+      repoRoot: REPO_ROOT,
+      tools,
+    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('A13: a cross-project cache causes zero provider fetches', async () => {
+  const workspace = makeWorkspace();
+  try {
+    writeIdentityCache(workspace, {
+      mutateDocument: (document) => {
+        document.projectId = 'other-project';
+      },
+    });
+    let providerCalls = 0;
+    await assert.rejects(runService(workspace, () => {
+      providerCalls += 1;
+      return fakeAnalyzer();
+    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
+    assert.equal(providerCalls, 0);
+    assert.equal(fs.existsSync(path.join(workspace.root, 'projects', 'other-project')), false);
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('A14: a cross-asset cache causes zero provider fetches', async () => {
+  const workspace = makeWorkspace();
+  try {
+    writeIdentityCache(workspace, {
+      mutateDocument: (document) => {
+        document.assetId = 'other-asset';
+      },
+    });
+    let providerCalls = 0;
+    await assert.rejects(runService(workspace, () => {
+      providerCalls += 1;
+      return fakeAnalyzer();
+    }), (error) => error.code === 'STORE_IDENTITY_MISMATCH');
+    assert.equal(providerCalls, 0);
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('A15: normal cache and normal external request remain unaffected', async () => {
+  const workspace = makeWorkspace();
+  try {
+    await analyzeClip({
+      workspaceRoot: workspace.root,
+      projectId: workspace.projectId,
+      assetId: workspace.assetId,
+      repoRoot: REPO_ROOT,
+      tools,
+    });
+    let fetchCount = 0;
+    const providerFactory = (config, options) => createExternalProvider(config, {
+      ...options,
+      fetchImpl: async () => {
+        fetchCount += 1;
+        return new Response(JSON.stringify({
+          choices: [{ message: { content: JSON.stringify(providerPayload()) } }],
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      },
+    });
+    const result = await runService(workspace, providerFactory);
+    assert.equal(fetchCount, 1);
+    assert.equal(result.cached, true);
+    assert.equal(result.document.semanticStatus, 'complete');
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+// R2 B. Repeated semantic analysis ---------------------------------------------------
+
+function payloadForShots(shotIds) {
+  const base = providerPayload();
+  return {
+    ...base,
+    segments: shotIds.map((shotId) => ({ ...structuredClone(base.segments[0]), shotId })),
+  };
+}
+
+test('B10: the same clip can be semantically analyzed twice', async () => {
+  const workspace = makeWorkspace();
+  try {
+    const first = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-one' }));
+    const second = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-two' }));
+    assert.equal(first.document.semanticStatus, 'complete');
+    assert.equal(second.document.semanticStatus, 'complete');
+    assert.equal(new Set(second.document.evidenceReferences.map((ref) => ref.id)).size, second.document.evidenceReferences.length);
+    assert.equal(new Set(second.document.sceneSegments[0].evidence).size, second.document.sceneSegments[0].evidence.length);
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('B11: repeated merge does not create duplicate model evidence ids', () => {
+  const local = validateUnderstanding(localDocument());
+  const validated = validateProviderOutput(payload(), local, { allowedShotIds: ['shot-0001'] });
+  const first = validateUnderstanding(mergeSemanticResult(local, validated, providerResult()));
+  const second = validateUnderstanding(mergeSemanticResult(first, validated, providerResult()));
+  assert.equal(new Set(second.evidenceReferences.map((ref) => ref.id)).size, second.evidenceReferences.length);
+  assert.equal(new Set(second.sceneSegments[0].evidence).size, second.sceneSegments[0].evidence.length);
+  assert.equal(second.evidenceReferences.filter((ref) => ref.type === 'model_observation').length, 1);
+});
+
+test('B12: a second partial analysis clears stale model semantics for unsent shots', () => {
+  const local = validateUnderstanding(localDocument({ shots: 3 }));
+  const allShotIds = local.sceneSegments.map((segment) => segment.shotId);
+  const full = validateProviderOutput(payloadForShots(allShotIds), local, { allowedShotIds: allShotIds });
+  const first = validateUnderstanding(mergeSemanticResult(local, full, providerResult({
+    shotIds: allShotIds,
+    keyframeIds: local.sceneSegments.map((segment) => segment.keyframe.id),
+  })));
+  assert.equal(first.semanticStatus, 'complete');
+  const partial = validateProviderOutput(payloadForShots(['shot-0001']), first, { allowedShotIds: ['shot-0001'] });
+  const second = validateUnderstanding(mergeSemanticResult(first, partial, providerResult({ requestId: 'partial-two' })));
+  assert.equal(second.semanticStatus, 'partial');
+  assert.equal(second.sceneSegments[1].semanticSource, 'not_run');
+  assert.equal(second.sceneSegments[1].description, null);
+  assert.deepEqual(second.sceneSegments[1].objects, []);
+  const types = new Map(second.evidenceReferences.map((ref) => [ref.id, ref.type]));
+  for (const id of second.sceneSegments[1].evidence) assert.notEqual(types.get(id), 'model_observation');
+  assert.equal(second.sceneSegments[0].semanticSource, 'external_model');
+});
+
+test('B13: a second provider failure preserves local analysis and timeline', async () => {
+  const workspace = makeWorkspace();
+  try {
+    const first = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-ok' }));
+    const timeline = path.join(workspace.projectDir, 'coframe', 'timeline.json');
+    fs.mkdirSync(path.dirname(timeline), { recursive: true });
+    fs.writeFileSync(timeline, JSON.stringify({ schemaVersion: 'CoFrameTimeline/v1', revision: 7 }));
+    const timelineHash = sha256File(timeline);
+    const failing = {
+      id: 'openai-compatible',
+      modelId: 'mock-vision-model',
+      external: true,
+      async analyze() {
+        throw Object.assign(new Error('mock provider unavailable'), { code: 'PROVIDER_UNAVAILABLE' });
+      },
+    };
+    await assert.rejects(runService(workspace, () => failing), (error) => error.code === 'PROVIDER_UNAVAILABLE');
+    const loaded = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId).document;
+    assert.equal(loaded.sceneSegments[0].description, first.document.sceneSegments[0].description);
+    assert.equal(loaded.semanticStatus, 'failed');
+    assert.equal(sha256File(timeline), timelineHash);
+  } finally {
+    cleanupWorkspace(workspace);
+  }
+});
+
+test('B14: a saved and reopened project can be analyzed again', async () => {
+  const workspace = makeWorkspace();
+  try {
+    await runService(workspace, () => fakeAnalyzer({ requestId: 'request-save' }));
+    const reopened = loadLatestUnderstanding(workspace.root, workspace.projectId, workspace.assetId);
+    assert.equal(reopened.document.semanticStatus, 'complete');
+    const again = await runService(workspace, () => fakeAnalyzer({ requestId: 'request-reopen' }));
+    assert.equal(again.document.semanticStatus, 'complete');
   } finally {
     cleanupWorkspace(workspace);
   }

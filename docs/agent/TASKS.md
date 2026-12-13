@@ -1,6 +1,21 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成；等待独立审核；真实模型阶段等待负责人决策）
+更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成；等待独立审核；真实模型阶段等待负责人决策）
+
+## 000R2. 2026-12-13 MVP-02.1-R2 缓存身份绑定与重复语义分析修复
+
+| 项 | 值 |
+| --- | --- |
+| 所属阶段 | MVP-02.1-R2（负责人 2026-12-13 任务书授权；只做定向修复，不重做 MVP-02.1） |
+| 分支 / 起点 | `fix/mvp-02.1-provider-safety-r1` / `3ac6b9e102a41b4044c0a178d46e950097eee6f7` |
+| 允许范围 | `workbench/src/understanding/{store,media-analyzer,service,provider,errors}.mjs`、`workbench/tests/understanding-*.test.mjs`、`docs/coframe-v2/{mvp-02.1,acceptance,evidence}/*`、状态文档、`CHANGELOG.md` |
+| A 缓存身份 | `DONE`：document/manifest `projectId/assetId/sourceHash` 与当前请求绑定；预期 `analysis.json` 路径校验；关键帧由可信请求身份解析；A10–A15 |
+| B 重复分析 | `DONE`：模型证据 ID 按本次 requestId 派生；旧 `model_observation` 剔除；未返回镜头清除旧语义并 `not_run`；本地证据保留；B10–B14 |
+| C A07 证据 | `DONE`：Fetch 计数在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析只发送当前合法素材 |
+| D 回归/文档 | `DONE`：全量 **393/393 PASS**（0 skip，exit 0，194064.3078 ms）；基线文档检查 18 条 vs 当前 3 条，无新增；状态入口同步 |
+| 未做 | 未调用真实模型、未外发真实素材、未改 FreeCut 上游/时间线/EditCommand/batchEdit/数据库/Android、未合并 main、未进入 MVP-02.2 |
+| 证据 | `docs/coframe-v2/evidence/MVP-02.1-R2/`、`docs/coframe-v2/acceptance/MVP-02.1-R2-status.json`、R2 审核 ZIP |
+| 下一步 | 负责人 + ChatGPT 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，不宣布阶段 PASS |
 
 ## 000R1. 2026-12-13 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
 

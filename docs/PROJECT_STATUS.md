@@ -1,6 +1,6 @@
 # CoFrame 项目当前状态（单一事实入口）
 
-- 最近更新：2026-12-13（Asia/Shanghai），MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复完成；真实模型阶段仍等待负责人决策
+- 最近更新：2026-12-13（Asia/Shanghai），MVP-02.1-R2 缓存身份绑定与重复语义分析修复完成；真实模型阶段仍等待负责人决策
 - 维护规则：本文件只记录**已经核实的事实**。计划中的功能不得写成本文“已完成”。
 - 详细阶段证据仍在 `docs/coframe-v2/acceptance/` 与 `docs/acceptance/`；本文件是当前状态摘要，冲突时以阶段状态 JSON、正式验收报告和真实代码为准（见 `AGENTS.md` §11）。
 
@@ -11,8 +11,8 @@
 | 产品名 | 同幕 CoFrame |
 | 对外产品版本 | 尚无正式发布版本（V0.1 未发布） |
 | 工程版本标识 | `workbench@0.2.0`（R00.2 命令控制层）；后端/算法沿用 Phase 03–07.1 基线 |
-| 当前研发阶段 | MVP-02.1-R1 定向安全修复完成（A–G，全量 382/382）；真实模型阶段 D `BLOCKED_PENDING_OWNER_MODEL_DECISION`，没有真实外发；G 人工验收 `PENDING_MANUAL`；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库仍 `DATASET_BLOCKED` |
-| 当前分支 / 基线 | `fix/mvp-02.1-provider-safety-r1`；HEAD `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`，直接父提交 `728a9eebaa8353677268e88e33a27088ab179250`；任务书所称“父提交 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`”实际是 HEAD~2，未 rebase/reset；R00.2.5 历史分支与审核记录保留未改写 |
+| 当前研发阶段 | MVP-02.1-R2 缓存身份与重复分析修复完成（全量 393/393）；真实模型阶段 D `BLOCKED_PENDING_OWNER_MODEL_DECISION`，没有真实外发；G 人工验收 `PENDING_MANUAL`；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库仍 `DATASET_BLOCKED` |
+| 当前分支 / 基线 | `fix/mvp-02.1-provider-safety-r1`；R1 起点 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`，R2 起点 `3ac6b9e102a41b4044c0a178d46e950097eee6f7`，R2 提交见 `docs/coframe-v2/evidence/MVP-02.1-R2/POST-COMMIT.md`；未 rebase/reset；R00.2.5 历史分支与审核记录保留未改写 |
 | 远程仓库 | `https://github.com/sjhoaidjaoi/coframe.git` |
 | FreeCut 固定上游 | `.tools/freecut-upstream`，commit `5ceeeb388eef5423640b7db157706274bf1b8165`（本地工作树有未提交修改，未被本次任务改动） |
 
@@ -52,8 +52,9 @@ MVP_02_1_C_LOCAL_ANALYSIS       = DONE
 MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
 MVP_02_1_E_PERSISTENCE          = DONE
 MVP_02_1_F_WORKSPACE_UI         = DONE
-MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（382/382）/ MANUAL_PENDING
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
 MVP_02_1_R1_PROVIDER_SAFETY     = DONE（缓存/关键帧路径、外发授权、严格语义契约、视觉证据镜头、外发状态审计）
+MVP_02_1_R2_IDENTITY_AND_REANALYSIS = DONE（缓存身份绑定、重复语义分析、A07 真实 Fetch 计数）
 REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
 MVP_02_2_AND_LATER              = NOT_GRANTED
 MAIN_MERGE                      = NOT_GRANTED
@@ -81,15 +82,16 @@ PHASE_07 / 07.1                 = OWNER_REVIEW_REQUIRED
 11. **R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复**（2026-12-13）：`buildRecoveryPlan()` 显式校验 `coframe/` 自身与关键路径祖先链，Junction/符号链接/非目录/realpath 不一致一律 `RECOVERY_PLAN_UNSAFE`，coframe 缺失且祖先安全时仍可恢复；`writeOwnerKey()`/`loadOwnerKey()` 最终组件始终 `lstat`，dangling symlink 与非普通文件拒绝，mkdir 前后复检并以 `wx` 独占创建。新增 A13–A18、C08–C15 共 14 项测试，全量 312/312（0 skip，exit 0）。
 12. **MVP-02.1 单视频理解闭环**（2026-12-13）：新增 `workbench/src/understanding/` 与 `coframe-understanding` CLI/本地服务；`CoFrameClipUnderstanding/v1` 持久化，FFprobe/FFmpeg 本地分析，可替换 OpenAI-compatible Provider，默认外发关闭，FreeCut 右侧最小只读面板；全量 345/345 PASS。真实模型 D `BLOCKED`，未伪造调用。
 13. **MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复**（2026-12-13）：缓存命中重新执行契约校验；关键帧统一词法 + realpath 包含、链接/Junction/普通文件/大小/SHA-256 检查，Provider 读取前复核；外发授权必须同时覆盖 keyframes + prompt，授权范围传入 Provider 并再次校验；语义结果要求完整版本化字段，显式 unknown 允许、缺字段/非法枚举拒绝；关键帧按全时长覆盖确定性选择，只接受实际发送过视觉证据的 shotId；外发审计区分 NOT_STARTED/PREPARED/REQUEST_DISPATCHED/RESPONSE_RECEIVED/FAILED_BEFORE_DISPATCH/OUTCOME_UNKNOWN。新增 A–E 共 37 项定向测试，全量 382/382 PASS（0 skip，exit 0）。
+14. **MVP-02.1-R2 缓存身份绑定与重复语义分析修复**（2026-12-13）：缓存 `projectId/assetId/sourceHash` 与当前请求、manifest、预期 analysis 路径绑定；关键帧安全边界改由可信请求身份决定，身份不一致返回 `STORE_IDENTITY_MISMATCH`；模型证据 ID 改为按本次请求 ID 派生，重复分析不再产生重复 ID；A07 改为真实 Mock Fetch 计数。新增 A10–A15、B10–B14 共 11 项测试，全量 393/393 PASS（0 skip，exit 0）。
 
 ## 4. 当前正在开发的任务
 
-MVP-02.1-R1 工程 A–G 已完成并回归 382/382；D 真实模型阶段停止，等待负责人选择供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段。未进行任何真实外发，`REAL_MODEL_TEST=NOT_RUN/BLOCKED`。G 人工验收未开始。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库 `DATASET_BLOCKED` 与历史 OPEN 风险保持原样；不得合并 `main`，不得进入 MVP-02.2。
+MVP-02.1-R2 工程修复已完成并回归 393/393；D 真实模型阶段停止，等待负责人选择供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段。未进行任何真实外发，`REAL_MODEL_TEST=NOT_RUN/BLOCKED`。G 人工验收未开始。R00.2.5 阶段为负责人确认的 `PASS_WITH_SCOPE`，素材库 `DATASET_BLOCKED` 与历史 OPEN 风险保持原样；不得合并 `main`，不得进入 MVP-02.2。
 
 ## 5. 当前已授权任务
 
 - **R00.2.5-T01**（`addText` + `addTransition`）与 **R00.2.5-T02-R2.1/R1**（`batchEdit` + `LockSet` 最小机制 + HEBTU-Campus-V1 素材库 + 恢复计划全量绑定/审计失败关闭/路径安全/父目录与 dangling 链接修复）工程与测试均完成；负责人人工验收结论已正式归档（`PASS_WITH_NOTES`，2026-12-12），2026-12-13 负责人确认 R00.2.5 阶段与 R2.1-R1 独立复核均为 `PASS_WITH_SCOPE`（仅限已确认范围）。
-- **MVP-02.1**（2026-12-13 负责人任务书直接授权，含 R1 安全修复）：只做单视频本地理解、Provider 抽象、结构化契约、持久化、工作台最小展示与测试；明确禁止 MVP-02.2+、自动成片、自然语言批量剪辑、多人协同、Android、main 合并。
+- **MVP-02.1**（2026-12-13 负责人任务书直接授权，含 R1 安全修复与 R2 定向修复）：只做单视频本地理解、Provider 抽象、结构化契约、持久化、工作台最小展示与测试；明确禁止 MVP-02.2+、自动成片、自然语言批量剪辑、多人协同、Android、main 合并。
 - 允许的维护性工作：文档维护、缺陷登记、已获授权的仓库整理与 GitHub 同步、标准素材库入库（正式 1080p 素材仍需负责人提供）。
 - **MVP-00（V0.1-PRE-01）已授权范围**：只写文档、README、仓库介绍与 T01 验收材料；不触碰业务源码、不加依赖、不改验收结论。
 - 不允许：MVP-02.2+、R01、Phase 08+，除非负责人另行书面授权；不允许合并 `main`、强推或把本轮工程结果升级为阶段 PASS。
@@ -143,7 +145,9 @@ MVP-02.1-R1 工程 A–G 已完成并回归 382/382；D 真实模型阶段停止
 | R2 前序运行（如实记录） | 18:20 266/271：3 个 CLI 拒绝用例仅因 DSH 沙箱禁止子进程 spawn/管道 stdio 报 `EPERM`；另 2 个断言修正为“拒绝也要写审计”“计划摘要校验先于 nonce”，未弱化断言；18:27 沙箱外同代码 271/271 |
 | **MVP-02.1 全量（2026-12-13）** | **PASS：345/345，0 fail / 0 skip，exit 0，315273.5309 ms**；`node --test --test-isolation=none --test-reporter=tap workbench/tests/*.test.mjs`；日志 `.tools/mvp-02.1/logs/full-suite-final.log`；新增 33 项含真实 Chrome UI 与真实 FFmpeg |
 | **MVP-02.1-R1 全量（2026-12-13）** | **PASS：382/382，0 fail / 0 skip，exit 0，192778.0194 ms**；`cd workbench && npm test`；日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`；新增 37 项（A01–A09、B01–B09、C01–C09、D01–D05、E01–E05）；Node v24.22.2 / Windows NT 10.0.26300.0 |
-| `scripts/check_docs.ps1`（实为 `check_phase00_docs.ps1`） | PASS：294 个 md、3 个必备章节、27/27 必备文档、2/2 changelog 入口 |
+| **MVP-02.1-R2 全量（2026-12-13）** | **PASS：393/393，0 fail / 0 skip，exit 0，194064.3078 ms**；`cd workbench && npm test`；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`；新增 11 项（A10–A15、B10–B14）；Node v24.22.2 / Windows NT 10.0.26300.0 |
+| `scripts/check_phase00_docs.ps1` | PASS：294 个 md、3 个必备章节、27/27 必备文档、2/2 changelog 入口 |
+| `scripts/check_docs.ps1`（R2 实测） | **FAIL：3 条历史 `BROKEN_LINK`**，均为 `docs/algorithms/phase-03/` 指向 `phase-03-1-1-5-r1-acceptance.zip`；基线 `66e29e4` 临时工作树为 18 条，当前无新增。不伪造 PASS，不修改历史结论 |
 | R1 全量（历史，未改动） | 259/259 PASS，0 skip，exit 0，56190.942 ms；日志 `.tools/r00.2.5-t02-r1/evidence/logs/t02-r1-full-test.log` |
 | 历史记录：R00.2.5-T02 全量 | 249/249 PASS（`.tools/r00.2.5-t02/full-test.log`） |
 | 以下为 2026-12-11 早先记录（保留原文，非 R1 结果） | |
@@ -175,7 +179,8 @@ V0.1 前必须处理的高优先项：
 4. 两套路线（Phase 00–14 与 R00.x）映射未获负责人书面确认。
 5. V0.1 产品化层面：AI 剪辑引擎未实现、锁定语义 UI 未实现、真实模型接入未实现、评测基线未建立；这些是 MVP-02..06 的工作内容。
 6. R00.2.5-T02-R2 的 Windows 权限边界为 `LOCAL_TRUSTED_OPERATOR_ONLY`：同账户进程可读 owner key，尚无 OS 级隔离。
-7. MVP-02.1-R1 仍为 `IN_PROGRESS_NOT_PASS`：D 真实模型未运行，G 人工验收未开始；A03 在受限沙箱下因禁止创建符号链接而 skip，本轮正式全量在授权环境真实执行并通过，未用 mock 替代。
+7. MVP-02.1-R2 仍为 `IN_PROGRESS_NOT_PASS`：D 真实模型未运行，G 人工验收未开始；A03 在受限沙箱下因禁止创建符号链接而 skip，本轮正式全量在授权环境真实执行并通过，未用 mock 替代。
+8. `check_docs.ps1` 仍有 3 条 Phase 03 历史 ZIP 断链；R2 在基线 `66e29e4` 临时工作树对比确认无新增，记为历史文档债，不伪造 PASS。
 
 ## 11. 当前项目运行方式
 
@@ -192,9 +197,9 @@ python -m uvicorn coframe_backend.main:app --reload
 
 ## 12. 下一步建议
 
-**当前门禁是 MVP-02.1-R1 的负责人与 ChatGPT 独立审核**；通过后再处理 D 的负责人模型决策与素材外发授权，最后才是 G 人工验收。
+**当前门禁是 MVP-02.1-R2 的负责人与 ChatGPT 独立审核**；通过后再处理 D 的负责人模型决策与素材外发授权，最后才是 G 人工验收。
 
-1. 负责人与 ChatGPT 独立审核 `fix/mvp-02.1-provider-safety-r1` 的 diff、A–E 37 项定向测试、382/382 全量日志与审核包；审核前不得合并 `main`。
+1. 负责人与 ChatGPT 独立审核 `fix/mvp-02.1-provider-safety-r1` 的 R2 diff、A10–A15/B10–B14 共 11 项定向测试、393/393 全量日志与 R2 审核包；审核前不得合并 `main`。
 2. 负责人按 `docs/coframe-v2/mvp-02.1/MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md` 明确供应商、模型 ID、端点、专用 Key、授权素材、允许外发字段、留存/费用/验收标准。
 3. 授权后只接入一个真实模型，复跑 Provider/语义/持久化/数据安全测试；真实证据只能来自实际调用，`REAL_MODEL_TEST` 不得提前写 PASS。
 4. 完成 D 后再做 G 人工验收：工作台展示、原时间线/手动剪辑/保存/导出回归；阶段 PASS 只能由负责人书面确认。

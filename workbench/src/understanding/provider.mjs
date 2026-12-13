@@ -14,7 +14,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { validateProviderOutput } from './contracts.mjs';
 import { ERROR_CODES, UnderstandingError, isAbortError, understandingError } from './errors.mjs';
-import { sha256Buffer } from '../durable-fs.mjs';
+import { sha256Buffer, sha256Text } from '../durable-fs.mjs';
 
 const DEFAULT_CONFIG = Object.freeze({
   provider: 'openai-compatible',
@@ -528,19 +528,58 @@ export function createExternalProvider(config, {
  * Merge validated model patches into the local document. Timestamps remain the
  * local ones; model evidence is appended only to the shot it described.
  */
+function modelEvidenceIdFor(runToken, shotId) {
+  const suffix = shotId.length > 96 ? sha256Text(shotId).slice(0, 24) : shotId;
+  return `ev-model-${runToken}-${suffix}`;
+}
+
+function unknownSemantics() {
+  return {
+    description: null,
+    scene: { setting: 'unknown', environment: null, confidence: 0 },
+    objects: [],
+    actions: [],
+    camera: {
+      shotSize: 'unknown',
+      angle: 'unknown',
+      movement: 'unknown',
+      stability: 'unknown',
+      confidence: 0,
+    },
+    creative: {
+      suitableForOpening: null,
+      containsKeyEvent: null,
+      suitableForEmotion: null,
+      suitableForTransition: null,
+      wasteFlags: [],
+      notes: null,
+      confidence: 0,
+    },
+    confidence: 0,
+  };
+}
+
 export function mergeSemanticResult(local, validated, providerResult) {
   const shotById = new Map(validated.segments.map((segment) => [segment.shotId, segment]));
   const providerId = providerResult.providerId;
   const modelId = providerResult.modelId;
   const requestId = providerResult.requestId;
+  const runToken = sha256Text(`semantic-request:${requestId ?? 'missing'}`).slice(0, 16);
+  const evidenceById = new Map(local.evidenceReferences.map((ref) => [ref.id, ref]));
   const observedAt = new Date().toISOString();
   const segments = local.sceneSegments.map((segment) => {
     const patch = shotById.get(segment.shotId);
+    const localEvidence = segment.evidence.filter((id) => evidenceById.get(id)?.type !== 'model_observation');
     if (!patch) {
-      return { ...segment, semanticSource: 'not_run' };
+      return {
+        ...segment,
+        ...unknownSemantics(),
+        semanticSource: 'not_run',
+        evidence: localEvidence,
+      };
     }
-    const modelEvidenceId = `ev-model-${segment.shotId}`;
-    const evidence = [...segment.evidence, modelEvidenceId];
+    const modelEvidenceId = modelEvidenceIdFor(runToken, segment.shotId);
+    const evidence = [...localEvidence, modelEvidenceId];
     return {
       ...segment,
       description: patch.description,
@@ -563,7 +602,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
   const modelEvidence = validated.segments.map((patch) => {
     const localSegment = local.sceneSegments.find((segment) => segment.shotId === patch.shotId);
     return {
-      id: `ev-model-${patch.shotId}`,
+      id: modelEvidenceIdFor(runToken, patch.shotId),
       type: 'model_observation',
       assetId: local.assetId,
       startMs: localSegment.startMs,
@@ -574,6 +613,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
       description: `model observation grounded to local shot ${patch.shotId}`,
     };
   });
+  for (const ref of modelEvidence) evidenceById.set(ref.id, ref);
   const detectedObjects = [];
   const actionDescriptions = [];
   const cameraMovement = [];
@@ -622,7 +662,7 @@ export function mergeSemanticResult(local, validated, providerResult) {
     detectedObjects,
     actionDescriptions,
     cameraMovement,
-    evidenceReferences: [...local.evidenceReferences, ...modelEvidence],
+    evidenceReferences: [...evidenceById.values()],
     confidence,
     overallSummary: validated.overall.summary,
     provider: {

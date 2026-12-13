@@ -1,6 +1,17 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-13（MVP-02.1-R1 安全修复；真实模型阶段阻塞）
+更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复；真实模型阶段阻塞）
+
+## 000R2. 2026-12-13 MVP-02.1-R2 缺陷变化
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `MVP021R2-CACHE-IDENTITY-01` | P0 | 缓存命中只比较 `sourceHash`/`schemaVersion`，未绑定当前 `projectId/assetId`；manifest 也未校验身份与预期 analysis 路径，可能读取其他项目素材 | **FIXED**：document/manifest 身份校验 + 预期路径校验 + 可信身份关键帧解析；A10–A15 覆盖 |
+| `MVP021R2-DUP-EVIDENCE-01` | P0 | 模型证据 ID 固定为 `ev-model-<shotId>`，第二次语义分析产生重复 ID，契约验证失败 | **FIXED**：证据 ID 按本次 `requestId` 派生；合并前剔除旧 `model_observation`；B10–B14 覆盖 |
+| `MVP021R2-A07-COUNTER-01` | P1 | A07 的 `fetchCount` 未在真实 Mock Fetch 入口累加，永远为 0，不能作为安全证据 | **FIXED**：真实入口计数 + 发送图片来源/哈希校验 |
+| `MVP021R2-DOC-BROKEN-LINKS-01` | P3 | `check_docs.ps1` 仍有 3 条 Phase 03 历史 ZIP 断链；基线 `66e29e4` 为 18 条，当前无新增 | OPEN（历史文档债，不修改历史验收结论，不伪造 PASS） |
+
+以上不关闭任何 R00.2.5 历史风险；`LOCAL_TRUSTED_OPERATOR_ONLY`、`DATASET_BLOCKED`、KEYLOSS/CRASH/TOCTOU 等原状态不变。
 
 ## 000R1. 2026-12-13 MVP-02.1-R1 缺陷变化与未关闭边界
 

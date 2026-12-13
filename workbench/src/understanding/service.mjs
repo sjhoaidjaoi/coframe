@@ -17,18 +17,22 @@ import {
   selectKeyframes,
 } from './provider.mjs';
 import {
+  assertUnderstandingIdentity,
   loadLatestUnderstanding,
   resolveVerifiedKeyframe,
   saveUnderstanding,
   writeJob,
 } from './store.mjs';
 
-function keyframesForProvider(document, workspaceRoot, config) {
+function keyframesForProvider(document, workspaceRoot, config, identity) {
   const candidates = document.sceneSegments
     .filter((segment) => segment.keyframe)
     .map((segment) => ({ segment, shotId: segment.shotId, timeMs: segment.keyframe.timeMs }));
   return selectKeyframes(candidates, config.maxKeyframes).map(({ segment }) => (
-    resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes: config.maxImageBytes })
+    resolveVerifiedKeyframe(workspaceRoot, document, segment, {
+      maxBytes: config.maxImageBytes,
+      identity,
+    })
   ));
 }
 
@@ -134,7 +138,13 @@ export async function analyzeSingleClip({
     acceptedConsent = assertExternalConsent(config, consent);
     provider = providerFactory(config, { env });
     state = 'PREPARED';
-    keyframes = keyframesForProvider(localResult.document, workspaceRoot, config);
+    const identity = {
+      projectId,
+      assetId,
+      sourceHash: localResult.document.sourceHash,
+    };
+    assertUnderstandingIdentity(localResult.document, identity, 'external request local analysis');
+    keyframes = keyframesForProvider(localResult.document, workspaceRoot, config, identity);
     writeJob(workspaceRoot, projectId, assetId, {
       status: 'running',
       stage: 'semantic',
@@ -165,7 +175,7 @@ export async function analyzeSingleClip({
       usage: providerResult.usage,
       outbound: providerResult.outbound,
     });
-    const saved = saveUnderstanding(workspaceRoot, validateUnderstanding(merged));
+    const saved = saveUnderstanding(workspaceRoot, validateUnderstanding(merged), identity);
     writeJob(workspaceRoot, projectId, assetId, {
       status: 'succeeded',
       stage: 'complete',
@@ -196,7 +206,11 @@ export async function analyzeSingleClip({
           : (state === 'PREPARED' ? 'FAILED_BEFORE_DISPATCH' : 'NOT_STARTED'),
       dispatched,
     }));
-    saveUnderstanding(workspaceRoot, failed);
+    saveUnderstanding(workspaceRoot, failed, {
+      projectId,
+      assetId,
+      sourceHash: localResult.document.sourceHash,
+    });
     writeJob(workspaceRoot, projectId, assetId, {
       status: isAbortError(error) ? 'cancelled' : 'failed',
       stage: 'semantic',

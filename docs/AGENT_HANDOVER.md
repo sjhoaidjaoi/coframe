@@ -1,13 +1,17 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成；等待独立审核；真实模型 D 阶段等待负责人决策）
+更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成；等待独立审核；真实模型 D 阶段等待负责人决策）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
 
-> **本次（MVP-02.1-R1）改动**：在 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）修复 Provider 安全、缓存路径与语义契约；
+> **本次（MVP-02.1-R2）改动**：在 `fix/mvp-02.1-provider-safety-r1` 追加缓存身份绑定与重复语义分析修复；
+> 缓存 `projectId/assetId/sourceHash` 与 manifest/预期 analysis 路径绑定，关键帧边界由可信请求身份决定；
+> 模型证据 ID 改为按请求派生，重复分析不再产生重复 ID；A07 改为真实 Mock Fetch 计数；新增 11 项测试，原 382 项保留，全量 **393/393 PASS**。
+> `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，`REAL_MODEL_TEST=NOT_RUN`，`MAIN_MERGE=NOT_GRANTED`。
+
+> **MVP-02.1-R1 历史（保留）**：在 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）修复 Provider 安全、缓存路径与语义契约；
 > 缓存命中复验、关键帧词法/realpath/链接/大小/SHA-256 安全读取、外发授权双字段绑定、完整语义字段严格验证、
 > 全时长关键帧覆盖与视觉证据 shotId 限制、外发审计六态；新增 37 项测试，原 345 项保留，全量 **382/382 PASS**。
-> `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，`REAL_MODEL_TEST=NOT_RUN`，`MAIN_MERGE=NOT_GRANTED`。
 
 > **MVP-02.1 历史（保留）**：新增 `workbench/src/understanding/`、`coframe-understanding` CLI/只读服务与 5 个测试文件；
 > `CoFrameClipUnderstanding/v1` 独立持久化，FFprobe/FFmpeg 本地分析，可替换 OpenAI-compatible Provider，默认外发关闭，
@@ -67,7 +71,7 @@
 | 领域 | 成果 | 证据 |
 | --- | --- | --- |
 | 工作台 | FreeCut 多轨时间线/预览/手动编辑/导出真实可用 | Chrome UI 自动化 |
-| Provider 安全 R1 | 缓存复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId、六态外发审计 | `workbench/tests/understanding-*.test.mjs`，37 项；全量 382/382 |
+| Provider 安全 R1/R2 | 缓存复验、关键帧安全读取、外发双字段授权、严格语义契约、视觉证据 shotId、六态外发审计；R2 缓存身份绑定、重复分析证据 ID、A07 真实 Fetch 计数 | `workbench/tests/understanding-*.test.mjs`，48 项；全量 393/393 |
 | 命令层 | `EditCommand/v1` 8 个 planner + `batchEdit` 原子批量 | `workbench/tests/`，271/271 |
 | 事务 | journal/quarantine/幂等/项目锁/只读 state | R00.2-R1 故障注入测试 |
 | 权限 | 可信人类权限边界：ai\|owner 双通道、owner-grant HMAC + 120 s TTL、owner key 0600 在仓库外 | `workbench/tests/trusted-authority.test.mjs`（8 项） |
@@ -166,13 +170,13 @@ python -m uvicorn coframe_backend.main:app --reload
 ## 11. 当前授权范围
 
 - 已授权且已执行：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 T02（含 R1 + R2 + R2.1 + R2.1-R1：`batchEdit` + LockSet + 可信人类权限 +
-  真实崩溃恢复 + 恢复权限修复 + 素材入库 + 验收渲染 + 负责人验收归档），以及 MVP-02.1（含 R1 安全修复）。
+  真实崩溃恢复 + 恢复权限修复 + 素材入库 + 验收渲染 + 负责人验收归档），以及 MVP-02.1（含 R1 安全修复与 R2 定向修复）。
 - 允许：独立复核准备、文档维护、缺陷登记、素材授权路线调研（不导入/不处理/不外发）。
 - 不允许：MVP-02.2+、R00.2.5 其余子任务、R01、Phase 08+、FreeCut 上游修改、数据库迁移、合并 `main`、强推。
 
 ## 12. 下一步
 
-1. 负责人与 ChatGPT 独立审核 MVP-02.1-R1 diff、37 项定向测试、382/382 日志与审核包；审核前不得合并 `main`。
+1. 负责人与 ChatGPT 独立审核 MVP-02.1-R2 diff、11 项新增定向测试、393/393 日志与 R2 审核包；审核前不得合并 `main`。
 2. 审核通过后，负责人再决定 MVP-02.1-D 的模型/供应商/Key/素材/外发字段；`REAL_MODEL_TEST` 保持 `NOT_RUN`。
 3. 素材库：负责人补充 ≥8 段干净 1080p 校园素材后，再重做高清验收渲染；720p 不作为高清依据。
 4. MVP-02.2+ 仍需另行**书面授权**（自动成片、自然语言批量剪辑、多人协同等）；同时决策旧 Phase 路线与 R00.x 路线的正式映射。

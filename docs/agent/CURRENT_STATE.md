@@ -1,6 +1,32 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-13 16:48（Asia/Shanghai）— MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复完成；等待独立审核
+最后更新：2026-12-13 19:55（Asia/Shanghai）— MVP-02.1-R2 缓存身份绑定与重复语义分析修复完成；等待独立审核
+
+## 000R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份与重复分析修复（最新；D 仍阻塞）
+
+```text
+CURRENT_BRANCH                  = fix/mvp-02.1-provider-safety-r1
+R2_START_COMMIT                 = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
+MVP_02_1_R2_IDENTITY            = DONE
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（393/393）/ MANUAL_PENDING
+MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
+MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+EXTERNAL_MODEL_ENABLED          = FALSE（默认）
+R00_2_5_STAGE_STATUS            = PASS_WITH_SCOPE
+R2_1_R1_INDEPENDENT_REVIEW      = PASS_WITH_SCOPE
+MVP_02_2_AND_LATER              = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 修复 A：`loadLatestUnderstanding()` 校验 document/manifest 的 `projectId/assetId/sourceHash`，并要求 manifest `relativePath` 精确等于 `<sourceHash>/analysis.json`；`resolveVerifiedKeyframe()` 使用可信请求身份解析关键帧；身份不一致返回 `STORE_IDENTITY_MISMATCH`，不读取其他项目素材。
+- 修复 B：模型证据 ID 改为 `ev-model-<runToken>-<shotId>`，`runToken` 由本次 `requestId` 派生；合并前剔除旧 `model_observation`，未返回镜头清除旧语义并标记 `not_run`；本地镜头/关键帧/质量证据保留。
+- 修复 C：A07 的 `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0，安全重分析只发送当前合法素材。
+- 新增测试 11 项：A10–A15、B10–B14；原 382 项全部保留；`understanding-provider-safety.test.mjs` 现为 48 项。
+- 正式全量：`cd workbench && npm test` → **393/393 PASS，0 fail，0 skip，exit 0，194064.3078 ms**；Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
+- 基线 `66e29e4` 临时工作树 `check_docs.ps1` 为 18 条断链，当前 3 条，当前无新增；3 条均为 Phase 03 历史 ZIP 引用，记为历史文档债。
+- 仍开放：D 真实模型未获授权/未运行；G 人工验收未开始；历史 R00.2.5 OPEN 风险与 `DATASET_BLOCKED` 不因本轮关闭。
+- 下一步：负责人与 ChatGPT 独立审核 R2 diff、11 项新增测试、393/393 日志与审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
 
 ## 000R1. 2026-12-13 16:48 MVP-02.1-R1 定向安全修复（最新；D 仍阻塞）
 

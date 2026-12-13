@@ -1,16 +1,16 @@
 # 下一阶段开发任务建议
 
-更新日期：2026-12-13（MVP-02.1-R1 安全修复完成：下一步是独立审核，不是继续写代码）
+更新日期：2026-12-13（MVP-02.1-R2 缓存身份与重复分析修复完成：下一步是独立审核，不是继续写代码）
 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
-当前门禁：MVP-02.1-R1 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；D `BLOCKED_PENDING_OWNER_MODEL_DECISION`；`REAL_MODEL_TEST=NOT_RUN`；MVP-02.2+ **未授权**。
+当前门禁：MVP-02.1-R2 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；D `BLOCKED_PENDING_OWNER_MODEL_DECISION`；`REAL_MODEL_TEST=NOT_RUN`；MVP-02.2+ **未授权**。
 
-## 00R1. 当前下一步（2026-12-13，按顺序）
+## 00R2. 当前下一步（2026-12-13，按顺序）
 
-1. **负责人与 ChatGPT 独立审核 R1**：审阅 `fix/mvp-02.1-provider-safety-r1`（基线 `66e29e4`）的 diff、
-   A–E 37 项定向测试、全量 **382/382** 日志
-   （`docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`）与审核 ZIP。
-   重点核对：缓存命中契约复验、关键帧词法/realpath/链接/大小/SHA-256、Provider 读取前复核、
-   外发授权 keyframes+prompt 双字段、严格语义字段、全时长关键帧覆盖与 shotId 证据限制、六态外发审计。
+1. **负责人与 ChatGPT 独立审核 R2**：审阅 `fix/mvp-02.1-provider-safety-r1` 的 R2 diff、
+   A10–A15/B10–B14 共 11 项定向测试、全量 **393/393** 日志
+   （`docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`）与 R2 审核 ZIP。
+   重点核对：缓存 `projectId/assetId/sourceHash` 与 manifest/预期路径绑定、跨项目/跨素材 Fetch=0、
+   重复分析证据 ID、部分镜头覆盖状态、失败保留本地分析与时间线、A07 真实 Fetch 计数。
 2. **审核通过后再处理 D**：负责人明确供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段；
    未明确前不得发真实请求，`REAL_MODEL_TEST` 保持 `NOT_RUN`。
 3. **停止**：不进入 MVP-02.2、不合并 `main`、不强推、不关闭历史 OPEN 风险。

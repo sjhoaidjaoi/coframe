@@ -5,6 +5,44 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-13 — MVP-02.1-R2 缓存身份绑定与重复语义分析修复
+
+分支 `fix/mvp-02.1-provider-safety-r1`（在 R1 修复分支追加，不新建分支）；R2 起点 `3ac6b9e102a41b4044c0a178d46e950097eee6f7`。
+只修复独立复核确认的缓存身份与重复分析问题，不重做 MVP-02.1，不进入 MVP-02.2，未调用真实模型，未合并 `main`。
+
+### 安全
+
+- 缓存命中现在绑定当前请求身份：`document.projectId/assetId/sourceHash` 必须与请求一致；manifest 的
+  `projectId/assetId/sourceHash` 同样校验。
+- manifest 的 `relativePath` 必须精确等于 `<sourceHash>/analysis.json`，解析路径必须等于预期 analysis 文件，
+  并执行词法包含与 realpath 包含检查。
+- 关键帧安全边界由可信请求身份决定，不再使用缓存文档自称的 `projectId/assetId`；读取前再次校验身份、
+  实际大小与 SHA-256。
+- 身份不一致返回 `STORE_IDENTITY_MISMATCH`，不读取其他项目素材，不向其他项目目录写入分析结果。
+
+### 修复
+
+- 模型证据 ID 改为 `ev-model-<runToken>-<shotId>`，`runToken` 由本次 `requestId` 派生；重复分析不再产生
+  `evidenceReferences contains duplicate ids`。
+- 合并前剔除旧 `model_observation` 证据，保留本地镜头/关键帧/质量/音频证据；本次未返回的镜头清除旧模型语义并
+  标记 `not_run`，不伪装成本轮新结果。
+- A07 的 `fetchCount` 改为在真实 Mock Fetch 入口累加，并校验发送图片均来自当前素材、外部 JPEG 未被读取或发送。
+
+### 测试
+
+- 新增 11 项：A10–A15（缓存身份/跨项目/跨素材）、B10–B14（连续分析/重复证据/部分覆盖/失败保留/重开再分析）。
+- `understanding-provider-safety.test.mjs` 现为 48 项；原 382 项全部保留。
+- 正式 `cd workbench && npm test`：**393/393 PASS，0 fail，0 skip，exit 0，194064.3078 ms**（Node v24.22.2，
+  Windows NT 10.0.26300.0）；日志 `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
+- 首轮全量 391/393，两条失败仅为旧测试仍断言固定证据 ID；修正断言后 393/393，未关闭重复证据检测。首轮日志保留。
+
+### 文档
+
+- 新增 `MVP-02.1-R2-REPAIR-REPORT.md`、`MVP-02.1-R2-status.json` 与 R2 证据目录。
+- 在基线 `66e29e4` 的临时工作树运行 `check_docs.ps1`：基线 18 条断链，当前 3 条，当前无新增；3 条均为
+  Phase 03 历史 ZIP 引用，记为历史文档债，不修改历史结论。
+- 同步状态入口与交接文档；历史 R1 的 382/382 记录保留。
+
 ## [未发布] 2026-12-13 — MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
 
 分支 `fix/mvp-02.1-provider-safety-r1`；基线 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`（父 `a8e216af4...`）。

@@ -64,7 +64,11 @@ test('store: a corrupt manifest fails closed instead of pretending there is no a
   const workspace = makeWorkspace();
   try {
     const doc = validateUnderstanding(localDocument());
-    saveUnderstanding(workspace.root, doc);
+    saveUnderstanding(workspace.root, doc, {
+      projectId: doc.projectId,
+      assetId: doc.assetId,
+      sourceHash: doc.sourceHash,
+    });
     const latest = path.join(
       workspace.root,
       'projects',

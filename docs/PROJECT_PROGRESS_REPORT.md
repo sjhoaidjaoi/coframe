@@ -6,6 +6,34 @@
 
 ---
 
+## 0R2. 2026-12-13 19:55 MVP-02.1-R2 缓存身份绑定与重复语义分析修复（本节最新）
+
+负责人 2026-12-13 任务书授权对 MVP-02.1 独立复核确认的两个问题进行最小修复；未重做 MVP-02.1，未进入 MVP-02.2，
+未调用真实模型，未外发真实视频/音频/关键帧，未合并 `main`。
+
+```text
+CURRENT_BRANCH              = fix/mvp-02.1-provider-safety-r1
+R2_START_COMMIT             = 3ac6b9e102a41b4044c0a178d46e950097eee6f7
+MVP_02_1_R2_IDENTITY        = DONE
+MVP_02_1_STATUS             = IN_PROGRESS_NOT_PASS
+MVP_02_1_D_REAL_MODEL       = BLOCKED_PENDING_OWNER_MODEL_DECISION
+REAL_MODEL_TEST             = NOT_RUN / BLOCKED
+TESTS                       = 393/393 PASS（0 fail / 0 skip，exit 0，194064.3078 ms）
+```
+
+| 修复 | 结果 | 主要证据 |
+| --- | --- | --- |
+| A 缓存身份绑定 | 缓存命中校验 `document.projectId/assetId/sourceHash`；manifest 身份与预期 `<sourceHash>/analysis.json` 路径校验；关键帧边界由可信请求身份决定；不一致 `STORE_IDENTITY_MISMATCH` | `understanding-provider-safety.test.mjs` A10–A15 |
+| B 重复语义分析 | 模型证据 ID 按本次 `requestId` 派生；合并前剔除旧 `model_observation`；未返回镜头清除旧语义并 `not_run`；本地证据保留 | `understanding-service.test.mjs` B10–B14 |
+| C A07 证据 | `fetchCount` 在真实 Mock Fetch 入口累加；恶意缓存拒绝时 Fetch=0；安全重分析仅发送当前合法素材 | A07 |
+
+- 新增 11 项测试，原 382 项全部保留；正式 `cd workbench && npm test` → **393/393 PASS**；
+  Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志
+  `docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log`。
+- 首轮全量 391/393，两条失败仅为旧测试断言固定 `ev-model-shot-0001`；修正断言后 393/393，未关闭重复证据检测。
+- 基线 `66e29e4` 临时工作树 `check_docs.ps1` 为 18 条断链，当前 3 条，当前无新增；3 条均为 Phase 03 历史 ZIP 引用。
+- 下一步：负责人与 ChatGPT 独立审核 R2；审核前不得合并 `main`、不得进入 MVP-02.2；D 真实模型仍需负责人书面决策。
+
 ## 0R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复（本节最新）
 
 负责人 2026-12-13 任务书授权对 MVP-02.1 独立复核发现的问题做定向修复；未重做 MVP-02.1，未进入 MVP-02.2，

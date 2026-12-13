@@ -28,6 +28,8 @@
 
 本次记录文件（`POST-COMMIT.md`、`git-status.txt`、`git-proof.txt`、`SHA256SUMS.txt`）随后以元数据提交追加，并推送同一分支。
 
+证据目录内的项目文档快照使用 `.md.txt` 后缀，避免 `check_docs.ps1` 把副本当作仓库文档扫描；最终检查仍只有 3 条历史 Phase 03 断链，没有 R2 新增失败。
+
 ## 推送结果
 
 `git push origin fix/mvp-02.1-provider-safety-r1`：

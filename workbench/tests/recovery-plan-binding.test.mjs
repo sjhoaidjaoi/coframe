@@ -9,6 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { EditCommandExecutor } from '../src/executor.mjs';
@@ -53,6 +54,30 @@ function writeCoframeFile(ws, name, content) {
 function assertNoRecoveryWrite(ws) {
   assert.equal(fs.existsSync(coframeFile(ws, 'edit-state.json')), false, 'no edit-state may be created');
   assert.equal(fs.existsSync(coframeFile(ws, 'oplog.jsonl')), false, 'no op log may be created');
+}
+
+function tempExternal(label) {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `coframe-external-${label}-`));
+}
+
+function tryCreateJunction(target, link) {
+  try {
+    fs.symlinkSync(target, link, 'junction');
+    return true;
+  } catch (error) {
+    if (['EPERM', 'EACCES', 'ENOENT', 'UNKNOWN'].includes(error.code)) return false;
+    throw error;
+  }
+}
+
+function tryCreateDirectorySymlink(target, link) {
+  try {
+    fs.symlinkSync(target, link, 'dir');
+    return true;
+  } catch (error) {
+    if (['EPERM', 'EACCES', 'UNKNOWN'].includes(error.code)) return false;
+    throw error;
+  }
 }
 
 const staleGrant = (error) =>
@@ -207,4 +232,132 @@ test('A12: an old grant cannot be reused after the plan changes and a new grant 
   await assert.rejects(() => executor.recover(PROJECT_ID, { authorization: stale }), staleGrant);
   const result = await executor.recover(PROJECT_ID, { authorization: fresh });
   assert.equal(result.status, 'recovered');
+});
+
+test('A13: a coframe junction to an external empty directory is refused', (t) => {
+  const { ws } = setup();
+  const external = tempExternal('junction');
+  if (!tryCreateJunction(external, ws.coframeDir)) {
+    t.skip('creating a junction is not permitted on this host');
+    return;
+  }
+  assert.throws(
+    () => buildRecoveryPlan(ws.root, PROJECT_ID),
+    (error) => error.code === 'RECOVERY_PLAN_UNSAFE' && /coframe directory/i.test(error.message),
+  );
+  assert.deepEqual(fs.readdirSync(external), [], 'the external junction target must stay empty');
+});
+
+test('A14: a coframe directory symlink to an external directory is refused', (t) => {
+  const { ws } = setup();
+  const external = tempExternal('symlink');
+  if (!tryCreateDirectorySymlink(external, ws.coframeDir)) {
+    t.skip('creating a directory symlink requires Windows Developer Mode/privilege');
+    return;
+  }
+  assert.throws(
+    () => buildRecoveryPlan(ws.root, PROJECT_ID),
+    (error) => error.code === 'RECOVERY_PLAN_UNSAFE' && /coframe directory|symbolic link/i.test(error.message),
+  );
+  assert.deepEqual(fs.readdirSync(external), []);
+});
+
+test('A15: a linked coframe parent is refused even when every child is missing', (t) => {
+  const { ws, grant } = setup();
+  const external = tempExternal('missing-children');
+  if (!tryCreateJunction(external, ws.coframeDir)) {
+    t.skip('creating a junction is not permitted on this host');
+    return;
+  }
+  let caught = null;
+  try {
+    buildRecoveryPlan(ws.root, PROJECT_ID);
+  } catch (error) {
+    caught = error;
+  }
+  assert.ok(caught, 'the plan must not be produced for a linked parent');
+  assert.equal(caught.code, 'RECOVERY_PLAN_UNSAFE');
+  // The refusal must be attributed to the parent directory, not to a child
+  // file: otherwise the old behaviour could still record every child as
+  // missing and continue.
+  assert.match(caught.message, /coframe directory/);
+  assert.equal(caught.details?.file, 'projects/p1/coframe');
+  // The owner flow cannot mint a grant over that plan either.
+  assert.throws(() => grant(), (error) => error.code === 'RECOVERY_PLAN_UNSAFE');
+  assert.deepEqual(fs.readdirSync(external), []);
+});
+
+test('A16: a normal coframe directory still produces a complete plan', () => {
+  const { ws } = setup();
+  fs.mkdirSync(ws.coframeDir, { recursive: true });
+  writeCoframeFile(ws, 'edit-state.json', '{"schemaVersion":"coframe.edit-state/v2"}');
+  writeCoframeFile(ws, 'oplog.jsonl', '');
+  writeCoframeFile(ws, 'idempotency.jsonl', '');
+  writeCoframeFile(
+    ws,
+    'legacy-migration-pending.json',
+    JSON.stringify({ schemaVersion: 'coframe.legacy-migration/v1' }),
+  );
+  writeCoframeFile(ws, 'legacy-migration-report.json', JSON.stringify({ path: 'a', entries: [] }));
+  fs.mkdirSync(coframeFile(ws, 'journal'), { recursive: true });
+  fs.writeFileSync(path.join(ws.coframeDir, 'journal', 'j1.json'), '{}');
+  fs.mkdirSync(coframeFile(ws, 'legacy-backups'), { recursive: true });
+  fs.writeFileSync(path.join(ws.coframeDir, 'legacy-backups', 'b1.json'), '{}');
+
+  const plan = buildRecoveryPlan(ws.root, PROJECT_ID);
+  assert.equal(plan.state.type, 'file');
+  assert.equal(plan.oplog.type, 'file');
+  assert.equal(plan.ledger.type, 'file');
+  assert.equal(plan.journalDir.exists, true);
+  assert.deepEqual(plan.journals.map((entry) => entry.file), ['projects/p1/coframe/journal/j1.json']);
+  assert.equal(plan.legacyBackupDir.exists, true);
+  assert.deepEqual(plan.legacyBackups.map((entry) => entry.file), ['projects/p1/coframe/legacy-backups/b1.json']);
+  assert.equal(recoveryPlanDigest(plan), recoveryPlanDigest(buildRecoveryPlan(ws.root, PROJECT_ID)));
+});
+
+test('A17: a missing coframe directory with safe ancestors is still recoverable', async () => {
+  const { ws, executor, grant } = setup();
+  const plan = buildRecoveryPlan(ws.root, PROJECT_ID);
+  assert.equal(plan.state.exists, false);
+  assert.equal(plan.state.type, 'missing');
+  assert.equal(plan.journalDir.exists, false);
+  assert.deepEqual(plan.journals, []);
+
+  const result = await executor.recover(PROJECT_ID, { authorization: grant() });
+  assert.equal(result.status, 'recovered');
+  assert.equal(result.revision, 0);
+  assert.equal(fs.statSync(ws.coframeDir).isDirectory(), true);
+});
+
+test('A18: the real executor never writes through an external coframe junction', async (t) => {
+  const { ws, executor, grant } = setup();
+  const external = tempExternal('executor');
+  const authorization = grant();
+  if (!tryCreateJunction(external, ws.coframeDir)) {
+    t.skip('creating a junction is not permitted on this host');
+    return;
+  }
+  await assert.rejects(
+    () => executor.recover(PROJECT_ID, { authorization }),
+    (error) => {
+      assert.ok(
+        ['PATH_ESCAPE', 'RECOVERY_PLAN_UNSAFE', 'SYMLINK_REJECTED', 'PATH_UNVERIFIABLE'].includes(error.code),
+        `unexpected rejection code ${error.code}: ${error.message}`,
+      );
+      return true;
+    },
+  );
+  assert.deepEqual(fs.readdirSync(external), [], 'the external target must receive no files at all');
+  for (const name of [
+    'edit-state.json',
+    'oplog.jsonl',
+    'idempotency.jsonl',
+    'journal',
+    'recovery-audit.jsonl',
+    'recovery-nonces.jsonl',
+    'project.lock',
+    'quarantine',
+  ]) {
+    assert.equal(fs.existsSync(path.join(external, name)), false, `${name} must not be created outside the project`);
+  }
 });

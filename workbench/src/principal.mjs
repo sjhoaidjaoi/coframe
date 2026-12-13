@@ -308,22 +308,59 @@ function assertOwnerKeyOutsideRepo(file, { repoRoot } = {}) {
 }
 
 /**
+ * Inspect the final owner-key component without following it.
+ *
+ * `existsSync()` is false for a dangling symlink, while `lstat()` still reports
+ * the link itself. The final component must therefore always be classified with
+ * `lstat`, never with an existence probe. On Windows a junction/mount point is a
+ * directory, so the regular-file requirement below refuses it as well.
+ */
+function lstatOwnerKeyTarget(target) {
+  try {
+    return fs.lstatSync(target);
+  } catch (error) {
+    if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return null;
+    throw new Error(`owner key path cannot be verified (${error.code ?? error.name}): ${target}`);
+  }
+}
+
+/**
+ * Refuse any final component that is not a real regular file.
+ *
+ * A symbolic link is refused whether or not its target exists: a dangling link
+ * would otherwise let the subsequent write land at the link target. Returns
+ * `true` for an existing regular file and `false` when the component is absent
+ * (the caller may then create it).
+ */
+function assertOwnerKeyFinalComponent(target) {
+  const stat = lstatOwnerKeyTarget(target);
+  if (stat === null) return false;
+  if (stat.isSymbolicLink()) {
+    throw new Error(`owner key must be a regular file, not a link (including a dangling link): ${target}`);
+  }
+  if (!stat.isFile()) {
+    throw new Error(`owner key must be a regular file, not a link or directory: ${target}`);
+  }
+  return true;
+}
+
+/**
  * Load the owner key from a file that must live outside the repository.
  *
  * Storing the key inside the repo would put it in front of every agent and in
  * reach of `git add`; both defeat the point. The repository root and the target
  * are both canonicalized (realpath, including Windows junction targets) before
  * the containment check, and the final file must be a real regular file rather
- * than a link.
+ * than a link. Loading applies exactly the same final-component rule as
+ * `writeOwnerKey`, so a dangling link is refused instead of being reported as
+ * "missing".
  */
 export function loadOwnerKey(file, { repoRoot, mustExist = true } = {}) {
   const target = assertOwnerKeyOutsideRepo(file, { repoRoot });
-  if (!fs.existsSync(target)) {
+  if (assertOwnerKeyFinalComponent(target) === false) {
     if (mustExist) throw new Error(`owner key file does not exist: ${target}; run \`coframe-owner-console.mjs init-key\``);
     return null;
   }
-  const stat = fs.lstatSync(target);
-  if (stat.isSymbolicLink() || !stat.isFile()) throw new Error(`owner key must be a regular file, not a link: ${target}`);
   // Re-check the canonical path after the lstat: the target itself may be a
   // link whose destination is inside the repository.
   assertOwnerKeyOutsideRepo(target, { repoRoot });
@@ -336,20 +373,29 @@ export function loadOwnerKey(file, { repoRoot, mustExist = true } = {}) {
 
 export function writeOwnerKey(file, key, { repoRoot, now = Date.now() } = {}) {
   const target = assertOwnerKeyOutsideRepo(file, { repoRoot });
+  // Classify the final component before creating anything. `existsSync()` must
+  // not be used here: it answers false for a dangling symlink, which used to
+  // let the write below follow the link into the repository.
+  assertOwnerKeyFinalComponent(target);
   fs.mkdirSync(path.dirname(target), { recursive: true });
   // The parent may have been created or replaced after the first check; resolve
   // again before creating anything, and refuse a link at the final component.
   assertOwnerKeyOutsideRepo(target, { repoRoot });
-  if (fs.existsSync(target) && fs.lstatSync(target).isSymbolicLink()) {
-    throw new Error(`owner key must be written to a regular file, not a link: ${target}`);
-  }
+  const existsAfterMkdir = assertOwnerKeyFinalComponent(target);
   const document = {
     schemaVersion: OWNER_KEY_SCHEMA,
     keyId: `owner-${randomBytes(4).toString('hex')}`,
     key: normalizeKey(key).toString('base64url'),
     createdAt: new Date(now).toISOString(),
   };
-  fs.writeFileSync(target, `${JSON.stringify(document, null, 2)}\n`, { mode: 0o600 });
+  // `wx` (exclusive create) when the file did not exist at the last check: if
+  // anything appears at the path between the check and the write, the write
+  // fails instead of following it. Replacing an existing regular key stays
+  // allowed (the console gates that behind an explicit --force).
+  fs.writeFileSync(target, `${JSON.stringify(document, null, 2)}\n`, {
+    mode: 0o600,
+    flag: existsAfterMkdir ? 'w' : 'wx',
+  });
   try {
     fs.chmodSync(target, 0o600);
   } catch {

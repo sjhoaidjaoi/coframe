@@ -142,6 +142,75 @@ function planRoot(workspaceRoot) {
   return real;
 }
 
+/** Plan-relative path with forward slashes (used in records and error details). */
+function planRelative(root, target) {
+  return path.relative(root, target).split(path.sep).join('/');
+}
+
+/**
+ * Verify every existing component of `target` between the plan root and the
+ * target's parent.
+ *
+ * Recovery must not only check the final file: a missing file inside a linked
+ * parent would otherwise be recorded as a legitimate `missing` input. Every
+ * component that exists must be a real directory whose real path equals its
+ * lexical path, so a symlink, junction or reparse point is refused before any
+ * child is described. A missing component stops the walk: nothing can exist
+ * below a missing directory, and the nearest existing ancestor was just proven
+ * real.
+ */
+function assertPlanAncestorChain(root, target, label) {
+  const relative = path.relative(root, target);
+  if (relative === '' || relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw planUnsafe(`${label} is outside the recovery plan root`, { file: target });
+  }
+  const segments = relative.split(path.sep);
+  let current = root;
+  for (let index = 0; index < segments.length - 1; index += 1) {
+    current = path.join(current, segments[index]);
+    const stat = lstatOrNull(current);
+    if (!stat) return;
+    const file = planRelative(root, current);
+    if (stat.isSymbolicLink()) {
+      throw planUnsafe(`${label} ancestor must not be a symbolic link`, { file });
+    }
+    if (!stat.isDirectory()) {
+      throw planUnsafe(`${label} ancestor must be a real directory`, { file });
+    }
+    const real = realPathOrNull(current, `${label} ancestor`);
+    if (real === null || !pathsReferToSameLocation(real, current)) {
+      throw planUnsafe(`${label} ancestor resolves through a link or reparse point`, { file, realPath: real });
+    }
+  }
+}
+
+/**
+ * Validate a plan directory (e.g. `projects/<id>/coframe`) itself.
+ *
+ * `allowMissing` preserves the legitimate "the sidecar directory does not exist
+ * yet" recovery case, but only after the ancestor chain above was proven safe.
+ */
+function assertPlanDirectoryPath(root, dir, label, { allowMissing }) {
+  assertPlanAncestorChain(root, dir, label);
+  const file = planRelative(root, dir);
+  const stat = lstatOrNull(dir);
+  if (!stat) {
+    if (allowMissing) return { exists: false };
+    throw planUnsafe(`${label} is missing`, { file });
+  }
+  if (stat.isSymbolicLink()) {
+    throw planUnsafe(`${label} must not be a symbolic link`, { file });
+  }
+  if (!stat.isDirectory()) {
+    throw planUnsafe(`${label} must be a real directory`, { file });
+  }
+  const real = realPathOrNull(dir, label);
+  if (real === null || !pathsReferToSameLocation(real, dir)) {
+    throw planUnsafe(`${label} resolves through a link or reparse point`, { file, realPath: real });
+  }
+  return { exists: true };
+}
+
 /**
  * Describe one recovery input.
  *
@@ -153,6 +222,7 @@ function planRoot(workspaceRoot) {
 function readPlanFile(root, relativePath, label) {
   const file = path.join(root, relativePath);
   const planPath = relativePath.split(path.sep).join('/');
+  assertPlanAncestorChain(root, file, label);
   const stat = lstatOrNull(file);
   if (!stat) {
     return {
@@ -198,6 +268,7 @@ function readPlanFile(root, relativePath, label) {
 function listPlanDirectory(root, relativePath, label, { include }) {
   const dir = path.join(root, relativePath);
   const planPath = relativePath.split(path.sep).join('/');
+  assertPlanAncestorChain(root, dir, label);
   const stat = lstatOrNull(dir);
   if (!stat) {
     return {
@@ -262,11 +333,7 @@ export function buildRecoveryPlan(workspaceRoot, projectId) {
       `project "${projectId}" not found in workspace; there is no recovery plan to authorize`,
     );
   }
-  if (projectDirStat.isSymbolicLink() || !projectDirStat.isDirectory()) {
-    throw planUnsafe('project directory must be a real directory, not a link', {
-      file: path.relative(root, projectDir).split(path.sep).join('/'),
-    });
-  }
+  assertPlanDirectoryPath(root, projectDir, 'project directory', { allowMissing: false });
   if (lstatOrNull(projectFile) === null) {
     throw new RecoveryAuthorizationError(
       ERROR_CODES.PROJECT_NOT_FOUND,
@@ -276,6 +343,10 @@ export function buildRecoveryPlan(workspaceRoot, projectId) {
   const relativeProjectDir = path.relative(root, projectDir).split(path.sep).join('/');
   const coframeDir = path.join(projectDir, 'coframe');
   const coframeRelative = path.relative(root, coframeDir).split(path.sep).join('/');
+  // The coframe directory itself is the parent of every sidecar, journal and
+  // legacy input below. Validate it explicitly (before the file-level missing
+  // shortcuts) so a linked parent cannot turn the whole plan into `missing`.
+  assertPlanDirectoryPath(root, coframeDir, 'coframe directory', { allowMissing: true });
   const projectInput = readPlanFile(root, `${relativeProjectDir}/project.json`, 'project.json');
   let projectRevision = null;
   try {

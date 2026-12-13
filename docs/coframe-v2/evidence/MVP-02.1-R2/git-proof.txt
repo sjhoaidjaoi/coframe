@@ -1,0 +1,14 @@
+BRANCH=fix/mvp-02.1-provider-safety-r1
+HEAD=84803765e99ecb586cab6530121990d9e9ed1cfa
+R2_CODE_COMMIT=d7cb8878ff44d543a87e652829920896eec5193e
+R2_STATIC_EVIDENCE_COMMIT=84803765e99ecb586cab6530121990d9e9ed1cfa
+R2_START=3ac6b9e102a41b4044c0a178d46e950097eee6f7
+R1_BASE=66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
+REMOTE=origin https://github.com/sjhoaidjaoi/coframe.git
+REMOTE_HEAD:
+84803765e99ecb586cab6530121990d9e9ed1cfa	refs/heads/fix/mvp-02.1-provider-safety-r1
+LOG:
+8480376 (HEAD -> fix/mvp-02.1-provider-safety-r1, origin/fix/mvp-02.1-provider-safety-r1) test(mvp-02.1): add R2 identity and reanalysis evidence
+d7cb887 fix(mvp-02.1): bind cache identity and fix repeat semantic analysis
+3ac6b9e docs(mvp-02.1): record post-commit evidence and archive checksum
+55d1564 fix(mvp-02.1): harden provider consent, cache and keyframe paths

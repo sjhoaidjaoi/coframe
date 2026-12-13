@@ -37,6 +37,8 @@
 - `REPRODUCTION.md`：跨项目缓存、重复分析、A07 与文档基线的修复前后证据
 - `source/`：修改后的完整相关源码
 - `tests/`：新增安全测试、修正后的 A07 及受影响契约/服务测试
+- `MVP-02.1-R2-status.json`：R2 机器可读状态快照
+- `project-docs/`：更新后的项目状态与交接文档快照
 - `git-diff.patch`：R2 代码提交的完整补丁
 - `git-status.txt`：证据打包前工作树状态
 - `git-proof.txt`：分支、HEAD、提交与远程信息

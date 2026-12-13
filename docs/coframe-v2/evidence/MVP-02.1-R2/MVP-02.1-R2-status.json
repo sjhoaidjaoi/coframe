@@ -1,0 +1,91 @@
+{
+  "schema_version": "coframe.mvp-02.1-r2-status/v1",
+  "revision": "MVP-02.1-R2",
+  "task": "Bind cached understanding identity to the current project/asset/source, fix duplicate model evidence IDs on repeated semantic analysis, make A07 count real mock fetches, and compare docs-check failures against the R1 baseline",
+  "updated_at": "2026-12-13",
+  "git": {
+    "branch": "fix/mvp-02.1-provider-safety-r1",
+    "r1_base_commit": "66e29e4dd56964b26b09c3a81b1b91ce4c0e386c",
+    "r2_start_commit": "3ac6b9e102a41b4044c0a178d46e950097eee6f7",
+    "r2_code_commit": "d7cb8878ff44d543a87e652829920896eec5193e",
+    "r2_commit": "d7cb8878ff44d543a87e652829920896eec5193e",
+    "r2_evidence_commit": "recorded in docs/coframe-v2/evidence/MVP-02.1-R2/POST-COMMIT.md and in git log",
+    "remote": "origin; local R2 commit prepared, push status recorded separately; no claim of a remote branch is made in advance",
+    "main_merge": "NOT_GRANTED",
+    "force_push": "NOT_PERFORMED",
+    "reset_or_rebase": "NOT_PERFORMED"
+  },
+  "authorization": {
+    "source": "Owner task sheet MVP-02.1-R2, 2026-12-13",
+    "r00_2_5_stage_status": "PASS_WITH_SCOPE",
+    "r2_1_r1_independent_review": "PASS_WITH_SCOPE",
+    "mvp_02": "AUTHORIZED",
+    "mvp_02_1": "IN_PROGRESS_NOT_PASS",
+    "mvp_02_1_d_real_model": "BLOCKED_PENDING_OWNER_MODEL_DECISION",
+    "real_model_test": "NOT_RUN",
+    "mvp_02_2_and_later": "NOT_GRANTED",
+    "main_merge": "NOT_GRANTED"
+  },
+  "fixed": {
+    "A_cache_identity_binding": "DONE (document projectId/assetId/sourceHash must match the current request; manifest identity and the exact <sourceHash>/analysis.json path are validated; keyframe path boundaries use the trusted request identity; STORE_IDENTITY_MISMATCH on mismatch)",
+    "B_repeat_semantic_analysis": "DONE (model evidence ids derive from the current request id; old model_observation refs are removed before merge; unsent shots clear old model semantics and remain not_run; local shot/keyframe/quality evidence is preserved)",
+    "C_A07_fetch_counter": "DONE (fetchCount increments only inside the real mock fetch entry point; malicious cache yields fetchCount=0; safe reanalysis sends only current legitimate keyframes)",
+    "D_docs_baseline_comparison": "DONE (baseline 66e29e4 temp worktree: 18 broken links; current: 3; same three phase-03 historical zip links; no new failure)"
+  },
+  "tests": {
+    "command": "cd workbench && npm test",
+    "tests": 393,
+    "pass": 393,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo_count": 0,
+    "duration_ms": 194064.3078,
+    "wall_ms": 195647,
+    "exit_code": 0,
+    "node": "v24.22.2",
+    "npm": "11.19.1",
+    "platform": "Windows NT 10.0.26300.0",
+    "started_at": "2026-12-13T19:50:51.131+08:00",
+    "finished_at": "2026-12-13T19:54:06.778+08:00",
+    "log": "docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log",
+    "prior_suite": {
+      "tests": 382,
+      "pass": 382,
+      "skipped": 0,
+      "exit_code": 0,
+      "log": "docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log"
+    },
+    "new_tests": 11,
+    "targeted": {
+      "A": "A10-A15 (6, all pass)",
+      "B": "B10-B14 (5, all pass)"
+    },
+    "first_full_run_note": "The first R2 full run at 19:46 produced 391/393; the two failures were stale assertions expecting the old fixed evidence id ev-model-shot-0001. Only the test assertions were updated to resolve the current model_observation id; duplicate-evidence validation was not disabled. The final authoritative run is 393/393. The first log is retained at docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-194632.log."
+  },
+  "docs_check": {
+    "git_diff_check": "PASS (exit 0); the committed historical git-diff.patch evidence file is excluded from this claim and was not rewritten",
+    "check_docs": "FAIL (exit 1): 3 BROKEN_LINK entries under docs/algorithms/phase-03; no new R2 failures",
+    "current_log": "docs/coframe-v2/evidence/MVP-02.1-R2/logs/check-docs-after-r2-docs-20261213-1957.log",
+    "baseline_commit": "66e29e4dd56964b26b09c3a81b1b91ce4c0e386c",
+    "baseline_broken_links": 18,
+    "baseline_log": "docs/coframe-v2/evidence/MVP-02.1-R2/logs/check-docs-baseline-66e29e4-20261213-195032.log",
+    "note": "The same three phase-03 zip references fail at baseline and current HEAD. The extra baseline failures are mainly untracked .tools evidence absent from the temporary worktree. Historical acceptance conclusions were not edited and check_docs is not reported as PASS."
+  },
+  "artifacts": {
+    "repair_report": "docs/coframe-v2/mvp-02.1/MVP-02.1-R2-REPAIR-REPORT.md",
+    "evidence_dir": "docs/coframe-v2/evidence/MVP-02.1-R2/",
+    "post_commit": "docs/coframe-v2/evidence/MVP-02.1-R2/POST-COMMIT.md",
+    "review_zip": "docs/coframe-v2/evidence/MVP-02.1-R2/CoFrame-MVP-02.1-R2-independent-review.zip",
+    "test_log": "docs/coframe-v2/evidence/MVP-02.1-R2/logs/full-suite-npm-test-20261213-195051.log"
+  },
+  "known_limits": [
+    "MVP-02.1-D remains BLOCKED_PENDING_OWNER_MODEL_DECISION; REAL_MODEL_TEST=NOT_RUN.",
+    "MVP-02.1 is IN_PROGRESS_NOT_PASS; automated PASS is not owner acceptance or stage PASS.",
+    "Single-frame semantics cannot prove action continuity, camera motion or off-screen events; those fields remain unknown without temporal evidence.",
+    "The 1080p HEBTU-Campus-V1 library remains DATASET_BLOCKED; 720p materials are functional-acceptance only.",
+    "Historical OPEN risks (LOCAL_TRUSTED_OPERATOR_ONLY, KEYLOSS, CRASH-DURING-RECOVER, TOCTOU, browser edits not holding the project lock) remain open.",
+    "check_docs still has three phase-03 historical broken zip references; this is recorded as historical documentation debt, not PASS."
+  ],
+  "next_step": "Owner + independent reviewer inspect the R2 diff, A10-A15/B10-B14 tests, the 393/393 full-suite log, the cross-project/repeat-analysis evidence and the review ZIP. Only a separate owner decision may unblock MVP-02.1-D. No main merge."
+}

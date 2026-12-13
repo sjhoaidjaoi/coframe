@@ -1,9 +1,14 @@
-# Windows 下 owner key 的实际权限边界（R00.2.5-T02-R2）
+# Windows 下 owner key 的实际权限边界（R00.2.5-T02-R2，R2.1 路径检查补充）
 
 - 日期：2026-12-12
 - 主机：`LAPTOP-78BR211V`，用户 `wangiii`，Windows 10.0.26200 x64，Node v24.22.2
 - 证据：`.tools/r00.2.5-t02-r2/windows-acl.txt`（`icacls` 实测输出，2026-12-12T18:49:58+08:00）
 - 结论：**LOCAL_TRUSTED_OPERATOR_ONLY**。本地原型**不具备**操作系统级 owner key 隔离，不得对外宣称生产级权限隔离。
+
+> **R2.1 补充（2026-12-13）**：本节及以下 ACL 实测保持有效。R2.1 只改进了
+> `workbench/src/principal.mjs` 的**路径**检查：repoRoot 与 key 目标均取 realpath，检查最终文件与最近存在祖先，
+> 拒绝符号链接/Junction/非普通文件，Windows 比较统一小写。该修复关闭的是“词法路径绕过”，
+> **不是** ACL 隔离；同一账户进程仍可读取 key，结论仍是 `LOCAL_TRUSTED_OPERATOR_ONLY`。
 
 ## 1. owner key 约定路径
 

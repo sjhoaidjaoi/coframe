@@ -1,10 +1,15 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复 + 负责人人工验收归档后更新）
+更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复后更新；等待独立复核）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
 
-> **本次（R00.2.5-T02-R2）改动**：负责人 2026-12-12 亲自观看 T01 4 份、T02-R1 5 份视频并实际操作真实工作台，
+> **本次（R00.2.5-T02-R2.1）改动**：恢复计划升级为 `coframe.recovery-plan/v2`，覆盖 legacy pending/report/backups、
+> journal 集合及关键输入的存在性/类型/大小/SHA-256；started/succeeded 审计失败关闭；Owner Key 与 workspace 使用 realpath
+> 并拒绝符号链接/Junction。新增 27 项测试，正式全量 **298/298 PASS**（0 skip，exit 0）。工程提交 `ad0ff32`。
+> 阶段仍 `IN_PROGRESS_NOT_PASS`，等待独立复核。
+
+> **R2 历史（保留）**：负责人 2026-12-12 亲自观看 T01 4 份、T02-R1 5 份视频并实际操作真实工作台，
 > 结论 `PASS_WITH_NOTES`，已正式归档（不升级为 PASS）；删除固定恢复字符串 `RESTORE-VERIFIED-HISTORY`，
 > AI CLI `recover`/`migrate` 在规划与加锁前 fail-closed，恢复写操作只经 owner 控制台 HMAC-SHA256 一次性授权
 > （绑定 plan 摘要/workspace/projectId/action/nonce/有效期），追加式恢复审计；Windows ACL 实测记为

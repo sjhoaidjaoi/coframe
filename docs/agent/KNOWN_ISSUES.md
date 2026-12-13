@@ -1,14 +1,27 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复、Windows ACL 实测与负责人验收归档）
+更新日期：2026-12-13（R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全）
 
-## 000R2. 2026-12-12 R00.2.5-T02-R2 缺陷变化
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 缺陷变化
+
+| ID | 问题 | 状态 | 处理 / 后续 |
+| --- | --- | --- | --- |
+| T02-R2.1-PLAN-01 | R2 计划未覆盖 `legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/`，签发后改动这些输入旧授权仍可能有效 | **FIXED**（2026-12-13） | `coframe.recovery-plan/v2` 覆盖全部恢复输入（存在性/类型/大小/SHA-256、journal 与备份集合），锁内重算，变化即拒绝；A01–A12 覆盖 |
+| T02-R2.1-AUDIT-01 | `#appendRecoveryAuditSafely()` 吞掉异常，started 失败仍可能执行恢复；succeeded 失败可被当普通成功 | **FIXED**（2026-12-13） | started 严格持久化，失败抛 `RECOVERY_AUDIT_FAILED` 且不调用 reconcile/loadEditState；succeeded 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`；B01–B09 覆盖 |
+| T02-R2.1-KEYPATH-01 | `path.resolve()` 不解析父目录链接，Junction 可把 Owner Key 实际落点放进仓库而词法检查通过 | **FIXED**（2026-12-13） | repoRoot/目标均 realpath，检查最终文件与最近存在祖先，拒绝链接/非普通文件，Windows 小写比较；C01–C07 覆盖 |
+| T02-R2.1-WS-01 | `normalizeWorkspace()` 名为 realpath 实为 `path.resolve()`，同一 workspace 可用路径别名绕过绑定 | **FIXED**（2026-12-13） | 统一 realpath + Windows 小写，plan/grant/verify/audit 共用 |
+| T02-R2-ACL-01 | 同账户进程仍可读取 owner key | **OPEN（接受）** | 仍为 `LOCAL_TRUSTED_OPERATOR_ONLY`；R2.1 只修路径绕过，不宣称 OS 级隔离 |
+| T02-R2-KEYLOSS-01 | owner key 丢失后无法再签发恢复授权 | **OPEN（接受）** | 恢复备份是负责人操作责任；未关闭 |
+| T02-R2-CRASH-DURING-RECOVER-01 | 恢复中崩溃需重新签发授权（nonce 已消费） | **OPEN（接受）** | R2.1 的 started 失败也会消费 nonce；有意为之，不允许无审计恢复 |
+| T02-R2.1-TOCTOU-01 | Owner Key 检查与 open/write 之间仍有同账户竞争窗口 | **OPEN（接受）** | 属于 `LOCAL_TRUSTED_OPERATOR_ONLY` 边界；需独立账户/OS 隔离才能关闭 |
+
+## 000R2H. 2026-12-12 R00.2.5-T02-R2 缺陷变化（历史快照）
 
 | ID | 问题 | 状态 | 处理 / 后续 |
 | --- | --- | --- | --- |
 | T02-R2-RECOVER-FIXED-01 | 固定确认字符串 `RESTORE-VERIFIED-HISTORY` 曾被当作人工授权凭据；AI CLI 可调用 `recover`（`migrate` 被映射为 `recover`） | **FIXED**（2026-12-12） | 删除该字符串；AI CLI `recover`/`migrate` 在规划/加锁前 fail-closed；`migrate` 明确拒绝；恢复只经 owner 控制台 HMAC 一次性授权（plan 摘要 + workspace/projectId/action/nonce/TTL），审计追加 |
 | T02-R2-ACL-01 | 同账户进程（含 Codex）在 OS 层面仍可读取 owner key；用户目录 `Everyone` 显式 FullControl，桌面继承 FullControl，仓库有 `CodexSandboxUsers:Modify` | **OPEN（接受）** | 记录为 `LOCAL_TRUSTED_OPERATOR_ONLY`；`.coframe` 目录尚未创建，未验证受保护 DACL；生产级隔离需独立账户/服务或 DPAPI+生物识别，列入 MVP-02 前置评估 |
-| T02-R2-KEYLOSS-01 | owner key 丢失后无法再签发恢复授权；`recovery-grants.json` 中未消费的旧 nonce 仍会在 separate nonce 下被 HMAC 拒绝 | **OPEN（接受）** | 文档写明恢复备份责任；丢失时由负责人重建 key 并人工核对 journal |
+| T02-R2-KEYLOSS-01 | owner key 丢失后无法再签发恢复授权；`recovery-nonces.jsonl` 中未消费的旧 nonce 也因签名密钥缺失而不可用 | **OPEN（接受）** | 文档写明恢复备份责任；丢失时由负责人重建 key 并人工核对 journal |
 | T02-R2-CRASH-DURING-RECOVER-01 | 恢复过程中再次崩溃时需重新签发授权（nonce 已消费） | **OPEN（接受）** | 恢复审计会记录失败；重跑 recover 重新签发即可，不影响幂等编辑重放 |
 
 历史条目（2026-12-11 及更早）保持原样，不删除、不改写。
@@ -207,4 +220,3 @@ RESOLVED_SCOPE_DETAIL=1
 - 不得自行降低严重程度。
 - 修复后必须有真实回归证据才能 CLOSED。
 - 同一问题只更新唯一 JSON，不在本文件建立平行状态。
-

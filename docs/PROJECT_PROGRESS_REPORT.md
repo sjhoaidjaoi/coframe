@@ -6,7 +6,21 @@
 
 ---
 
-## 0R2. 2026-12-12 18:45 增补：R00.2.5-T02-R2 结果（本节最新）
+## 0R2.1. 2026-12-13 10:45 增补：R00.2.5-T02-R2.1 安全修复结果（本节最新）
+
+R2.1 只修复独立审核发现的三个安全问题：恢复计划未覆盖全部恢复输入、恢复审计失败被吞掉、Owner Key 路径可被父目录链接绕过。
+
+| 项 | 结果 | 证据 |
+| --- | --- | --- |
+| 计划绑定 | `coframe.recovery-plan/v2`：project/edit-state/oplog/idempotency、journal 目录与每个文件、legacy pending/report、legacy-backups 目录与每个文件；存在性/类型/大小/SHA-256；确定性排序；签发前与锁内各算一次 | `workbench/src/recovery-authorization.mjs`；A01–A12 |
+| 审计失败关闭 | started 失败抛 `RECOVERY_AUDIT_FAILED`，nonce 已消费且不执行 reconcile/loadEditState；succeeded 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`，控制台 exit 3 | `workbench/src/executor.mjs`；B01–B09 |
+| 路径安全 | Owner Key 与 workspace 均 realpath；拒绝最终文件链接、父目录 Junction、非普通文件；Windows 小写比较 | `workbench/src/principal.mjs`；C01–C07 |
+| 测试 | **298/298 PASS，0 skip，exit 0**；正式 `cd workbench && npm test` 137572.5447 ms；新增 27 项，原 271 项全保留 | `docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/` |
+| Git | 分支 `fix/r00.2.5-t02-r2.1-plan-binding-audit`；基线 `b76574d`（远程实测一致）；工程提交 `ad0ff32`；未合并 main、未强推 | `R00.2.5-T02-status.json -> git`；审核包 `GIT-STATE.md` |
+| 审核包 | `.tools/CoFrame-T02-R2.1-review-package.zip` | 包内 `PACKAGE-INDEX.md` |
+| 状态 | `R2_1_ENGINEERING_STATUS=PASS_WITH_SCOPE`；R00.2.5 仍 `IN_PROGRESS_NOT_PASS`；MVP-02 `NOT_GRANTED`；MAIN_MERGE `NOT_GRANTED` | `docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md` |
+
+## 0R2H. 2026-12-12 18:45 R00.2.5-T02-R2 结果（历史快照）
 
 R2 完成恢复权限安全修复并把负责人 2026-12-12 的人工验收正式归档；工程 `DONE`，全部 271/271 测试 PASS（exit 0），
 R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`，未进入 MVP-02，未合并 `main`。

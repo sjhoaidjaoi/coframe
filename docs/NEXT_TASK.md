@@ -1,10 +1,20 @@
 # 下一阶段开发任务建议
 
-更新日期：2026-12-12（T02-R2 完成并归档负责人人工验收后修订：下一步只剩独立复核与授权判断）
+更新日期：2026-12-13（T02-R2.1 安全修复完成：下一步只剩独立复核与授权判断）
 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
-当前门禁：R00.2.5-T02-R2 恢复权限修复待独立复核；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
+当前门禁：R00.2.5-T02-R2.1 安全修复待独立复核；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
 
-## 0. 当前下一步（2026-12-12 R2 修订，按顺序）
+## 0R2.1. 当前下一步（2026-12-13，按顺序）
+
+1. **负责人与 ChatGPT 独立复核 R2.1**：审阅 `fix/r00.2.5-t02-r2.1-plan-binding-audit` 的 diff
+   （工程提交 `ad0ff32`）、27 项新增测试、全量 **298/298** 日志与审核包 `.tools/CoFrame-T02-R2.1-review-package.zip`。
+   重点核对：计划纳入/排除项、started/succeeded 失败关闭、`RECOVERY_COMPLETED_AUDIT_INCOMPLETE`、Owner Key 父目录链接。
+2. **复核后再谈阶段收口**：只能由负责人书面确认 R00.2.5 是否关闭；不得由 Agent 自行升级 `IN_PROGRESS_NOT_PASS`。
+3. **MVP-02 仍需另行书面授权**；不得合并 `main`；不得开始 R00.2.6。
+
+> 以下 R2 及更早章节是历史建议与记录，保留不改；与 R2.1 冲突时以 R2.1 报告和实际代码为准。
+
+## 0H. 2026-12-12 R2 修订（历史快照）
 
 1. **负责人与 ChatGPT 独立复核 R2**：审阅 `fix/r00.2.5-t02-r2-recovery-auth` 的 diff、`workbench/tests/recovery-authorization.test.mjs`
    （11 项）、全量 **271/271** 日志（`.tools/r00.2.5-t02-r2/logs/full-suite-20261212-183124.log`）、Windows ACL 报告

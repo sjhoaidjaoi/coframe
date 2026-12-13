@@ -1,6 +1,14 @@
 # CoFrame 研发路线与门禁
 
-更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复与负责人人工验收归档追加；路线顺序与本文件旧 phase 映射表均未改变）
+更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复追加；路线顺序与本文件旧 phase 映射表均未改变）
+
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 定向安全修复
+
+- 恢复计划 `coframe.recovery-plan/v2` 覆盖全部影响恢复的输入；签发后输入变化使旧授权失效。
+- `started` 审计失败即停止恢复（nonce 作废）；`succeeded` 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`。
+- Owner Key 与 workspace 使用 realpath，拒绝最终文件链接与父目录 Junction；Windows 小写比较。
+- 新增 27 项测试，全量 **298/298 PASS**；分支 `fix/r00.2.5-t02-r2.1-plan-binding-audit`，工程提交 `ad0ff32`。
+- 只修安全缺陷，不改路线、不开始 R00.2.6、不合并 main、不升级阶段状态；R00.2.5 仍 `IN_PROGRESS_NOT_PASS`。
 
 ## 000R2. 2026-12-12 R00.2.5-T02-R2 与负责人人工验收归档
 
@@ -143,4 +151,3 @@ R00.2.5 讨论文本/转场/变换/批量事务、质量预检、侧车 reconcil
 - 旧路线 Phase 08 的启动仍受 `docs/acceptance/phase-08-next-stage-gate.md` 约束。
 - R00.1 人工门禁已完成；当前人工门禁见 `docs/coframe-v2/acceptance/R00.2-manual-checklist.md`。
 - 任何路线合并、编号调整或阶段替代都需要负责人书面决定和新 ADR。
-

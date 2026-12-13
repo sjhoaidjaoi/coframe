@@ -5,6 +5,41 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-13 — R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全
+
+分支 `fix/r00.2.5-t02-r2.1-plan-binding-audit`；基线 `b76574d532e312dbc746ba5b055d00b2f408032e`（远程实测一致）；
+工程提交 `ad0ff32dac80c98eca887aa1d5a7586ea01c6530`。未合并 `main`，未强推，未改写历史。
+
+### 安全
+
+- `workbench/src/recovery-authorization.mjs`：恢复计划升级为 `coframe.recovery-plan/v2`，覆盖 `project.json`、
+  `edit-state.json`、`oplog.jsonl`、`idempotency.jsonl`、journal 目录与每个 journal 文件、
+  `legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/` 目录与每个备份文件；
+  记录存在性/类型/大小/SHA-256，确定性排序；签发前与锁内各算一次，变化即拒绝。明确排除
+  `recovery-nonces.jsonl`（防重放状态）与 `recovery-audit.jsonl`（审计输出），二者单独严格处理。
+- `workbench/src/executor.mjs`：顺序固定为 lock → plan → grant → nonce → started → 恢复写 → succeeded；
+  started 失败抛 `RECOVERY_AUDIT_FAILED` 且不调用 `reconcileLocked`/`loadEditState`；succeeded 失败返回
+  `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`。
+- `workbench/src/principal.mjs`：Owner Key 与 repoRoot 使用 realpath，检查最终文件与最近存在祖先，
+  拒绝符号链接/Junction/非普通文件；`writeOwnerKey` 在 mkdir 后复检。
+- `workbench/src/recovery-authorization.mjs`：workspace 统一 realpath + Windows 小写，plan/grant/verify/audit 共用。
+- `workbench/src/command-schema.mjs`：新增 `RECOVERY_PLAN_UNSAFE`、`RECOVERY_NONCE_UNRECORDED`、
+  `RECOVERY_AUDIT_FAILED`、`RECOVERY_COMPLETED_AUDIT_INCOMPLETE`；owner 控制台对审计不完整结果 exit 3。
+
+### 测试
+
+- 新增 `recovery-plan-binding.test.mjs`（A01–A12）、`recovery-audit-failure.test.mjs`（B01–B09）、
+  `owner-key-path-safety.test.mjs`（C01–C07），共 27 项。
+- 正式 `cd workbench && npm test`：**298/298 PASS，0 skip，exit 0，137572.5447 ms**；直接命令复核 298/298；
+  原 271 项全部保留。日志 `docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/`。
+- `scripts/check_docs.ps1` PASS（296 篇 Markdown，exit 0）。
+
+### 文档
+
+- 新增 `docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md`；更新状态 JSON 与项目/交接/风险/测试文档；
+  R2 历史报告加“R2.1 更正”说明，旧证据保留。
+- `R00_2_5_STAGE_STATUS` 仍为 `IN_PROGRESS_NOT_PASS`；`MVP_02=NOT_GRANTED`；`MAIN_MERGE=NOT_GRANTED`。
+
 ## [未发布] 2026-12-12 — R00.2.5-T02-R2 恢复权限安全修复、负责人验收归档与独立审核包
 
 分支 `fix/r00.2.5-t02-r2-recovery-auth`（基线 `8786e2fca72df4aaf3da94f948643b276e1901e2`）；

@@ -1,8 +1,32 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-12 18:35（Asia/Shanghai）— R00.2.5-T02-R2 恢复权限安全修复 + 负责人 T01/T02-R1 人工验收归档
+最后更新：2026-12-13 10:45（Asia/Shanghai）— R00.2.5-T02-R2.1 恢复计划全量绑定、审计失败关闭与 Owner Key 路径安全修复
 
-## 000. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（负责人验收已归档；阶段仍不 PASS）
+## 000. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（等待独立复核；阶段仍不 PASS）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-plan-binding-audit
+BASE_COMMIT                     = b76574d532e312dbc746ba5b055d00b2f408032e（远程 R2 分支实测一致）
+ENGINEERING_COMMIT              = ad0ff32dac80c98eca887aa1d5a7586ea01c6530
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2.1
+R00_2_5_T02_R2_1_PLAN_BINDING   = DONE（coframe.recovery-plan/v2）
+R00_2_5_T02_R2_1_AUDIT          = DONE（started/succeeded 失败关闭）
+R00_2_5_T02_R2_1_OWNER_KEY_PATH = DONE（realpath + 祖先检查 + 链接拒绝）
+R00_2_5_T02_TESTS               = PASS（298/298，0 skip，exit 0，137572.5447 ms；新增 27）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 恢复计划：`coframe.recovery-plan/v2` 覆盖 project/edit-state/oplog/idempotency、journal 目录与每个 journal 文件、`legacy-migration-pending.json`、`legacy-migration-report.json`、`legacy-backups/` 目录与每个备份文件；记录存在性/类型/大小/SHA-256，确定性排序。`recovery-nonces.jsonl` 与 `recovery-audit.jsonl` 明确排除并单独严格处理。
+- 审计：顺序为 lock → plan → grant → nonce → started → 恢复写 → succeeded。started 失败抛 `RECOVERY_AUDIT_FAILED`，nonce 已消费且不执行 `reconcileLocked`/`loadEditState`；恢复成功但 succeeded 失败返回 `RECOVERY_COMPLETED_AUDIT_INCOMPLETE`，控制台退出码 3。
+- 路径：Owner Key 与 workspace 使用 realpath；最终文件、父目录 Junction/符号链接、非普通文件均拒绝；Windows 小写比较。
+- 测试：新增 A01–A12、B01–B09、C01–C07 共 27 项；原 271 项全部保留；正式 `cd workbench && npm test` 298/298；直接命令复核 298/298；文档检查 PASS（296 篇）。
+- 证据：`docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/`、`.tools/CoFrame-T02-R2.1-review-package.zip`。
+- 仍开放：`LOCAL_TRUSTED_OPERATOR_ONLY`、`T02-R2-KEYLOSS-01`、`T02-R2-CRASH-DURING-RECOVER-01`、`HEBTU-Campus-V1=DATASET_BLOCKED`、浏览器人工编辑不持项目锁。
+- 下一步：负责人与 ChatGPT 独立复核 R2.1；复核前不得开始 MVP-02、不得合并 `main`、不得进入 R00.2.6。**阶段不宣布 PASS。**
+
+## 000H. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（历史快照，已被 R2.1 段取代）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2-recovery-auth（基线 8786e2f）

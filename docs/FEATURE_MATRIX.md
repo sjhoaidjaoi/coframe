@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-12（R00.2.5-T02-R2 增补 owner-HMAC 恢复授权与负责人验收状态；原表事实未改动）
+更新日期：2026-12-13（R00.2.5-T02-R2.1 增补恢复计划全量绑定、审计失败关闭与路径安全；原表事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -24,7 +24,7 @@
 | 音频处理 | P0 | IMPLEMENTED | FreeCut 音频 + `setVolume` | 单测 + UI 音量验证 | 分阶段 | 无混音/降噪/淡入淡出命令 |
 | 视频渲染与导出（MP4） | P0 | PASS_WITH_SCOPE | FreeCut WebCodecs 导出 + FFmpeg 渲染 | 4 份真实 1920×1080/30fps 成片 + ffprobe | 分阶段 | 长视频/低配设备未验证 |
 | 五份 720p 功能验收成片（T02-R1） | P0 | TESTED | `media_data/acceptance/HEBTU-Campus-V1/renders/`（真实工作台 UI 导出） | ffprobe 5/5：1280×720 / h264 yuvj420p / 30fps / aac | `PASS_WITH_NOTES`（负责人 2026-12-12 观看） | 仅本地功能验收，非产品级画质展示；导出 worker 回退主线程（`renderWorkerFallbackObserved`） |
-| 恢复写操作授权（owner HMAC） | P0 | TESTED | `workbench/src/recovery-authorization.mjs`、`executor.mjs`、`bin/coframe-owner-console.mjs` | `tests/recovery-authorization.test.mjs` 11 项 | 工程完成，待独立复核 | AI CLI `recover`/`migrate` fail-closed；授权绑定 plan 摘要/workspace/projectId/action/nonce/TTL；追加审计；仅 `LOCAL_TRUSTED_OPERATOR_ONLY` |
+| 恢复写操作授权（owner HMAC） | P0 | TESTED | `workbench/src/recovery-authorization.mjs`、`executor.mjs`、`bin/coframe-owner-console.mjs` | `tests/recovery-authorization.test.mjs` 11 项 + R2.1 27 项 | 工程完成，待独立复核 | AI CLI `recover`/`migrate` fail-closed；`coframe.recovery-plan/v2` 全量绑定（含 legacy 与 journal 集合）；started/succeeded 审计失败关闭；Owner Key/workspace realpath；仅 `LOCAL_TRUSTED_OPERATOR_ONLY` |
 
 ## B. AI 编辑与执行机制（V0.1 P0）
 

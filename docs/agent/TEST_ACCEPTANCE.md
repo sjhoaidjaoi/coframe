@@ -1,8 +1,21 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-12（R00.2.5-T02-R2 测试、恢复授权与负责人人工验收追加）
+更新时间：2026-12-13（R00.2.5-T02-R2.1 计划绑定、审计失败关闭与 Owner Key 路径测试追加）
 
-## 000R2. 2026-12-12 18:31 R00.2.5-T02-R2 测试与验收
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1 测试
+
+| 项 | 命令 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **298 tests / 298 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T10:40:01.884+08:00 → 10:42:20.160+08:00；137572.5447 ms（墙钟 138276 ms）；Node v24.22.2，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/full-suite-npm-test-20261213-104220.log` |
+| 直接命令复核 | `node --test workbench/tests/*.test.mjs` | 298/298 pass，0 skip，exit 0；62029.533 ms | `.../logs/full-suite-node-test-20261213-103852.log` |
+| 新增：计划绑定 | `workbench/tests/recovery-plan-binding.test.mjs` | A01–A12 共 12 项：pending/report/backup 修改失效、存在性变化、journal 增删、排序确定、符号链接/非普通文件拒绝、正常恢复、篡改后零写入、旧授权不可复用 | 同上 |
+| 新增：审计失败关闭 | `workbench/tests/recovery-audit-failure.test.mjs` | B01–B09 共 9 项：审计不可写停止、started 失败不 reconcile、工程零写入、nonce 失败不恢复、failed 审计、succeeded 失败显式状态、异常不转 PASS、nonce 防重放、正常流程成功 | 同上 |
+| 新增：Owner Key 路径 | `workbench/tests/owner-key-path-safety.test.mjs` | C01–C07 共 7 项：仓库内拒绝、仓库外允许、最终链接拒绝、父目录 Junction 拒绝、Windows 大小写、正常加载签名、write 不穿透父链接 | 同上 |
+| 文档检查 | `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/check_docs.ps1` | PASS，exit 0，296 个 Markdown，0 failure | `.../logs/check-docs-20261213-104233.log` |
+
+原 271 项全部保留；本轮新增 27 项，298 = 271 + 27。未删除、未跳过、未弱化历史断言。
+
+## 000R2H. 2026-12-12 R00.2.5-T02-R2 测试（历史快照）
 
 | 项目 | 命令 / 方式 | 结果 | 证据 |
 | --- | --- | --- | --- |
@@ -235,4 +248,3 @@ R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
   45、80 的源区间跳变为原始 7 片段工程固有。
 - 记录：`.tools/r00.2/owner-acceptance/07-acceptance/R00.2-R1-OWNER-ACCEPTANCE-RECORD-20261211-turn3.md`。
 - 未完成：撤销序列 13→13→10→7、重做序列 7→10→13→13 的过程计数，以及播放/45 帧连续性/−6 dB 听感/A1 跟随的书面观察 → `PENDING_MANUAL`。
-

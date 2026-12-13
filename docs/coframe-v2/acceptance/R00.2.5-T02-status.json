@@ -1,22 +1,24 @@
 {
   "schema_version": "coframe.r0025-t02-status/v1",
-  "revision": "R00.2.5-T02-R2",
-  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders + R2 owner-HMAC recovery authorization",
-  "updated_at": "2026-12-12",
+  "revision": "R00.2.5-T02-R2.1",
+  "task": "R00.2.5-T02 batchEdit atomic batch editing + manual lock protection + trusted human authority + HEBTU-Campus-V1 media library + HD acceptance renders + R2 owner-HMAC recovery authorization + R2.1 full recovery-plan binding, fail-closed recovery audit and Owner Key path safety",
+  "updated_at": "2026-12-13",
   "git": {
-    "branch": "fix/r00.2.5-t02-r2-recovery-auth",
-    "base_commit": "8786e2fca72df4aaf3da94f948643b276e1901e2",
-    "commit": null,
+    "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit",
+    "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e",
+    "commit": "ad0ff32dac80c98eca887aa1d5a7586ea01c6530",
+    "commit_scope": "R2.1 source + tests; documentation commit follows and is recorded in the review package GIT-STATE.md",
     "pushed_at": null,
-    "remote": "origin/fix/r00.2.5-t02-r2-recovery-auth",
+    "remote": "origin/fix/r00.2.5-t02-r2.1-plan-binding-audit",
     "push_result": "PENDING_PUSH",
-    "note": "commit/push fields are filled from the real git state after the push; until then null means not yet recorded, not PASS"
+    "note": "base_commit b76574d was verified against git ls-remote --heads origin fix/r00.2.5-t02-r2-recovery-auth on 2026-12-13. commit is the real R2.1 engineering commit. pushed_at stays null because no reliable push timestamp was recorded; null means not recorded, not PASS."
   },
   "authorization": {
     "source": "Owner written instruction (CoFrame R00.2.5-T02-R2 task sheet, 2026-12-12)",
     "scope": "Task A record owner manual acceptance; Task B fix recovery authorization; Task C docs/tests sync; Task D commit/push + review package",
     "r00_2_5_t02_authorization": "APPROVED",
     "r2_recovery_auth_authorization": "APPROVED (2026-12-12)",
+    "r2_1_plan_binding_audit_authorization": "APPROVED (2026-12-13 owner task sheet R00.2.5-T02-R2.1)",
     "t01_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "t02_r1_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "other_r00_2_5_sub_tasks": "NOT_GRANTED",
@@ -33,15 +35,19 @@
     "task_d_real_process_crash": "DONE",
     "task_e_workbench_closed_loop": "DONE",
     "task_f_acceptance_renders": "PASS_WITH_NOTES (owner watched all 5 on 2026-12-12; 720p functional-only)",
-    "r2_recovery_authorization": "DONE",
+    "r2_recovery_authorization": "DONE (superseded in scope by R2.1 full plan binding)",
+    "r2_1_recovery_plan_binding": "DONE",
+    "r2_1_audit_fail_closed": "DONE",
+    "r2_1_owner_key_path_safety": "DONE",
+    "r2_1_workspace_realpath": "DONE",
     "r2_windows_acl": "ASSESSED (LOCAL_TRUSTED_OPERATOR_ONLY, no OS-level isolation claim)",
-    "task_g_tests": "PASS (271/271, exit 0)",
+    "task_g_tests": "PASS (R2.1: 298/298, 0 skip, exit 0; R2 run 271/271 kept as history)",
     "task_h_docs": "DONE",
-    "engineering_status": "DONE",
+    "engineering_status": "DONE (R2.1 PASS_WITH_SCOPE: 27 new tests + all 271 prior tests pass; independent review pending)",
     "owner_acceptance": "PASS_WITH_NOTES (T01 + T02-R1, owner, 2026-12-12)",
     "stage_status_unchanged": true,
     "stage_status_declared": "IN_PROGRESS_NOT_PASS",
-    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the T02-R2 security fix."
+    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the T02-R2.1 security fix. R2.1 does not upgrade the stage."
   },
   "task_a_dataset": {
     "library_id": "HEBTU-Campus-V1",
@@ -96,7 +102,80 @@
       "workbench/bin/coframe-owner-console.mjs: new `recover` subcommand (owner key required, issues one-time grant and invokes executor)"
     ],
     "tests": "workbench/tests/recovery-authorization.test.mjs (11 tests: AI recover refused, AI migrate refused and not mapped, refusals change no files/journal/revision, wrong key, expired grant, tampered plan digest, wrong workspace, wrong projectId, reused nonce (incl. re-signed), correct owner grant recovers + audit appended + project reopens, batch replay no duplicate edit, LockSet survives restart); workbench/tests/real-process-crash.test.mjs now recovers through the owner console as a real subprocess after the 137 crash",
-    "windows_acl": "LOCAL_TRUSTED_OPERATOR_ONLY: key path %USERPROFILE%\\.coframe\\owner-key.json; measured ACL shows Everyone FullControl on the user profile and inherited on Desktop, a CodexSandboxUsers Modify ACE on the repo, and the .coframe directory not yet created (no protected DACL measured), so chmod 0600 is best-effort only and a same-account process can read the key. No OS-level isolation is claimed. Details: docs/coframe-v2/security/windows-owner-key-acl.md"
+    "windows_acl": "LOCAL_TRUSTED_OPERATOR_ONLY: key path %USERPROFILE%\\.coframe\\owner-key.json; measured ACL shows Everyone FullControl on the user profile and inherited on Desktop, a CodexSandboxUsers Modify ACE on the repo, and the .coframe directory not yet created (no protected DACL measured), so chmod 0600 is best-effort only and a same-account process can read the key. No OS-level isolation is claimed. Details: docs/coframe-v2/security/windows-owner-key-acl.md",
+    "superseded_by_r2_1": "R2.1 replaces the plan with coframe.recovery-plan/v2 covering all recovery-affecting inputs, makes recovery audit writes fail-closed, and fixes owner-key/workspace realpath checks. R2 statements above remain as the historical R2 record."
+  },
+  "task_r2_1_recovery_hardening": {
+    "authorization": "Owner task sheet CoFrame R00.2.5-T02-R2.1 (2026-12-13)",
+    "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit",
+    "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e",
+    "problems": [
+      "buildRecoveryPlan() omitted legacy-migration-pending.json, legacy-migration-report.json and legacy-backups/, so a grant could remain valid after inputs that affect migration/recovery changed",
+      "executor #appendRecoveryAuditSafely() swallowed audit errors; recovery could proceed after started was not persisted, and a successful recovery with failed succeeded audit could be reported as ordinary success",
+      "loadOwnerKey()/writeOwnerKey() used path.resolve() only; a parent-directory Junction or symlink could place the owner key inside the repository while the lexical check passed",
+      "normalizeWorkspace() was path.resolve() although the R2 report claimed realpath; the R2 report also named a wrong grant contract and wrong nonce path"
+    ],
+    "plan": {
+      "schema": "coframe.recovery-plan/v2",
+      "deterministic": "directory entries sorted by UTF-16 code units; canonical JSON serialization; no filesystem iteration order dependence",
+      "included": [
+        "projects/<id>/project.json",
+        "projects/<id>/coframe/edit-state.json",
+        "projects/<id>/coframe/oplog.jsonl",
+        "projects/<id>/coframe/idempotency.jsonl",
+        "projects/<id>/coframe/journal (directory existence + entry list)",
+        "projects/<id>/coframe/journal/*.json (every file: exists/type/size/sha256)",
+        "projects/<id>/coframe/legacy-migration-pending.json",
+        "projects/<id>/coframe/legacy-migration-report.json",
+        "projects/<id>/coframe/legacy-backups (directory existence + entry list)",
+        "projects/<id>/coframe/legacy-backups/* (every file: exists/type/size/sha256)"
+      ],
+      "excluded": [
+        { "path": "coframe/recovery-nonces.jsonl", "reason": "one-time grant/replay state, not a recovery input; including it would make grant issuance change the plan. Handled separately with strict parse, duplicate rejection, lock-held recheck and durable append." },
+        { "path": "coframe/recovery-audit.jsonl", "reason": "recovery audit output, not a recovery decision input. Handled separately with strict durable append; write failure stops recovery." },
+        { "path": "coframe/project.lock", "reason": "coordination state; the plan is recomputed while holding the lock and lock bytes do not change the recovery result." },
+        { "path": "coframe/quarantine and other recovery outputs", "reason": "written by recovery itself; including them would self-invalidate the plan." }
+      ],
+      "fail_closed": "symlink, non-regular file, unreadable or realpath-mismatched critical input -> RECOVERY_PLAN_UNSAFE"
+    },
+    "audit_order": [
+      "acquire project lock",
+      "recompute recovery plan",
+      "verify owner HMAC over grant",
+      "verify workspace, projectId, action, keyId, TTL",
+      "verify nonce unused",
+      "durably consume nonce",
+      "durably append started",
+      "reconcileLocked / loadProjectDocument / loadEditState and perform recovery writes",
+      "durably append succeeded"
+    ],
+    "audit_failure": {
+      "started_failure": "RECOVERY_AUDIT_FAILED; nonce remains consumed; reconcileLocked/loadEditState are not called and no recovery write occurs",
+      "nonce_failure": "RECOVERY_NONCE_UNRECORDED before started; recovery does not start",
+      "failed_audit_failure": "RECOVERY_AUDIT_FAILED with details.recoveryCode; the audit failure is surfaced, not swallowed",
+      "succeeded_failure": "status=recovery-completed-audit-incomplete, code=RECOVERY_COMPLETED_AUDIT_INCOMPLETE, audit.persisted=false, authorization.auditComplete=false; owner console exits 3 with [audit-incomplete]"
+    },
+    "owner_key_path": {
+      "repo_root": "fs.realpathSync.native()",
+      "target": "nearest existing ancestor realpath + missing tail; lstat rejects symlink/non-regular file; load rechecks after lstat; write rechecks after mkdir",
+      "windows_case": "both sides lower-cased before containment comparison",
+      "limits": "same-account TOCTOU window remains; LOCAL_TRUSTED_OPERATOR_ONLY retained; no OS-level isolation claimed"
+    },
+    "workspace_normalization": "realpath of an existing directory, Windows lower-case; the same function is used by plan, grant creation, grant verification and audit path resolution",
+    "tests": {
+      "new_total": 27,
+      "files": {
+        "workbench/tests/recovery-plan-binding.test.mjs": "A01-A12",
+        "workbench/tests/recovery-audit-failure.test.mjs": "B01-B09",
+        "workbench/tests/owner-key-path-safety.test.mjs": "C01-C07"
+      },
+      "full_suite": { "tests": 298, "pass": 298, "fail": 0, "cancelled": 0, "skipped": 0, "todo": 0, "exit_code": 0, "duration_ms": 137572.5447, "wall_ms": 138276, "command": "cd workbench && npm test", "node": "v24.22.2", "platform": "Windows NT 10.0.26300.0", "started_at": "2026-12-13T10:40:01.884+08:00", "finished_at": "2026-12-13T10:42:20.160+08:00", "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/full-suite-npm-test-20261213-104220.log" },
+      "direct_command_crosscheck": { "tests": 298, "pass": 298, "fail": 0, "skipped": 0, "exit_code": 0, "duration_ms": 62029.533, "command": "node --test workbench/tests/*.test.mjs", "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/full-suite-node-test-20261213-103852.log" },
+      "docs_check": { "status": "PASS", "exit_code": 0, "markdown_files": 296, "failures": 0, "log": "docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/check-docs-20261213-104233.log" }
+    },
+    "report": "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md",
+    "engineering_status": "PASS_WITH_SCOPE",
+    "scope_note": "Scope is the local Windows engineering fix and regression; stage R00.2.5 remains IN_PROGRESS_NOT_PASS and independent review is pending."
   },
   "task_b_trusted_human_authority": {
     "problem": "Before R1 any caller could claim human authority by writing source.kind=human / source.actor / force / overrideReason / lockedBy into the command JSON, and lock-set accepted those fields without an independent boundary.",
@@ -198,6 +277,7 @@
     "evidence_boundary": "Only what the owner stated is recorded; no per-frame findings, timestamps or extra evaluations are invented, and no historical test log or risk record was deleted."
   },
   "tests": {
+    "totals_scope": "The totals/log below are the historical R2 run (2026-12-12). The current R2.1 result is task_r2_1_recovery_hardening.tests.full_suite (298/298).",
     "commands": [
       "node --test --test-reporter=tap workbench/tests/*.test.mjs",
       "node tools/media-quality-check.mjs --library media_data/acceptance/HEBTU-Campus-V1 --previews --ffmpeg .tools/ffmpeg/9.1/bin/ffmpeg.exe --ffprobe .tools/ffmpeg/9.1/bin/ffprobe.exe",
@@ -222,7 +302,7 @@
       "FreeCut 5107-test upstream suite (owner previously instructed not to rerun)",
       "Android and backend suites (unchanged by T02-R2)",
       "1080p media quality checks (no 1080p footage exists)",
-      "scripts/check_docs.ps1 targets check_phase00_docs.ps1; run separately: PASS (293 -> 294 files, 3 sections, 27/27 required docs + 2/2 changelog entries)"
+      "scripts/check_docs.ps1 targets check_phase00_docs.ps1; R2.1 run: PASS (296 Markdown, 31 required files, 0 failure, exit 0)"
     ]
   },
   "known_limits": [
@@ -235,8 +315,9 @@
     "output canvas is 720p because the only clean clip is 720p; upscaling was rejected",
     "LOCAL_TRUSTED_OPERATOR_ONLY: measured Windows ACL gives Everyone FullControl on the profile/Desktop and the repo, plus a CodexSandboxUsers ACE; chmod 0600 is best-effort, so recovery authority protects against callers that do not hold the key, not against a same-account process that can read it",
     "the owner key is created by the owner console and never stored in the repo; losing it means no new recovery grant can be issued (backup is an operational owner task, not automated)",
-    "the grant nonce is consumed before recovery runs, so a crashed recovery needs a new grant (intentional: no silent replay)",
+    "the grant nonce is consumed before recovery runs, so a crashed recovery needs a new grant (intentional: no silent replay). After R2.1, a failed started audit also consumes the nonce, deliberately invalidating the grant rather than recovering without an audit record",
+    "R2.1 owner-key checks close lexical/ancestor link bypasses but not the same-account TOCTOU window between check and open/write; LOCAL_TRUSTED_OPERATOR_ONLY still applies",
     "migrate is not implemented at all; the AI CLI and the owner console both return MIGRATION_NOT_SUPPORTED instead of mapping to recover"
   ],
-  "next_step": "Owner + independent reviewer inspect the T02-R2 diff, the recovery-authorization tests and the review package. Only after that review may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized."
+  "next_step": "Owner + independent reviewer inspect the T02-R2.1 diff, the 27 new tests, the 298/298 full-suite logs and the review package. Only after that review may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized. R00.2.5 remains IN_PROGRESS_NOT_PASS."
 }

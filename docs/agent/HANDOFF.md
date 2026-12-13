@@ -1,6 +1,33 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（最新）
+## 000. 2026-12-13 10:45 R00.2.5-T02-R2.1 安全修复（最新，等待独立复核）
+
+```text
+CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-plan-binding-audit
+BASE_COMMIT                     = b76574d532e312dbc746ba5b055d00b2f408032e（远程实测一致）
+ENGINEERING_COMMIT              = ad0ff32dac80c98eca887aa1d5a7586ea01c6530
+R00_2_5_T02_REVISION            = R00.2.5-T02-R2.1
+R00_2_5_T02_R2_1_PLAN_BINDING   = DONE（coframe.recovery-plan/v2）
+R00_2_5_T02_R2_1_AUDIT          = DONE（started/succeeded 失败关闭）
+R00_2_5_T02_R2_1_OWNER_KEY_PATH = DONE（realpath + 祖先 + 链接拒绝）
+R00_2_5_T02_TESTS               = PASS（298/298，0 skip，exit 0，137572.5447 ms）
+R00_2_5_STAGE_STATUS            = IN_PROGRESS_NOT_PASS
+MVP_02_AUTHORIZATION            = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 本次只做 R2.1 安全修复：恢复计划覆盖全部影响恢复的输入（含 legacy pending/report/backups 与 journal 集合），
+  签发后任意关键输入变化旧授权失效；恢复审计 started/succeeded 失败关闭；Owner Key 与 workspace 使用 realpath，
+  拒绝最终文件链接与父目录 Junction。
+- 新增 `workbench/tests/{recovery-plan-binding,recovery-audit-failure,owner-key-path-safety}.test.mjs` 共 27 项；
+  原 271 项未删除、未弱化。
+- 证据：`docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1/`、
+  `.tools/CoFrame-T02-R2.1-review-package.zip`。
+- **下一位 Agent 的第一个任务**：只做独立复核，不开发。核对 R2.1 diff、298/298 日志、A/B/C 用例与审核包；
+  复核前不得开始 MVP-02、不得合并 `main`、不得进入 R00.2.6。
+- 明确禁止：宣称阶段 PASS、关闭 KEYLOSS/CRASH/ACL 风险、把 720p 当 1080p、把 Owner Key 或媒体放入仓库/审核包。
+
+## 000H. 2026-12-12 18:35 R00.2.5-T02-R2 恢复权限修复（历史快照，已被 R2.1 段取代）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2-recovery-auth（基线 8786e2f）

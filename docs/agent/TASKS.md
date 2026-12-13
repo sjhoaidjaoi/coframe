@@ -1,8 +1,21 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复完成；负责人人工验收已归档；阶段仍 IN_PROGRESS_NOT_PASS）
+更新日期：2026-12-13（R00.2.5-T02-R2.1 安全修复完成；等待独立复核；阶段仍 IN_PROGRESS_NOT_PASS）
 
-## 000. 2026-12-12 18:35 R00.2.5-T02-R2（负责人验收归档 + 恢复权限安全修复）
+## 000R2.1. 2026-12-13 R00.2.5-T02-R2.1（定向安全修复）
+
+| 项 | 值 |
+| --- | --- |
+| 所属阶段 | R00.2.5-T02-R2.1（负责人 2026-12-13 任务书授权） |
+| 分支 | `fix/r00.2.5-t02-r2.1-plan-binding-audit` |
+| 基线 / 工程提交 | `b76574d532e312dbc746ba5b055d00b2f408032e` / `ad0ff32dac80c98eca887aa1d5a7586ea01c6530` |
+| 允许范围 | `workbench/src/{recovery-authorization,executor,principal,command-schema}.mjs`、`workbench/bin/coframe-owner-console.mjs`、`workbench/tests/`、`docs/coframe-v2/{acceptance,security,evidence}/`、`docs/`、`AGENTS.md`、`CHANGELOG.md`、`.tools/` 审核包 |
+| 结果 | 计划 `coframe.recovery-plan/v2` 全量绑定；started/succeeded 审计失败关闭；Owner Key/workspace realpath + 链接拒绝；新增 27 项测试，全量 **298/298 PASS**（0 skip，exit 0，137572.5447 ms） |
+| 未做 | 未开始 MVP-02、未合并 main、未强推、未修改 FreeCut 上游、未改变 EditCommand/Timeline 契约、未关闭历史风险 |
+| 证据 | `R00.2.5-T02-R2.1-report.md`、`R00.2.5-T02-status.json`、`docs/coframe-v2/evidence/R00.2.5-T02-R2.1/logs/`、`.tools/CoFrame-T02-R2.1-review-package.zip` |
+| 下一步 | 负责人 + ChatGPT 独立复核；阶段不宣布 PASS |
+
+## 000H. 2026-12-12 18:35 R00.2.5-T02-R2（历史快照，已被 R2.1 段取代）
 
 | 字段 | 内容 |
 | --- | --- |
@@ -511,4 +524,3 @@ R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 - 未验证实现只能标记 `IMPLEMENTED` 或 `IN_REVIEW`。
 - 等待人工、授权或外部环境的任务使用 `PENDING_ACCEPTANCE` / `BLOCKED`。
 - 阶段 PASS 单独记录在 `TEST_ACCEPTANCE.md` 和正式状态 JSON；DONE 任务数量不能推断阶段 PASS。
-

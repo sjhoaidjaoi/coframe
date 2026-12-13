@@ -1,6 +1,42 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-13 15:10（Asia/Shanghai）— MVP-02.1 本地单视频理解闭环与 Provider 门禁完成；D 阶段等待负责人决策
+最后更新：2026-12-13 16:48（Asia/Shanghai）— MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复完成；等待独立审核
+
+## 000R1. 2026-12-13 16:48 MVP-02.1-R1 定向安全修复（最新；D 仍阻塞）
+
+```text
+CURRENT_BRANCH                  = fix/mvp-02.1-provider-safety-r1
+BASE_COMMIT                     = 66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
+HEAD_PARENT_COMMIT              = 728a9eebaa8353677268e88e33a27088ab179250
+DECLARED_BASELINE_PARENT        = a8e216af4b72fd8d282f6927dbd05cf3bc600cfa（任务书标签；实际为 HEAD~2）
+MVP_02_1_R1_PROVIDER_SAFETY     = DONE
+MVP_02_1_A_CAPABILITY_AUDIT     = DONE
+MVP_02_1_B_CONTRACT_PROVIDER    = DONE
+MVP_02_1_C_LOCAL_ANALYSIS       = DONE
+MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+MVP_02_1_E_PERSISTENCE          = DONE
+MVP_02_1_F_WORKSPACE_UI         = DONE
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（382/382）/ MANUAL_PENDING
+MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
+MVP_02                           = AUTHORIZED（仅 02.1）
+REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+EXTERNAL_MODEL_ENABLED          = FALSE（默认）
+R00_2_5_STAGE_STATUS            = PASS_WITH_SCOPE（负责人 2026-12-13 确认，仅已确认范围）
+R2_1_R1_INDEPENDENT_REVIEW      = PASS_WITH_SCOPE
+MVP_02_2_AND_LATER              = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- Git 事实核对：`66e29e4` 的直接父提交是 `728a9ee`；任务书所称“父提交 `a8e216`”在本仓库实际是 HEAD~2（`a8e216 -> 728a9ee -> 66e29e4`）。未 rebase、未 reset、未改写历史；本文按实际对象图记录，避免把“基线祖先”误写成“直接父提交”。
+- 修复 A：缓存命中重新执行 `validateUnderstanding()`；新增 `resolveKeyframeFile()` 统一做词法包含 + realpath 包含 + 链接/Junction/普通文件/大小检查；Provider 读取前再次 realpath/lstat，打开后 `fstat` + 实际字节 SHA-256 + 大小上限复核，不信任文档 `bytes`/`sha256`（未使用 Windows 不可用的 `O_NOFOLLOW`）。
+- 修复 B：单视频视觉请求必须同时授权 `keyframes` 与 `prompt`，授权对象规范化后传入 Provider 并再次校验；请求字段与授权字段不一致时拒绝。默认外发关闭不变。
+- 修复 C：每个模型镜头结果必须显式包含 `shotId/description/scene/objects/actions/camera/creative/confidence`；`description` 可显式 null，`scene/camera` 可显式 unknown，`objects/actions` 必须数组，非法枚举/缺字段/静默补齐拒绝。
+- 修复 D：关键帧选择改为首/中/尾分桶的确定性覆盖，Prompt 只含实际发送镜头；验证器只接受实际发送过视觉证据的 shotId，未发送镜头保持 `not_run` 并标记 partial。
+- 修复 E：外发审计状态拆为 `NOT_STARTED/PREPARED/REQUEST_DISPATCHED/RESPONSE_RECEIVED/FAILED_BEFORE_DISPATCH/OUTCOME_UNKNOWN`；读取失败/授权失败不记已外发，超时记 OUTCOME_UNKNOWN，成功响应才记 RESPONSE_RECEIVED。
+- 新增测试 37 项：A01–A09、B01–B09、C01–C09、D01–D05、E01–E05；原 345 项全部保留。
+- 正式全量：`cd workbench && npm test` → **382/382 PASS，0 fail，0 skip，exit 0，192778.0194 ms**；Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`。
+- 仍开放：D 真实模型未获授权/未运行；G 人工验收未开始；A03 在受限沙箱下因禁止创建符号链接而 skip，正式全量在授权环境真实创建并通过；历史 R00.2.5 OPEN 风险与 `DATASET_BLOCKED` 不因本轮关闭。
+- 下一步：负责人与 ChatGPT 独立审核 R1 diff、37 项定向测试、382/382 日志与审核包；审核前不得合并 `main`、不得进入 MVP-02.2。
 
 ## 000MVP. 2026-12-13 15:10 MVP-02.1 真实多模态接入（工程 A/B/C/E/F 完成，D 阻塞）
 

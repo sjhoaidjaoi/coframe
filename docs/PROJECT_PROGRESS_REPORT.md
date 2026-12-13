@@ -6,6 +6,36 @@
 
 ---
 
+## 0R1. 2026-12-13 16:48 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复（本节最新）
+
+负责人 2026-12-13 任务书授权对 MVP-02.1 独立复核发现的问题做定向修复；未重做 MVP-02.1，未进入 MVP-02.2，
+未调用真实模型，未外发真实视频/音频/关键帧，未修改 FreeCut 上游、时间线/EditCommand/batchEdit/数据库/Android。
+
+```text
+CURRENT_BRANCH              = fix/mvp-02.1-provider-safety-r1
+BASE_COMMIT                 = 66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
+MVP_02_1_R1_PROVIDER_SAFETY = DONE
+MVP_02_1_STATUS             = IN_PROGRESS_NOT_PASS
+MVP_02_1_D_REAL_MODEL       = BLOCKED_PENDING_OWNER_MODEL_DECISION
+REAL_MODEL_TEST             = NOT_RUN / BLOCKED
+EXTERNAL_MODEL_ENABLED      = FALSE（默认）
+TESTS                       = 382/382 PASS（0 fail / 0 skip，exit 0，192778.0194 ms）
+```
+
+| 修复 | 结果 | 主要证据 |
+| --- | --- | --- |
+| A 缓存/关键帧路径 | 缓存命中复验契约；`resolveKeyframeFile()` 词法+realpath 包含、链接/Junction/普通文件/大小检查；Provider 读取前再次 realpath/lstat，打开后 fstat/实际 SHA-256/字节上限复核 | `understanding-store-server.test.mjs` A01–A09 |
+| B 外发授权 | 单视频视觉请求必须同时授权 `keyframes` + `prompt`；授权规范化并传入 Provider 二次校验；请求字段与授权字段一致 | `understanding-provider.test.mjs` B01–B09 |
+| C 语义契约 | 每个镜头显式 `shotId/description/scene/objects/actions/camera/creative/confidence`；显式 null/unknown 允许，缺字段/非法枚举/静默补齐拒绝 | `understanding-contract.test.mjs` C01–C09 |
+| D 视觉证据镜头 | 首/中/尾确定性覆盖；Prompt 只含实际发送镜头；只接受实际发送过视觉证据的 shotId；其余 `not_run` + partial | `understanding-local.test.mjs` D01–D05 |
+| E 外发状态 | 六态审计；读取/授权失败不记已外发；超时 `OUTCOME_UNKNOWN`；成功响应才 `RESPONSE_RECEIVED` | `understanding-provider.test.mjs` E01–E05 |
+
+- 新增 37 项测试，原 345 项全部保留；正式 `cd workbench && npm test` → **382/382 PASS，0 fail，0 skip，exit 0，192778.0194 ms**；
+  Node v24.22.2 / npm 11.19.1 / Windows NT 10.0.26300.0；日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`。
+- 算法复用审计修订、单帧语义边界说明、外发审计、修复前后报告、负责人签收、SHA256SUMS 与独立审核 ZIP 见
+  `docs/coframe-v2/acceptance/MVP-02.1-R1-*` 与 `docs/coframe-v2/mvp-02.1/`。
+- 下一步：负责人与 ChatGPT 独立审核 R1；审核前不得合并 `main`、不得进入 MVP-02.2；D 真实模型仍需负责人书面决策。
+
 ## 0MVP. 2026-12-13 15:10 MVP-02.1 单视频理解闭环（本节最新；真实模型 D 阶段阻塞）
 
 负责人 2026-12-13 任务书直接授权 MVP-02.1，`MVP_02_2_AND_LATER=NOT_GRANTED`、`MAIN_MERGE=NOT_GRANTED`。

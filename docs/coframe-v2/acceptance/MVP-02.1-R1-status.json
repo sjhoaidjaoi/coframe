@@ -1,0 +1,87 @@
+{
+  "schema_version": "coframe.mvp-02.1-r1-status/v1",
+  "revision": "MVP-02.1-R1",
+  "task": "Provider safety, cache path verification, external-consent consistency, strict semantic response contract, evidence-bound shots, transfer-state audit, Phase 03 reuse audit, and stage-status synchronization",
+  "updated_at": "2026-12-13",
+  "git": {
+    "branch": "fix/mvp-02.1-provider-safety-r1",
+    "base_commit": "66e29e4dd56964b26b09c3a81b1b91ce4c0e386c",
+    "parent_commit": "728a9eebaa8353677268e88e33a27088ab179250",
+    "declared_baseline_parent": "a8e216af4b72fd8d282f6927dbd05cf3bc600cfa",
+    "declared_baseline_parent_note": "The owner task sheet labels a8e216 as the baseline parent; in this repository a8e216 is HEAD~2 and 728a9ee is HEAD^. No rebase/reset was performed.",
+    "remote": "origin; local commit prepared, push not yet confirmed (see git-proof.txt)",
+    "main_merge": "NOT_GRANTED",
+    "force_push": "NOT_PERFORMED"
+  },
+  "authorization": {
+    "source": "Owner task sheet MVP-02.1-R1, 2026-12-13",
+    "r00_2_5_stage_status": "PASS_WITH_SCOPE",
+    "r2_1_r1_independent_review": "PASS_WITH_SCOPE",
+    "mvp_02": "AUTHORIZED",
+    "mvp_02_1": "IN_PROGRESS_NOT_PASS",
+    "mvp_02_1_d_real_model": "BLOCKED_PENDING_OWNER_MODEL_DECISION",
+    "real_model_test": "NOT_RUN",
+    "mvp_02_2_and_later": "NOT_GRANTED",
+    "main_merge": "NOT_GRANTED"
+  },
+  "fixed": {
+    "A_cache_path_safety": "DONE (cache hit revalidates the full document; keyframe paths use lexical + realpath containment, regular-file checks, real size and SHA-256 verification before and during provider reads; external JPEG cannot reach a mock provider)",
+    "B_consent_consistency": "DONE (keyframes + prompt are both required; consent is normalized once and rechecked by the provider; request fields must exactly match consent; audit records actual fields)",
+    "C_strict_semantic_contract": "DONE (description/scene/objects/actions/camera/creative/confidence are required per shot; explicit null/unknown is accepted; missing fields, illegal enums and silently invented semantics are rejected; partial vs complete is derived from model output)",
+    "D_visual_evidence_shots": "DONE (deterministic full-duration keyframe selection; prompt contains only sent shots; provider rejects shotIds without visual evidence; unsent shots remain not_run)",
+    "E_transfer_audit_states": "DONE (NOT_STARTED / PREPARED / REQUEST_DISPATCHED / RESPONSE_RECEIVED / FAILED_BEFORE_DISPATCH / OUTCOME_UNKNOWN; pre-dispatch failures never claim external transfer)",
+    "F_phase03_reuse_audit": "DONE (source modules and evidence re-checked; no false claim that the autonomous algorithms do not exist; no Phase 03.6 backend migration in this task)",
+    "G_status_sync": "DONE (current entry points updated to the owner-confirmed statuses; historical reports and OPEN risks preserved)"
+  },
+  "tests": {
+    "command": "cd workbench && npm test",
+    "tests": 382,
+    "pass": 382,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 192778.0194,
+    "wall_ms": 193701,
+    "exit_code": 0,
+    "node": "v24.22.2",
+    "npm": "11.19.1",
+    "platform": "Windows NT 10.0.26300.0",
+    "started_at": "2026-12-13T17:07:05.955+08:00",
+    "finished_at": "2026-12-13T17:10:20.353+08:00",
+    "log": "docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log",
+    "environment_note": "The first npm invocation under the DSH workspace-write sandbox failed before running tests because node.exe was denied a named pipe; the authoritative run used danger-full-access, which also allowed the A03 file-symlink fixture to be created for real. No test was skipped and no mock filesystem was used.",
+    "prior_suite": { "tests": 345, "pass": 345, "skipped": 0, "exit_code": 0, "log": ".tools/mvp-02.1/logs/full-suite-final.log" },
+    "new_tests": 37,
+    "targeted": {
+      "A": "A01-A09 (9, all pass in the authoritative run)",
+      "B": "B01-B09 (9)",
+      "C": "C01-C09 (9)",
+      "D": "D01-D05 (5)",
+      "E": "E01-E05 (5)"
+    }
+  },
+  "docs_check": {
+    "git_diff_check": "PASS (exit 0)",
+    "check_docs": "FAIL (exit 1): 3 pre-existing BROKEN_LINK entries under docs/algorithms/phase-03; no R1 document failures",
+    "log": "docs/coframe-v2/evidence/MVP-02.1-R1/logs/check-docs.log",
+    "note": "The two historical documents are unchanged at HEAD and were not rewritten; the referenced archive exists under .tools/, not at the repository root."
+  },
+  "artifacts": {
+    "owner_signoff": "docs/coframe-v2/acceptance/MVP-02.1-R1-owner-signoff.md",
+    "repair_report": "docs/coframe-v2/mvp-02.1/MVP-02.1-R1-REPAIR-REPORT.md",
+    "external_transfer_audit": "docs/coframe-v2/mvp-02.1/MVP-02.1-R1-EXTERNAL-TRANSFER-AUDIT.md",
+    "single_frame_limits": "docs/coframe-v2/mvp-02.1/MVP-02.1-SINGLE-FRAME-SEMANTIC-LIMITS.md",
+    "capability_audit": "docs/coframe-v2/mvp-02.1/MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md",
+    "test_log": "docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log"
+  },
+  "known_limits": [
+    "MVP-02.1-D remains BLOCKED_PENDING_OWNER_MODEL_DECISION; REAL_MODEL_TEST=NOT_RUN.",
+    "MVP-02.1 is IN_PROGRESS_NOT_PASS; automated PASS is not owner acceptance or stage PASS.",
+    "Single-frame semantics cannot prove action continuity, camera motion or off-screen events; those fields must remain unknown without temporal evidence.",
+    "The 1080p HEBTU-Campus-V1 library remains DATASET_BLOCKED; the 720p materials are functional-acceptance only.",
+    "Historical OPEN risks (LOCAL_TRUSTED_OPERATOR_ONLY, KEYLOSS, CRASH-DURING-RECOVER, TOCTOU, browser edits not holding the project lock) remain open.",
+    "The A03 symlink test requires symlink creation privilege; it passed in the authoritative danger-full-access run and is recorded as unavailable under the restricted sandbox, not silently weakened."
+  ],
+  "next_step": "Owner + independent reviewer inspect the R1 diff, A01-A09/B01-B09/C01-C09/D01-D05/E01-E05 tests, the 382/382 full-suite log, and the review ZIP. Only a separate owner decision may unblock MVP-02.1-D. No main merge."
+}

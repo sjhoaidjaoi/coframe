@@ -1,6 +1,21 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-13（MVP-02.1 单视频理解闭环测试追加）
+更新时间：2026-12-13（MVP-02.1-R1 安全修复测试追加）
+
+## 000R1. 2026-12-13 MVP-02.1-R1 定向测试与全量回归
+
+| 项 | 命令 / 文件 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 正式全量（`workbench/package.json`） | `cd workbench && npm test`（`node --test --test-concurrency=1 "tests/*.test.mjs"`） | **382 tests / 382 pass / 0 fail / 0 cancelled / 0 skipped / 0 unimplemented**，exit 0；2026-12-13T17:07:05.955+08:00 → 17:10:20.353+08:00；192778.0194 ms；Node v24.22.2，npm 11.19.1，Windows NT 10.0.26300.0 | `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log` |
+| A 缓存/关键帧路径 | `understanding-store-server.test.mjs` | A01–A09 共 9 项：缓存 relativePath 越界、关键帧外部路径、指向外部 JPEG 的符号链接、Junction/reparse（Windows）、篡改 bytes 的超限文件、SHA-256 不一致、恶意缓存不外发、正常缓存命中、正常关键帧读取 | 同上 |
+| B 外发授权 | `understanding-provider.test.mjs` | B01–B09 共 9 项：仅 prompt/仅 keyframes 拒绝、完整授权正常构造 Mock 请求、配置范围不足拒绝、未授权 Fetch=0、授权与请求字段不一致拒绝、Key 不出现在日志/错误、取消不重试、默认外发关闭 | 同上 |
+| C 语义契约 | `understanding-contract.test.mjs` | C01–C09 共 9 项：仅 shotId+confidence 拒绝、缺 scene/camera/objects/actions 拒绝、非法枚举拒绝、显式 unknown 接受、部分镜头 partial、完整镜头 complete、全 unknown 不伪造确定语义 | 同上 |
+| D 视觉证据镜头 | `understanding-local.test.mjs` | D01–D05 共 5 项：未发送图片 shotId 拒绝、剩余镜头 not_run、全片时间覆盖、选择可重复、maxKeyframes 有效 | 同上 |
+| E 外发状态 | `understanding-provider.test.mjs` | E01–E05 共 5 项：读取失败 FAILED_BEFORE_DISPATCH、授权失败 NOT_STARTED、Fetch 后超时 OUTCOME_UNKNOWN、成功 RESPONSE_RECEIVED、取消不伪造成功 | 同上 |
+| 回归 | 原有 345 项 | 全部保留并通过；382 = 345 + 37 | 同上 |
+
+结论：**工程回归 PASS；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；`REAL_MODEL_TEST=NOT_RUN/BLOCKED`；人工验收 `PENDING_MANUAL`。**
+未执行真实模型调用，未设置真实 API Key；所有 Provider 测试只使用 Mock Fetch/本地测试服务。A03 在受限 DSH 沙箱下会因禁止创建符号链接而 skip，正式全量在授权环境真实创建并通过（0 skip）。
 
 ## 000MVP. 2026-12-13 MVP-02.1 单视频理解闭环测试
 
@@ -61,7 +76,7 @@
 | --- | --- | --- |
 | T01 人工验收（4 份视频） | **`PASS_WITH_NOTES`**（画质保留说明，不升级 PASS） | `docs/coframe-v2/acceptance/R00.2.5-T01-acceptance.md` §11 |
 | T02-R1 人工验收（5 份视频 + 真实工作台 10 步操作） | **`PASS_WITH_NOTES`** | `docs/coframe-v2/acceptance/R00.2.5-T02-acceptance.md` §11 |
-| R00.2.5 阶段 | **`IN_PROGRESS_NOT_PASS`**（阶段 PASS 只能负责人书面确认） | `R00.2.5-T02-status.json` |
+| R00.2.5 阶段（截至 R2 记录时） | 当时为 `IN_PROGRESS_NOT_PASS`；2026-12-13 负责人已确认 `PASS_WITH_SCOPE`（仅已确认范围） | `R00.2.5-T02-status.json` |
 | 素材库 HEBTU-Campus-V1 | **`DATASET_BLOCKED`**（5 份原件均低于 1080p） | `docs/acceptance/HEBTU-Campus-V1.md` |
 
 ## 000. 2026-12-11 22:20 R00.2.5-T02-R1 测试与验收

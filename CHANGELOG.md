@@ -5,6 +5,44 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-13 — MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
+
+分支 `fix/mvp-02.1-provider-safety-r1`；基线 `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`（父 `a8e216af4...`）。
+仅定向修复独立复核发现的 A–F；未重做 MVP-02.1，未真实调用模型，未外发视频/音频/关键帧，未合并 `main`。
+
+### 安全
+
+- 缓存命中不再只看 `sourceHash`/`schemaVersion`：重新执行 `validateUnderstanding()`，篡改 `analysis.json` 的
+  `relativePath`、`bytes`、`sha256` 均会被拒绝。
+- 新增 `resolveKeyframeFile()`：词法路径包含 + `realpath` 真实包含双检；拒绝符号链接、Junction/reparse、
+  非普通文件、超限大小；`keyframesForProvider()` 统一走该函数。
+- Provider 读取关键帧前再次 `lstat`/`realpath`；以 `O_NOFOLLOW` 打开、`fstat` 普通文件与大小、读取后重算
+  实际 SHA-256 并复验字节数，不信任文档 `bytes`。
+- 单视频视觉请求必须同时授权 `keyframes` + `prompt`；授权对象规范化后传入 Provider 二次校验，实际请求字段与
+  授权字段不一致即拒绝；默认 `EXTERNAL_MODEL_ENABLED=false` 与 Key 脱敏保持。
+- 模型镜头结果强制完整版本化字段（`description/scene/objects/actions/camera/creative/confidence`）；允许显式
+  `null`/`unknown`，禁止缺字段、非法枚举、静默补齐、未返回镜头伪造成已分析。
+- 关键帧选择改为首/中/尾确定性全时长覆盖；Prompt 只列实际发送的镜头；只接受实际发送过视觉证据的 `shotId`，
+  其余保持 `not_run` 并标记 `partial`。
+- 外发审计改为 `NOT_STARTED / PREPARED / REQUEST_DISPATCHED / RESPONSE_RECEIVED / FAILED_BEFORE_DISPATCH /
+  OUTCOME_UNKNOWN` 六态；读取/授权失败不记已外发，只有响应到达才 `RESPONSE_RECEIVED`。
+
+### 测试
+
+- 新增 37 项：`understanding-store-server.test.mjs` A01–A09、`understanding-provider.test.mjs` B01–B09/E01–E05、
+  `understanding-contract.test.mjs` C01–C09、`understanding-local.test.mjs` D01–D05；原 345 项全部保留。
+- 正式 `cd workbench && npm test`：**382/382 PASS，0 fail，0 skip，exit 0，192778.0194 ms**（Node v24.22.2，
+  Windows NT 10.0.26300.0）；日志 `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`。
+- 所有 Provider 测试只使用 Mock Fetch/本地测试服务；未设置真实 API Key。
+
+### 文档
+
+- 新增 A–E 修复前后报告、外发安全审计、单帧语义边界说明；修订 `MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md`
+  的 Phase 03 复用成本/适配器/Worker/API/双路径结论。
+- 同步 `AGENTS.md`、`PROJECT_STATUS`、`CURRENT_STATE`、`HANDOFF`、`AGENT_HANDOVER`、`PROJECT_PROGRESS_REPORT`、
+  `FEATURE_MATRIX`、`NEXT_TASK`、`TASKS`、`KNOWN_ISSUES`、`TEST_ACCEPTANCE` 与状态 JSON；新增负责人签收记录。
+- 阶段结论保持 `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，等待负责人与 ChatGPT 独立审核；不进入 MVP-02.2。
+
 ## [未发布] 2026-12-13 — MVP-02.1 真实多模态接入与单视频理解闭环（工程部分）
 
 分支 `feature/mvp-02.1-multimodal-understanding`；基线 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`。

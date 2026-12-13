@@ -5,7 +5,6 @@
  * are an explicit, consented second step; a failed provider call leaves the
  * local document intact and records the failed semantic attempt.
  */
-import path from 'node:path';
 import { validateUnderstanding, validateProviderOutput } from './contracts.mjs';
 import { ERROR_CODES, UnderstandingError, isAbortError } from './errors.mjs';
 import { analyzeClip, recordAnalysisFailure, resolveMediaSource } from './media-analyzer.mjs';
@@ -15,35 +14,45 @@ import {
   describeProvider,
   loadProviderConfig,
   mergeSemanticResult,
+  selectKeyframes,
 } from './provider.mjs';
-import { analysisPaths, loadLatestUnderstanding, saveUnderstanding, writeJob } from './store.mjs';
+import {
+  loadLatestUnderstanding,
+  resolveVerifiedKeyframe,
+  saveUnderstanding,
+  writeJob,
+} from './store.mjs';
 
-function keyframesForProvider(document, workspaceRoot, projectId, assetId) {
-  const paths = analysisPaths(workspaceRoot, projectId, assetId, document.sourceHash);
-  return document.sceneSegments.map((segment) => {
-    const file = path.resolve(paths.directory, segment.keyframe.relativePath);
-    return {
-      id: segment.keyframe.id,
-      shotId: segment.shotId,
-      file,
-      bytes: segment.keyframe.bytes,
-    };
-  });
+function keyframesForProvider(document, workspaceRoot, config) {
+  const candidates = document.sceneSegments
+    .filter((segment) => segment.keyframe)
+    .map((segment) => ({ segment, shotId: segment.shotId, timeMs: segment.keyframe.timeMs }));
+  return selectKeyframes(candidates, config.maxKeyframes).map(({ segment }) => (
+    resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes: config.maxImageBytes })
+  ));
 }
 
-function semanticFailure(document, error, { config, consent, keyframes, requestId = null, attempted = false }) {
+function semanticFailure(document, error, {
+  config,
+  consent,
+  keyframes,
+  requestId = null,
+  state = 'NOT_STARTED',
+  dispatched = false,
+}) {
   const now = new Date().toISOString();
-  const exporter = config && attempted
+  const exporter = config && state !== 'NOT_STARTED'
     ? {
       enabled: config.externalEnabled === true,
       authorized: consent?.authorized === true,
-      dataTypes: ['keyframes', 'prompt'],
-      keyframeIds: (keyframes ?? []).slice(0, config.maxKeyframes).map((frame) => frame.id),
+      state,
+      dataTypes: consent?.dataTypes ?? [],
+      keyframeIds: (keyframes ?? []).map((frame) => frame.id),
       purpose: 'single_clip_semantic_understanding',
-      bytes: (keyframes ?? []).slice(0, config.maxKeyframes).reduce((total, frame) => total + (frame.bytes ?? 0), 0),
-      occurredAt: now,
+      bytes: (keyframes ?? []).reduce((total, frame) => total + (frame.expectedBytes ?? 0), 0),
+      occurredAt: dispatched ? now : null,
     }
-    : document.externalTransfer;
+    : { ...document.externalTransfer, state: 'NOT_STARTED', occurredAt: null };
   const failure = {
     code: error?.code ?? ERROR_CODES.PROVIDER_UNAVAILABLE,
     message: String(error?.message ?? error).slice(0, 500),
@@ -118,12 +127,14 @@ export async function analyzeSingleClip({
   let keyframes;
   let provider;
   let requestId = null;
-  let attempted = false;
+  let state = 'NOT_STARTED';
+  let dispatched = false;
   try {
     config = loadProviderConfig({ repoRoot, env });
     acceptedConsent = assertExternalConsent(config, consent);
     provider = providerFactory(config, { env });
-    keyframes = keyframesForProvider(localResult.document, workspaceRoot, projectId, assetId);
+    state = 'PREPARED';
+    keyframes = keyframesForProvider(localResult.document, workspaceRoot, config);
     writeJob(workspaceRoot, projectId, assetId, {
       status: 'running',
       stage: 'semantic',
@@ -131,14 +142,21 @@ export async function analyzeSingleClip({
       sourceHash: localResult.document.sourceHash,
       message: 'requesting approved semantic model',
     });
-    attempted = true;
     const providerResult = await provider.analyze({
       local: localResult.document,
       keyframes,
       signal,
+      consent: acceptedConsent,
+      onDispatch: () => {
+        dispatched = true;
+        state = 'REQUEST_DISPATCHED';
+      },
     });
     requestId = providerResult.requestId;
-    const validated = validateProviderOutput(providerResult.raw, localResult.document);
+    state = 'RESPONSE_RECEIVED';
+    const validated = validateProviderOutput(providerResult.raw, localResult.document, {
+      allowedShotIds: providerResult.outbound?.shotIds ?? keyframes.map((frame) => frame.shotId),
+    });
     const merged = mergeSemanticResult(localResult.document, validated, {
       providerId: config.provider,
       modelId: config.modelId,
@@ -171,7 +189,12 @@ export async function analyzeSingleClip({
       consent: acceptedConsent,
       keyframes,
       requestId: error?.requestId ?? requestId,
-      attempted,
+      state: state === 'RESPONSE_RECEIVED'
+        ? 'RESPONSE_RECEIVED'
+        : dispatched
+          ? 'OUTCOME_UNKNOWN'
+          : (state === 'PREPARED' ? 'FAILED_BEFORE_DISPATCH' : 'NOT_STARTED'),
+      dispatched,
     }));
     saveUnderstanding(workspaceRoot, failed);
     writeJob(workspaceRoot, projectId, assetId, {

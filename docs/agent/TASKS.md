@@ -1,6 +1,24 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-13（MVP-02.1 单视频理解闭环工程完成；真实模型阶段等待负责人决策）
+更新日期：2026-12-13（MVP-02.1-R1 安全修复完成；等待独立审核；真实模型阶段等待负责人决策）
+
+## 000R1. 2026-12-13 MVP-02.1-R1 Provider 安全、缓存路径与语义契约修复
+
+| 项 | 值 |
+| --- | --- |
+| 所属阶段 | MVP-02.1-R1（负责人 2026-12-13 任务书授权；只做定向修复，不重做 MVP-02.1） |
+| 分支 / 基线 | `fix/mvp-02.1-provider-safety-r1` / `66e29e4dd56964b26b09c3a81b1b91ce4c0e386c`（直接父 `728a9ee...`；任务书 `a8e216af4...` 实际为 HEAD~2） |
+| 允许范围 | `workbench/src/understanding/*`、`workbench/tests/understanding-*.test.mjs`、`workbench/bin/coframe-understanding.mjs`、`docs/coframe-v2/{mvp-02.1,acceptance,evidence}/*`、状态文档、`CHANGELOG.md`、`.tools/` 审核包 |
+| A 缓存/关键帧 | `DONE`：缓存命中复验契约；关键帧词法+realpath 包含、链接/Junction/普通文件/大小/SHA-256；Provider 读取前再次 realpath/lstat，打开后 fstat/实际字节复核；A01–A09 |
+| B 外发授权 | `DONE`：必须同时授权 `keyframes` + `prompt`；授权规范化传入 Provider 二次校验；请求字段与授权字段一致；B01–B09 |
+| C 语义契约 | `DONE`：完整版本化字段；显式 null/unknown 允许；缺字段/非法枚举/静默补齐拒绝；C01–C09 |
+| D 视觉证据镜头 | `DONE`：全时长确定性关键帧覆盖；Prompt 只含实际发送镜头；只接受实际发送过视觉证据的 shotId；其余 `not_run` + partial；D01–D05 |
+| E 外发状态 | `DONE`：六态审计；读取/授权失败不记已外发；超时 `OUTCOME_UNKNOWN`；成功响应才 `RESPONSE_RECEIVED`；E01–E05 |
+| F 算法审计 | `DONE`：修订 Phase 03 能力盘点，明确源码存在、测试/数据/适配器/Worker/API/复用成本与 FFmpeg 简化定位 |
+| G 回归/状态 | `DONE`：全量 **382/382 PASS**（0 skip，exit 0，192778.0194 ms）；状态入口与负责人签收同步 |
+| 未做 | 未调用真实模型、未外发真实视频/音频/关键帧、未改 FreeCut 上游/时间线/EditCommand/batchEdit/数据库/Android、未合并 main、未进入 MVP-02.2 |
+| 证据 | `docs/coframe-v2/evidence/MVP-02.1-R1/`、`docs/coframe-v2/acceptance/MVP-02.1-R1-*`、`.tools/CoFrame-MVP-02.1-R1-review-package.zip` |
+| 下一步 | 负责人 + ChatGPT 独立审核；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`，不宣布阶段 PASS |
 
 ## 000MVP. 2026-12-13 MVP-02.1 真实多模态接入与单视频理解闭环
 

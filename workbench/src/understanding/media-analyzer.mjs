@@ -8,9 +8,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertContained, ensureSafeDirectory } from '../durable-fs.mjs';
+import { assertContained, ensureSafeDirectory, readRegularFile } from '../durable-fs.mjs';
 import { assertComponent, mediaExists, readMediaMetadata, workspacePaths } from '../workspace.mjs';
-import { createLocalUnderstanding } from './contracts.mjs';
+import { createLocalUnderstanding, validateUnderstanding } from './contracts.mjs';
 import { ERROR_CODES, UnderstandingError, isAbortError } from './errors.mjs';
 import {
   analyzeAudio,
@@ -22,7 +22,7 @@ import {
   probeMedia,
   resolveToolPaths,
 } from './ffmpeg.mjs';
-import { analysisPaths, saveUnderstanding, writeJob } from './store.mjs';
+import { analysisPaths, assertSafeKeyframeRelative, saveUnderstanding, writeJob } from './store.mjs';
 
 const MAX_VIDEO_BYTES = 8 * 1024 * 1024 * 1024;
 const MAX_SHOTS = 120;
@@ -223,8 +223,15 @@ export async function analyzeClip({
   const paths = analysisPaths(root, projectId, assetId, sourceHash);
   if (!force && fs.existsSync(paths.analysisFile)) {
     try {
-      const existing = JSON.parse(fs.readFileSync(paths.analysisFile, 'utf8'));
+      const existing = validateUnderstanding(JSON.parse(readRegularFile(paths.analysisFile, {
+        allowMissing: false,
+        maxBytes: 16 * 1024 * 1024,
+        label: 'cached understanding analysis',
+      }).toString('utf8')));
       if (existing.sourceHash === sourceHash && existing.schemaVersion === 'CoFrameClipUnderstanding/v1') {
+        for (const segment of existing.sceneSegments) {
+          assertSafeKeyframeRelative(segment.keyframe.relativePath);
+        }
         report(onProgress, 'cached', 100, 'loaded cached analysis');
         writeJob(root, projectId, assetId, {
           status: 'succeeded',
@@ -235,8 +242,10 @@ export async function analyzeClip({
         });
         return { document: existing, cached: true, sourceFile: file, sourceHash, metadata };
       }
-    } catch {
-      // A corrupt cache is not authority; fall through and regenerate.
+    } catch (error) {
+      // A corrupt cache is not authority; fall through and regenerate. An
+      // unsafe keyframe path, however, is a security rejection, not corruption.
+      if (error?.code === ERROR_CODES.KEYFRAME_NOT_FOUND) throw error;
     }
   }
 

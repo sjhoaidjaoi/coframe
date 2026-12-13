@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
+import crypto from 'node:crypto';
 import {
   assertExternalConsent,
   createExternalProvider,
@@ -16,8 +17,22 @@ const SECRET = 'coframe-test-secret-do-not-print-7f3a';
 
 function keyframe() {
   const file = fixture('keyframe.jpg');
-  return { id: 'kf-shot-0001', shotId: 'shot-0001', file, bytes: fs.statSync(file).size };
+  const bytes = fs.readFileSync(file);
+  return {
+    id: 'kf-shot-0001',
+    shotId: 'shot-0001',
+    file,
+    expectedBytes: bytes.length,
+    sha256: crypto.createHash('sha256').update(bytes).digest('hex'),
+    bytes,
+  };
 }
+
+const CONSENT = Object.freeze({
+  authorized: true,
+  purpose: 'test',
+  dataTypes: ['keyframes', 'prompt'],
+});
 
 function baseEnv(port, overrides = {}) {
   return {
@@ -114,6 +129,7 @@ test('provider: successful response sends only keyframe images plus prompt', asy
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     });
     assert.equal(result.raw.segments[0].shotId, 'shot-0001');
     assert.equal(result.requestId.length > 10, true);
@@ -140,6 +156,7 @@ test('provider: 401 is classified, redacted and not retried', async () => {
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     }), (error) => {
       assert.equal(error.code, 'PROVIDER_AUTH_FAILED');
       assert.equal(error.status, 401);
@@ -168,6 +185,7 @@ test('provider: transient 500 is retried once and then succeeds', async () => {
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     });
     assert.equal(state.requests.length, 2);
     assert.equal(result.stats.retries, 1);
@@ -184,6 +202,7 @@ test('provider: exhausted retry budget is classified', async () => {
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     }), (error) => {
       assert.equal(error.code, 'PROVIDER_RETRY_EXHAUSTED');
       assert.match(error.message, /retry budget exhausted/);
@@ -203,6 +222,7 @@ test('provider: timeout and caller cancellation are separate outcomes', async ()
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     }), (error) => error.code === 'PROVIDER_TIMEOUT');
 
     const controller = new AbortController();
@@ -210,6 +230,7 @@ test('provider: timeout and caller cancellation are separate outcomes', async ()
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: controller.signal,
+      consent: CONSENT,
     });
     setTimeout(() => controller.abort(), 50);
     await assert.rejects(cancelled, (error) => error.code === 'PROVIDER_CANCELLED');
@@ -230,11 +251,13 @@ test('provider: invalid JSON and missing fields are rejected at the boundary', a
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     }), /invalid JSON/);
     await assert.rejects(provider.analyze({
       local: validateUnderstanding(localDocument()),
       keyframes: [keyframe()],
       signal: new AbortController().signal,
+      consent: CONSENT,
     }), /no segments/);
   });
 });

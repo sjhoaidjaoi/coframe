@@ -9,8 +9,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {
   assertContained,
+  assertRealPathContained,
+  assertRegularFile,
   ensureSafeDirectory,
   readRegularFile,
+  sha256Buffer,
   writeFileAtomic,
 } from '../durable-fs.mjs';
 import { assertComponent, workspacePaths } from '../workspace.mjs';
@@ -19,6 +22,28 @@ import { ERROR_CODES, UnderstandingError } from './errors.mjs';
 import { hashFile } from './ffmpeg.mjs';
 
 const HASH = /^[a-f0-9]{64}$/;
+const KEYFRAME_SHA256 = /^[a-f0-9]{64}$/;
+
+function keyframeRejection(message, error) {
+  if (error instanceof UnderstandingError) return error;
+  return new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, message, {
+    cause: error?.code ?? null,
+  });
+}
+
+export function assertSafeKeyframeRelative(relativePath) {
+  if (typeof relativePath !== 'string' || relativePath.length === 0 || relativePath.length > 300) {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe path is not contained');
+  }
+  if (path.posix.isAbsolute(relativePath) || path.win32.isAbsolute(relativePath)) {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe path is not contained');
+  }
+  const parts = relativePath.split(/[\\/]+/);
+  if (parts.some((part) => part === '..' || part === '.' || part === '')) {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe path is not contained');
+  }
+  return relativePath;
+}
 
 export function understandingRoots(workspaceRoot, projectId, assetId) {
   assertComponent(projectId, 'projectId');
@@ -164,14 +189,93 @@ export function listUnderstandingAssetIds(workspaceRoot, projectId) {
     .sort();
 }
 
+/**
+ * Resolve a keyframe through every safety layer: lexical containment, real-path
+ * containment for every parent component, and a final non-symlink regular file.
+ * Callers must still verify the expected size/hash before reading bytes.
+ */
 export function resolveKeyframeFile(workspaceRoot, projectId, assetId, sourceHash, relativePath) {
   const paths = analysisPaths(workspaceRoot, projectId, assetId, sourceHash);
-  if (typeof relativePath !== 'string' || relativePath.includes('..') || path.isAbsolute(relativePath)) {
-    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe path is not contained');
+  try {
+    assertSafeKeyframeRelative(relativePath);
+    const file = assertContained(paths.directory, path.resolve(paths.directory, relativePath), 'keyframe file');
+    assertRealPathContained(workspaceRoot, file, 'keyframe file');
+    assertRegularFile(file, { label: 'keyframe file' });
+    return file;
+  } catch (error) {
+    throw keyframeRejection('keyframe path is not a safe contained regular file', error);
   }
-  const file = assertContained(paths.directory, path.resolve(paths.directory, relativePath), 'keyframe file');
-  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
-    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe file does not exist');
+}
+
+/**
+ * Re-verify and read one keyframe immediately before dispatch. The bytes must
+ * match the document's byte count and SHA-256, not merely a metadata claim.
+ */
+export function readVerifiedKeyframe(frame, { maxBytes = 8 * 1024 * 1024 } = {}) {
+  if (!frame || typeof frame.file !== 'string' || typeof frame.root !== 'string') {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_INTEGRITY, 'keyframe provenance is incomplete');
   }
-  return file;
+  if (!Number.isInteger(frame.expectedBytes) || frame.expectedBytes <= 0 || !KEYFRAME_SHA256.test(frame.sha256 ?? '')) {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_INTEGRITY, 'keyframe expected size or hash is invalid');
+  }
+  try {
+    assertRealPathContained(frame.root, frame.file, 'keyframe file');
+    const stat = assertRegularFile(frame.file, { label: 'keyframe file' });
+    if (stat.size > maxBytes) {
+      throw new UnderstandingError(ERROR_CODES.KEYFRAME_TOO_LARGE, 'keyframe exceeds the outbound image limit', {
+        bytes: stat.size,
+        maxBytes,
+      });
+    }
+    if (stat.size !== frame.expectedBytes) {
+      throw new UnderstandingError(ERROR_CODES.KEYFRAME_INTEGRITY, 'keyframe size does not match the analysis document');
+    }
+    const bytes = readRegularFile(frame.file, {
+      allowMissing: false,
+      maxBytes,
+      label: 'keyframe file',
+    });
+    if (bytes.length !== frame.expectedBytes || bytes.length > maxBytes) {
+      throw new UnderstandingError(ERROR_CODES.KEYFRAME_INTEGRITY, 'keyframe changed while it was being read');
+    }
+    if (sha256Buffer(bytes) !== frame.sha256) {
+      throw new UnderstandingError(ERROR_CODES.KEYFRAME_INTEGRITY, 'keyframe SHA-256 does not match the analysis document');
+    }
+    return bytes;
+  } catch (error) {
+    if (error instanceof UnderstandingError) throw error;
+    throw keyframeRejection('keyframe could not be verified immediately before reading', error);
+  }
+}
+
+/**
+ * Build the provider-facing frame descriptor only after the cached document and
+ * the actual file agree on path, size and hash.
+ */
+export function resolveVerifiedKeyframe(workspaceRoot, document, segment, { maxBytes = 8 * 1024 * 1024 } = {}) {
+  const keyframe = segment?.keyframe;
+  if (!keyframe) {
+    throw new UnderstandingError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'shot has no keyframe');
+  }
+  const file = resolveKeyframeFile(
+    workspaceRoot,
+    document.projectId,
+    document.assetId,
+    document.sourceHash,
+    keyframe.relativePath,
+  );
+  const frame = {
+    id: keyframe.id,
+    shotId: segment.shotId,
+    file,
+    root: path.resolve(workspaceRoot),
+    expectedBytes: keyframe.bytes,
+    bytes: null,
+    sha256: keyframe.sha256,
+    timeMs: keyframe.timeMs,
+    startMs: segment.startMs,
+    endMs: segment.endMs,
+  };
+  const bytes = readVerifiedKeyframe(frame, { maxBytes });
+  return { ...frame, bytes, actualBytes: bytes.length };
 }

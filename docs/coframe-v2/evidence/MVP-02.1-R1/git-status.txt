@@ -1,0 +1,30 @@
+## fix/mvp-02.1-provider-safety-r1
+ M AGENTS.md
+ M CHANGELOG.md
+ M docs/AGENT_HANDOVER.md
+ M docs/FEATURE_MATRIX.md
+ M docs/NEXT_TASK.md
+ M docs/PROJECT_PROGRESS_REPORT.md
+ M docs/PROJECT_STATUS.md
+ M docs/agent/CURRENT_STATE.md
+ M docs/agent/HANDOFF.md
+ M docs/agent/KNOWN_ISSUES.md
+ M docs/agent/TASKS.md
+ M docs/agent/TEST_ACCEPTANCE.md
+ M docs/coframe-v2/acceptance/R00.2.5-T02-status.json
+ M docs/coframe-v2/mvp-02.1/MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md
+ M workbench/src/understanding/contracts.mjs
+ M workbench/src/understanding/errors.mjs
+ M workbench/src/understanding/media-analyzer.mjs
+ M workbench/src/understanding/provider.mjs
+ M workbench/src/understanding/service.mjs
+ M workbench/src/understanding/store.mjs
+ M workbench/tests/understanding-provider.test.mjs
+ M workbench/tests/understanding-service.test.mjs
+?? docs/coframe-v2/acceptance/MVP-02.1-R1-owner-signoff.md
+?? docs/coframe-v2/acceptance/MVP-02.1-R1-status.json
+?? docs/coframe-v2/evidence/MVP-02.1-R1/
+?? docs/coframe-v2/mvp-02.1/MVP-02.1-R1-EXTERNAL-TRANSFER-AUDIT.md
+?? docs/coframe-v2/mvp-02.1/MVP-02.1-R1-REPAIR-REPORT.md
+?? docs/coframe-v2/mvp-02.1/MVP-02.1-SINGLE-FRAME-SEMANTIC-LIMITS.md
+?? workbench/tests/understanding-provider-safety.test.mjs

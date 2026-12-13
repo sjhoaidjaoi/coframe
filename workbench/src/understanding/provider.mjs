@@ -14,6 +14,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { validateProviderOutput } from './contracts.mjs';
 import { ERROR_CODES, UnderstandingError, isAbortError, understandingError } from './errors.mjs';
+import { sha256Buffer } from '../durable-fs.mjs';
 
 const DEFAULT_CONFIG = Object.freeze({
   provider: 'openai-compatible',
@@ -27,6 +28,7 @@ const DEFAULT_CONFIG = Object.freeze({
   allowedDataTypes: ['keyframes', 'prompt'],
 });
 const ALLOWED_DATA_TYPES = new Set(['keyframes', 'prompt']);
+const REQUIRED_DATA_TYPES = Object.freeze(['keyframes', 'prompt']);
 const RETRYABLE_STATUS = new Set([408, 409, 425, 429, 500, 502, 503, 504]);
 
 function booleanFromEnv(value, fallback) {
@@ -183,10 +185,19 @@ export function assertExternalConsent(config, consent) {
       throw new UnderstandingError(ERROR_CODES.EXTERNAL_CONSENT_REQUIRED, `data type "${type}" is not authorized`);
     }
   }
+  const requested = new Set(consent.dataTypes);
+  for (const required of REQUIRED_DATA_TYPES) {
+    if (!config.allowedDataTypes.includes(required)) {
+      throw new UnderstandingError(ERROR_CODES.EXTERNAL_CONSENT_REQUIRED, `provider configuration does not allow required data type "${required}"`);
+    }
+    if (!requested.has(required)) {
+      throw new UnderstandingError(ERROR_CODES.EXTERNAL_CONSENT_REQUIRED, `single-clip visual analysis requires simultaneous consent for "${required}"`);
+    }
+  }
   return {
     authorized: true,
     purpose: consent.purpose.trim().slice(0, 300),
-    dataTypes: [...new Set(consent.dataTypes)],
+    dataTypes: [...REQUIRED_DATA_TYPES],
     confirmedBy: typeof consent.confirmedBy === 'string' ? consent.confirmedBy.slice(0, 80) : 'owner',
     confirmedAt: new Date().toISOString(),
   };
@@ -240,8 +251,30 @@ function combineSignals(signal, timeoutMs) {
   };
 }
 
-export function buildPrompt(local) {
-  const shots = local.sceneSegments.map((segment) => ({
+/**
+ * Deterministic, full-duration keyframe coverage.
+ *
+ * The first and last available shots are always represented; the remaining
+ * picks are evenly spaced by position so the prompt sees the whole clip rather
+ * than only its opening shots.
+ */
+export function selectKeyframes(keyframes, maxKeyframes) {
+  const ordered = [...keyframes].sort((left, right) => (
+    (left.timeMs - right.timeMs) || left.shotId.localeCompare(right.shotId)
+  ));
+  const limit = Math.max(1, Math.min(maxKeyframes, ordered.length));
+  if (ordered.length <= limit) return ordered;
+  if (limit === 1) return [ordered[0]];
+  const indexes = [];
+  for (let index = 0; index < limit; index += 1) {
+    indexes.push(Math.round((index * (ordered.length - 1)) / (limit - 1)));
+  }
+  return [...new Set(indexes)].map((index) => ordered[index]);
+}
+
+export function buildPrompt(local, shotIds = null) {
+  const allowed = shotIds === null ? null : new Set(shotIds);
+  const shots = local.sceneSegments.filter((segment) => allowed === null || allowed.has(segment.shotId)).map((segment) => ({
     shotId: segment.shotId,
     startMs: segment.startMs,
     endMs: segment.endMs,
@@ -249,20 +282,30 @@ export function buildPrompt(local) {
   }));
   return [
     'You are the visual analysis component of CoFrame, an editable video creation tool.',
-    'You receive representative JPEG frames for locally detected shots and a JSON shot list.',
+    'You receive one representative JPEG frame for each shot in the JSON shot list, sampled across the full clip duration.',
     'Return ONE JSON object only. Do not use markdown.',
     'Ground every statement in the visible frames. If something is not visible, use "unknown", null, or set uncertain=true. Never invent people, objects, events, shot ids, or timestamps.',
-    'You may only reference shotId values from the supplied list. Action offsets are milliseconds from the start of that shot and must stay inside it.',
+    'You may only reference shotId values from the supplied list, and only those with a supplied frame. Action offsets are milliseconds from the start of that shot and must stay inside it.',
     'Creative-value fields are opinions, not facts; keep confidence low when unsure.',
     'Required shape:',
-    '{"segments":[{"shotId":"shot-0001","description":"...","scene":{"setting":"indoor|outdoor|mixed|unknown","environment":"...","confidence":0.0},"objects":[{"label":"...","count":1,"confidence":0.0,"uncertain":false}],"actions":[{"description":"...","startOffsetMs":0,"endOffsetMs":1000,"confidence":0.0,"continuity":"continuous|interrupted|unclear","uncertain":false}],"camera":{"shotSize":"extreme_wide|wide|medium|close_up|extreme_close_up|unknown","angle":"eye_level|high_angle|low_angle|overhead|unknown","movement":"static|pan|tilt|zoom|dolly|handheld|unknown","stability":"stable|slight_shake|shaky|unknown","confidence":0.0},"creative":{"suitableForOpening":null,"containsKeyEvent":null,"suitableForEmotion":null,"suitableForTransition":null,"wasteFlags":[],"notes":null,"confidence":0.0},"confidence":0.0}],"overall":{"summary":"...","confidence":0.0}}',
+    'Every returned segment MUST include every field below. Use explicit null for description when no description is justified; use "unknown" explicitly for scene/camera values; objects and actions MUST be arrays (empty is allowed); creative MUST include all fields.',
+    '{"segments":[{"shotId":"shot-0001","description":null,"scene":{"setting":"indoor|outdoor|mixed|unknown","environment":null,"confidence":0.0},"objects":[{"label":"...","count":1,"confidence":0.0,"uncertain":false}],"actions":[{"description":"...","startOffsetMs":0,"endOffsetMs":1000,"confidence":0.0,"continuity":"continuous|interrupted|unclear","uncertain":false}],"camera":{"shotSize":"extreme_wide|wide|medium|close_up|extreme_close_up|unknown","angle":"eye_level|high_angle|low_angle|overhead|unknown","movement":"static|pan|tilt|zoom|dolly|handheld|unknown","stability":"stable|slight_shake|shaky|unknown","confidence":0.0},"creative":{"suitableForOpening":null,"containsKeyEvent":null,"suitableForEmotion":null,"suitableForTransition":null,"wasteFlags":[],"notes":null,"confidence":0.0},"confidence":0.0}],"overall":{"summary":null,"confidence":0.0}}',
+    'A static frame may support scene, visible objects and coarse shot size; it cannot prove action continuity, camera movement, or off-screen events. When those need temporal evidence, use null/"unknown" rather than guessing.',
     `Shot list: ${JSON.stringify(shots)}`,
   ].join('\n');
 }
 
-function imageData(file) {
-  const bytes = fs.readFileSync(file);
-  if (bytes.length === 0) throw new ProviderError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'keyframe is empty');
+function imageData(frame, maxImageBytes) {
+  const bytes = frame.bytes;
+  if (!Buffer.isBuffer(bytes) || bytes.length === 0) {
+    throw new ProviderError(ERROR_CODES.KEYFRAME_INTEGRITY, `keyframe ${frame.id} has no verified bytes`);
+  }
+  if (bytes.length > maxImageBytes || bytes.length !== frame.expectedBytes) {
+    throw new ProviderError(ERROR_CODES.KEYFRAME_TOO_LARGE, `keyframe ${frame.id} exceeds the outbound image limit`);
+  }
+  if (sha256Buffer(bytes) !== frame.sha256) {
+    throw new ProviderError(ERROR_CODES.KEYFRAME_INTEGRITY, `keyframe ${frame.id} changed after verification`);
+  }
   if (bytes[0] !== 0xff || bytes[1] !== 0xd8) {
     throw new ProviderError(ERROR_CODES.PROVIDER_INVALID_RESPONSE, 'provider keyframe is not a JPEG');
   }
@@ -325,18 +368,22 @@ export function createExternalProvider(config, {
     lastLatencyMs: null,
   };
 
-  async function analyze({ local, keyframes, signal }) {
-    const selected = keyframes.slice(0, config.maxKeyframes);
+  async function analyze({ local, keyframes, signal, consent, onDispatch }) {
+    const acceptedConsent = assertExternalConsent(config, consent);
+    const selected = selectKeyframes(keyframes, config.maxKeyframes);
     if (selected.length === 0) {
       throw new ProviderError(ERROR_CODES.KEYFRAME_NOT_FOUND, 'no keyframes are available for semantic analysis');
     }
     const images = selected.map((frame) => {
-      if (frame.bytes > config.maxImageBytes) {
-        throw new ProviderError(ERROR_CODES.PROVIDER_INVALID_RESPONSE, `keyframe ${frame.id} exceeds the outbound image limit`);
-      }
-      return { frame, ...imageData(frame.file) };
+      return { frame, ...imageData(frame, config.maxImageBytes) };
     });
     const outboundBytes = images.reduce((total, image) => total + image.bytes.length, 0);
+    const sentShotIds = images.map((image) => image.frame.shotId);
+    const actualDataTypes = [...REQUIRED_DATA_TYPES];
+    if (actualDataTypes.length !== acceptedConsent.dataTypes.length
+      || actualDataTypes.some((type) => !acceptedConsent.dataTypes.includes(type))) {
+      throw new ProviderError(ERROR_CODES.EXTERNAL_CONSENT_REQUIRED, 'actual request fields do not match consent');
+    }
     const requestId = randomUUID();
     const body = {
       model: config.modelId,
@@ -347,7 +394,7 @@ export function createExternalProvider(config, {
         {
           role: 'user',
           content: [
-            { type: 'text', text: buildPrompt(local) },
+            { type: 'text', text: buildPrompt(local, sentShotIds) },
             ...images.map((image) => ({
               type: 'image_url',
               image_url: { url: image.dataUrl, detail: 'low' },
@@ -370,7 +417,7 @@ export function createExternalProvider(config, {
       let retryAfterSeconds = null;
       stats.requests += 1;
       try {
-        const response = await fetchImpl(endpoint, {
+        const responsePromise = fetchImpl(endpoint, {
           method: 'POST',
           redirect: 'error',
           headers: {
@@ -381,6 +428,10 @@ export function createExternalProvider(config, {
           body: JSON.stringify(body),
           signal: timeout.signal,
         });
+        // Mark dispatch only after fetch has actually been invoked; a
+        // synchronous failure (invalid URL, unavailable fetch) is not a send.
+        onDispatch?.({ requestId, dataTypes: actualDataTypes, shotIds: sentShotIds });
+        const response = await responsePromise;
         stats.lastLatencyMs = Date.now() - started;
         if (!response.ok) {
           const status = response.status;
@@ -404,7 +455,7 @@ export function createExternalProvider(config, {
           });
         });
         const raw = parseJsonText(extractContent(payload));
-        const validated = validateProviderOutput(raw, local);
+        const validated = validateProviderOutput(raw, local, { allowedShotIds: sentShotIds });
         stats.successes += 1;
         return {
           raw,
@@ -413,8 +464,9 @@ export function createExternalProvider(config, {
           latencyMs: stats.lastLatencyMs,
           usage: payload.usage ?? null,
           outbound: {
-            dataTypes: ['keyframes', 'prompt'],
+            dataTypes: actualDataTypes,
             keyframeIds: images.map((image) => image.frame.id),
+            shotIds: sentShotIds,
             keyframeCount: images.length,
             imageBytes: outboundBytes,
             purpose: 'single_clip_semantic_understanding',
@@ -585,10 +637,11 @@ export function mergeSemanticResult(local, validated, providerResult) {
     externalTransfer: {
       enabled: true,
       authorized: true,
-      dataTypes: providerResult.outbound.dataTypes,
-      keyframeIds: providerResult.outbound.keyframeIds,
-      purpose: providerResult.outbound.purpose,
-      bytes: providerResult.outbound.imageBytes,
+      state: 'RESPONSE_RECEIVED',
+      dataTypes: providerResult.outbound?.dataTypes ?? ['keyframes', 'prompt'],
+      keyframeIds: providerResult.outbound?.keyframeIds ?? validated.segments.map((segment) => segment.shotId),
+      purpose: providerResult.outbound?.purpose ?? 'single_clip_semantic_understanding',
+      bytes: providerResult.outbound?.imageBytes ?? 0,
       occurredAt: observedAt,
     },
     updatedAt: observedAt,

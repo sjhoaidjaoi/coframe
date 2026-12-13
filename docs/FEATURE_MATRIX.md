@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-13（MVP-02.1 单视频理解闭环；R00.2.5 历史事实未改动）
+更新日期：2026-12-13（MVP-02.1-R1 Provider 安全与语义契约修复；R00.2.5 历史事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -33,8 +33,9 @@
 | AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner）+ `batchEdit` | 259 项 | 工程完成 | 缺 `removeTransition` 等 planner；批量已补齐 |
 | AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 + `principal.mjs` | 故障注入 + 真实子进程崩溃恢复 | R00.2-R1 / T02-R1 范围验收 | 锁不覆盖浏览器编辑器 |
 | 可信人类权限边界 | P0 | TESTED | `workbench/src/principal.mjs`、`bin/coframe-owner-console.mjs`、`executor.mjs` | `tests/trusted-authority.test.mjs` 8 项 | T02 待负责人验收 | ai\|owner 双通道（默认 ai）；owner-grant 绑定命令摘要 + nonce + 120 s TTL；owner key 0600 且在仓库外 |
-| AI 模型真实接入 | P0 | IN_PROGRESS（D BLOCKED） | `workbench/src/understanding/provider.mjs`、`bin/coframe-understanding.mjs` | 20 项约定/门禁/失败测试；真实调用 NOT_RUN | 未验收 | Provider 可替换；无批准模型/Key/授权素材；默认外发关闭 |
-| 多模态素材理解 | P0 | IN_PROGRESS（本地闭环） | `workbench/src/understanding/` + `backend/.../analysis/` + `algorithms/cosense` | 33 项；全量 345/345 | 人工 PENDING | 本地镜头/关键帧/质量/音频已接入最小只读工作台；语义需 D |
+| AI 模型真实接入 | P0 | IN_PROGRESS（D BLOCKED） | `workbench/src/understanding/provider.mjs`、`bin/coframe-understanding.mjs` | R1 后 37 项安全/契约门禁；真实调用 NOT_RUN | 未验收 | Provider 可替换；无批准模型/Key/授权素材；默认外发关闭；授权必须同时覆盖 keyframes + prompt |
+| 多模态素材理解 | P0 | IN_PROGRESS（本地闭环） | `workbench/src/understanding/` + `backend/.../analysis/` + `algorithms/cosense` | 33 + R1 37 项；全量 382/382 | 人工 PENDING | 本地镜头/关键帧/质量/音频已接入最小只读工作台；语义需 D |
+| Provider 安全与语义契约 R1 | P0 | TESTED | `understanding/{contracts,provider,service,store,media-analyzer}.mjs` | A–E 37 项；全量 382/382 | 工程完成，待独立审核 | 缓存复验；关键帧词法/realpath/链接/大小/SHA-256；外发授权双字段；严格语义字段；全时长关键帧覆盖；视觉证据 shotId 限制；六态外发审计 |
 | 单视频理解结果持久化 | P0 | TESTED | `workbench/src/understanding/{contracts,store,service}.mjs` | 保存/重载/哈希失效/路径遍历/编辑态不变 | 工程完成 | 独立目录，不写 `edit-state.json`；无数据库迁移 |
 | 理解结果最小工作台 | P0 | TESTED | `workbench/src/understanding/server.mjs` | Chrome 真实 UI + 服务端测试 | 人工 PENDING | 只读面板；未做时间线定位联动；未改 FreeCut 上游 |
 | 镜头边界识别 | P1 | IMPLEMENTED | `algorithms/src/coshot` | 阶段测试 | 分阶段 | 自然素材泛化未全量验证 |

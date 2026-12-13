@@ -1,6 +1,23 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-13（MVP-02.1 单视频理解闭环；真实模型阶段阻塞）
+更新日期：2026-12-13（MVP-02.1-R1 安全修复；真实模型阶段阻塞）
+
+## 000R1. 2026-12-13 MVP-02.1-R1 缺陷变化与未关闭边界
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `MVP021R1-CACHE-CONTRACT-01` | P0 | 缓存命中曾只校验 `sourceHash`/`schemaVersion`，被篡改的 `analysis.json` 可绕过完整契约 | **FIXED**：命中后重新 `validateUnderstanding()`；A01/A05/A06 覆盖 |
+| `MVP021R1-KEYFRAME-PATH-01` | P0 | 关键帧路径曾直接 `path.resolve()`，Provider 用 `readFileSync()` 直接读取，没有真实路径包含/链接/大小/SHA-256 复核 | **FIXED**：`resolveKeyframeFile()` 词法+realpath 包含、链接/Junction/普通文件/大小检查；Provider 读取前再次 realpath/lstat，打开后 fstat + 实际 SHA-256 + 字节上限；A02–A06 覆盖 |
+| `MVP021R1-CONSENT-SCOPE-01` | P0 | 允许部分 dataTypes 授权，但 Provider 固定发送 keyframes+prompt，授权范围与实际请求可不一致 | **FIXED**：必须同时授权 `keyframes` + `prompt`；授权规范化传入 Provider 二次校验；B01–B09 覆盖 |
+| `MVP021R1-SEMANTIC-PARTIAL-01` | P0 | 模型只返回 shotId+confidence 也可能被标记 complete；缺字段/非法枚举被静默补齐 | **FIXED**：完整版本化字段强制，显式 unknown/null 允许；缺失/非法/未返回镜头不得 complete；C01–C09 覆盖 |
+| `MVP021R1-UNSENT-SHOT-01` | P0 | Prompt 列出全部镜头，模型可对未发送图片的镜头返回语义结果 | **FIXED**：全时长确定性关键帧覆盖，Prompt 只含实际发送镜头；只接受实际发送过视觉证据的 shotId；D01–D05 覆盖 |
+| `MVP021R1-AUDIT-STATE-01` | P0 | `attempted=true` 在真正发送前设置，可能把读取失败/授权失败记录成已外发 | **FIXED**：六态外发状态；只有响应到达才 `RESPONSE_RECEIVED`；E01–E05 覆盖 |
+| `MVP021R1-PARENT-RACE-01` | P3 | 关键帧 realpath/lstat 校验与最终 `open` 之间仍有同账户父目录/最终组件交换窗口；当前未使用 `O_NOFOLLOW`，只靠打开后 fstat + 哈希 + 大小复核 | OPEN（接受，同账户本地信任边界；需独立账户/OS 隔离才能关闭） |
+| `MVP021R1-SINGLE-FRAME-01` | P2 | 单张静态关键帧不能可靠证明动作连续性/摄像机运动；相关字段只能显式 unknown 或低置信度 | OPEN（按设计边界记录，见单帧语义说明；不擅自开发时序模型） |
+| `MVP021R1-CONSENT-PERSIST-01` | P1 | 仍无项目级签名 consent 文件，外发授权是逐次 CLI 参数 + 环境门禁；无法证明长期授权 | OPEN（沿用 `MVP021-CONSENT-01` 边界） |
+| `MVP021R1-A03-SANDBOX-01` | P3 | A03 真实符号链接用例在 DSH 受限沙箱下因禁止创建链接而 skip；正式全量在授权环境真实创建并通过 | CLOSED（环境约束，非产品缺陷；正式日志 0 skip） |
+
+以上不关闭任何 R00.2.5 历史风险；`LOCAL_TRUSTED_OPERATOR_ONLY`、`DATASET_BLOCKED`、KEYLOSS/CRASH/TOCTOU 等原状态不变。
 
 ## 000MVP. 2026-12-13 MVP-02.1 新边界与未关闭项
 

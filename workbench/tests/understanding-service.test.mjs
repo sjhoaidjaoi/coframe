@@ -44,7 +44,7 @@ function fakeProvider({ fail = null, payload = providerPayload() } = {}) {
           dataTypes: ['keyframes', 'prompt'],
           keyframeIds: keyframes.map((frame) => frame.id),
           keyframeCount: keyframes.length,
-          imageBytes: keyframes.reduce((sum, frame) => sum + frame.bytes, 0),
+          imageBytes: keyframes.reduce((sum, frame) => sum + frame.expectedBytes, 0),
           purpose: 'single_clip_semantic_understanding',
         },
         local: local.assetId,

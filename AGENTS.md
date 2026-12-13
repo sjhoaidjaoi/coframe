@@ -34,7 +34,7 @@ R00_2_R1=PASS_WITH_SCOPE（工程 225/225 + 负责人范围验收）
 R00_2_5_AUTHORIZATION=APPROVED（T01: addText + addTransition；T02: batchEdit + LockSet 最小机制 + HEBTU-Campus-V1 素材库）
 R00_2_5_T01_ENGINEERING=DONE
 R00_2_5_T01_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 4 份视频；画质保留说明）
-R00_2_5_T02_ENGINEERING=DONE（R1 工程 + R2 恢复权限修复 + R2.1 计划绑定/审计/路径安全修复）
+R00_2_5_T02_ENGINEERING=DONE（R1 工程 + R2 恢复权限修复 + R2.1 计划绑定/审计/路径安全修复 + R2.1-R1 父目录与 dangling Owner Key 链接修复）
 R00_2_5_T02_OWNER_ACCEPTANCE=PASS_WITH_NOTES（负责人 2026-12-12 观看 5 份视频 + 实际操作工作台）
 R00_2_5_T02_R1_TRUSTED_HUMAN_AUTHORITY=DONE（workbench/src/principal.mjs + workbench/bin/coframe-owner-console.mjs + 8 项定向测试）
 R00_2_5_T02_R1_REAL_PROCESS_CRASH=DONE（workbench/tests/real-process-crash.test.mjs，真实子进程退出码 137 + fresh-process recover）
@@ -42,13 +42,15 @@ R00_2_5_T02_R2_RECOVERY_AUTH=DONE（owner HMAC 恢复授权 + 单次 nonce + 追
 R00_2_5_T02_R2_1_PLAN_BINDING=DONE（coframe.recovery-plan/v2 全量恢复输入绑定，含 legacy 与 journal 集合）
 R00_2_5_T02_R2_1_AUDIT=DONE（started/succeeded 审计失败关闭；审计不完整显式返回）
 R00_2_5_T02_R2_1_PATH_SAFETY=DONE（Owner Key/workspace realpath，拒绝符号链接与 Junction）
+R00_2_5_T02_R2_1_R1=DONE（coframe 自身与祖先链检查；dangling 最终组件 lstat 拒绝）
 R00_2_5_T02_R2_WINDOWS_ACL=ASSESSED（LOCAL_TRUSTED_OPERATOR_ONLY，不宣称 OS 级隔离）
 R00_2_5_T02_DATASET=DATASET_BLOCKED（HEBTU-Campus-V1 实际 5 份原件，总计 389.26 s；0 份达 1080p，0 段正式入库）
 R00_2_5_T02_ACCEPTANCE_RENDERS=PASS_WITH_NOTES（5 份 720p 功能验收成片，非高清演示件）
-R00_2_5_T02_TESTS=PASS（R2.1：298/298，0 skip，exit 0，137572.5447 ms；R2 271/271 保留为历史）
+R00_2_5_T02_TESTS=PASS（R2.1-R1：312/312，0 skip，exit 0，138031.561 ms；R2.1 298/298、R2 271/271 保留为历史）
+R2_1_R1_INDEPENDENT_REVIEW=PASS_WITH_SCOPE（负责人 2026-12-13 确认）
 R00_2_5_REMAINING_SUBTASKS=NOT_GRANTED
-R00_2_5_STAGE_STATUS=IN_PROGRESS_NOT_PASS
-MVP_02=IN_PROGRESS（仅 MVP-02.1 获直接授权；02.2+ NOT_GRANTED）
+R00_2_5_STAGE_STATUS=PASS_WITH_SCOPE
+MVP_02=AUTHORIZED（仅 MVP-02.1 获直接授权；02.2+ NOT_GRANTED）
 MVP_02_1=IN_PROGRESS_NOT_PASS
 MVP_02_1_A_CAPABILITY_AUDIT=DONE
 MVP_02_1_B_CONTRACT_PROVIDER=DONE
@@ -56,7 +58,8 @@ MVP_02_1_C_LOCAL_ANALYSIS=DONE
 MVP_02_1_D_REAL_MODEL=BLOCKED_PENDING_OWNER_MODEL_DECISION
 MVP_02_1_E_PERSISTENCE=DONE
 MVP_02_1_F_WORKSPACE_UI=DONE
-MVP_02_1_G_REGRESSION=ENGINEERING_PASS（345/345）/ MANUAL_PENDING
+MVP_02_1_G_REGRESSION=ENGINEERING_PASS（382/382）/ MANUAL_PENDING
+MVP_02_1_R1_PROVIDER_SAFETY=DONE（缓存/关键帧路径、外发授权、严格语义契约、视觉证据镜头、外发状态审计）
 REAL_MODEL_TEST=NOT_RUN / BLOCKED
 MVP_02_2_AND_LATER=NOT_GRANTED
 MAIN_MERGE=NOT_GRANTED
@@ -65,9 +68,9 @@ PHASE_08_AUTHORIZATION=NOT_GRANTED
 R00_OLD_PHASE08_ROUTE_MAPPING=UNVERIFIED
 ```
 
-授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 R00.2.5-T02（含 R2 与 R2.1 定向安全修复），以及负责人 2026-12-13 任务书直接授权的 **MVP-02.1**。**不得**进入 R00.2.5 其余子任务、R00.2.6 及之后、MVP-02.2 及之后、R01 或 Phase 08，除非负责人另行书面授权；不得合并 `main`，不得强推。
+授权范围严格限于：R00.2.1–R00.2.4、R00.2-R1、R00.2.5-T01 与 R00.2.5-T02（含 R2、R2.1 与 R2.1-R1 定向安全修复），以及负责人 2026-12-13 任务书直接授权的 **MVP-02.1**（含 R1 安全修复）。**不得**进入 R00.2.5 其余子任务、R00.2.6 及之后、MVP-02.2 及之后、R01 或 Phase 08，除非负责人另行书面授权；不得合并 `main`，不得强推。
 
-`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成，**不表示阶段 PASS**；阶段结论只能由负责人按对应验收清单确认。负责人 2026-12-12 的人工验收结论为 `PASS_WITH_NOTES`，覆盖 T01 4 份视频、T02-R1 5 份视频与真实工作台 10 步操作，**不得升级为 PASS**，也不改变 R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`。R00.2.5-T02 的素材库仍为 `DATASET_BLOCKED`（5 份原件均低于 1080p、其中 3 份带第三方抖音水印，0 段正式入库），720p 仅被负责人接受用于本地功能验收；详见 `docs/acceptance/HEBTU-Campus-V1.md` 与 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`。
+`R00.2.4=DONE`、`R00.2.5-T01/T02=DONE` 只表示工程实现与真实测试完成；阶段结论只能由负责人按对应验收清单确认。负责人 2026-12-12 的人工验收结论为 `PASS_WITH_NOTES`，覆盖 T01 4 份视频、T02-R1 5 份视频与真实工作台 10 步操作；2026-12-13 负责人进一步书面确认 `R00_2_5_STAGE_STATUS=PASS_WITH_SCOPE` 与 `R2_1_R1_INDEPENDENT_REVIEW=PASS_WITH_SCOPE`，范围仅限已确认的 T01/T02/R2/R2.1/R2.1-R1，**不表示** R00.2.5 其余子任务完成，也不授权 R00.2.6。R00.2.5-T02 的素材库仍为 `DATASET_BLOCKED`（5 份原件均低于 1080p、其中 3 份带第三方抖音水印，0 段正式入库），720p 仅被负责人接受用于本地功能验收；详见 `docs/acceptance/HEBTU-Campus-V1.md` 与 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json`。
 
 ## 2.0 长期标准素材集（2026-12-11 起）
 

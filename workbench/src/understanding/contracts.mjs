@@ -23,8 +23,17 @@ const STABILITY = new Set(['stable', 'slight_shake', 'shaky', 'unknown']);
 const CONTINUITY = new Set(['continuous', 'interrupted', 'unclear']);
 const SEMANTIC_STATUS = new Set(['not_run', 'complete', 'partial', 'failed', 'cancelled']);
 const ANALYSIS_STATUS = new Set(['complete', 'partial', 'local_only', 'failed', 'cancelled']);
+const TRANSFER_STATES = new Set([
+  'NOT_STARTED',
+  'PREPARED',
+  'REQUEST_DISPATCHED',
+  'RESPONSE_RECEIVED',
+  'FAILED_BEFORE_DISPATCH',
+  'OUTCOME_UNKNOWN',
+]);
 const SAFE_ID = /^[A-Za-z0-9._:-]{1,128}$/;
 const SAFE_RELATIVE = /^(?!\/)(?!.*(?:^|[\\/])\.\.(?:[\\/]|$))[A-Za-z0-9._:\\/-]+$/;
+const SHA256 = /^[a-f0-9]{64}$/;
 
 function fail(code, message, detail = {}) {
   throw understandingError(code, message, detail);
@@ -72,6 +81,21 @@ function assertConfidence(value, label) {
   return assertNumber(value, label, { min: 0, max: 1 });
 }
 
+function requireOwn(value, key, label) {
+  if (!Object.prototype.hasOwnProperty.call(value, key)) {
+    fail(ERROR_CODES.SCHEMA_INVALID, `${label}.${key} is required`);
+  }
+  return value[key];
+}
+
+function requireEnum(value, key, allowed, label) {
+  const raw = requireOwn(value, key, label);
+  if (!allowed.has(raw)) {
+    fail(ERROR_CODES.SCHEMA_INVALID, `${label}.${key} has an unsupported value`, { value: raw });
+  }
+  return raw;
+}
+
 export function createLocalUnderstanding({
   projectId,
   assetId,
@@ -111,6 +135,7 @@ export function createLocalUnderstanding({
     externalTransfer: {
       enabled: false,
       authorized: false,
+      state: 'NOT_STARTED',
       dataTypes: [],
       keyframeIds: [],
       purpose: null,
@@ -141,12 +166,12 @@ function validateObjects(objects, segment, label) {
     assertObject(object, at);
     return {
       label: assertString(object.label, `${at}.label`, { max: 120 }),
-      count: object.count === null || object.count === undefined
+      count: requireOwn(object, 'count', at) === null
         ? null
         : assertNumber(object.count, `${at}.count`, { min: 0, max: 100, integer: true }),
       confidence: assertConfidence(object.confidence, `${at}.confidence`),
       evidence: validateEvidenceList(object.evidence ?? [], at, segment),
-      uncertain: object.uncertain === true,
+      uncertain: requireOwn(object, 'uncertain', at) === true,
     };
   });
 }
@@ -167,24 +192,33 @@ function validateActions(actions, segment, label) {
       endMs,
       confidence: assertConfidence(action.confidence, `${at}.confidence`),
       evidence: validateEvidenceList(action.evidence ?? [], at, segment),
-      continuity: CONTINUITY.has(action.continuity) ? action.continuity : 'unclear',
-      uncertain: action.uncertain === true,
+      continuity: requireEnum(action, 'continuity', CONTINUITY, at),
+      uncertain: requireOwn(action, 'uncertain', at) === true,
     };
   });
 }
 
 function validateCreative(creative, label) {
   assertObject(creative, label);
-  const flags = assertArray(creative.wasteFlags ?? [], `${label}.wasteFlags`, 16);
+  const flags = assertArray(requireOwn(creative, 'wasteFlags', label), `${label}.wasteFlags`, 16);
+  const nullableBoolean = (key) => {
+    const value = requireOwn(creative, key, label);
+    if (value !== null && typeof value !== 'boolean') {
+      fail(ERROR_CODES.SCHEMA_INVALID, `${label}.${key} must be a boolean or null`);
+    }
+    return value;
+  };
+  const notes = requireOwn(creative, 'notes', label);
+  if (notes !== null && typeof notes !== 'string') {
+    fail(ERROR_CODES.SCHEMA_INVALID, `${label}.notes must be a string or null`);
+  }
   return {
-    suitableForOpening: typeof creative.suitableForOpening === 'boolean' ? creative.suitableForOpening : null,
-    containsKeyEvent: typeof creative.containsKeyEvent === 'boolean' ? creative.containsKeyEvent : null,
-    suitableForEmotion: typeof creative.suitableForEmotion === 'boolean' ? creative.suitableForEmotion : null,
-    suitableForTransition: typeof creative.suitableForTransition === 'boolean' ? creative.suitableForTransition : null,
+    suitableForOpening: nullableBoolean('suitableForOpening'),
+    containsKeyEvent: nullableBoolean('containsKeyEvent'),
+    suitableForEmotion: nullableBoolean('suitableForEmotion'),
+    suitableForTransition: nullableBoolean('suitableForTransition'),
     wasteFlags: flags.map((flag, index) => assertString(flag, `${label}.wasteFlags[${index}]`, { max: 64 })),
-    notes: creative.notes === null || creative.notes === undefined
-      ? null
-      : assertString(creative.notes, `${label}.notes`, { max: 300 }),
+    notes: notes === null ? null : assertString(notes, `${label}.notes`, { max: 300 }),
     confidence: assertConfidence(creative.confidence, `${label}.confidence`),
   };
 }
@@ -197,6 +231,10 @@ function validateKeyframe(keyframe, segment, label) {
     fail(ERROR_CODES.SCHEMA_INVALID, `${label}.relativePath must be a contained relative path`);
   }
   const timeMs = assertNumber(keyframe.timeMs, `${label}.timeMs`, { min: segment.startMs, max: segment.endMs });
+  const sha256 = assertString(keyframe.sha256, `${label}.sha256`, { min: 64, max: 64 });
+  if (!SHA256.test(sha256)) {
+    fail(ERROR_CODES.SCHEMA_INVALID, `${label}.sha256 must be 64 lowercase hex characters`);
+  }
   return {
     id: assertId(keyframe.id, `${label}.id`),
     relativePath,
@@ -274,38 +312,44 @@ export function validateUnderstanding(document) {
     const evidence = assertArray(segment.evidence ?? [], `${at}.evidence`, 16).map((ref, evidenceIndex) =>
       assertString(ref, `${at}.evidence[${evidenceIndex}]`, { max: 128 }));
     if (evidence.length === 0) fail(ERROR_CODES.SCHEMA_INVALID, `${at}.evidence must not be empty`);
-    const scene = segment.scene ?? {};
-    const camera = segment.camera ?? {};
+    const scene = assertObject(requireOwn(segment, 'scene', at), `${at}.scene`);
+    const camera = assertObject(requireOwn(segment, 'camera', at), `${at}.camera`);
+    const description = requireOwn(segment, 'description', at);
+    if (description !== null && typeof description !== 'string') {
+      fail(ERROR_CODES.SCHEMA_INVALID, `${at}.description must be a string or null`);
+    }
     return {
       shotId,
       startMs,
       endMs,
       keyframe,
-      description: segment.description === null || segment.description === undefined
-        ? null
-        : assertString(segment.description, `${at}.description`, { max: MAX_TEXT }),
+      description: description === null ? null : assertString(description, `${at}.description`, { max: MAX_TEXT }),
       scene: {
-        setting: SETTINGS.has(scene.setting) ? scene.setting : 'unknown',
-        environment: scene.environment === null || scene.environment === undefined
+        setting: requireEnum(scene, 'setting', SETTINGS, `${at}.scene`),
+        environment: requireOwn(scene, 'environment', `${at}.scene`) === null
           ? null
           : assertString(scene.environment, `${at}.scene.environment`, { max: 300 }),
-        confidence: assertConfidence(scene.confidence ?? 0, `${at}.scene.confidence`),
+        confidence: assertConfidence(requireOwn(scene, 'confidence', `${at}.scene`), `${at}.scene.confidence`),
       },
-      objects: validateObjects(segment.objects ?? [], { evidence, startMs, endMs }, at),
-      actions: validateActions(segment.actions ?? [], { evidence, startMs, endMs }, at),
+      objects: validateObjects(requireOwn(segment, 'objects', at), { evidence, startMs, endMs }, at),
+      actions: validateActions(requireOwn(segment, 'actions', at), { evidence, startMs, endMs }, at),
       camera: {
-        shotSize: SHOT_SIZES.has(camera.shotSize) ? camera.shotSize : 'unknown',
-        angle: ANGLES.has(camera.angle) ? camera.angle : 'unknown',
-        movement: MOVEMENTS.has(camera.movement) ? camera.movement : 'unknown',
-        stability: STABILITY.has(camera.stability) ? camera.stability : 'unknown',
-        confidence: assertConfidence(camera.confidence ?? 0, `${at}.camera.confidence`),
+        shotSize: requireEnum(camera, 'shotSize', SHOT_SIZES, `${at}.camera`),
+        angle: requireEnum(camera, 'angle', ANGLES, `${at}.camera`),
+        movement: requireEnum(camera, 'movement', MOVEMENTS, `${at}.camera`),
+        stability: requireEnum(camera, 'stability', STABILITY, `${at}.camera`),
+        confidence: assertConfidence(requireOwn(camera, 'confidence', `${at}.camera`), `${at}.camera.confidence`),
       },
-      creative: validateCreative(segment.creative ?? { confidence: 0 }, `${at}.creative`),
+      creative: validateCreative(requireOwn(segment, 'creative', at), `${at}.creative`),
       quality: validateQuality(segment.quality, `${at}.quality`),
-      semanticSource: ['local', 'external_model', 'not_run'].includes(segment.semanticSource)
-        ? segment.semanticSource
-        : 'not_run',
-      confidence: assertConfidence(segment.confidence ?? 0, `${at}.confidence`),
+      semanticSource: (() => {
+        const source = requireOwn(segment, 'semanticSource', at);
+        if (!['local', 'external_model', 'not_run'].includes(source)) {
+          fail(ERROR_CODES.SCHEMA_INVALID, `${at}.semanticSource is invalid`);
+        }
+        return source;
+      })(),
+      confidence: assertConfidence(requireOwn(segment, 'confidence', at), `${at}.confidence`),
       evidence,
     };
   });
@@ -361,6 +405,14 @@ export function validateUnderstanding(document) {
   const provider = assertObject(document.provider ?? {}, 'provider');
   const transfer = assertObject(document.externalTransfer ?? {}, 'externalTransfer');
   const bytes = transfer.bytes === undefined ? 0 : assertNumber(transfer.bytes, 'externalTransfer.bytes', { min: 0, max: 100 * 1024 * 1024 });
+  const transferState = transfer.state === undefined
+    ? (transfer.enabled === true
+      ? (transfer.occurredAt ? 'OUTCOME_UNKNOWN' : 'REQUEST_DISPATCHED')
+      : 'NOT_STARTED')
+    : transfer.state;
+  if (!TRANSFER_STATES.has(transferState)) {
+    fail(ERROR_CODES.SCHEMA_INVALID, 'externalTransfer.state is invalid');
+  }
   const confidence = assertConfidence(document.confidence ?? 0, 'confidence');
 
   return {
@@ -425,6 +477,7 @@ export function validateUnderstanding(document) {
     externalTransfer: {
       enabled: transfer.enabled === true,
       authorized: transfer.authorized === true,
+      state: transferState,
       dataTypes: assertArray(transfer.dataTypes ?? [], 'externalTransfer.dataTypes', 16).map((item, index) =>
         assertString(item, `externalTransfer.dataTypes[${index}]`, { max: 64 })),
       keyframeIds: assertArray(transfer.keyframeIds ?? [], 'externalTransfer.keyframeIds', 64).map((item, index) =>
@@ -460,9 +513,10 @@ function validateAudioSummary(audio) {
  * The model may omit a shot (recorded as partial) but may not invent one, move
  * a shot boundary, or create an action outside its shot.
  */
-export function validateProviderOutput(raw, localUnderstanding) {
+export function validateProviderOutput(raw, localUnderstanding, { allowedShotIds = null } = {}) {
   assertObject(raw, 'provider response');
   const shots = new Map(localUnderstanding.sceneSegments.map((shot) => [shot.shotId, shot]));
+  const allowed = allowedShotIds === null ? null : new Set(allowedShotIds);
   const patches = assertArray(raw.segments, 'provider.segments', MAX_SEGMENTS);
   if (patches.length === 0) fail(ERROR_CODES.PROVIDER_INVALID_RESPONSE, 'provider returned no segments');
   const seen = new Set();
@@ -472,31 +526,38 @@ export function validateProviderOutput(raw, localUnderstanding) {
     const shotId = assertId(patch.shotId, `${at}.shotId`);
     const local = shots.get(shotId);
     if (!local) fail(ERROR_CODES.SHOT_NOT_FOUND, `provider invented shotId ${shotId}`);
+    if (allowed !== null && !allowed.has(shotId)) {
+      fail(ERROR_CODES.PROVIDER_INVALID_RESPONSE, `provider returned shot ${shotId} without visual evidence`);
+    }
     if (seen.has(shotId)) fail(ERROR_CODES.PROVIDER_INVALID_RESPONSE, `duplicate provider shotId ${shotId}`);
     seen.add(shotId);
-    const scene = patch.scene ?? {};
-    const camera = patch.camera ?? {};
-    const creative = patch.creative ?? {};
-    const objects = assertArray(patch.objects ?? [], `${at}.objects`, MAX_ITEMS_PER_SEGMENT).map((object, objectIndex) => {
+    const scene = assertObject(requireOwn(patch, 'scene', at), `${at}.scene`);
+    const camera = assertObject(requireOwn(patch, 'camera', at), `${at}.camera`);
+    const creative = assertObject(requireOwn(patch, 'creative', at), `${at}.creative`);
+    const description = requireOwn(patch, 'description', at);
+    if (description !== null && typeof description !== 'string') {
+      fail(ERROR_CODES.SCHEMA_INVALID, `${at}.description must be a string or null`);
+    }
+    const objects = assertArray(requireOwn(patch, 'objects', at), `${at}.objects`, MAX_ITEMS_PER_SEGMENT).map((object, objectIndex) => {
       const objectAt = `${at}.objects[${objectIndex}]`;
       assertObject(object, objectAt);
       return {
         label: assertString(object.label, `${objectAt}.label`, { max: 120 }),
-        count: object.count === null || object.count === undefined
+        count: requireOwn(object, 'count', objectAt) === null
           ? null
           : assertNumber(object.count, `${objectAt}.count`, { min: 0, max: 100, integer: true }),
         confidence: assertConfidence(object.confidence, `${objectAt}.confidence`),
-        uncertain: object.uncertain === true,
+        uncertain: requireOwn(object, 'uncertain', objectAt) === true,
       };
     });
-    const actions = assertArray(patch.actions ?? [], `${at}.actions`, MAX_ITEMS_PER_SEGMENT).map((action, actionIndex) => {
+    const actions = assertArray(requireOwn(patch, 'actions', at), `${at}.actions`, MAX_ITEMS_PER_SEGMENT).map((action, actionIndex) => {
       const actionAt = `${at}.actions[${actionIndex}]`;
       assertObject(action, actionAt);
-      const startOffsetMs = assertNumber(action.startOffsetMs ?? 0, `${actionAt}.startOffsetMs`, {
+      const startOffsetMs = assertNumber(requireOwn(action, 'startOffsetMs', actionAt), `${actionAt}.startOffsetMs`, {
         min: 0,
         max: local.endMs - local.startMs,
       });
-      const endOffsetMs = assertNumber(action.endOffsetMs ?? 0, `${actionAt}.endOffsetMs`, {
+      const endOffsetMs = assertNumber(requireOwn(action, 'endOffsetMs', actionAt), `${actionAt}.endOffsetMs`, {
         min: 0,
         max: local.endMs - local.startMs,
       });
@@ -508,56 +569,64 @@ export function validateProviderOutput(raw, localUnderstanding) {
         startMs: local.startMs + startOffsetMs,
         endMs: local.startMs + endOffsetMs,
         confidence: assertConfidence(action.confidence, `${actionAt}.confidence`),
-        continuity: CONTINUITY.has(action.continuity) ? action.continuity : 'unclear',
-        uncertain: action.uncertain === true,
+        continuity: requireEnum(action, 'continuity', CONTINUITY, actionAt),
+        uncertain: requireOwn(action, 'uncertain', actionAt) === true,
       };
     });
-    const flags = assertArray(creative.wasteFlags ?? [], `${at}.creative.wasteFlags`, 16).map((flag, flagIndex) =>
+    const flags = assertArray(requireOwn(creative, 'wasteFlags', `${at}.creative`), `${at}.creative.wasteFlags`, 16).map((flag, flagIndex) =>
       assertString(flag, `${at}.creative.wasteFlags[${flagIndex}]`, { max: 64 }));
+    const creativeBoolean = (key) => {
+      const value = requireOwn(creative, key, `${at}.creative`);
+      if (value !== null && typeof value !== 'boolean') {
+        fail(ERROR_CODES.SCHEMA_INVALID, `${at}.creative.${key} must be a boolean or null`);
+      }
+      return value;
+    };
+    const notes = requireOwn(creative, 'notes', `${at}.creative`);
+    if (notes !== null && typeof notes !== 'string') {
+      fail(ERROR_CODES.SCHEMA_INVALID, `${at}.creative.notes must be a string or null`);
+    }
     return {
       shotId,
-      description: patch.description === null || patch.description === undefined
-        ? null
-        : assertString(patch.description, `${at}.description`, { max: MAX_TEXT }),
+      description: description === null ? null : assertString(description, `${at}.description`, { max: MAX_TEXT }),
       scene: {
-        setting: SETTINGS.has(scene.setting) ? scene.setting : 'unknown',
-        environment: scene.environment === null || scene.environment === undefined
+        setting: requireEnum(scene, 'setting', SETTINGS, `${at}.scene`),
+        environment: requireOwn(scene, 'environment', `${at}.scene`) === null
           ? null
           : assertString(scene.environment, `${at}.scene.environment`, { max: 300 }),
-        confidence: assertConfidence(scene.confidence ?? 0, `${at}.scene.confidence`),
+        confidence: assertConfidence(requireOwn(scene, 'confidence', `${at}.scene`), `${at}.scene.confidence`),
       },
       objects,
       actions,
       camera: {
-        shotSize: SHOT_SIZES.has(camera.shotSize) ? camera.shotSize : 'unknown',
-        angle: ANGLES.has(camera.angle) ? camera.angle : 'unknown',
-        movement: MOVEMENTS.has(camera.movement) ? camera.movement : 'unknown',
-        stability: STABILITY.has(camera.stability) ? camera.stability : 'unknown',
-        confidence: assertConfidence(camera.confidence ?? 0, `${at}.camera.confidence`),
+        shotSize: requireEnum(camera, 'shotSize', SHOT_SIZES, `${at}.camera`),
+        angle: requireEnum(camera, 'angle', ANGLES, `${at}.camera`),
+        movement: requireEnum(camera, 'movement', MOVEMENTS, `${at}.camera`),
+        stability: requireEnum(camera, 'stability', STABILITY, `${at}.camera`),
+        confidence: assertConfidence(requireOwn(camera, 'confidence', `${at}.camera`), `${at}.camera.confidence`),
       },
       creative: {
-        suitableForOpening: typeof creative.suitableForOpening === 'boolean' ? creative.suitableForOpening : null,
-        containsKeyEvent: typeof creative.containsKeyEvent === 'boolean' ? creative.containsKeyEvent : null,
-        suitableForEmotion: typeof creative.suitableForEmotion === 'boolean' ? creative.suitableForEmotion : null,
-        suitableForTransition: typeof creative.suitableForTransition === 'boolean' ? creative.suitableForTransition : null,
+        suitableForOpening: creativeBoolean('suitableForOpening'),
+        containsKeyEvent: creativeBoolean('containsKeyEvent'),
+        suitableForEmotion: creativeBoolean('suitableForEmotion'),
+        suitableForTransition: creativeBoolean('suitableForTransition'),
         wasteFlags: flags,
-        notes: creative.notes === null || creative.notes === undefined
-          ? null
-          : assertString(creative.notes, `${at}.creative.notes`, { max: 300 }),
-        confidence: assertConfidence(creative.confidence ?? 0, `${at}.creative.confidence`),
+        notes: notes === null ? null : assertString(notes, `${at}.creative.notes`, { max: 300 }),
+        confidence: assertConfidence(requireOwn(creative, 'confidence', `${at}.creative`), `${at}.creative.confidence`),
       },
       confidence: assertConfidence(patch.confidence, `${at}.confidence`),
     };
   });
-  const overall = raw.overall ?? {};
-  assertObject(overall, 'provider.overall');
+  const overall = assertObject(requireOwn(raw, 'overall', 'provider'), 'provider.overall');
+  const summary = requireOwn(overall, 'summary', 'provider.overall');
+  if (summary !== null && typeof summary !== 'string') {
+    fail(ERROR_CODES.SCHEMA_INVALID, 'provider.overall.summary must be a string or null');
+  }
   return {
     segments: normalized,
     overall: {
-      summary: overall.summary === null || overall.summary === undefined
-        ? null
-        : assertString(overall.summary, 'provider.overall.summary', { max: 1200 }),
-      confidence: assertConfidence(overall.confidence ?? 0, 'provider.overall.confidence'),
+      summary: summary === null ? null : assertString(summary, 'provider.overall.summary', { max: 1200 }),
+      confidence: assertConfidence(requireOwn(overall, 'confidence', 'provider.overall'), 'provider.overall.confidence'),
     },
     missingShotIds: localUnderstanding.sceneSegments
       .map((shot) => shot.shotId)

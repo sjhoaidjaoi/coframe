@@ -1,0 +1,13 @@
+captured_at=2026-12-13T17:12:43.5174430+08:00
+branch=fix/mvp-02.1-provider-safety-r1
+head=66e29e4dd56964b26b09c3a81b1b91ce4c0e386c
+head_parent=728a9eebaa8353677268e88e33a27088ab179250
+head_grandparent=a8e216af4b72fd8d282f6927dbd05cf3bc600cfa
+task_declared_parent=a8e216af4b72fd8d282f6927dbd05cf3bc600cfa
+task_declared_parent_note=a8e216 is HEAD~2, not HEAD^
+tracked_changes=22
+untracked_deliverables_outside_evidence=6
+evidence_files=11
+remote=origin https://github.com/sjhoaidjaoi/coframe.git
+remote_push=NOT_PERFORMED (credential probe failed: SEC_E_NO_CREDENTIALS)
+main_merge=NOT_PERFORMED

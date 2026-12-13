@@ -25,7 +25,7 @@
     "t01_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "t02_r1_owner_acceptance": "PASS_WITH_NOTES (owner, 2026-12-12)",
     "other_r00_2_5_sub_tasks": "NOT_GRANTED",
-    "mvp_02": "NOT_STARTED / NOT_GRANTED",
+    "mvp_02": "AUTHORIZED (MVP-02.1 only; 02.2+ NOT_GRANTED)",
     "main_merge": "NOT_GRANTED",
     "r01_authorization": "NOT_GRANTED",
     "phase_08_authorization": "NOT_GRANTED"
@@ -48,12 +48,12 @@
     "r2_windows_acl": "ASSESSED (LOCAL_TRUSTED_OPERATOR_ONLY, no OS-level isolation claim)",
     "task_g_tests": "PASS (R2.1-R1: 312/312, 0 skip, exit 0, 138031.561 ms; R2.1 298/298 and R2 271/271 kept as history)",
     "task_h_docs": "DONE",
-    "engineering_status": "DONE (R2.1-R1 PASS_WITH_SCOPE: 14 new tests + all 298 prior tests pass; independent review pending)",
-    "r2_1_independent_review": "BLOCKED_PENDING_R1_FIX",
-    "owner_acceptance": "PASS_WITH_NOTES (T01 + T02-R1, owner, 2026-12-12)",
-    "stage_status_unchanged": true,
-    "stage_status_declared": "IN_PROGRESS_NOT_PASS",
-    "stage_status_note": "Owner manual acceptance is PASS_WITH_NOTES for the watched scope only. R00.2.5 as a stage remains IN_PROGRESS_NOT_PASS pending owner + independent review of the R1 security fix. R2.1-R1 does not upgrade the stage."
+    "engineering_status": "DONE (R2.1-R1 PASS_WITH_SCOPE: 14 new tests + all 298 prior tests pass; independent review PASS_WITH_SCOPE, owner-confirmed 2026-12-13)",
+    "r2_1_independent_review": "PASS_WITH_SCOPE (owner-confirmed 2026-12-13)",
+    "owner_acceptance": "PASS_WITH_NOTES (T01 + T02-R1, owner, 2026-12-12); stage PASS_WITH_SCOPE confirmed 2026-12-13",
+    "stage_status_unchanged": false,
+    "stage_status_declared": "PASS_WITH_SCOPE",
+    "stage_status_note": "Owner confirmed R00.2.5=PASS_WITH_SCOPE and R2.1-R1 independent review=PASS_WITH_SCOPE on 2026-12-13. Scope remains the owner-accepted T01/T02/R1/R2/R2.1/R2.1-R1 work; remaining R00.2.5 sub-tasks are NOT_GRANTED, and R00.2.6 is not authorized. MVP-02.1 is IN_PROGRESS_NOT_PASS; MVP-02.2+ and main merge are NOT_GRANTED."
   },
   "task_a_dataset": {
     "library_id": "HEBTU-Campus-V1",
@@ -181,7 +181,7 @@
     },
     "report": "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-report.md",
     "engineering_status": "PASS_WITH_SCOPE",
-    "scope_note": "Scope is the local Windows engineering fix and regression; stage R00.2.5 remains IN_PROGRESS_NOT_PASS and independent review is pending."
+    "scope_note": "Scope is the local Windows engineering fix and regression; the owner subsequently confirmed stage R00.2.5=PASS_WITH_SCOPE and R2.1-R1 independent review=PASS_WITH_SCOPE on 2026-12-13."
   },
   "task_r2_1_r1_path_guard": {
     "authorization": "Owner task sheet CoFrame R00.2.5-T02-R2.1-R1 (2026-12-13)",
@@ -224,8 +224,8 @@
     ],
     "report": "docs/coframe-v2/acceptance/R00.2.5-T02-R2.1-R1-report.md",
     "engineering_status": "FIXED_ENGINEERING_PASS_WITH_SCOPE",
-    "independent_review": "BLOCKED_PENDING_R1_FIX",
-    "scope_note": "Only the two reproduced security defects were fixed. Stage R00.2.5 remains IN_PROGRESS_NOT_PASS; MVP-02 and main merge remain NOT_GRANTED."
+    "independent_review": "PASS_WITH_SCOPE (owner-confirmed 2026-12-13)",
+    "scope_note": "Only the two reproduced security defects were fixed. The owner subsequently confirmed R00.2.5=PASS_WITH_SCOPE and R2.1-R1 independent review=PASS_WITH_SCOPE on 2026-12-13. MVP-02.2+ and main merge remain NOT_GRANTED."
   },
   "task_b_trusted_human_authority": {
     "problem": "Before R1 any caller could claim human authority by writing source.kind=human / source.actor / force / overrideReason / lockedBy into the command JSON, and lock-set accepted those fields without an independent boundary.",
@@ -306,7 +306,7 @@
   },
   "owner_manual_acceptance_2026_12_12": {
     "conclusion": "PASS_WITH_NOTES",
-    "not_upgraded": "PASS_WITH_NOTES is not upgraded to PASS; stage R00.2.5 remains IN_PROGRESS_NOT_PASS",
+    "not_upgraded": "The 2026-12-12 PASS_WITH_NOTES was not upgraded to PASS at that time; the owner separately confirmed stage R00.2.5=PASS_WITH_SCOPE on 2026-12-13, without erasing this historical conclusion",
     "t01": {
       "videos": ["baseline-7clip-notext-notrans.mp4", "text-only-7clip.mp4", "transition-only-7clip.mp4", "combined-text-transition-continued.mp4"],
       "scope_passed": ["playback and picture check", "text overlay display", "text position and timing", "crossfade transition", "combined text + transition", "picture continuity after combined edit"],
@@ -370,5 +370,5 @@
     "R2.1-R1 plan checks cover input changes after grant issue and before the in-lock recomputation; a non-cooperating writer that changes files after the in-lock recomputation during the recovery write is still out of scope (T02-R2.1-TOCTOU-01 OPEN). Close the workbench project editing and ensure no other non-cooperating writer before running recovery",
     "migrate is not implemented at all; the AI CLI and the owner console both return MIGRATION_NOT_SUPPORTED instead of mapping to recover"
   ],
-  "next_step": "Owner + independent reviewer inspect the T02-R2.1-R1 diff (base 66b9213), the 14 new tests, the 312/312 full-suite log and .tools/CoFrame-T02-R2.1-R1-review-package.zip. R2_1_INDEPENDENT_REVIEW is BLOCKED_PENDING_R1_FIX until that review. Only after it may the owner decide whether R00.2.5 closes, and only a separate written authorization may start MVP-02. No main merge is authorized. R00.2.5 remains IN_PROGRESS_NOT_PASS."
+  "next_step": "Owner + independent reviewer inspect the MVP-02.1-R1 diff, the A/B/C/D/E targeted tests, the 382/382 full-suite log and the R1 review ZIP. R00.2.5 is PASS_WITH_SCOPE and R2.1-R1 independent review is PASS_WITH_SCOPE per the owner's 2026-12-13 confirmation. MVP-02.1 remains IN_PROGRESS_NOT_PASS with D BLOCKED_PENDING_OWNER_MODEL_DECISION; MVP-02.2+ and main merge remain NOT_GRANTED."
 }

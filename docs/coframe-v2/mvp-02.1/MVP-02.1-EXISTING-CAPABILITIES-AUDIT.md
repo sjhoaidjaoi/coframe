@@ -7,14 +7,23 @@
 
 > 本报告只记录源码、契约与真实测试确认的能力。文档声称但源码不存在的功能，一律记为缺口。
 
+> **2026-12-13 R1 修订。** 初版把审计范围收窄到“单视频工作台所需能力”，只详细检查了
+> `.tools/phase-03-5-cosense` 实验与 `workbench`，没有逐项展开 `algorithms/src/*` 自主算法和
+> Phase 03.6 Worker/API。这个写法容易被误读为“Phase 03 自主算法不存在”。事实上
+> CoShot/CoKey/CoQuality/CoAudio/CoSense 均有正式源码、契约、真实测试和 Phase 03.6
+> Worker/MySQL/API 集成；它们只是**不在当前 Node 工作台的直接调用路径上**。本次修订补充
+> 第 7 节，保留初版结论中仍然成立的部分，并显式区分“算法存在”“已被生产后端集成”
+> “可被当前工作台直接调用”三个不同事实。
+
 ## 1. 结论
 
-Phase 03 留下了两类可复用资产：
+Phase 03 留下了三类可复用资产：
 
-1. `.tools/phase-03-5-cosense` 的 CoSense 实验链路：MobileNetV2 图像嵌入、ImageNet 标签、whisper.cpp 中文 ASR、镜头/特征 JSONL。它是离线实验产物，未接入 CoFrame 工作台，也未形成版本化语义契约。
-2. 现有 FreeCut 工作台与 `workbench` 的工程底座：项目存储、文件锁、恢复、时间线与命令协议均可复用，但 Phase 03 的视觉/ASR 代码不在 `workbench` 的正式运行路径中。
+1. `algorithms/src/` 的自主算法包：CoShot（含 v0.2.3 融合解释）、CoKey、CoQuality、CoAudio、CoSense。它们有版本化契约、冻结配置、真实测试与 Phase 03 分阶段证据，**不是实验占位代码**。
+2. `backend/src/coframe_backend/analysis/` 的 Phase 03.6 生产编排：统一分析任务、Worker、MySQL 8.x 特征版本、派生对象、缓存、原子发布、授权撤回和本地 API。状态为 `OWNER_REVIEW_REQUIRED`，Phase 03.7 未授权。
+3. `.tools/phase-03-5-cosense` 的离线实验链路与 `workbench` 工程底座：MobileNetV2/whisper.cpp 实验产物、项目存储、文件锁、恢复、时间线与命令协议可复用；但 Phase 03 的 Python 算法不在 `workbench` 的正式运行路径中。
 
-MVP-02.1 因此没有重写 Phase 03 已有能力，而是新增了 `workbench/src/understanding/`：
+MVP-02.1 因此没有重写 Phase 03 已有能力，而是新增了 `workbench/src/understanding/` 作为**单视频、本地优先的原型路径**：
 
 - 复用 FFmpeg/FFprobe 工具解析与安全进程调用方式；
 - 复用项目目录、原子写、哈希与文件锁约定；
@@ -173,12 +182,131 @@ MVP-02.1 因此没有重写 Phase 03 已有能力，而是新增了 `workbench/s
 - 工作树在开发前为干净状态，HEAD 与任务书基线一致。
 - `git ls-remote --heads origin` 因本机凭据不可用返回 `SEC_E_NO_CREDENTIALS`；本地 `refs/remotes/origin/*` 与 HEAD 一致，未据此声称远程核验通过。
 - `.tools/freecut-upstream` 是独立工作树且有大量既有未提交修改；本轮未修改、未提交、未清理。
-- 原 R00.2.5 的 312 项测试全部保留；本轮新增 33 项理解测试，完整套件 345 项。
+- 原 R00.2.5 的 312 项测试全部保留；MVP-02.1 新增 33 项理解测试，完整套件 345 项。
+- R1 再新增 37 项安全/契约测试，完整套件 382 项（0 fail、0 skip、exit 0）。
 
 ## 6. 证据
 
-- 测试：`workbench/tests/understanding-*.test.mjs`，33/33 PASS。
+- 测试：`workbench/tests/understanding-*.test.mjs`，70 项（33 项 MVP-02.1 + 37 项 R1）；
+  R1 定向 70/70 PASS，完整套件 382/382 PASS。
 - 冒烟：`.tools/mvp-02.1/local-smoke/`（真实 FFmpeg 生成 MP4 的本地分析）。
 - 视觉：`.tools/mvp-02.1/understanding-ui-with-freecut.png`。
-- 完整套件日志：`.tools/mvp-02.1/logs/full-suite-final.log`（待最终重跑生成）。
+- 完整套件日志：`.tools/mvp-02.1/logs/full-suite-final.log`（MVP-02.1，345/345）；
+  `docs/coframe-v2/evidence/MVP-02.1-R1/logs/full-suite-npm-test-20261213-170705.log`（R1，382/382）。
 - 模型政策：`docs/coframe-v2/third-party-compliance.md`（LFM `POLICY_REVIEW_REQUIRED`）。
+
+## 7. R1 补充：Phase 03 自主算法与 Phase 03.6 后端复用审计
+
+### 7.1 结论先行
+
+| 问题 | 事实 |
+| --- | --- |
+| 已有算法是否真实存在 | 是。`algorithms/src/{coshot,coshot_explain,coshot_explain_v023,cokey,coquality,coaudio,cosense}` 均有正式 Python 源码与 Pydantic 契约，不是空壳 |
+| 是否有真实测试 | 是。仓库根 `tests/` 有 19 个 `test_coshot*/cokey/coquality/coaudio/cosense` 测试文件；Phase 03.6 另有 `backend/tests/test_analysis_contracts.py`、`test_phase036_mysql.py`，全仓非 MySQL 587 通过、1 跳过 |
+| 是否有真实数据证据 | 是。`.tools/phase-03-{1-2-4,2-cokey,3-coquality,4-coaudio,5-cosense,6-integration}` 均存在（772/1005/760/527/2368/444 个文件）；含冻结配置、JUnit、结果 JSON、真实公开/受控素材与 30 分钟 54,000 帧性能记录 |
+| 是否能被当前 workbench 直接调用 | **否**。workbench 是 Node ESM；算法是 Python 包，依赖 numpy/OpenCV/pydantic/契约包，且入口要求 `FrameSample`/PCM 块/授权快照。没有现成 CLI/JSON 协议供 Node 调用 |
+| 是否需要 Python 适配器 | 单视频原型**需要**一个薄适配器（子进程 + 版本化 JSON），但本轮不开发；Phase 03.6 生产路径不需要额外适配器，它已经是 Python 内部调用 |
+| 是否需要 Worker/API | 单视频、本地原型**不需要**；多素材、并发、缓存、撤回、跨项目检索需要，后者已由 Phase 03.6 实现，但依赖 MySQL/FastAPI/Worker，不能当作 workbench 内置能力 |
+| 复用成本 | CoShot 中；CoKey/CoQuality/CoAudio 中高（需要精确帧/PCM 解码与时间基）；CoSense 高（模型权重、ASR、隐私）；整套 Phase 03.6 后端最高（MySQL、迁移、TaskService、对象存储、授权） |
+| FFmpeg 简化实现定位 | 当前 workbench 的 FFmpeg 场景切分/中点关键帧/单帧质量/音频统计是**可用的单机原型路径**，不是自主算法的替代品，也不宣称等价精度 |
+| 后续是否保留双路径 | **保留**。R1 不迁移后端；MVP-03 再评估“轻量本地路径 + Python/Worker 生产路径”的统一适配层 |
+
+### 7.2 逐包事实
+
+#### CoShot
+
+- 源码：`algorithms/src/coshot/detector.py`（`coframe.coshot/v0.1`）、`coshot_explain/`（v0.2.2）、
+  `coshot_explain_v023/`（v0.2.3）；冻结配置 `evaluation/configs/coshot/phase03124-final.json`。
+- 能力：候选提出、双侧状态验证、闪光/遮挡/运动/渐变解释、镜头区间构造；不是简单阈值。
+- 测试/证据：`tests/test_coshot_*.py`；`.tools/phase-03-1-2-4/` 有真实 30 分钟、54,000 帧性能与取消/失败原子性证据；
+  阶段报告 `docs/acceptance/phase-03-1-2-4-report.md`、设备复核报告同目录。
+- 生产集成：Phase 03.6 `backend/src/coframe_backend/analysis/pipeline.py` 调用
+  `coshot_explain_v023.fusion.EvidenceFusion` 与 `build_shot_intervals`。
+- workbench 直接调用：否；当前用 FFmpeg `select=gt(scene,0.32)` 做轻量切分。
+
+#### CoKey
+
+- 源码：`algorithms/src/cokey/{selector,features,contracts}.py`；契约 `coframe.cokey/v0.1.1`；
+  冻结配置 `evaluation/configs/cokey/frozen-v0.1.1.json`、`frozen-v0.1.1-quality-link.json`。
+- 能力：预算约束的代表帧选择、内容覆盖/质量/时间/多样性、显式 `PARTIAL` 与未覆盖原因。
+- 测试/证据：`tests/test_cokey.py`、`test_cokey_integration.py`；`.tools/phase-03-2-cokey/` 有真实运行、可视复核与 JUnit；
+  报告 `docs/acceptance/phase-03-2-report.md`。
+- 生产集成：Phase 03.6 Worker；缓存局部失效中 CoKey 仍会重算（已如实登记）。
+- workbench 直接调用：否；当前每个镜头中点取一张 JPEG。
+
+#### CoQuality
+
+- 源码：`algorithms/src/coquality/{core,features,contracts,cokey_adapter}.py`；契约
+  `coframe.coquality/v0.1.1`；冻结配置 `evaluation/configs/coquality/frozen-v0.1.1.json`。
+- 能力：清晰度、曝光、运动、冻结、遮挡、时序风险、质量窗口与不确定区间；不是单帧阈值。
+- 测试/证据：`tests/test_coquality.py`、`test_coquality_integration.py`；`.tools/phase-03-3-coquality/` 有自然素材与
+  entry-repair 证据；报告 `docs/acceptance/phase-03-3-report.md`、`phase-03-3-entry-repair-report.md`。
+- 生产集成：Phase 03.6 Worker/MySQL/API 的质量窗口。
+- workbench 直接调用：否；当前是单帧亮度/对比度/锐度/色度统计。
+
+#### CoAudio
+
+- 源码：`algorithms/src/coaudio/{core,features,fingerprint,matching,baselines,contracts}.py`；契约
+  `coframe.coaudio/v0.1.1`；冻结配置 `evaluation/configs/coaudio/frozen-v011.json`。
+- 能力：精确 PCM 时钟段、响度/频带/静音、指纹与匹配、边界与不可靠时间降级。
+- 测试/证据：`tests/test_coaudio.py`；`.tools/phase-03-4-coaudio/` 有 R4 与 entry-repair 运行/验证；
+  报告 `docs/acceptance/phase-03-4-report.md`、`phase-03-5-coaudio-entry-repair.md`。
+- 生产集成：Phase 03.6 Worker/MySQL/API 的音频特征与指纹。
+- workbench 直接调用：否；当前用 FFmpeg `silencedetect`/`volumedetect` 做摘要。
+
+#### CoSense
+
+- 源码：`algorithms/src/cosense/{visual,speech,contracts}.py`，版本 `coframe.cosense/v0.1`；
+  视觉 `VisualConfig`（ORB/颜色/几何一致性），语音 `SpeechGrant` 与窗口映射。
+- 模型适配：`evaluation/src/coframe_evaluation/cosense/models.py` 的 `LocalVision`（MobileNetV2）与
+  `LocalWhisper`（whisper.cpp）适配器；模型权重/标签摘要参与缓存身份。
+- 测试/证据：`tests/test_cosense.py`；`.tools/phase-03-5-cosense/` 有 2368 个文件（ASR 三轮、模型冻结、结构化输出）；
+  报告 `docs/acceptance/phase-03-5-report.md`、`phase-03-5-model-review.md`。
+- 生产集成：Phase 03.6 Worker；ASR `PARTIAL`、1 个真实转写段；无音轨返回 `UNAVAILABLE/NO_AUDIO`。
+- workbench 直接调用：否；当前语义为 `not_run`，没有把 MobileNetV2 标签伪装成叙事理解。
+
+### 7.3 Phase 03.6 Worker 与 API
+
+- 代码：`backend/src/coframe_backend/analysis/`（`pipeline.py`、`service.py`、`repository.py`、`api.py`、
+  `grants.py`、`cache.py`、`decoder.py`、`objects.py`、`access.py`）。
+- 能力：统一任务提交、Worker 认领/租约/心跳、MySQL 8.x 版本索引、派生对象、模块级缓存、原子发布、
+  基础授权撤回、本地只读 API（详情/镜头/关键帧/质量/音频/语义/转写/特征包/指纹）。
+- 证据：`docs/acceptance/phase-03-6-status.json`（`OWNER_REVIEW_REQUIRED`，MySQL 8.0.46，迁移 `0006_phase036`，
+  4 个发布运行/4 个成功任务；API 全 200；缓存局部失效；撤回计数）；`phase-03-6-report.md`；
+  `.tools/phase-03-6-integration/` 444 个文件。
+- 测试：全仓非 MySQL 587 通过/1 跳过/0 失败，Phase 03.6 真实闭环 1 通过，合计 624 项 623 通过/1 跳过。
+- 阶段状态：`PHASE_03_6_STATUS=OWNER_REVIEW_REQUIRED`，`PHASE_03_7_AUTHORIZATION=NOT_GRANTED`。
+  **不得**把工程闭环写成阶段 PASS，也不得把 Phase 03.6 后端整体迁入当前工作台。
+- workbench 直接调用：否；它需要 MySQL、Alembic 迁移、FastAPI 应用、TaskService、授权快照与对象存储，
+  当前 R1 没有启动这些依赖，也没有把其 API 当作 workbench 内置 API。
+
+### 7.4 Phase 03.5 ASR
+
+- 运行链路：`evaluation/src/coframe_evaluation/cosense/models.py` 的 `LocalWhisper` 调用
+  whisper.cpp v1.9.5 + `ggml-tiny-q5_1.bin`；结构化 JSON、窗口失败、部分成功、进程资源限制、
+  环境清理、模型摘要复验。
+- 证据：`.tools/phase-03-5-cosense/{asr-final,asr-r1,asr-r2}` 有真实中文转写与指标；
+  Phase 03.6 真实闭环为 `PARTIAL`、1 个转写段；`docs/acceptance/phase-03-5-report.md`。
+- 限制：模型小、中文泛化 CER 与独立时间戳真值未验证；不是产品级转写；当前 workbench
+  `audioSummary.asr.status` 固定 `not_run`。
+- 结论：ASR **存在且真实运行过**，但只能经 Python 适配器/Phase 03.6 Worker 使用；本轮不接入。
+
+### 7.5 复用成本与架构决策
+
+| 路径 | 复用方式 | 成本 | 本轮决策 |
+| --- | --- | --- | --- |
+| 直接 Node 调用算法 | 不可行（Python 包/帧与 PCM 输入/契约依赖） | — | 不采用 |
+| 薄 Python 子进程适配器 | 单视频 `FrameSample`/PCM → 版本化 JSON | 中；需协议、错误映射、依赖固定、取消/超时 | 不在 R1 开发；MVP-03 评估 |
+| 复用 Phase 03.6 API | HTTP 客户端调用现有任务/结果 API | 高；需 MySQL/FastAPI/Worker/授权/迁移 | 不迁移；保持后端独立 |
+| 保留 workbench FFmpeg 轻量路径 | 场景切分/中点帧/单帧质量/音频摘要 | 低；已可用 | **保留**，作为原型与离线兜底 |
+| 双路径并存 | 轻量路径快速可用，生产路径按需切换 | 中；需统一 `AnalysisBundle` 适配与证据标识 | **采用**；MVP-03 再统一，不在 R1 硬接 |
+
+**架构决定（本轮）：**
+
+1. 不把 Phase 03.6 后端整体迁入 `workbench`，不新增 MySQL/FastAPI/Worker 依赖。
+2. 不把 CoShot/CoKey/CoQuality/CoAudio/CoSense 说成“不存在”；它们是独立自主算法资产，
+   当前只是没有接入 Node 工作台。
+3. 当前 FFmpeg 简化实现明确标注为“原型路径”，不得宣称与自主算法等价。
+4. 保留双路径：workbench 轻量路径继续可用；Phase 03.6 生产路径保持独立、可审计、可撤回。
+5. 后续若接入，优先做**版本化 JSON 适配层**，不改算法包内部、不读 MySQL/FastAPI 配置、
+   不把用户文件路径传入算法包；真实模型外发仍需负责人逐次授权。

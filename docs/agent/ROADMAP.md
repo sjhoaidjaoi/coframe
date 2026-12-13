@@ -1,6 +1,13 @@
 # CoFrame 研发路线与门禁
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁追加；路线顺序与本文件旧 phase 映射表均未改变）
+更新日期：2026-12-13（MVP-02.1 单视频理解闭环工程追加；路线顺序与本文件旧 phase 映射表均未改变）
+
+## 000MVP. 2026-12-13 MVP-02.1 单视频理解闭环（最新门禁）
+
+- 负责人任务书直接授权 MVP-02.1；A/B/C/E/F 工程完成，G 工程回归 345/345；D 真实模型 `BLOCKED_PENDING_OWNER_MODEL_DECISION`。
+- 新增 `workbench/src/understanding/`、`coframe-understanding` CLI/只读服务、5 个测试文件与 `CoFrameClipUnderstanding/v1`；未改 FreeCut 上游、时间线、EditCommand、batchEdit、数据库。
+- 默认 `EXTERNAL_MODEL_ENABLED=false`；无批准的供应商/模型/Key/授权素材，`REAL_MODEL_TEST=NOT_RUN`，不得伪造。
+- `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；MVP-02.2+、R01、Phase 08、`main` 合并均 `NOT_GRANTED`；R00.2.5 历史状态不变。
 
 ## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
 

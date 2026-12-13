@@ -5,6 +5,40 @@
 
 格式：日期 · 类型 · 摘要 · 证据/相关文档。历史条目按仓库提交回溯整理，未改写既有事实。
 
+## [未发布] 2026-12-13 — MVP-02.1 真实多模态接入与单视频理解闭环（工程部分）
+
+分支 `feature/mvp-02.1-multimodal-understanding`；基线 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`。
+仅完成 A/B/C/E/F 与 G 工程回归；D 真实模型因无负责人批准的供应商/模型/Key/素材而 `BLOCKED`，未发真实请求。
+
+### 新增
+
+- `workbench/src/understanding/`：`contracts.mjs`（`CoFrameClipUnderstanding/v1`）、`errors.mjs`、`ffmpeg.mjs`、
+  `media-analyzer.mjs`、`provider.mjs`（OpenAI-compatible、超时/取消/重试/请求 ID/JSON 校验/错误分类/统计）、
+  `service.mjs`、`store.mjs`（独立目录 + `latest.json` + 源哈希失效）、`server.mjs`（只读本地服务）、`cli.mjs`。
+- `workbench/bin/coframe-understanding.mjs`（`analyze`/`serve`/`provider-status`）。
+- `workbench/tests/understanding-{contract,local,provider,service,store-server}.test.mjs` 共 33 项。
+- `ffprobe-static@3.1.0`、`ffmpeg-static@5.3.0`（exact pin，仅本地媒体处理）。
+- `docs/coframe-v2/mvp-02.1/`：能力盘点、技术设计、模型 Provider 评估、测试证据。
+
+### 行为
+
+- 单视频本地分析：SHA-256/时长/分辨率/帧率/音轨/镜头/关键帧/质量/音频特征；支持无音轨、竖屏、异帧率、损坏/空文件、取消。
+- 关键帧记录实际缩放后的 JPEG 宽高（最大 960 宽）；1080p 素材回归验证为 960×540，避免把原片尺寸误写入证据。
+- 默认 `EXTERNAL_MODEL_ENABLED=false`；未授权外发返回 `EXTERNAL_MODEL_DISABLED`，本地结果保留；不记录/打印 Key。
+- 工作台在 FreeCut 右侧增加只读理解面板；未改时间线、`edit-state.json`、`EditCommand/v1`、`batchEdit` 语义、FreeCut 上游。
+
+### 测试
+
+- 定向：33/33 PASS（8633.6333 ms）。
+- 全量：`node --test --test-isolation=none --test-reporter=tap workbench/tests/*.test.mjs` → **345/345 PASS，0 fail/skip，exit 0，315273.5309 ms**，日志 `.tools/mvp-02.1/logs/full-suite-final.log`。
+- 真实 Chrome 用例需脱离 DSH 文件沙箱；沙箱内 `EPERM` 属环境限制，已如实记录。
+
+### 限制
+
+- `REAL_MODEL_TEST=NOT_RUN`；没有项目级签名外发 consent，只有逐次 CLI 确认。
+- 语义字段默认 `not_run/unknown/0%`；ASR 未接入；4K/VFR/超长未压测；只读面板未与时间线定位联动。
+- 阶段状态 `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；未合并 `main`、未强推、未进入 MVP-02.2。
+
 ## [未发布] 2026-12-13 — R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
 
 分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`；基线 `66b9213a76e7350fa54e1725cb196af0854f9945`（R2.1 最终 HEAD）。

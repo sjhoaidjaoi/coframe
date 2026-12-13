@@ -1,6 +1,6 @@
 # CoFrame 功能矩阵
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1 增补恢复计划全量绑定、审计失败关闭与路径安全；原表事实未改动）
+更新日期：2026-12-13（MVP-02.1 单视频理解闭环；R00.2.5 历史事实未改动）
 状态取值：`NOT_STARTED` / `IN_PROGRESS` / `IMPLEMENTED` / `TESTED` / `OWNER_REVIEW_REQUIRED` / `PASS` / `PASS_WITH_SCOPE` / `BLOCKED` / `DEFERRED` / `UNKNOWN`。
 优先级：`P0` V0.1 原型必需 / `P1` 原型发布后优先 / `P2` 自主创新与产品扩展 / `P3` 长期优化。
 
@@ -33,8 +33,10 @@
 | AI 编辑工具层 | P0 | TESTED | `workbench/src/op-plans.mjs`（8 planner）+ `batchEdit` | 259 项 | 工程完成 | 缺 `removeTransition` 等 planner；批量已补齐 |
 | AI 命令执行机制 | P0 | TESTED | `executor.mjs` + journal/幂等/锁 + `principal.mjs` | 故障注入 + 真实子进程崩溃恢复 | R00.2-R1 / T02-R1 范围验收 | 锁不覆盖浏览器编辑器 |
 | 可信人类权限边界 | P0 | TESTED | `workbench/src/principal.mjs`、`bin/coframe-owner-console.mjs`、`executor.mjs` | `tests/trusted-authority.test.mjs` 8 项 | T02 待负责人验收 | ai\|owner 双通道（默认 ai）；owner-grant 绑定命令摘要 + nonce + 120 s TTL；owner key 0600 且在仓库外 |
-| AI 模型真实接入 | P0 | NOT_STARTED | — | NOT_RUN | — | 无 provider 抽象、无外发授权开关 |
-| 多模态素材理解 | P0 | IMPLEMENTED（后端） | `backend/.../analysis/` + `algorithms/cosense` | 阶段测试 | 分阶段 | 未接入工作台流程 |
+| AI 模型真实接入 | P0 | IN_PROGRESS（D BLOCKED） | `workbench/src/understanding/provider.mjs`、`bin/coframe-understanding.mjs` | 20 项约定/门禁/失败测试；真实调用 NOT_RUN | 未验收 | Provider 可替换；无批准模型/Key/授权素材；默认外发关闭 |
+| 多模态素材理解 | P0 | IN_PROGRESS（本地闭环） | `workbench/src/understanding/` + `backend/.../analysis/` + `algorithms/cosense` | 33 项；全量 345/345 | 人工 PENDING | 本地镜头/关键帧/质量/音频已接入最小只读工作台；语义需 D |
+| 单视频理解结果持久化 | P0 | TESTED | `workbench/src/understanding/{contracts,store,service}.mjs` | 保存/重载/哈希失效/路径遍历/编辑态不变 | 工程完成 | 独立目录，不写 `edit-state.json`；无数据库迁移 |
+| 理解结果最小工作台 | P0 | TESTED | `workbench/src/understanding/server.mjs` | Chrome 真实 UI + 服务端测试 | 人工 PENDING | 只读面板；未做时间线定位联动；未改 FreeCut 上游 |
 | 镜头边界识别 | P1 | IMPLEMENTED | `algorithms/src/coshot` | 阶段测试 | 分阶段 | 自然素材泛化未全量验证 |
 | 镜头质量评价 | P1 | IMPLEMENTED | `algorithms/src/coquality` | 阶段测试 | 分阶段 | 同上 |
 | AI 自动成片 | P0 | IMPLEMENTED（后端口径） | `storyopt` + `storyrender` + `autoedit` | 阶段测试 | 分阶段 | 未产出可编辑工作台时间线 |
@@ -77,8 +79,8 @@
 
 | 层 | 能力 | 优先级 | 状态 | 已有实现 | 缺口 | 所属里程碑 |
 | --- | --- | --- | --- | --- | --- | --- |
-| L0 | 素材分析产物统一落库 | P0 | NOT_STARTED | `algorithms/*` 可单独运行 | 无 `AnalysisBundle/v1`、无 Worker 编排、无工作台展示 | MVP-03 |
-| L1 | 创作意图解析 | P0 | NOT_STARTED | 无 | 无模型网关、无外发授权开关 | MVP-02 |
+| L0 | 素材分析产物统一落库 | P0 | TESTED（单视频） | `workbench/src/understanding/`（`CoFrameClipUnderstanding/v1` + 本地分析） | 无多视频 `AnalysisBundle/v1`、无 Worker 编排、无语义模型 | MVP-02.1 / MVP-03 |
+| L1 | 创作意图解析 | P0 | NOT_STARTED | 无 | 无真实模型 D；Provider 网关与授权开关已就绪 | MVP-02.2+（未授权） |
 | L2 | 候选镜头打分 | P0 | NOT_STARTED | 质量/音频/镜头特征可算 | 无统一特征装配与排序服务 | MVP-04 |
 | L3 | 叙事规划 | P0 | IMPLEMENTED（算法）/ 未接入 | `storyopt v0.3.2` | 无 `StoryPlan/v1`、无模板与 LLM 软先验 | MVP-04 |
 | L4 | 节奏/音乐/字幕排布 | P0 | NOT_STARTED | 音频特征可用 | 无节拍吸附、无字幕排布规则 | MVP-04 |

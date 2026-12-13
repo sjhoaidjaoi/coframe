@@ -3,7 +3,7 @@
     "general_project_risk_register": "docs/10-risk-register.md",
     "note": "That file remains the broad project risk matrix. This file is the canonical implementation defect, acceptance gap and technical-debt register from Phase 03.1.2.4 onward."
   },
-  "issue_count": 172,
+  "issue_count": 179,
   "issues": [
     {
       "affected_area": "Annotation completion, export and formal submission",
@@ -4558,10 +4558,176 @@
       "current_status": "OPEN",
       "closure_evidence": "workbench/tests/recovery-authorization.test.mjs (nonce replay rejected)",
       "final_acceptance_criteria": "Owner accepts the re-sign requirement, or a bounded re-issue flow is implemented and tested."
-    }
+    },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-REAL-MODEL-01",
+    "title": "No owner-approved real multimodal model, endpoint, key or authorized material",
+    "severity": "P0",
+    "category": "MVP02_1_EXTERNAL_MODEL_GATE",
+    "affected_area": "Workbench multimodal understanding provider",
+    "description": "MVP-02.1-D cannot call a real model because no owner-approved vendor, model id, endpoint, dedicated key or authorized test asset exists. LFM2.5-VL-450M-ONNX remains POLICY_REVIEW_REQUIRED.",
+    "impact": "No real semantic understanding evidence; REAL_MODEL_TEST stays NOT_RUN and D remains blocked.",
+    "root_cause": "Model/provider and data-export decision is an owner gate, not an engineering default.",
+    "reproduction": "Run coframe-understanding analyze with --external without COFRAME_EXTERNAL_MODEL_ENABLED=true/approved key; it fails closed.",
+    "current_status": "BLOCKED",
+    "final_acceptance_criteria": "Owner records vendor, model id/version, endpoint, dedicated env key name, authorized assets, allowed fields, retention/cost and acceptance criteria; one real call produces validated CoFrameClipUnderstanding/v1.",
+    "proposed_resolution": "Submit the eight decision items in MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md and wait for written owner approval.",
+    "owner_authorization_status": "PENDING",
+    "original_evidence_paths": [
+      "docs/coframe-v2/mvp-02.1/MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md",
+      "workbench/src/understanding/provider.mjs",
+      ".tools/mvp-02.1/logs/external-denied.log"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-CONSENT-01",
+    "title": "External-model consent is per invocation, not a persistent signed project consent",
+    "severity": "P1",
+    "category": "MVP02_1_DATA_EXPORT_CONSENT",
+    "affected_area": "External model data-export authorization",
+    "description": "The CLI requires --external and --consent-purpose for every invocation; no signed consent.json binds project, asset, provider or allowed fields.",
+    "impact": "Cannot prove long-lived project-level authorization; each run must be re-confirmed.",
+    "root_cause": "Scope minimized to an explicit per-run gate in MVP-02.1.",
+    "reproduction": "Inspect provider.mjs assertExternalConsent and externalTransfer in the saved understanding result.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "A signed, versioned consent record binds project/assets/provider/model/allowed fields/expiry and is audited before transfer, or owner explicitly accepts per-run consent.",
+    "proposed_resolution": "Add a signed consent record in a later authorized stage, or document owner acceptance of per-run consent.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "docs/coframe-v2/mvp-02.1/MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md",
+      "workbench/src/understanding/provider.mjs"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-SEMANTIC-LOCAL-01",
+    "title": "Default local analysis has no semantic understanding",
+    "severity": "P1",
+    "category": "MVP02_1_SEMANTIC_GAP",
+    "affected_area": "Local clip understanding",
+    "description": "Local analysis returns shots, keyframes, quality and audio features with semanticStatus=not_run and confidence=0. MobileNet embeddings/ImageNet top-5 are not treated as scene/action understanding.",
+    "impact": "Scene, person, object, action and creative-value fields remain unknown until D.",
+    "root_cause": "No approved multimodal model; local visual model is an embedding/classifier, not a semantic reasoner.",
+    "reproduction": "Run the local smoke and inspect semanticStatus, sceneSegments and confidence.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "Real model returns evidence-bound scene/object/action/camera/value fields with timestamps inside media duration and explicit uncertainty.",
+    "proposed_resolution": "Complete D after owner model decision; validate every semantic claim against local shots/keyframes.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "workbench/src/understanding/media-analyzer.mjs",
+      ".tools/mvp-02.1/logs/local-smoke.log"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-ASR-01",
+    "title": "Local ASR is not integrated into the understanding pipeline",
+    "severity": "P2",
+    "category": "MVP02_1_ASR_GAP",
+    "affected_area": "Audio summary / transcript",
+    "description": "The result records audio technical features but asrStatus=not_run; local Whisper/whisper.cpp is not versioned into the service.",
+    "impact": "No transcript or speech summary; audioSummary is technical only.",
+    "root_cause": "ASR integration was out of the minimal local closure scope.",
+    "reproduction": "Inspect audioSummary in the saved result.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "ASR output is versioned, evidence-bound to audio time ranges, and optional/fail-open.",
+    "proposed_resolution": "Integrate an approved local ASR in a later authorized task.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "workbench/src/understanding/media-analyzer.mjs"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-TIMELINE-LINK-01",
+    "title": "Understanding panel is read-only and not linked to the FreeCut timeline",
+    "severity": "P2",
+    "category": "MVP02_1_UI_SCOPE",
+    "affected_area": "Workbench understanding display",
+    "description": "The panel shows asset time and shot ranges but does not seek/select the FreeCut timeline or map analysis ranges onto timeline clips.",
+    "impact": "User cannot jump from a shot to its timeline position; display is informational only.",
+    "root_cause": "Task forbids automatic timeline modification and limits this stage to display.",
+    "reproduction": "Open the understanding panel and click a shot; no timeline seek occurs.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "Read-only shot-to-timeline navigation or an explicit owner-accepted limitation.",
+    "proposed_resolution": "Add navigation in a later authorized UI task without modifying timeline data.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "workbench/src/understanding/server.mjs",
+      ".tools/mvp-02.1/understanding-ui-with-freecut.png"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-SANDBOX-TEST-01",
+    "title": "Full suite including real Chrome fails under the DSH file sandbox",
+    "severity": "P3",
+    "category": "MVP02_1_TEST_ENVIRONMENT",
+    "affected_area": "Automated test execution",
+    "description": "Chrome/browser tests hit EPERM under the DSH file sandbox; the suite passes outside the sandbox.",
+    "impact": "Test command must run in a controlled non-sandbox environment; sandbox failure is not a product defect.",
+    "root_cause": "Sandbox blocks child-process/pipe and browser launch paths.",
+    "reproduction": "Run the full suite inside the DSH workspace-write sandbox.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "Documented test environment; no false product-failure claim from sandbox EPERM.",
+    "proposed_resolution": "Keep the non-sandbox test command and environment note in TEST-EVIDENCE and TEST_ACCEPTANCE.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "docs/coframe-v2/mvp-02.1/MVP-02.1-TEST-EVIDENCE.md"
+    ]
+  },
+  {
+    "discovered_stage": "MVP-02.1",
+    "planned_phase": "MVP-02.1",
+    "closure_evidence": "",
+    "owner_deferral_requested": false,
+    "blocks_phase_03_2_development": false,
+    "id": "MVP021-VFR-LONG-01",
+    "title": "4K, VFR and very long videos are not stress-tested",
+    "severity": "P2",
+    "category": "MVP02_1_MEDIA_COVERAGE",
+    "affected_area": "Local media analysis",
+    "description": "Coverage includes 320x180 landscape/portrait, no-audio, 24/30 fps, empty and corrupt files, but not 4K, variable frame rate or long recordings.",
+    "impact": "Performance and keyframe/segment correctness for real large footage are unproven.",
+    "root_cause": "Fixture scope kept small for MVP-02.1.",
+    "reproduction": "Analyze a 4K/VFR/long recording; no acceptance evidence exists.",
+    "current_status": "OPEN",
+    "final_acceptance_criteria": "Representative 4K/VFR/long assets pass with bounded time/memory and no source mutation.",
+    "proposed_resolution": "Add stress fixtures after owner authorizes real material.",
+    "owner_authorization_status": "NOT_REQUIRED",
+    "original_evidence_paths": [
+      "docs/coframe-v2/mvp-02.1/MVP-02.1-TEST-EVIDENCE.md"
+    ]
+  }
   ],
-  "last_updated_by_stage": "R00.2.5-T02-R2",
-  "no_p0_statement": "Phase 06 repair and Phase 07 found no newly reproduced P0 data loss, unauthorized access or command-execution defect in the tested local scope.",
+  "last_updated_by_stage": "MVP-02.1",
+  "no_p0_statement": "MVP-02.1 adds one P0 external-model gate (no approved provider/model/key/asset); it is not a newly reproduced data-loss, unauthorized-access or command-execution defect. The prior Phase 06/07 statement remains scoped to its tested local scope.",
   "owner_approval_required_issue_ids": [
     "ALG-DISSOLVE-MOTION-01",
     "ALG-FIREWORKS-FLASH-01",
@@ -4676,10 +4842,10 @@
   "registry_role": "CANONICAL_MACHINE_READABLE_DEFECT_AND_DEBT_REGISTER_STARTING_WITH_FINAL_01",
   "schema_version": "coframe.unified-deferred-issues/v1",
   "severity_summary": {
-    "P0": 0,
-    "P1": 89,
-    "P2": 69,
-    "P3": 14
+    "P0": 1,
+    "P1": 91,
+    "P2": 72,
+    "P3": 15
   },
   "status_legend": {
     "CLOSED": "A reproduced defect or environment failure has a real fix and regression evidence, or the observed product impact was ruled out.",
@@ -4695,9 +4861,10 @@
     "DEFERRED_NOT_CLOSED": 25,
     "COVERED_BY_OTHER_EVIDENCE": 1,
     "RESOLVED_SCOPE_DETAIL": 1,
-    "OPEN": 30,
+    "OPEN": 36,
     "NOT_RUN": 6,
-    "OPEN_PLANNED": 3
+    "OPEN_PLANNED": 3,
+    "BLOCKED": 1
   },
-  "updated_at": "2026-12-12"
+  "updated_at": "2026-12-13"
 }

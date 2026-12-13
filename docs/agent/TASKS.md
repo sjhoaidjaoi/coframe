@@ -1,6 +1,24 @@
 # CoFrame 任务清单
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁完成；等待独立复核；阶段仍 IN_PROGRESS_NOT_PASS）
+更新日期：2026-12-13（MVP-02.1 单视频理解闭环工程完成；真实模型阶段等待负责人决策）
+
+## 000MVP. 2026-12-13 MVP-02.1 真实多模态接入与单视频理解闭环
+
+| 项 | 值 |
+| --- | --- |
+| 所属阶段 | MVP-02.1（负责人 2026-12-13 任务书直接授权；MVP-02.2+ 未授权） |
+| 分支 / 基线 | `feature/mvp-02.1-multimodal-understanding` / `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa` |
+| 允许范围 | `workbench/src/understanding/*`、`workbench/bin/coframe-understanding.mjs`、`workbench/tests/understanding-*.test.mjs`、`workbench/package.json`、`docs/coframe-v2/mvp-02.1/*`、状态文档、`.tools/mvp-02.1/` |
+| 阶段 A | `DONE`：逐项核对 coshot/cokey/coquality/coaudio/ASR/cosense、Worker、API、工作台接入；产出 `MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md` |
+| 阶段 B | `DONE`：版本化契约 `CoFrameClipUnderstanding/v1`、可替换 Provider、配置/超时/取消/重试/请求 ID/校验/统计/错误分类；`MVP-02.1-TECHNICAL-DESIGN.md` |
+| 阶段 C | `DONE`：FFprobe 元数据、SHA-256、镜头切分、关键帧、质量指标、音频特征、无音轨/竖屏/异帧率/损坏文件/取消；合成 MP4 实测 |
+| 阶段 D | `BLOCKED_PENDING_OWNER_MODEL_DECISION`：无已批准供应商/模型/端点/Key；未进行真实外发，未伪造结果 |
+| 阶段 E | `DONE`：独立目录持久化、`latest.json`、源哈希失效、重分析、失败保留；未改 `edit-state.json` / 时间线 / 命令契约 |
+| 阶段 F | `DONE`：FreeCut 右侧最小只读理解面板、关键帧/镜头/证据/音频/状态；未改布局、未自动改时间线、无重复 Logo |
+| 阶段 G | 工程 `PASS`（全量 345/345，0 skip，exit 0，315273.5309 ms）；人工验收 `PENDING_MANUAL` |
+| 未做 | 未接真实模型、未发任何用户素材、未做自动成片/自然语言批量剪辑/多人协同/Android、未合并 main、未强推 |
+| 证据 | `docs/coframe-v2/mvp-02.1/`、`.tools/mvp-02.1/logs/full-suite-final.log`、`.tools/mvp-02.1/understanding-ui-with-freecut.png`、待生成审核 ZIP |
+| 下一步 | 负责人选择模型供应商/模型 ID/端点/Key 与授权素材；完成 D 后进入 G 人工验收。阶段不宣布 PASS |
 
 ## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1（父目录链接与 dangling Owner Key 链接修复）
 

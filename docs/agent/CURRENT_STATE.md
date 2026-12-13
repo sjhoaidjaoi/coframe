@@ -1,8 +1,38 @@
 # CoFrame 当前开发状态
 
-最后更新：2026-12-13 11:55（Asia/Shanghai）— R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复
+最后更新：2026-12-13 15:10（Asia/Shanghai）— MVP-02.1 本地单视频理解闭环与 Provider 门禁完成；D 阶段等待负责人决策
 
-## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（等待独立复核；阶段仍不 PASS）
+## 000MVP. 2026-12-13 15:10 MVP-02.1 真实多模态接入（工程 A/B/C/E/F 完成，D 阻塞）
+
+```text
+CURRENT_BRANCH                  = feature/mvp-02.1-multimodal-understanding
+BASE_COMMIT                     = a8e216af4b72fd8d282f6927dbd05cf3bc600cfa
+MVP_02_1_A_CAPABILITY_AUDIT     = DONE
+MVP_02_1_B_CONTRACT_PROVIDER    = DONE
+MVP_02_1_C_LOCAL_ANALYSIS       = DONE（本地闭环，合成 MP4 实测）
+MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+MVP_02_1_E_PERSISTENCE          = DONE
+MVP_02_1_F_WORKSPACE_UI         = DONE（最小只读展示；未改时间线）
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（345/345）；MANUAL_PENDING
+MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
+REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+EXTERNAL_MODEL_ENABLED          = FALSE（默认；真实拒绝已记录）
+MVP_02_2_AND_LATER              = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 负责人 2026-12-13 任务书正式授权 MVP-02.1，但明确 `MVP_02_2_AND_LATER=NOT_GRANTED`；本轮只做单视频理解，未做自动成片、自然语言批量剪辑、多人协同或 Android。
+- 新增 `workbench/src/understanding/{contracts,errors,ffmpeg,media-analyzer,provider,service,store,server,cli}.mjs`、`workbench/bin/coframe-understanding.mjs` 与 5 个 `workbench/tests/understanding-*.test.mjs`；复用 `workbench/src/{durable-fs,workspace}.mjs`，未修改 FreeCut 上游、`CoFrameTimeline/v1`、`EditCommand/v1`、`batchEdit` 语义或 `edit-state.json`。
+- 契约 `CoFrameClipUnderstanding/v1` 落盘到 `projects/<projectId>/coframe/understanding/<assetId>/<sourceHash>/`；`latest.json` 指向当前哈希，源文件哈希变化后旧结果不再被视为最新；分析失败保留本地结果和 job 状态。
+- 本地分析真实运行：FFprobe + FFmpeg 镜头检测/关键帧/质量指标，单视频输出 1 个镜头、3.000 s、320x180、24 fps、aac；默认 `semanticStatus=not_run`、`confidence=0`，没有伪造语义。
+- Provider 为可替换 OpenAI-compatible 适配器；默认关闭，要求 `COFRAME_EXTERNAL_MODEL_ENABLED=true`、专用环境变量 Key、显式 `--external --consent-purpose`；未授权运行时真实返回 `EXTERNAL_MODEL_DISABLED`，且不删除本地结果。没有项目级签名 consent 文件，这是本轮明确边界。
+- 工作台 `coframe-understanding serve` 在 FreeCut 右侧增加只读素材面板，展示媒体信息、镜头、关键帧、质量/音频、证据；保留 FreeCut 原布局与手动剪辑，不自动改时间线，不做时间线定位联动。
+- 测试：新增 33 项全部通过；完整套件 **345/345 PASS，0 fail/skip，exit 0，315273.5309 ms**（日志 `.tools/mvp-02.1/logs/full-suite-final.log`）。真实 Chrome 用例需脱离 DSH 沙箱运行，提权仅用于测试。
+- 阻塞：没有负责人批准的模型供应商、模型 ID、端点、专用 Key 和授权外发素材；仓库内 LFM2.5-VL-450M-ONNX 仍为 `POLICY_REVIEW_REQUIRED`。真实模型测试 `NOT_RUN`，不得伪造。
+- 证据：`docs/coframe-v2/mvp-02.1/MVP-02.1-{EXISTING-CAPABILITIES-AUDIT,TECHNICAL-DESIGN,MODEL-PROVIDER-ASSESSMENT,TEST-EVIDENCE}.md`、`.tools/mvp-02.1/`。
+- 下一步：负责人选择模型/供应商并授权素材与数据范围；之后才能进入 D 的真实调用。阶段不宣布 PASS，不合并 `main`。
+
+## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（历史快照，已被 MVP-02.1 段取代；阶段仍不 PASS）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-r1-path-guard

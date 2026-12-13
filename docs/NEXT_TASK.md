@@ -1,8 +1,18 @@
 # 下一阶段开发任务建议
 
-更新日期：2026-12-13（T02-R2.1-R1 安全补丁完成：下一步只剩独立复核与授权判断）
+更新日期：2026-12-13（MVP-02.1 本地闭环完成：下一步是负责人模型/外发决策，不是继续写代码）
 状态：**建议，未授权**。在负责人书面授权前，任何 Agent 不得按本文件开工。
-当前门禁：R00.2.5-T02-R2.1-R1 待独立复核（`R2_1_INDEPENDENT_REVIEW=BLOCKED_PENDING_R1_FIX`）；素材库 `DATASET_BLOCKED`；R00.2.5 阶段 `IN_PROGRESS_NOT_PASS`；MVP-02 **未获授权**。
+当前门禁：MVP-02.1-D `BLOCKED_PENDING_OWNER_MODEL_DECISION`；`REAL_MODEL_TEST=NOT_RUN`；`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；MVP-02.2+ **未授权**。
+
+## 00MVP. 当前下一步（2026-12-13，按顺序）
+
+1. **负责人做模型/外发决策**（不是 Agent 自选）：从 `docs/coframe-v2/mvp-02.1/MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md` 明确
+   供应商、模型 ID、端点、专用环境变量 Key、授权测试素材、允许外发字段、数据留存/跨境/费用与验收标准。
+   未明确前，D 阶段保持 `BLOCKED`，不得发真实请求。
+2. **只接入一个真实模型**：复用 `workbench/src/understanding/provider.mjs` 的 OpenAI-compatible 适配器；禁止把供应商写进业务逻辑，禁止使用其他项目 Key，禁止上传完整 MP4/音频。
+3. **补真实证据**：Provider 正常/错误/超时/取消/非法 JSON/缺字段/重试边界；语义时间越界/虚构对象/缺证据；授权外发记录与取消。真实调用结果写入 `MVP-02.1-TEST-EVIDENCE.md`，不得用 mock 冒充。
+4. **G 人工验收**：核对工作台只读展示、原时间线/手动剪辑/保存/导出回归；负责人书面确认后才能谈 MVP-02.1 完成。
+5. **停止**：不进入 MVP-02.2、不做自动成片/自然语言批量剪辑/多人协同/Android、不合并 `main`、不强推。
 
 ## 0R2.1R1. 当前下一步（2026-12-13，按顺序）
 

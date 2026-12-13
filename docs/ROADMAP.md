@@ -1,6 +1,6 @@
 # CoFrame 研发路线图（V0.1 产品化版）
 
-- 更新日期：2026-12-12（R00.2.5-T02-R2 恢复权限修复 + 负责人人工验收归档；MVP-02 仍未授权）
+- 更新日期：2026-12-13（MVP-02.1 单视频理解闭环工程完成；真实模型 D 阶段等待负责人决策）
 - 本文件是**当前有效路线**。
 - 历史 Phase 路线（`docs/agent/ROADMAP.md`、`docs/11-development-roadmap.md`）与 R00.x 路线
   （`docs/coframe-v2/roadmap.md`）作为历史事实保留，**不得删除或改写**；
@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | MVP-00 | 产品需求、开源治理、当前验收准备 | `IN_PROGRESS`（本次交付） |
 | MVP-01 | 原子批量编辑与可靠执行 | `IN_PROGRESS`（T02-R2 工程完成、负责人 2026-12-12 人工验收 `PASS_WITH_NOTES`；待独立复核；素材库 `DATASET_BLOCKED`） |
-| MVP-02 | 真实 AI 模型接入与产品 API | `NOT_STARTED`（`NOT_GRANTED`） |
+| MVP-02 | 真实 AI 模型接入与产品 API | `IN_PROGRESS`（仅 MVP-02.1 获授权；A/B/C/E/F 完成，D BLOCKED，G 人工 PENDING；02.2+ 未授权） |
 | MVP-03 | 多模态素材理解与分析整合 | `NOT_STARTED`（算法已存在，未接入） |
 | MVP-04 | 自主 AI 剪辑引擎 | `NOT_STARTED`（StoryOpt 未编译到时间线） |
 | MVP-05 | 人工审核、自然语言局部修改、手动精修 | `NOT_STARTED` |
@@ -89,7 +89,7 @@
 - 素材：HEBTU-Campus-V1 仍 `DATASET_BLOCKED`（5 份原件 389.26 s，均低于 1080p，3 份带抖音水印，0/8 段入库）；
   五份 720p 成片仅本地功能验收，非高清演示件。
 - 未实现：锁定 UI（MVP-05）、前端批量选中与撤销接入；`moveClip` 仍不校验重叠；导出 worker 在本机回退主线程。
-- 本节不改变任何阶段授权状态：R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`，MVP-02 及之后仍 `NOT_STARTED` / 未授权。
+- 本节不改变任何阶段授权状态：R00.2.5 阶段仍 `IN_PROGRESS_NOT_PASS`；MVP-02 仅 02.1 获直接授权，02.2+ 未授权。
 
 ### MVP-02 真实 AI 模型接入与产品 API
 
@@ -99,6 +99,15 @@
   缓存、审计、脱敏）、项目级 API、自然语言 → 结构化意图
 - **测试**：契约测试、失败注入（超时/限流/非法 JSON）、无网络兜底、隐私开关默认关闭
 - **验收**：无阻断性隐私问题；模型失败不破坏工程；审计可追溯
+
+#### 当前进展（2026-12-13 MVP-02.1：本地闭环完成，真实模型待决策）
+
+- 已完成：`CoFrameClipUnderstanding/v1` 契约、FFprobe/FFmpeg 本地镜头/关键帧/质量/音频分析、独立持久化与源哈希失效、
+  可替换 OpenAI-compatible Provider（超时/取消/重试/请求 ID/结构校验/错误分类）、默认外发关闭、FreeCut 右侧只读理解面板。
+- 测试：新增 33 项，全量 **345/345 PASS**（0 fail/skip，exit 0，315273.5309 ms）；真实 Chrome UI 与真实 FFmpeg。
+- 阻塞：D 阶段无负责人批准的供应商/模型 ID/端点/专用 Key/授权素材；`REAL_MODEL_TEST=NOT_RUN`，不得伪造。
+- 下一步：负责人按 `docs/coframe-v2/mvp-02.1/MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md` 决策后，才接一个真实模型；
+  完成 D 再做 G 人工验收。阶段不宣布 PASS，不合并 `main`，不进入 MVP-02.2。
 
 ### MVP-03 多模态素材理解与分析整合
 

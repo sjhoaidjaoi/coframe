@@ -1,10 +1,15 @@
 # CoFrame 跨 Agent 交接文档
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 定向安全补丁后更新；等待独立复核）
+更新日期：2026-12-13（MVP-02.1 单视频理解闭环工程完成；真实模型 D 阶段等待负责人决策）
 读者：从未接触本项目的新 Agent / 新会话 / ChatGPT。
 读完后你应当能：说明项目背景、启动项目、找到关键代码、判断真实进度、遵守规范、知道下一步做什么。
 
-> **本次（R00.2.5-T02-R2.1-R1）改动**：`buildRecoveryPlan()` 显式检查 `coframe/` 自身与关键路径祖先链，
+> **本次（MVP-02.1）改动**：新增 `workbench/src/understanding/`、`coframe-understanding` CLI/只读服务与 5 个测试文件；
+> `CoFrameClipUnderstanding/v1` 独立持久化，FFprobe/FFmpeg 本地分析，可替换 OpenAI-compatible Provider，默认外发关闭，
+> FreeCut 右侧最小只读面板。全量 **345/345 PASS**（0 skip，exit 0）。分支 `feature/mvp-02.1-multimodal-understanding`，
+> 基线 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`。**D 阶段 `BLOCKED_PENDING_OWNER_MODEL_DECISION`，`REAL_MODEL_TEST=NOT_RUN`**。
+
+> **R00.2.5-T02-R2.1-R1 历史（保留）**：`buildRecoveryPlan()` 显式检查 `coframe/` 自身与关键路径祖先链，
 > Junction/符号链接/非目录/realpath 不一致 fail-closed，coframe 缺失但祖先安全时仍可恢复；Owner Key 最终组件始终
 > `lstat`，dangling symlink 与非普通文件一律拒绝，不再用 `existsSync()` 判定链接。新增 14 项测试，
 > 正式全量 **312/312 PASS**（0 skip，exit 0）。分支 `fix/r00.2.5-t02-r2.1-r1-path-guard`，
@@ -37,17 +42,17 @@
    恢复权限修复 + 素材库）工程均 `DONE`；负责人 2026-12-12 人工验收结论为 `PASS_WITH_NOTES`（仅覆盖其观看与操作范围），
    **不是** `PASS`，阶段仍 `IN_PROGRESS_NOT_PASS`，等待独立复核。
 3. T02 素材库 `DATASET_BLOCKED`（5 份真实原件 389.26 s，均低于 1080p、3 份带抖音水印，0/8 段入库）；
-   5 份 720p 功能验收成片负责人已观看（`PASS_WITH_NOTES`，非高清演示件）。MVP-02、R01、Phase 08、
+   5 份 720p 功能验收成片负责人已观看（`PASS_WITH_NOTES`，非高清演示件）。
+4. MVP-02.1 已由负责人 2026-12-13 任务书直接授权：A/B/C/E/F 工程完成，D 因无批准模型/Key/素材而 `BLOCKED`，
+   G 人工验收 `PENDING`，`MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`。MVP-02.2+、R01、Phase 08、
    R00.2.5 其余子任务均 `NOT_GRANTED`，`main` 合并未授权。**不得**自行开始下一阶段。
 
 ## 4. 当前分支与基线
 
-- 分支：`fix/r00.2.5-t02-r2-recovery-auth`（从 `origin/feat/r00.2.5-t02` 的 `8786e2f` 创建）
-- 当前 HEAD：R2 提交与推送后见 `docs/coframe-v2/acceptance/R00.2.5-T02-status.json -> git` 与审核包 `GIT-STATE.md`；
-  本文件不写死易过期的 SHA。历史 T02 提交 `3261093`、`9249dfe`、`f09343e`、`94d25e0`、R1 `4d7225b` 均已推送
-- R2 改动：`workbench/src/{recovery-authorization,executor,command-schema}.mjs`、
-  `workbench/bin/{coframe-edit,coframe-owner-console,coframe-recover}.mjs`、
-  `workbench/tests/{recovery-authorization,real-process-crash,batch-edit,trusted-authority,recover-locking,fault-injection}.test.mjs`、
+- 分支：`feature/mvp-02.1-multimodal-understanding`，基线 `a8e216af4b72fd8d282f6927dbd05cf3bc600cfa`。
+- 当前 HEAD：本地提交/推送 SHA 见最终交接；本文件不写死易过期的 SHA。R00.2.5 历史分支全部保留。
+- MVP-02.1 改动：`workbench/src/understanding/*`、`workbench/bin/coframe-understanding.mjs`、
+  `workbench/tests/understanding-*.test.mjs`、`workbench/package.json`、`docs/coframe-v2/mvp-02.1/*`、状态文档。
   `docs/coframe-v2/{acceptance/*,security/*,edit-command-protocol.md}`、`AGENTS.md`、`docs/*`；`.tools/` 证据与审核包被 Git 忽略
 - 远程：`https://github.com/sjhoaidjaoi/coframe.git`
 - FreeCut 上游：`.tools/freecut-upstream`（commit `5ceeeb38…`，**有未提交修改，禁止 reset/clean**）

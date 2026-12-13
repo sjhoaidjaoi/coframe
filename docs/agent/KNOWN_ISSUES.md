@@ -1,6 +1,20 @@
 # CoFrame 已知问题与技术债务
 
-更新日期：2026-12-13（R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复）
+更新日期：2026-12-13（MVP-02.1 单视频理解闭环；真实模型阶段阻塞）
+
+## 000MVP. 2026-12-13 MVP-02.1 新边界与未关闭项
+
+| ID | 级别 | 内容 | 状态 |
+| --- | --- | --- | --- |
+| `MVP021-REAL-MODEL-01` | P0 | 没有负责人批准的模型供应商、模型 ID、端点、专用 Key 与授权素材；D 阶段不能发真实请求，`REAL_MODEL_TEST=NOT_RUN` | **BLOCKED**（等待负责人） |
+| `MVP021-CONSENT-01` | P1 | 外发授权是逐次 CLI 确认（`--external --consent-purpose` + 环境门禁），没有持久化签名 `consent.json`；无法证明“项目级长期授权” | OPEN（已记录为本轮边界） |
+| `MVP021-SEMANTIC-LOCAL-01` | P1 | 默认本地分析只给镜头/关键帧/质量/音频，`semanticStatus=not_run`、`confidence=0`；不把 ImageNet top-5 或 MobileNet 嵌入当语义理解 | OPEN（依赖 D） |
+| `MVP021-ASR-01` | P2 | 本地 Whisper/whisper.cpp 未版本化接入；`audioSummary.asrStatus=not_run`，不伪造转写 | OPEN |
+| `MVP021-TIMELINE-LINK-01` | P2 | 工作台只展示素材时间/镜头区间，未与 FreeCut 时间线联动定位；本轮禁止自动改时间线 | OPEN（按范围延期） |
+| `MVP021-SANDBOX-TEST-01` | P3 | 完整套件含真实 Chrome，DSH 文件沙箱下会 EPERM；必须在受控非沙箱环境执行，不能据此判定产品失败 | OPEN（环境约束已记录） |
+| `MVP021-VFR-LONG-01` | P2 | 4K/VFR/超长视频未压测；仅验证 320x180/竖屏/无音轨/异帧率/损坏/空文件等合成样本 | OPEN |
+
+以上不是 R00.2.5 历史风险的关闭或降级；`LOCAL_TRUSTED_OPERATOR_ONLY`、`DATASET_BLOCKED`、KEYLOSS/CRASH/TOCTOU 等原状态不变。
 
 ## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 缺陷变化
 

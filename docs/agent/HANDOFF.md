@@ -1,6 +1,33 @@
 # CoFrame 当前跨 Agent 交接
 
-## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（最新，等待独立复核）
+## 000MVP. 2026-12-13 15:10 MVP-02.1 单视频理解闭环（最新；D 阶段阻塞）
+
+```text
+CURRENT_BRANCH                  = feature/mvp-02.1-multimodal-understanding
+BASE_COMMIT                     = a8e216af4b72fd8d282f6927dbd05cf3bc600cfa
+MVP_02_1_A_CAPABILITY_AUDIT     = DONE
+MVP_02_1_B_CONTRACT_PROVIDER    = DONE
+MVP_02_1_C_LOCAL_ANALYSIS       = DONE
+MVP_02_1_D_REAL_MODEL           = BLOCKED_PENDING_OWNER_MODEL_DECISION
+MVP_02_1_E_PERSISTENCE          = DONE
+MVP_02_1_F_WORKSPACE_UI         = DONE
+MVP_02_1_G_REGRESSION           = ENGINEERING_PASS（345/345）/ MANUAL_PENDING
+MVP_02_1_STATUS                 = IN_PROGRESS_NOT_PASS
+REAL_MODEL_TEST                 = NOT_RUN / BLOCKED
+MVP_02_2_AND_LATER              = NOT_GRANTED
+MAIN_MERGE                      = NOT_GRANTED
+```
+
+- 交付事实：新增 `workbench/src/understanding/`（contracts/errors/ffmpeg/media-analyzer/store/provider/service/server/cli）、`workbench/bin/coframe-understanding.mjs`、5 个定向测试文件；复用 durable-fs/workspace，未改 FreeCut 上游、时间线、EditCommand、batchEdit、`edit-state.json`、数据库或 Android。
+- 本地链路：FFprobe 元数据 + SHA-256 → FFmpeg 镜头边界/关键帧/质量 → 音频特征 → `CoFrameClipUnderstanding/v1` 落盘；默认不做语义推断，`semanticStatus=not_run`、`confidence=0`。真实合成 MP4 结果在 `.tools/mvp-02.1/local-smoke/`。
+- Provider：OpenAI-compatible 可替换适配器，配置/超时/取消/有限重试/请求 ID/结构校验/错误分类/统计；默认 `EXTERNAL_MODEL_ENABLED=false`。未授权外发已实测 exit 1，本地结果保留。
+- 工作台：`node workbench/bin/coframe-understanding.mjs serve --workspace <ws> --project <id> --freecut-url http://127.0.0.1:5173/`；只在 FreeCut 右侧增加只读面板，不自动修改时间线。
+- 测试：`node --test --test-isolation=none --test-reporter=tap workbench/tests/*.test.mjs` → **345/345 PASS，0 fail/skip，exit 0，315273.5309 ms**；新增 33 项全通过；真实 Chrome 用例需脱离 DSH 沙箱。日志 `.tools/mvp-02.1/logs/full-suite-final.log`。
+- 证据：`docs/coframe-v2/mvp-02.1/MVP-02.1-{EXISTING-CAPABILITIES-AUDIT,TECHNICAL-DESIGN,MODEL-PROVIDER-ASSESSMENT,TEST-EVIDENCE}.md`。
+- **下一位 Agent 的第一个任务**：不要继续写业务代码。先核对分支/工作树与 345/345 日志，再把 `MVP-02.1-MODEL-PROVIDER-ASSESSMENT.md` 的 8 项决策提交负责人；只有负责人明确供应商、模型 ID、端点、专用 Key、授权素材与允许外发字段后，才可进入 D。
+- 明确禁止：把本地无模型结果说成“AI 理解完成”、伪造真实模型测试、默认开启外发、上传完整 MP4/音频、使用其他项目 Key、改时间线/batchEdit/数据库、合并 main、进入 MVP-02.2。
+
+## 000. 2026-12-13 11:55 R00.2.5-T02-R2.1-R1 定向安全补丁（历史快照，已被 MVP-02.1 段取代）
 
 ```text
 CURRENT_BRANCH                  = fix/r00.2.5-t02-r2.1-r1-path-guard

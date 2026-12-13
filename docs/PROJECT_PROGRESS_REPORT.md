@@ -6,7 +6,48 @@
 
 ---
 
-## 0R2.1R1. 2026-12-13 11:55 增补：R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复（本节最新）
+## 0MVP. 2026-12-13 15:10 MVP-02.1 单视频理解闭环（本节最新；真实模型 D 阶段阻塞）
+
+负责人 2026-12-13 任务书直接授权 MVP-02.1，`MVP_02_2_AND_LATER=NOT_GRANTED`、`MAIN_MERGE=NOT_GRANTED`。
+本轮只做单视频理解闭环；工程 A/B/C/E/F 完成，D 因无批准模型/Key/授权素材而停止，G 人工验收未开始。
+
+```text
+CURRENT_BRANCH              = feature/mvp-02.1-multimodal-understanding
+BASE_COMMIT                 = a8e216af4b72fd8d282f6927dbd05cf3bc600cfa
+MVP_02_1_STATUS             = IN_PROGRESS_NOT_PASS
+MVP_02_1_D_REAL_MODEL       = BLOCKED_PENDING_OWNER_MODEL_DECISION
+REAL_MODEL_TEST             = NOT_RUN / BLOCKED
+EXTERNAL_MODEL_ENABLED      = FALSE（默认）
+TESTS                       = 345/345 PASS（0 fail / 0 skip，exit 0，315273.5309 ms）
+```
+
+### 0MVP.1 阶段执行记录（每阶段：内容 / 文件 / 测试 / 问题 / 风险 / 下一步）
+
+| 阶段 | 开发内容 | 主要文件 | 测试结果 | 已知问题 / 风险 | 下一步 |
+| --- | --- | --- | --- | --- | --- |
+| A 盘点 | 逐项核对镜头/关键帧/质量/无效片段/音频/ASR/视觉语义/持久化/Worker/API/工作台；确认 Phase 03 算法存在但不能直接处理任意本地路径；未重复实现 | `docs/coframe-v2/mvp-02.1/MVP-02.1-EXISTING-CAPABILITIES-AUDIT.md` | 源码/测试/CLI 实测；E2E `test_mvp02_real_pipeline_acceptance.py` 2 passed | 无 Worker 产品编排；cosense 仅嵌入/ImageNet top-5，不是语义理解；工作台无 Phase 03 接入 | 复用 coshot 思路，单视频适配 |
+| B 契约/Provider | 版本化 `CoFrameClipUnderstanding/v1`；可替换 OpenAI-compatible Provider；配置/超时/取消/重试/请求 ID/结构校验/错误分类/统计；默认外发关闭 | `workbench/src/understanding/{contracts,errors,provider,service}.mjs`、`bin/coframe-understanding.mjs` | `understanding-contract.test.mjs`、`understanding-provider.test.mjs`、`understanding-service.test.mjs` 全通过 | 没有项目级签名 consent；真实模型未接；缓存/脱敏未产品化 | 负责人模型决策后接一个真实模型 |
+| C 本地分析 | FFprobe 元数据/SHA-256；FFmpeg 镜头切分、关键帧、质量/音频特征；支持无音轨、竖屏、异帧率、损坏/空文件、取消与进度；不修改原视频 | `understanding/{ffmpeg,media-analyzer}.mjs`、`understanding-local.test.mjs` | 真实合成 MP4 1 镜头/关键帧/质量；33 项套件通过；本地 smoke 日志 | 4K/VFR/超长未压测；ASR 未接入；Windows 需显式 ffmpeg 路径 | 授权素材上做真实模型前回归 |
+| D 真实模型 | 仅搭建 Provider 与门禁；没有调用真实模型 | `provider.mjs`、`service.mjs`、`cli.mjs` | 未授权外发真实返回 `EXTERNAL_MODEL_DISABLED`（exit 1，本地结果保留） | **无批准供应商/模型 ID/端点/Key/素材**；LFM2.5-VL ONNX 仍 `POLICY_REVIEW_REQUIRED`；`REAL_MODEL_TEST=NOT_RUN` | 等待负责人 8 项决策，禁止伪造 |
+| E 持久化 | 独立目录 `projects/<id>/coframe/understanding/<assetId>/<hash>/`；`latest.json`；源哈希变化失效；重分析；失败保留 | `understanding/{store,service}.mjs`、`understanding-store-server.test.mjs` | 保存/重开/哈希失效/路径遍历/编辑态不变/失败恢复全通过 | 未迁移数据库；未做多视频 bundle；无自动清理策略 | 真实模型结果按同契约落盘 |
+| F 工作台 | FreeCut 右侧最小只读面板：媒体、镜头、关键帧、场景/动作/对象占位、质量/音频、置信度、证据、状态；保留原布局/时间线/手动剪辑，无重复 Logo | `understanding/server.mjs`、CLI `serve`、真实 Chrome 测试 | 真实 Chrome 截图 `.tools/mvp-02.1/understanding-ui-with-freecut.png`；服务端 200/CSP/GET-only | 只读展示；未与时间线定位联动；语义未运行时显示 unknown/0%，不冒充 AI | 负责人看 UI 后决定验收 |
+| G 回归 | 全量回归 + 文档/证据 | 5 个定向测试、全量 345 项 | **345/345 PASS，0 skip，exit 0，315273.5309 ms** | 真实 Chrome 需非沙箱；人工验收未做；阶段不得提前 PASS | 完成 D 后人工验收 |
+
+### 0MVP.2 关键实现事实
+
+- 新增 `workbench/src/understanding/` 9 个模块、`workbench/bin/coframe-understanding.mjs`、5 个 `workbench/tests/understanding-*.test.mjs`；复用 `durable-fs`/`workspace`。
+- 新增依赖仅 `ffprobe-static@3.1.0`、`ffmpeg-static@5.3.0`（exact pin）；未改 FreeCut 上游、`CoFrameTimeline/v1`、`EditCommand/v1`、`batchEdit`、`edit-state.json`、数据库、Android。
+- 契约输出示例：`schemaVersion=CoFrameClipUnderstanding/v1`、`assetId=source`、`sourceHash`、media 3000 ms/320x180/24 fps/audio true、1 个 shot、关键帧/质量证据、`semanticStatus=not_run`、`confidence=0`、`externalTransfer.enabled=false`。
+- 真实外发拒绝：`EXTERNAL_MODEL_DISABLED`，不删本地结果；Provider 只接受 OpenAI-compatible `/chat/completions`，密钥仅从 `COFRAME_EXTERNAL_MODEL_API_KEY` 读取。
+- 工作台启动：`node workbench/bin/coframe-understanding.mjs serve --workspace <ws> --project <id> --freecut-url http://127.0.0.1:5173/`；只读 API，拒绝 POST/PUT。
+
+### 0MVP.3 负责人必须决策的 8 项（D 阶段门禁）
+
+1. 供应商与合规地区；2. 模型 ID/版本与端点；3. 专用环境变量名/Key 保管；4. 授权测试视频与项目；5. 允许外发字段（建议仅关键帧+文本 prompt，不上传完整 MP4/音频）；6. 数据留存/训练使用/跨境；7. 费用与限流；8. 真实模型验收标准与人工验收人。
+
+未获得以上书面决策前：`REAL_MODEL_TEST=NOT_RUN`，D 保持 `BLOCKED`，不得把本地结果描述为“真实 AI 理解”，不得进入 MVP-02.2，不得合并 `main`。
+
+## 0R2.1R1. 2026-12-13 11:55 增补：R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接修复（历史快照）
 
 R1 只修独立复核发现的两个新问题：`buildRecoveryPlan()` 不验证 `coframe/` 自身真实目录属性；`writeOwnerKey()` 用
 `existsSync()` 判断最终文件链接，dangling symlink 可被跟随写入仓库。

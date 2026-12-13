@@ -1,6 +1,23 @@
 # CoFrame 测试与验收记录
 
-更新时间：2026-12-13（R00.2.5-T02-R2.1-R1 父目录链接与 dangling Owner Key 链接测试追加）
+更新时间：2026-12-13（MVP-02.1 单视频理解闭环测试追加）
+
+## 000MVP. 2026-12-13 MVP-02.1 单视频理解闭环测试
+
+| 项 | 命令 / 文件 | 结果 | 证据 |
+| --- | --- | --- | --- |
+| 全量（`workbench/package.json`） | `node --test --test-isolation=none --test-reporter=tap workbench/tests/*.test.mjs` | **345 tests / 345 pass / 0 fail / 0 skip**，exit 0，315273.5309 ms；Node v24.22.2，Windows 10.0.26300 | `.tools/mvp-02.1/logs/full-suite-final.log` |
+| 新增理解套件 | `node --test --test-isolation=none --test-reporter=tap workbench/tests/understanding-*.test.mjs` | **33/33 PASS**，0 fail/skip，8633.6333 ms | 定向日志；`docs/coframe-v2/mvp-02.1/MVP-02.1-TEST-EVIDENCE.md` |
+| 契约 | `understanding-contract.test.mjs` | 版本/时间范围/置信度/未知语义/路径/证据引用校验；非法时间戳、越界、虚构证据拒绝 | 同上 |
+| 本地分析 | `understanding-local.test.mjs` | 真实 FFmpeg 合成 MP4：320x180 横屏/竖屏、无音轨、24/30 fps、损坏/空文件、取消/进度；不修改源文件 | 同上 |
+| Provider | `understanding-provider.test.mjs` | 正常、HTTP 错误、超时、取消、非法 JSON、缺字段、有限重试、请求 ID、统计、外部禁用；无真实 Key | 同上 |
+| 持久化/服务 | `understanding-store-server.test.mjs` / `understanding-service.test.mjs` | 保存/重开、`latest.json`、源哈希变化失效、失败保留、路径遍历拒绝、只读 HTTP、CSP、GET-only、未改 `edit-state.json` | 同上 |
+| UI | 真实 Chrome（非沙箱） | FreeCut + 右侧理解面板真实截图；原时间线/手动编辑未改；API 200 | `.tools/mvp-02.1/understanding-ui-with-freecut.png` |
+| 真实外发拒绝 | `coframe-understanding analyze ... --external` | exit 1，`EXTERNAL_MODEL_DISABLED`；本地结果保留 | `.tools/mvp-02.1/logs/external-denied.log` |
+| 真实模型 | — | **NOT_RUN / BLOCKED**：无批准供应商/模型/Key/授权素材；禁止伪造 | 负责人决策待提交 |
+
+结论：**工程回归 PASS，阶段 `MVP_02_1_STATUS=IN_PROGRESS_NOT_PASS`；`REAL_MODEL_TEST=NOT_RUN/BLOCKED`，人工验收 `PENDING_MANUAL`。**
+真实 Chrome 用例在 DSH 文件沙箱内会 `EPERM`，提权仅用于测试，不改变产品权限边界。
 
 ## 000R2.1R1. 2026-12-13 R00.2.5-T02-R2.1-R1 测试
 

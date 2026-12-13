@@ -8,11 +8,11 @@
     "base_commit": "66b9213a76e7350fa54e1725cb196af0854f9945",
     "commit": "ab88546",
     "commit_scope": "R1 source + tests commit; documentation/status commit follows on the same branch and is recorded in the review package GIT-STATE.md",
-    "branch_head_at_first_push": null,
+    "branch_head_at_first_push": "3669d375b63f7244692984e143852699c8be9575",
     "pushed_at": null,
     "remote": "origin/fix/r00.2.5-t02-r2.1-r1-path-guard",
-    "push_result": "PENDING_PUSH",
-    "note": "R1 was created from the R2.1 final HEAD 66b9213 (verified locally before branching). The R2.1 branch was not rewritten; its history is kept in r2_1_history. pushed_at stays null because no reliable server-side push timestamp was recorded; null means not recorded, not PASS.",
+    "push_result": "PUSHED",
+    "note": "R1 was created from the R2.1 final HEAD 66b9213 (verified locally before branching). The code commit ab88546 and docs commit 3669d37 were pushed; git ls-remote --heads origin fix/r00.2.5-t02-r2.1-r1-path-guard returned 3669d37 at push time. A final docs commit recording this verified push follows on the same branch. The R2.1 branch was not rewritten; its history is kept in r2_1_history. pushed_at stays null because no reliable server-side push timestamp was recorded; null means not recorded, not PASS.",
     "r2_1_history": { "branch": "fix/r00.2.5-t02-r2.1-plan-binding-audit", "commit": "ad0ff32dac80c98eca887aa1d5a7586ea01c6530", "branch_head_at_first_push": "28c2eafb890d8d281dc52b3c470b0c0ecc9c8e58", "base_commit": "b76574d532e312dbc746ba5b055d00b2f408032e" }
   },
   "authorization": {
